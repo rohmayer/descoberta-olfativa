@@ -10,7 +10,10 @@ export const APP_CONFIG = Object.freeze({
   /** Endereço público exibido na imagem de compartilhamento. */
   siteUrl: 'https://rohmayer.github.io/descoberta-olfativa/',
   siteLabel: 'rohmayer.github.io/descoberta-olfativa',
-  storageKey: 'descoberta-olfativa:v1',
+  /** Progresso de um teste INCOMPLETO. É apagado assim que o resultado é gerado. */
+  storageKey: 'descoberta-olfativa:progresso:v2',
+  /** Chaves de versões anteriores com respostas de testes: removidas ao abrir o site. */
+  legacyStorageKeys: ['descoberta-olfativa:v1'],
 
   search: {
     debounceMs: 220,

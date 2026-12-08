@@ -19,18 +19,32 @@ import { createPreferencesView } from './ui/preferences-view.js';
 import { createResultView } from './ui/result-view.js';
 
 const VIEWS = ['inicio', 'perfumes', 'preferencias', 'analise', 'resultado'];
-const emptyState = () => ({ version: 1, selections: [], prefs: { intensity: null, liked: [], avoided: [], occasions: [], climates: [], audience: [] } });
+const emptyState = () => ({ version: 2, status: 'em-andamento', selections: [], prefs: { intensity: null, liked: [], avoided: [], occasions: [], climates: [], audience: [] } });
 // Mantém apenas as preferências conhecidas (descarta campos obsoletos de versões anteriores).
 const pickPrefs = (p = {}) => { const base = emptyState().prefs; for (const k of Object.keys(base)) if (p[k] !== undefined) base[k] = p[k]; return base; };
 
 export async function startApp() {
+  // Respostas de versões anteriores nunca são restauradas.
+  for (const k of APP_CONFIG.legacyStorageKeys || []) createStore(k).clear();
   const store = createStore(APP_CONFIG.storageKey);
   const saved = store.load();
+  const resumable = saved && saved.version === 2 && saved.status === 'em-andamento' && Array.isArray(saved.selections);
+  if (saved && !resumable) store.clear();
   const app = {
     config: APP_CONFIG,
     engineConfig: DEFAULT_ENGINE_CONFIG,
-    state: saved && saved.version === 1 ? { ...emptyState(), ...saved, prefs: pickPrefs(saved.prefs) } : emptyState(),
-    save: () => store.save(app.state),
+    state: resumable ? { ...emptyState(), selections: saved.selections, prefs: pickPrefs(saved.prefs) } : emptyState(),
+    // Resultado do teste concluído: existe só na memória desta página.
+    completed: null,
+    // O progresso só é salvo enquanto o teste está incompleto.
+    save: () => { if (!app.completed) store.save(app.state); },
+  };
+  /** Encerra o teste concluído: apaga respostas da memória e do armazenamento (catálogo e caches são preservados). */
+  app.resetTest = () => {
+    app.state = emptyState();
+    app.completed = null;
+    store.clear();
+    resultView?.clear?.();
   };
 
   // ---------------------------------------------------------------- UI utilitária
@@ -128,6 +142,9 @@ export async function startApp() {
       const wait = Math.max(0, 1400 - (performance.now() - started));
       await new Promise((r) => setTimeout(r, wait));
       resultView.render({ profile, recs });
+      // Resultado gerado com sucesso: as respostas persistidas são apagadas; o resultado fica só em memória.
+      app.completed = { at: Date.now() };
+      store.clear();
       setActive('resultado');
       $('#result-title')?.focus?.();
       announce(profile.hasSignal ? `Seu perfil: ${profile.archetypes.primary.name}` : 'Resultado indisponível: faltam avaliações positivas');
@@ -142,6 +159,11 @@ export async function startApp() {
 
   app.navigate = (view, { push = true } = {}) => {
     if (!VIEWS.includes(view) || view === 'analise') view = 'inicio';
+    // Teste concluído: sair do resultado (início, voltar do navegador, outra etapa) inicia uma experiência nova.
+    if (app.completed) {
+      if (view === 'resultado') { setActive('resultado'); return undefined; }
+      app.resetTest();
+    }
     if ((view === 'preferencias' || view === 'resultado') && !app.state.selections.length) view = 'perfumes';
     if (push && location.hash !== `#${view}`) history.pushState({ view }, '', `#${view}`);
     if (view === 'resultado') return showResult();
@@ -153,9 +175,8 @@ export async function startApp() {
   };
 
   app.restart = () => {
-    if (!confirm('Começar uma nova análise? Suas avaliações atuais serão apagadas deste aparelho.')) return;
-    app.state = emptyState();
-    store.clear();
+    if (!app.completed && app.state.selections.length && !confirm('Começar uma nova análise? Suas avaliações atuais serão apagadas deste aparelho.')) return;
+    app.resetTest();
     app.navigate('perfumes');
   };
 
@@ -167,18 +188,28 @@ export async function startApp() {
     }
   });
   $('#to-result').addEventListener('click', () => app.navigate('resultado'));
+  // Botão principal do início: sempre um teste novo. Quem quiser retomar usa "Continuar de onde parei".
+  $('#cta-start').addEventListener('click', () => { app.resetTest(); app.navigate('perfumes'); });
   window.addEventListener('popstate', () => app.navigate(location.hash.slice(1) || 'inicio', { push: false }));
 
   $('#clear-data').addEventListener('click', () => {
     if (!confirm('Apagar todas as suas avaliações e preferências deste aparelho?')) return;
-    app.state = emptyState();
-    store.clear();
+    app.resetTest();
     app.toast('Dados apagados.');
     app.navigate('inicio');
   });
   $('#open-about').addEventListener('click', () => app.openModal(aboutContent(app)));
 
-  app.navigate(location.hash.slice(1) || 'inicio', { push: false });
+  // Página restaurada do cache do navegador (voltar/avançar) depois de um teste concluído: começa do zero.
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted && app.completed) { app.resetTest(); history.replaceState({ view: 'inicio' }, '', '#inicio'); app.navigate('inicio', { push: false }); }
+  });
+
+  // Abertura do site: um resultado nunca é reaberto a partir do endereço; sem teste em andamento, começa no início.
+  let initial = location.hash.slice(1) || 'inicio';
+  if (initial === 'resultado' || initial === 'analise') initial = app.state.selections.length ? 'preferencias' : 'inicio';
+  if (initial !== location.hash.slice(1)) history.replaceState({ view: initial }, '', `#${initial}`);
+  app.navigate(initial, { push: false });
   return app;
 }
 

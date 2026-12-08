@@ -261,5 +261,8 @@ export function createResultView(app) {
     );
   }
 
-  return { render };
+  /** Remove o resultado da página (usado ao iniciar um novo teste). */
+  function clear() { root.replaceChildren(); }
+
+  return { render, clear };
 }

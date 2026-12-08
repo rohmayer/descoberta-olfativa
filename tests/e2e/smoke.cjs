@@ -3,7 +3,7 @@
  * Uso: npm run test:e2e   (requer o pacote "playwright" e um Chromium instalado)
  *
  * Cobre: jornada completa em celular, navegador interno do Instagram (user agent),
- * API externa indisponível, desktop, persistência local, imagem 1080×1920 e acessibilidade básica.
+ * API externa indisponível, desktop, persistência só de testes incompletos (dois usuários seguidos), imagem 1080×1920 e acessibilidade básica.
  */
 const http = require('node:http');
 const fs = require('node:fs');
@@ -106,11 +106,9 @@ async function journey(browser, base, contextOptions, label) {
   check(!/R\$|preço|orçamento/i.test(bodyText), `${label}: nenhuma menção a preço na interface`);
   check(await page.isVisible('.radar'), `${label}: gráfico radar`);
 
-  // reprodutibilidade: recarregar e recalcular gera o mesmo resultado
-  await page.reload();
-  await page.waitForSelector('#view-resultado:not([hidden]) .rec', { timeout: 15000 });
-  const recs2 = await page.$$eval('.rec__name', (e) => e.map((x) => x.textContent));
-  check(JSON.stringify(recs) === JSON.stringify(recs2), `${label}: resultado reproduzível após recarregar (persistência local)`);
+  // teste concluído: respostas persistidas apagadas; resultado só em memória
+  const stored = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('descoberta-olfativa')));
+  check(stored.length === 0, `${label}: respostas apagadas do armazenamento após o resultado (${stored.join(',')})`);
 
   // imagem para Stories
   const size = await page.evaluate(async () => {
@@ -136,7 +134,89 @@ async function journey(browser, base, contextOptions, label) {
     await page.waitForSelector('#modal:not([hidden]) .share-full', { timeout: 8000 });
     check(true, `${label}: navegador do Instagram recebe a imagem para salvar com toque longo`);
   }
+  // fechar e reabrir após concluir: experiência nova
+  await page.reload();
+  await page.waitForSelector('#view-inicio:not([hidden])');
+  check(await page.isHidden('#home-resume'), `${label}: reabrir após concluir não oferece "continuar"`);
   check(errors.length === 0, `${label}: sem erros de JavaScript ${errors.join(' | ')}`);
+  await ctx.close();
+}
+
+/** Dois usuários seguidos no mesmo navegador/dispositivo e regras de persistência. */
+async function persistence(browser, base) {
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], userAgent: IG_UA });
+  await ctx.route('https://www.scento.com/**', (route) => route.abort('failed'));
+  await ctx.route('https://fonts.googleapis.com/**', (route) => route.abort('failed'));
+  await ctx.route('https://fonts.gstatic.com/**', (route) => route.abort('failed'));
+  // dado obsoleto da v1.0 com respostas de outra pessoa: nunca é restaurado
+  await ctx.addInitScript(() => {
+    if (!sessionStorage.getItem('seeded')) {
+      sessionStorage.setItem('seeded', '1');
+      localStorage.setItem('descoberta-olfativa:v1', JSON.stringify({ version: 1, selections: [{ record: { id: 'x', name: 'Antigo', brand: 'X', notes: {} }, rating: 'amo' }], prefs: {} }));
+    }
+  });
+  const label = 'Persistência';
+  let page = await ctx.newPage();
+  const pickCount = () => page.$$eval('.pick', (e) => e.length);
+  const rate = async (q, name, r) => {
+    await page.fill('#search-input', q);
+    await page.waitForFunction((n) => [...document.querySelectorAll('.result__name')].some((e) => e.textContent === n), name, { timeout: 5000 });
+    const idx = await page.$$eval('.result__name', (els, n) => els.findIndex((e) => e.textContent === n), name);
+    await page.locator('.result__main').nth(idx).click();
+    await page.locator('.result.is-open .result__rate button', { hasText: new RegExp(`^${r}$`) }).click();
+    await page.waitForFunction((n) => [...document.querySelectorAll('.pick__name')].some((e) => e.textContent === n), name);
+  };
+  await page.goto(base);
+  check(await page.isHidden('#home-resume'), `${label}: dados de versões anteriores não são restaurados`);
+  check(await page.evaluate(() => localStorage.getItem('descoberta-olfativa:v1')) === null, `${label}: chave obsoleta removida`);
+
+  // usuário A: teste incompleto é retomado após fechar e reabrir
+  await page.click('#cta-start');
+  await rate('sauvage', 'Sauvage', 'Amo');
+  await rate('khamrah', 'Khamrah', 'Gosto');
+  await page.close();
+  page = await ctx.newPage();
+  await page.goto(base);
+  check(await page.isVisible('#home-resume'), `${label}: teste incompleto oferece "continuar de onde parei"`);
+  await page.click('#home-resume button');
+  check(await pickCount() === 2, `${label}: progresso incompleto restaurado`);
+
+  // A conclui o teste (um item de cache de catálogo deve sobreviver à limpeza)
+  await page.evaluate(() => sessionStorage.setItem('do:scento:teste-cache', 'mantido'));
+  await page.click('#to-prefs');
+  await page.click('#to-result');
+  await page.waitForSelector('#view-resultado:not([hidden]) .rec', { timeout: 15000 });
+  check(await page.evaluate(() => localStorage.getItem('descoberta-olfativa:progresso:v2')) === null, `${label}: concluído → respostas apagadas`);
+  check(await page.evaluate(() => sessionStorage.getItem('do:scento:teste-cache')) === 'mantido', `${label}: cache de catálogo preservado`);
+
+  // voltar pelo histórico do navegador não recupera o teste concluído
+  await page.goBack();
+  await page.waitForTimeout(300);
+  check(await pickCount() === 0, `${label}: histórico do navegador não restaura respostas`);
+
+  // retorno ao início após concluir: experiência nova
+  await page.goto(`${base}#inicio`);
+  await page.waitForSelector('#view-inicio:not([hidden])');
+  check(await page.isHidden('#home-resume'), `${label}: início após concluir não oferece "continuar"`);
+
+  // usuário B no mesmo dispositivo
+  await page.close();
+  page = await ctx.newPage();
+  await page.goto(base);
+  await page.click('#cta-start');
+  check(await pickCount() === 0, `${label}: segundo usuário começa sem as seleções do anterior`);
+  await rate('aventus', 'Aventus', 'Amo');
+  await page.goto(`${base}#resultado`);
+  await page.reload();
+  await page.waitForSelector('#view-preferencias:not([hidden]), #view-inicio:not([hidden])');
+  check(!(await page.isVisible('#view-resultado:not([hidden])')), `${label}: endereço #resultado não reabre resultado sem cálculo`);
+
+  // refazer análise limpa tudo
+  await page.click('#to-result');
+  await page.waitForSelector('#view-resultado:not([hidden]) .rec', { timeout: 15000 });
+  await page.locator('button', { hasText: /^Refazer a análise$/ }).click();
+  await page.waitForSelector('#view-perfumes:not([hidden])');
+  check(await pickCount() === 0, `${label}: refazer análise limpa as seleções`);
   await ctx.close();
 }
 
@@ -148,6 +228,7 @@ async function journey(browser, base, contextOptions, label) {
     await journey(browser, base, { ...devices['iPhone 13'], userAgent: IG_UA }, 'Instagram (iPhone)');
     await journey(browser, base, { ...devices['Pixel 7'] }, 'Android (Chrome)');
     await journey(browser, base, { viewport: { width: 1280, height: 900 } }, 'Desktop');
+    await persistence(browser, base);
   } finally {
     await browser.close();
     server.close();

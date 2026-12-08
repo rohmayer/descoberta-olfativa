@@ -49,7 +49,7 @@ export function createResultView(app) {
         (r.climates || []).length ? h('span', {}, h('b', {}, 'Clima: '), r.climates.map((c) => (CLIMATE_LABELS[c] || c).replace('clima ', '')).join(', ')) : null,
         (r.occasions || []).length ? h('span', {}, h('b', {}, 'Ocasiões: '), r.occasions.slice(0, 4).map((o) => OCCASION_LABELS[o] || o).join(', ')) : null,
         intensity ? h('span', {}, h('b', {}, 'Intensidade: '), `${intensity} (estimativa)`) : null),
-      h('p', { class: 'rec__source' }, `Fonte dos dados: ${PROVENANCE_LABELS[r.provenance?.type] || 'não informada'}${r.provenance?.type === 'editorial' ? ' — pendente de revisão, sem notas cadastradas' : ''}.`),
+      h('p', { class: 'rec__source' }, `Fonte dos dados: ${PROVENANCE_LABELS[r.provenance?.type] || 'não informada'}${r.provenance?.type === 'curadoria-marca' && r.provenance?.status === 'parcial' ? ' — dados parciais' : ''}${r.source?.verifiedAt && r.provenance?.type === 'curadoria-marca' ? `, consultada em ${r.source.verifiedAt.split('-').reverse().join('/')}` : ''}.`),
       links.length ? h('div', { class: 'rec__links' }, links.map((l) => h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.label))) : null,
     );
   }

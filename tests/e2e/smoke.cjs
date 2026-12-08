@@ -52,7 +52,7 @@ async function journey(browser, base, contextOptions, label) {
   await rate('aventus', 'Aventus', 'Amo');
   await rate('acqua di gio', 'Acqua di Giò', 'Gosto'); // sem acento
   await rate('khamrah', 'Khamrah', 'Não gosto'); // árabe
-  await rate('malbec', 'Malbec', 'Gosto'); // nacional
+  await rate('libre', 'Libre', 'Gosto'); // feminino
   check((await page.$$('.pick')).length === 5, `${label}: cinco perfumes selecionados`);
 
   // duplicidade: avaliar novamente não duplica
@@ -68,6 +68,11 @@ async function journey(browser, base, contextOptions, label) {
   check(true, `${label}: perfume não encontrado é comunicado`);
   check(await page.isVisible('text=A fonte externa não respondeu'), `${label}: indisponibilidade da API externa é comunicada`);
 
+  // perfume nacional ainda não catalogado: ausência comunicada, sem dado inventado
+  await page.fill('#search-input', 'malbec');
+  await page.waitForSelector('text=Nenhum perfume encontrado', { timeout: 10000 });
+  check(true, `${label}: perfume sem fonte verificada não aparece (cadastro manual disponível)`);
+
   // registro manual
   await page.click('#open-manual');
   await page.fill('#m-name', 'Meu Perfume Autoral');
@@ -76,6 +81,15 @@ async function journey(browser, base, contextOptions, label) {
   await page.locator('#modal button[type=submit]').click();
   check((await page.$$('.pick')).length === 6, `${label}: registro manual adicionado`);
   check(await page.isVisible('text=Informado por você'), `${label}: registro manual identificado`);
+
+  // fontes e metodologia: atribuição CC BY 4.0 e ausência de links do Fragrantica
+  await page.click('#open-about');
+  await page.waitForSelector('#modal:not([hidden])');
+  const about = await page.textContent('#modal-body');
+  check(about.includes('Scento — https://www.scento.com/perfume-database') && about.includes('CC BY 4.0') && /versão \d{4}\.\d{2}\.\d{2}/.test(about), `${label}: atribuição, licença e versão da Scento exibidas`);
+  check(about.includes('Alterações realizadas'), `${label}: indicação de alterações exibida`);
+  await page.locator('#modal .modal__close').click();
+  check(await page.locator('a[href*="fragrantica"]').count() === 0, `${label}: nenhum link para o Fragrantica`);
 
   await page.click('#to-prefs');
   await page.locator('#prefs-form button', { hasText: /^Moderada$/ }).click();
@@ -87,7 +101,7 @@ async function journey(browser, base, contextOptions, label) {
   check(Boolean(title && title.length > 3), `${label}: perfil exibido (${title})`);
   const recs = await page.$$eval('.rec__name', (e) => e.map((x) => x.textContent));
   check(recs.length === 6, `${label}: seis recomendações iniciais`);
-  check(!recs.some((n) => ['Sauvage', 'Aventus', 'Acqua di Giò', 'Khamrah', 'Malbec'].includes(n)), `${label}: avaliados não são recomendados`);
+  check(!recs.some((n) => ['Sauvage', 'Aventus', 'Acqua di Giò', 'Khamrah', 'Libre'].includes(n)), `${label}: avaliados não são recomendados`);
   const bodyText = await page.textContent('body');
   check(!/R\$|preço|orçamento/i.test(bodyText), `${label}: nenhuma menção a preço na interface`);
   check(await page.isVisible('.radar'), `${label}: gráfico radar`);

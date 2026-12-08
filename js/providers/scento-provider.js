@@ -67,6 +67,12 @@ export class ScentoProvider extends DataProvider {
     this.familyBySource = new Map();
     for (const f of Object.values(taxonomy.families)) for (const s of f.sourceNames || []) this.familyBySource.set(normalize(s), f.id);
     this.characterWords = new Set(Object.keys(taxonomy.character));
+    this.houseCategories = taxonomy.houseCategories || {};
+  }
+
+  /** Categoria de recomendação pelo posicionamento da casa (nunca pela origem). */
+  categoryFor(house) {
+    return this.houseCategories?.[normalize(house)] || null;
   }
 
   isAvailable() {
@@ -109,7 +115,7 @@ export class ScentoProvider extends DataProvider {
           name: str(m.name),
           brand: str(m.house),
           family: this.familyBySource?.get(normalize(m.family)) || null,
-          category: null,
+          category: this.categoryFor(m.house),
           provider: this.id,
           remote: true,
           sourceUrl: safeUrl(m.page),
@@ -150,7 +156,7 @@ export class ScentoProvider extends DataProvider {
       year: Number.isInteger(d.year) ? d.year : null,
       perfumers: strList(Array.isArray(d.perfumer) ? d.perfumer : d.perfumer ? [d.perfumer] : []),
       concentration: CONCENTRATION_MAP[normalize(d.concentration)] || null,
-      category: null,
+      category: this.categoryFor(d.house),
       audience: null,
       family: this.familyBySource?.get(normalize(d.family)) || null,
       subfamily: this.familyBySource?.get(normalize(d.subfamily)) || null,

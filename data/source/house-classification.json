@@ -1,0 +1,47 @@
+{
+  "_comment": "Posicionamento de mercado por casa (define a categoria de recomendação). A origem geográfica é um campo separado e NUNCA define a categoria. Base: tipo de casa da Scento (houses.csv); as entradas abaixo corrigem ou completam essa base por curadoria documentada. Casos ambíguos estão marcados em 'ambiguous'.",
+  "categories": {
+    "designer": "Designer / moda (inclui perfumaria de moda acessível)",
+    "tradicional": "Casas tradicionais (heritage) de posicionamento designer/clássico",
+    "nicho": "Perfumaria de nicho",
+    "arabe": "Perfumaria árabe (posicionamento predominante no mercado de perfumes árabes)",
+    "artesanal": "Perfumaria artesanal/independente",
+    "nacional": "Perfumaria nacional brasileira"
+  },
+  "fromScentoType": { "designer": "designer", "heritage": "tradicional", "niche": "nicho", "arabian": "arabe", "artisan": "artesanal" },
+  "overrides": {
+    "Creed": { "category": "nicho", "note": "Casa de nicho de luxo; a Scento a classifica como heritage." },
+    "Penhaligon's": { "category": "nicho", "note": "Reconhecida como nicho britânica; a Scento a classifica como heritage." },
+    "Clive Christian": { "category": "nicho", "note": "Nicho de luxo; heritage na Scento." },
+    "Atkinsons": { "category": "nicho", "note": "Casa histórica com posicionamento atual de nicho." },
+    "Floris London": { "category": "nicho", "note": "Casa histórica com posicionamento atual de nicho." },
+    "Santa Maria Novella": { "category": "nicho", "note": "Officina histórica posicionada como nicho." },
+    "Amouage": { "category": "nicho", "note": "Nicho de luxo com origem em Omã: a origem não a torna 'árabe' para fins de recomendação." },
+    "Widian": { "category": "nicho", "note": "Linha de luxo do grupo Ajmal posicionada como nicho; origem nos Emirados." }
+  },
+  "extraHouses": {
+    "Xerjoff": { "category": "nicho", "origin": "Italy" },
+    "BDK Parfums": { "category": "nicho", "origin": "France" },
+    "Essential Parfums": { "category": "nicho", "origin": "France" },
+    "Louis Vuitton": { "category": "nicho", "origin": "France", "note": "Maison de moda com perfumaria exclusiva vendida só em lojas próprias; tratada como nicho por posicionamento e distribuição." },
+    "Chanel": { "category": "designer", "origin": "France" },
+    "ZARA": { "category": "designer", "origin": "Spain", "note": "Perfumaria de moda acessível, agrupada em Designer na taxonomia atual." },
+    "Fragrance World": { "category": "arabe", "origin": "United Arab Emirates" },
+    "Maison Alhambra": { "category": "arabe", "origin": "United Arab Emirates" },
+    "Paris Corner": { "category": "arabe", "origin": "United Arab Emirates" },
+    "Al Wataniah": { "category": "arabe", "origin": "United Arab Emirates" },
+    "Ahmed Al Maghribi": { "category": "arabe", "origin": "United Arab Emirates" },
+    "Zimaya": { "category": "arabe", "origin": "United Arab Emirates" },
+    "Gulf Orchid": { "category": "arabe", "origin": "United Arab Emirates" }
+  },
+  "ambiguous": {
+    "Acqua di Parma": "Mantida em 'tradicional' (designer). Posicionamento de luxo, às vezes chamada de nicho.",
+    "Kayali": "Mantida em 'designer' (Scento). Marca de influenciadora com distribuição seletiva.",
+    "Kilian Paris": "Mantida em 'nicho' (Scento), embora pertença a um grande grupo (Estée Lauder).",
+    "Maison Francis Kurkdjian": "Mantida em 'nicho' (Scento), embora pertença ao grupo LVMH.",
+    "Initio Parfums Prives": "Nicho (Scento).",
+    "Elie Saab": "Designer com origem no Líbano: a origem não a torna 'árabe'.",
+    "Ajmal": "Árabe (Scento), origem Índia/Emirados; a linha Widian é tratada como nicho.",
+    "Jo Malone London": "Nicho (Scento), embora tenha ampla distribuição."
+  }
+}

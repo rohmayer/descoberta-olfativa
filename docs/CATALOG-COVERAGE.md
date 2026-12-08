@@ -9,10 +9,10 @@
 | Perfumes | 1478 |
 | Marcas | 160 |
 | Nacionais (Brasil) | 0 |
-| Árabes | 323 |
+| Árabes | 320 |
 | Designer | 609 |
-| Nicho | 386 |
-| Tradicionais / artesanais | 150 / 10 |
+| Nicho | 461 |
+| Tradicionais / artesanais | 78 / 10 |
 | Com pirâmide completa (saída, coração e fundo) | 1387 |
 | Com dados parciais (notas incompletas ou só família/acordes) | 91 |
 | Sem nenhuma nota (só família/caráter) | 0 |

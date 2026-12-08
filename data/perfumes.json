@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "catalogVersion": "2026-10-29+1478",
- "generatedAt": "2026-12-08T19:12:48.060Z",
+ "generatedAt": "2026-12-08T19:32:43.043Z",
  "recordCount": 1478,
  "index": "catalog/index.json",
  "taxonomy": "olfactory-taxonomy.json",
@@ -37,9 +37,9 @@
  "stats": {
   "byCategory": {
    "designer": 609,
-   "tradicional": 150,
-   "nicho": 386,
-   "arabe": 323,
+   "tradicional": 78,
+   "nicho": 461,
+   "arabe": 320,
    "artesanal": 10
   },
   "byAudience": {

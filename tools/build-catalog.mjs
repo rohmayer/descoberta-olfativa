@@ -100,7 +100,14 @@ const familyBySourceName = new Map(Object.entries(taxSrc.families).map(([src, f]
 
 // ------------------------------------------------------- 2. Normalização
 const CONCENTRATIONS = new Set(['eau-de-cologne', 'eau-de-toilette', 'eau-de-parfum', 'parfum', 'extrait', 'elixir']);
-const CATEGORY_BY_HOUSE_TYPE = { designer: 'designer', niche: 'nicho', heritage: 'tradicional', arabian: 'arabe', artisan: 'artesanal' };
+// Posicionamento de mercado (categoria de recomendação) — independente da origem geográfica.
+const houseClass = readJson(join(SRC, 'house-classification.json'));
+const CATEGORY_BY_HOUSE_TYPE = houseClass.fromScentoType;
+function houseCategory(house) {
+  const o = houseClass.overrides[house.name];
+  if (o) return { category: o.category, source: 'curadoria' };
+  return { category: CATEGORY_BY_HOUSE_TYPE[house.type] || 'outra', source: 'scento-house-type' };
+}
 const MIDDLE_EAST = new Set(['United Arab Emirates', 'Saudi Arabia', 'Oman', 'Kuwait', 'Qatar', 'Bahrain', 'Lebanon', 'India']);
 const MASC = /\b(homme|men|man|him|uomo|hombre|masculin|masculino|gentleman|boy|monsieur|male)\b/i;
 const FEM = /\b(femme|woman|women|her|donna|mujer|elle|girl|feminin|feminino|she)\b/i;
@@ -180,8 +187,9 @@ function fromScento(p) {
     year: p.year || null,
     perfumers: p.perfumers || [],
     concentration: CONCENTRATIONS.has(p.concentration) ? p.concentration : null,
-    category: CATEGORY_BY_HOUSE_TYPE[house.type] || 'outra',
-    region: MIDDLE_EAST.has(house.country) ? 'oriente-medio' : null,
+    category: houseCategory(house).category,
+    categorySource: houseCategory(house).source,
+    region: MIDDLE_EAST.has(house.country) ? 'oriente-medio' : null, // geografia apenas (não define categoria)
     origin: house.country || null,
     audience,
     audienceSource: audience ? 'nome-comercial' : null,
@@ -413,7 +421,7 @@ for (const r of records) {
   r.vector = quantize(f.vector);
   if (!r.unmatchedNotes.length) delete r.unmatchedNotes;
   for (const k of ['aliases', 'perfumers', 'character', 'seasons', 'times']) if (Array.isArray(r[k]) && !r[k].length) delete r[k];
-  for (const k of ['year', 'region', 'audienceSource', 'subfamily']) if (r[k] == null) delete r[k];
+  for (const k of ['year', 'region', 'audienceSource', 'subfamily', 'categorySource']) if (r[k] == null) delete r[k];
   if (r.dims && !Object.keys(r.dims).length) delete r.dims;
   final.push(r);
 }
@@ -446,6 +454,10 @@ for (let s = 0; s * SHARD_SIZE < final.length; s++) {
 const generatedAt = new Date().toISOString();
 const catalogVersion = `${SCENTO_SOURCE.snapshot}+${final.length}`;
 writeFileSync(join(CATALOG, 'index.json'), JSON.stringify({ schemaVersion: SCHEMA_VERSION, catalogVersion, fields: INDEX_FIELDS, rows: indexRows }));
+// Categoria por casa (para resultados remotos e marcas fora da base local).
+taxonomy.houseCategories = {};
+for (const h of houses.values()) taxonomy.houseCategories[normalize(h.name)] = houseCategory(h).category;
+for (const [name, h] of Object.entries(houseClass.extraHouses)) taxonomy.houseCategories[normalize(name)] ||= h.category;
 writeFileSync(join(OUT, 'olfactory-taxonomy.json'), JSON.stringify(taxonomy));
 
 const count = (fn) => final.reduce((m, r) => { const k = fn(r) ?? 'desconhecido'; m[k] = (m[k] || 0) + 1; return m; }, {});

@@ -28,9 +28,11 @@ export const DEFAULT_RECOMMENDATION_CONFIG = Object.freeze({
 });
 
 export const CATEGORY_GROUPS = [
-  { id: 'arabe', label: 'Perfumaria árabe', match: (r) => r.category === 'arabe' || r.region === 'oriente-medio' },
+  // Agrupamento pelo posicionamento de mercado (category). A origem geográfica não interfere:
+  // ex.: Amouage (Omã) é nicho; Elie Saab (Líbano) é designer.
+  { id: 'arabe', label: 'Perfumaria árabe', match: (r) => r.category === 'arabe' },
   { id: 'designer', label: 'Perfumaria designer', match: (r) => r.category === 'designer' || r.category === 'tradicional' },
-  { id: 'nicho', label: 'Perfumaria de nicho', match: (r) => (r.category === 'nicho' || r.category === 'artesanal') && r.region !== 'oriente-medio' },
+  { id: 'nicho', label: 'Perfumaria de nicho', match: (r) => r.category === 'nicho' || r.category === 'artesanal' },
   { id: 'nacional', label: 'Perfumaria nacional', match: (r) => r.category === 'nacional' },
 ];
 

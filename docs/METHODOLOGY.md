@@ -131,6 +131,25 @@ Penalidades:
 - Só são exibidos candidatos com score ≥ 0,55 e cosseno ≥ 0,6. Se nenhum atingir o limiar, a interface comunica a limitação em vez de mostrar recomendações artificiais.
 - **Afinidade exibida** = score × 100.
 
+### Popularidade no Brasil (desempate entre afinidades próximas)
+
+A popularidade **não entra no perfil, no DNA olfativo nem no cálculo da afinidade**. Ela só reordena candidatos já elegíveis (score ≥ 0,55 e cosseno ≥ 0,6, com todas as exclusões aplicadas):
+
+1. Calcula-se a melhor afinidade entre os elegíveis do conjunto (a lista geral ou cada aba de categoria).
+2. Forma-se a **faixa de priorização**: candidatos com afinidade ≥ max(80, melhor − 7).
+3. Dentro da faixa, a ordem passa a ser por nível de popularidade (Muito popular › Popular › Reconhecida entre entusiastas › Menos conhecida › Não verificada) e, em empate, pela ordem original de afinidade. Fora da faixa, nada muda.
+4. Se a faixa tiver menos de dois candidatos, ou se ninguém atingir 80%, a ordem por afinidade é mantida (o melhor disponível continua aparecendo).
+
+Exemplo: desconhecido com 90% e popular com 87% → o popular vem primeiro. Popular com 82% diante de um desconhecido com 90% (fora da margem) → nada muda. A afinidade exibida continua sendo exatamente score × 100.
+
+Parâmetros em `DEFAULT_RECOMMENDATION_CONFIG.popularity` (`enabled`, `minAffinity: 80`, `margin: 7`), conferidos contra resultados reais (as melhores afinidades costumam ficar entre 80 e 90).
+
+**Fonte dos níveis** (`data/source/popularity-br.json`): estrutura própria, independente dos dados olfativos, por fragrância e não por marca. Não há métrica autorizada de vendas, avaliações ou buscas no Brasil; a classificação é **curadoria editorial preliminar** (`method: curadoria-editorial`, `reviewStatus: pendente-revisao-curador`), sem nenhum número inventado, e deve ser revisada por Roger Mayer. Perfumes não listados ficam como "Popularidade não verificada". O build recusa entradas que não existam no catálogo.
+
+### Categoria de recomendação
+
+Origem geográfica (`origin`), posicionamento de mercado e categoria de recomendação (`category`) são informações separadas. A categoria vem do tipo da casa na Scento, com correções documentadas em `data/source/house-classification.json` (posicionamento de nicho prevalece sobre geografia). Exemplo: Amouage tem origem em Omã, mas é **Nicho**, não Árabe. As abas usam só a categoria.
+
 ### Justificativa
 
 Composta apenas com dados compartilhados: características em comum com os acordes do perfil, notas relevantes presentes, perfume avaliado mais próximo, linha (flanker) e alerta quando o candidato tem traços que o usuário tende a evitar.

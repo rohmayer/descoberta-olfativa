@@ -25,6 +25,10 @@ Campos ausentes são omitidos ou `null`. **Nunca** preencha um campo com suposi�
 | `accords` | string[] | dimensões predominantes **derivadas** |
 | `intensity` | 1–4 | **estimativa** do algoritmo |
 | `popularity` | número | posição de popularidade na fonte (1 = mais conhecido) |
+| `popularityBR` | `{tier, method, reviewStatus}` | nível de popularidade no Brasil (`muito-popular` · `popular` · `entusiastas` · `menos-conhecida`; ausente = não verificada). Vem de `data/source/popularity-br.json`; não afeta a afinidade |
+| `categorySource` | string | origem da categoria: tipo da casa na Scento ou correção de `house-classification.json` |
+| `inspiredBy` | `{brand, name}` | perfume que inspirou um contratipo (só registros por marca) |
+| `image` | `{src, width, height, alt, license, licenseUrl, author, attribution, sourceUrl, verifiedAt}` | foto do frasco autorizada para o perfume e a concentração exatos. Vem de `data/source/images.json` (ver `docs/IMAGES.md`); ausente = placeholder |
 | `completeness` | 0–1 | completude dos dados |
 | `vector` | string | vetor quantizado (base 36) — derivado |
 | `source` | `{provider, sourceId, url, verifiedAt}` | identificador e link na fonte, data da verificação |

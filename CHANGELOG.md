@@ -1,5 +1,15 @@
 # Registro de alterações
 
+## 1.2.0 — 2026-12-08 (Fase 3)
+
+- **Persistência corrigida**: só testes incompletos ficam salvos (chave `progresso:v2`). Ao gerar o resultado, as respostas são apagadas; o resultado fica só na memória da página. Voltar ao início, reabrir, usar o histórico do navegador ou abrir `#resultado` começa do zero. Dados de versões antigas são descartados. Cache de catálogo preservado. "Editar minhas avaliações" continua funcionando.
+- **Popularidade no Brasil** como desempate: dentro da faixa de afinidade (mínimo 80%, margem de 7 pontos), perfumes populares passam à frente. Afinidade exibida, perfil e exclusões inalterados. Estrutura independente (`data/source/popularity-br.json`, 180 fragrâncias, curadoria editorial pendente de revisão). Selo discreto nos cartões.
+- **Categorias corrigidas**: origem, posicionamento e categoria separados; Amouage é Nicho (origem Omã). Correções documentadas em `data/source/house-classification.json`.
+- **Grupo de ofertas**: seção "Agora você sabe o que procurar." após as recomendações, com link configurável em `js/config.js` (`offersGroupUrl`, só https). Fica oculta enquanto não houver link válido.
+- **Imagens de frascos** nas sugestões de busca, na seleção e nas recomendações: só imagens autorizadas, para o perfume e a concentração exatos, hospedadas no site, com carregamento preguiçoso, sem corte e com placeholder neutro. Registro de origem e licença validado no build (`docs/IMAGES.md`).
+- **Catálogo**: Chanel (6, Wikipédia CC BY-SA, parcial), L'Occitane au Brésil (5, site oficial), ZARA como prioritária. 1.478 → 1.489 perfumes. Situação de cada site oficial documentada.
+- Testes: 97 unitários e de integração e 104 verificações e2e (incluindo dois usuários seguidos, imagens indisponíveis e CTA com e sem link).
+
 ## 1.1.0 — 2026-12-08 (Fase 2)
 
 - **Preços removidos integralmente**: pergunta de faixa, campo na base, limitação exibida, testes e documentação. Preferências antigas salvas têm o campo descartado.

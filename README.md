@@ -21,16 +21,19 @@ Publicação: `https://rohmayer.github.io/descoberta-olfativa/` (GitHub Pages, b
 | Resultado | Perfil predominante e secundário, descrição personalizada, radar, afinidade por família, acordes, notas, características secundárias e evitadas, intensidade, climas, ocasiões e indicador de confiança. |
 | Recomendações | Até 6 iniciais + “ver mais”, filtros por categoria (árabe, designer, nicho, nacional), índice de afinidade, justificativa, notas, clima, ocasião e fonte. |
 | Compartilhamento | Imagem 1080 × 1920 gerada localmente, compartilhamento nativo, salvar imagem (com alternativa para o navegador do Instagram), copiar link, refazer análise. |
-| Conversão | Seção final com “Seguir Roger Mayer” e estrutura pronta para links futuros (vazios até existirem). |
+| Conversão | Seção “Agora você sabe o que procurar.” com o grupo de ofertas (link em `js/config.js`, oculta sem link válido) e “Seguir Roger Mayer”. O resultado nunca depende de entrar no grupo. |
+| Imagens | Miniatura do frasco na busca, na seleção e nas recomendações, só com imagem autorizada para a concentração exata; placeholder neutro nos demais ([`docs/IMAGES.md`](docs/IMAGES.md)). |
+| Persistência | Só o teste em andamento fica salvo; ao gerar o resultado, as respostas são apagadas. |
 | Offline | Service worker mantém o app e o catálogo disponíveis após o primeiro acesso. |
 
 ## Fontes de dados
 
 | Fonte | Situação | Uso |
 |---|---|---|
-| **Scento Perfume Database** (versão 2026.10.29, a mais recente em 08/12/2026) | **Integrada** — licença CC BY 4.0, redistribuição permitida com atribuição | Catálogo local: 1.478 perfumes, 160 casas, 420 matérias-primas |
+| **Scento Perfume Database** (versão 2026.10.29, a mais recente em 08/12/2026) | **Integrada** — licença CC BY 4.0, redistribuição permitida com atribuição | Catálogo local: 1.478 perfumes da Scento (1.489 no total), 160 casas, 420 matérias-primas |
 | **Scento Perfume API** | **Integrada e validada ao vivo** em 08/12/2026. Gratuita, sem chave, CORS aberto, termos lidos | Busca complementar quando a base local traz poucos resultados; respostas não são incorporadas à base |
-| Catálogo próprio por marca (Brasil) | Estrutura e validação prontas; **nenhum perfume verificado ainda** | 18 marcas (12 prioritárias). Os 8 registros preliminares da v1.0 ficaram fora da produção por falta de fonte |
+| Catálogo próprio por marca | Estrutura e validação prontas | L'Occitane au Brésil: 5 perfumes do site oficial. Chanel: 6 perfumes da Wikipédia (CC BY-SA, parciais). 18 marcas brasileiras e ZARA estruturadas; as demais aguardam fonte ou autorização |
+| Popularidade no Brasil | Curadoria editorial preliminar (180 fragrâncias), pendente de revisão | Só desempata afinidades próximas; não altera a afinidade |
 | Noteboxd | Desativada | Exige chave Bearer → precisa de proxy no servidor e revisão dos termos |
 | Fragrantica | Desativada (dados e links) | Termos não verificados (o site recusou acesso automatizado) |
 

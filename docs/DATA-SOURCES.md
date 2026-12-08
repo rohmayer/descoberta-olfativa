@@ -25,8 +25,14 @@ Quando os termos não puderam ser lidos, a fonte fica como **Não verificada** e
 | Scento Perfume API | Consulta autorizada | **Ativa**: busca complementar ao vivo, validada em 2026-12-08 |
 | Fragrantica | Não verificada | **Desativada**: dados e links |
 | Noteboxd | Uso restrito (exige autenticação e tem limites) | **Desativada** |
-| Chanel (chanel.com/br) | Uso restrito, autorização pendente | Nenhuma |
-| Sites das marcas brasileiras | Não verificada | Nenhuma: catálogo por marca aguardando fontes |
+| Chanel (chanel.com/br) | Uso restrito, autorização pendente | Nenhuma (site não usado) |
+| Wikipédia em inglês (artigos de perfumes) | Licença aberta verificada (CC BY-SA 4.0) | **Ativa**: 6 perfumes Chanel como "parcial", com atribuição por registro |
+| Wikimedia Commons (imagens) | Licença por arquivo | **Ativa**: 1 imagem em domínio público (ver `docs/IMAGES.md`) |
+| L'Occitane au Brésil (site oficial) | Curadoria permitida | **Ativa**: 5 perfumes verificados, leitura manual com citação |
+| Azza Parfums (site oficial) | Autorização pendente | Nenhuma em produção: 1 registro de amostra retido |
+| ZARA (zara.com) | Não verificada | Nenhuma: verificação anti-robô |
+| Demais sites das marcas brasileiras | Não verificada | Nenhuma (ver tabela abaixo) |
+| Popularidade no Brasil (`popularity-br.json`) | Curadoria editorial própria, pendente de revisão | **Ativa**: só desempate entre afinidades próximas |
 | Registro manual do usuário | Dado do próprio usuário | **Ativo**: identificado como "Informado por você" |
 
 ## Fichas
@@ -109,8 +115,45 @@ Cobertura extra da API em relação ao dataset: o OpenAPI informa "1,600+" perfu
 | Verificação | 2026-12-08: site acessível; termos lidos. |
 | Cláusula relevante | Item 3 dos Termos e Condições de Uso: "Nenhum tipo de conteúdo presente nos sites e páginas pode ser copiado, reproduzido, republicado, salvo, publicado, transmitido ou distribuído de qualquer forma que seja, exceto para fins de exibição, sem o prévio consentimento por escrito de CHANEL." |
 | Classificação | **Uso restrito, autorização pendente** |
-| Status | Nenhum dado coletado. A Chanel também está ausente do dataset e da API da Scento. |
-| Caminho | Pedir autorização com o modelo de `docs/AUTHORIZATION-REQUEST-TEMPLATE.md` ou encontrar uma base aberta licenciada que contenha a casa. |
+| Status | Nada coletado do site oficial. A Chanel também está ausente do dataset e da API da Scento. |
+| Fonte secundária (Fase 3) | Wikipédia em inglês, CC BY-SA 4.0: Égoïste, Antaeus, Bleu de Chanel, Coco, Coco Mademoiselle e Nº 5 (artigos com notas). Só fatos olfativos (notas, ano, perfumista, família), com URL e atribuição em cada registro e status **parcial**. Allure, Chance e Gabrielle não têm artigo próprio (HTTP 404). Bleu de Chanel fica sem concentração porque o artigo não separa EDT/EDP/Parfum. |
+| Caminho | Pedir autorização com o modelo de `docs/AUTHORIZATION-REQUEST-TEMPLATE.md` para confirmar os dados e ampliar a linha. |
+
+### Wikipédia e Wikimedia Commons
+
+| Campo | Registro |
+|---|---|
+| Licença | Textos: CC BY-SA 4.0. Imagens: licença por arquivo, conferida na página de cada arquivo no Commons. |
+| Uso | Fatos olfativos de artigos, com atribuição; nenhum texto reproduzido. Imagens só quando a licença permite e a concentração pode ser confirmada. |
+| Acesso | A API (`w/api.php`) respondeu HTTP 429 neste ambiente (IP compartilhado); páginas de artigo lidas individualmente, com pausas e identificação do robô. Nada coletado em lote. |
+
+### L'Occitane au Brésil
+
+| Campo | Registro |
+|---|---|
+| URL | https://br.loccitaneaubresil.com · Termos: https://br.loccitaneaubresil.com/pt-br/termoscondicoes.html |
+| Verificação | 2026-12-08: termos lidos. Tratam de compras, entregas e trocas, sem cláusula sobre reprodução de conteúdo. |
+| Classificação | **Curadoria permitida** (fatos com citação, sem reprodução de textos ou imagens) |
+| Status | 5 perfumes com pirâmide publicada pela marca: Deo Colônia Brésil, Deo Colônia Capim-Limão, Deo Colônia Cumaru Instinto, Caju (EDP) e Luz de Amburana (EDP em óleo). Cinco páginas sem pirâmide ficaram de fora. |
+
+### Azza Parfums
+
+| Campo | Registro |
+|---|---|
+| URL | https://www.azzaparfums.com.br |
+| Verificação | 2026-12-08: as páginas de produto declaram concentração, família e notas próprias de cada "inspiração olfativa". Nenhum termo de uso localizado (só políticas de privacidade, frete e trocas). |
+| Classificação | **Autorização pendente** |
+| Status | A coleta em lote das cerca de 60 páginas de perfume foi recusada pelo controle de segurança do ambiente, como extração de catálogo sem autorização, e não foi feita. Um registro de amostra (Laide Selle, notas da própria Azza) fica fora da produção até a autorização. |
+| Caminho | Enviar o modelo de autorização (decisão do proprietário). |
+
+### ZARA
+
+| Campo | Registro |
+|---|---|
+| URL | https://www.zara.com |
+| Verificação | 2026-12-08: resposta de ~2 KB com verificação anti-robô; nenhum conteúdo nem termo legível. |
+| Classificação | Não verificada. Categoria de recomendação: designer (moda acessível). |
+| Status | Prioritária, sem registros. Precisa de fonte oficial legível ou autorização. |
 
 ### Marcas brasileiras
 
@@ -119,8 +162,18 @@ Cobertura extra da API em relação ao dataset: o OpenAPI informa "1,600+" perfu
 | Natura | https://www.natura.com.br | HTTP 403 ao acesso automatizado; termos não lidos | Não verificada |
 | O Boticário | https://www.boticario.com.br | HTTP 403 ao acesso automatizado; termos não lidos | Não verificada |
 | Granado | https://www.granado.com.br | HTTP 403 ao acesso automatizado; termos não lidos | Não verificada |
-| LAB 8, Azza Parfums, Nuancielo, Amyi, In The Box, Adel Perfumes, Maison Viegas, Thera Perfumes, Sapientiae Niche | domínio a confirmar pelo proprietário | não consultado | Não verificada |
-| Eudora, Phebo, Mahogany, L'Occitane au Brésil, Avatim, Água de Cheiro (complementares) | domínio a confirmar pelo proprietário | não consultado | Não verificada |
+| LAB 8 | https://www.lab8.com.br | HTTP 200 com corpo vazio (conteúdo por script) | Não verificada |
+| Azza Parfums | https://www.azzaparfums.com.br | acessível; sem termos de uso | Autorização pendente |
+| Nuancielo | https://www.nuancielo.com.br | HTTP 403 | Não verificada |
+| Amyi | amyi.com.br → amyi.co | redireciona para domínio não liberado; confirmar se é o oficial | Não verificada |
+| In The Box | www.intheboxperfumes.com.br → intheboxperfumes.com.br | redireciona para o domínio sem "www", não liberado | Não verificada |
+| Adel Perfumes | domínio presumido inexistente (DNS) | confirmar com o proprietário | Não verificada |
+| Maison Viegas | www.maisonviegas.com.br → maisonviegas.com.br | termos e produtos no domínio sem "www", não liberado | Não verificada |
+| Thera Perfumes | domínio presumido inexistente (DNS) | confirmar com o proprietário | Não verificada |
+| Sapientiae Niche | https://www.sapientiaeniche.com.br | página protegida por senha (loja fechada) | Não verificada |
+| Eudora, Phebo, Avatim | sites oficiais | HTTP 403 | Não verificada |
+| Mahogany, Água de Cheiro | sites oficiais | HTTP 200, sem link para termos de uso | Não verificada |
+| L'Occitane au Brésil | https://br.loccitaneaubresil.com | termos lidos (ver ficha) | Curadoria permitida |
 
 O bloqueio 403 não foi contornado. Caminhos possíveis, por marca:
 
@@ -130,6 +183,8 @@ O bloqueio 403 não foi contornado. Caminhos possíveis, por marca:
 
 ## Rede do ambiente de desenvolvimento
 
-Neste ambiente (Claude Code na nuvem), o proprietário autorizou um ambiente dedicado, `descoberta-olfativa`, com estes domínios liberados: `www.scento.com`, `www.fragrantica.com`, `www.chanel.com`, `www.natura.com.br`, `www.boticario.com.br` e `www.granado.com.br`.
+Neste ambiente (Claude Code na nuvem), o proprietário autorizou um ambiente dedicado, `descoberta-olfativa`, com estes domínios liberados: `www.scento.com`, `www.fragrantica.com`, `www.chanel.com`, `www.natura.com.br`, `www.boticario.com.br` e `www.granado.com.br`. Na Fase 3 entraram `www.zara.com`, `en.wikipedia.org`, `pt.wikipedia.org`, `commons.wikimedia.org`, `upload.wikimedia.org` e os sites das marcas brasileiras (`www.lab8.com.br`, `www.azzaparfums.com.br`, `www.nuancielo.com.br`, `www.amyi.com.br`, `www.intheboxperfumes.com.br`, `www.adelperfumes.com.br`, `www.maisonviegas.com.br`, `www.theraperfumes.com.br`, `www.sapientiaeniche.com.br`, `www.eudora.com.br`, `www.phebo.com.br`, `www.mahogany.com.br`, `br.loccitaneaubresil.com`, `www.avatim.com.br`, `www.aguadecheiro.com.br`).
+
+Domínios que ainda faltam, **só depois de o proprietário confirmar que são oficiais**: `amyi.co`, `intheboxperfumes.com.br`, `maisonviegas.com.br` e os domínios reais de Adel Perfumes e Thera Perfumes.
 Para incluir outros domínios (por exemplo, os sites oficiais das demais marcas), use o menu do ambiente na barra de título da sessão: **Edit → Network access → Allowed domains**. As instruções estão em https://code.claude.com/docs/en/cloud-environments#network-access.
 Liberar um domínio na rede só permite o acesso técnico. **Não é autorização de reutilização**: os termos de cada fonte continuam valendo.

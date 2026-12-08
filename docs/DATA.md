@@ -6,14 +6,14 @@ Campos ausentes são omitidos ou `null`. **Nunca** preencha um campo com suposi�
 
 | Campo | Tipo | Observação |
 |---|---|---|
-| `id` | string | único; prefixo indica a origem (`sc-` Scento DB, `ed-` editorial, `im-` importação, `scento-api:` API, `manual:` usuário) |
+| `id` | string | único; prefixo indica a origem (`sc-` Scento DB, `br-` catálogo por marca, `ed-` editorial, `im-` importação, `scento-api:` API, `manual:` usuário) |
 | `name`, `brand` | string | obrigatórios |
 | `aliases` | string[] | nomes alternativos (buscáveis) |
 | `year`, `perfumers` | número, string[] | só quando verificados pela fonte |
 | `concentration` | `eau-de-cologne` · `eau-de-toilette` · `eau-de-parfum` · `parfum` · `extrait` · `elixir` | |
 | `category` | `arabe` · `designer` · `nicho` · `nacional` · `artesanal` · `contratipo` · `tradicional` · `outra` | da classificação da casa na fonte |
 | `region`, `origin` | string | `oriente-medio`; país da casa |
-| `audience` + `audienceSource` | `masculino`/`feminino` + `nome-comercial`/`editorial`/`fonte` | público sugerido; só quando declarado |
+| `audience` + `audienceSource` | `masculino`/`feminino` + `nome-comercial`/`marca`/`editorial`/`fonte` | público sugerido; só quando declarado |
 | `family`, `subfamily` | id da taxonomia | ex.: `amadeirada`, `gourmand` |
 | `character` | string[] | palavras de caráter da fonte (acordes descritivos) |
 | `dims` | objeto | características editoriais/manuais `{dimensão: peso}` |
@@ -28,7 +28,7 @@ Campos ausentes são omitidos ou `null`. **Nunca** preencha um campo com suposi�
 | `completeness` | 0–1 | completude dos dados |
 | `vector` | string | vetor quantizado (base 36) — derivado |
 | `source` | `{provider, sourceId, url, verifiedAt}` | identificador e link na fonte, data da verificação |
-| `provenance` | `{type, status?}` | `fonte-licenciada` · `api-externa` · `editorial` · `usuario` · `importacao` |
+| `provenance` | `{type, status?, note?}` | `fonte-licenciada` · `curadoria-marca` · `api-externa` · `editorial` · `usuario` · `importacao` |
 
 ### Tipos de informação
 
@@ -63,9 +63,50 @@ Exemplo JSON:
 
 Depois: `npm run build:catalog` e `npm test`.
 
+## Catálogo próprio por marca (`data/source/brands/<região>/<marca>.json`)
+
+Um arquivo por casa (ex.: `data/source/brands/br/natura.json`). O validador está em `tools/lib/brand-records.mjs` e roda no build.
+
+```json
+{
+  "schemaVersion": 1, "brand": "Natura", "slug": "natura", "country": "Brazil", "category": "nacional",
+  "tier": "prioritaria", "officialSite": "https://www.natura.com.br",
+  "sourcePolicy": { "classification": "Curadoria permitida", "checkedAt": "2026-12-08", "note": "…" },
+  "records": [{
+    "name": "Exemplo", "concentration": "eau-de-parfum", "year": 2020, "perfumers": ["…"],
+    "family": "amadeirada", "subfamily": "aromatica", "accords": ["amadeirado", "aromatico"],
+    "notes": { "top": ["Bergamot"], "heart": ["Lavender"], "base": ["Cedarwood"] },
+    "character": ["woody"], "climates": ["ameno"], "occasions": ["trabalho"],
+    "audience": "masculino", "audienceStatedBy": "marca", "aliases": [], "inspiredBy": null,
+    "sources": [{ "url": "https://…/pagina-do-produto", "type": "site-oficial", "checkedAt": "2026-12-08" }],
+    "verification": { "status": "verificado", "method": "manual", "note": "conferido na página oficial" }
+  }]
+}
+```
+
+Regras aplicadas pelo validador:
+
+| Regra | Efeito |
+|---|---|
+| Só `verificado` ou `parcial` entram em produção | `pendente`, `nao-verificado` e `rejeitado` ficam fora e aparecem no relatório de cobertura |
+| `verificado` exige fonte oficial (`site-oficial`, `catalogo-oficial`, `documentacao-oficial`, `autorizacao-da-marca`) | revendedores e lojas permitem no máximo `parcial` |
+| Toda fonte exige URL https, `checkedAt` (AAAA-MM-DD) e `type` | o registro é bloqueado se faltar algum |
+| Exige dado olfativo (notas, família ou acordes) | sem dado, o registro não entra |
+| `verification.method: "ia"` não pode ser `verificado` ou `parcial` | conteúdo gerado por IA nunca vira verificado |
+| Notas são resolvidas na taxonomia; termos INCI (Linalool, Alcohol Denat., Limonene…) são recusados | ingrediente não é confundido com nota |
+| Contratipo (`inspiredBy`) com notas exige `verification.contratipoNotesFromBrand: true` | a pirâmide do original não é copiada |
+| `audience` exige `audienceStatedBy: "marca"` | público só quando declarado |
+| Pirâmide parcial é aceita como está | não se completa a pirâmide por suposição |
+
+`accords` são dimensões da taxonomia, na ordem de importância declarada pela fonte. `climates` e `occasions`, quando declarados pela marca, têm prioridade sobre as estimativas do algoritmo.
+
 ## Registros editoriais (`data/source/editorial/*.json`)
 
-Formato simplificado com `family` e `dims`. Defina `"enabled": false` para retirá-los. Os registros atuais de perfumaria nacional estão com `status: pending_review` e **não têm notas** — revise na comunicação oficial de cada marca antes de ampliar.
+Formato simplificado com `family` e `dims`, mantido para usos futuros. Defina `"enabled": false` para desativar um arquivo. Os 8 registros preliminares de perfumaria nacional da v1.0 foram movidos para os arquivos por marca com status `pendente` e estão fora da produção.
+
+## Scento Perfume Database (`data/source/scento/`)
+
+Arquivos do repositório oficial: `perfumes.jsonl` (base), `perfumes.csv` (conferido linha a linha com o JSONL; só entrariam linhas ausentes), `houses.csv`, `materials.csv`, `datapackage.json` (versão lida pelo build) e `LICENSE`. Para atualizar, rode `npm run update:scento` ou o workflow manual "Atualizar catálogo".
 
 ## Taxonomia (`data/source/taxonomy-source.json`)
 

@@ -20,7 +20,7 @@ import { createResultView } from './ui/result-view.js';
 
 const VIEWS = ['inicio', 'perfumes', 'preferencias', 'analise', 'resultado'];
 const emptyState = () => ({ version: 1, selections: [], prefs: { intensity: null, liked: [], avoided: [], occasions: [], climates: [], audience: [] } });
-// Mantém apenas as preferências conhecidas (descarta campos de versões anteriores, como faixa de preço).
+// Mantém apenas as preferências conhecidas (descarta campos obsoletos de versões anteriores).
 const pickPrefs = (p = {}) => { const base = emptyState().prefs; for (const k of Object.keys(base)) if (p[k] !== undefined) base[k] = p[k]; return base; };
 
 export async function startApp() {

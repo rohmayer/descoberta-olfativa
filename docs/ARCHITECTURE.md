@@ -13,7 +13,7 @@ index.html → script.js → js/app.js (estado, rotas #inicio/#perfumes/#prefere
    imagem Stories       ├─ ScentoProvider ─ API pública (CORS, sem chave)
                         ├─ ManualProvider ─ registros do usuário (localStorage)
                         ├─ NoteboxdProvider (desativado; exige proxy)
-                        └─ FragranticaProvider (somente links)
+                        └─ FragranticaProvider (desativado: dados e links)
 ```
 
 - **Sem backend e sem build no frontend**: ES modules nativos, servidos como arquivos estáticos.
@@ -80,7 +80,7 @@ Não há limite de registros no código. O tamanho do shard é configurável (`-
 
 ## Atualização contínua
 
-- `npm run update:scento` / workflow mensal **Atualizar catálogo**: baixa o snapshot aberto, verifica a licença, reconstrói, roda os testes e abre um Pull Request.
+- `npm run update:scento` / workflow manual **Atualizar catálogo**: baixa o snapshot aberto, verifica a licença, reconstrói, roda os testes e abre um Pull Request.
 - `data/catalog/build-report.json`: perfumes adicionados/removidos desde o último build, duplicados removidos, notas sem correspondência, registros com completude baixa (desatualizados ou incompletos).
-- Importações autorizadas em `data/source/imports/` (JSON/CSV); registros editoriais em `data/source/editorial/`.
+- Importações autorizadas em `data/source/imports/` (JSON/CSV); registros editoriais em `data/source/editorial/`; catálogo próprio por marca em `data/source/brands/<região>/` (validado por `tools/lib/brand-records.mjs`). `tools/coverage-report.mjs` gera `docs/CATALOG-COVERAGE.md`.
 - Workflow **Testes** em todo Pull Request.

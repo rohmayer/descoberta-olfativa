@@ -1,5 +1,18 @@
 # Registro de alterações
 
+## 1.1.0 — 2026-12-08 (Fase 2)
+
+- **Preços removidos integralmente**: pergunta de faixa, campo na base, limitação exibida, testes e documentação. Preferências antigas salvas têm o campo descartado.
+- Scento Perfume Database confirmada na versão mais recente (2026.10.29). O build lê a versão do `datapackage.json`, confere `perfumes.csv` com `perfumes.jsonl` e registra as alterações feitas sobre a base CC BY 4.0.
+- Catálogo próprio por marca (`data/source/brands/`) com validação automática: fonte com URL e data, status de verificação, bloqueio de dados gerados por IA, de termos INCI e de pirâmides copiadas para contratipos. 18 marcas brasileiras estruturadas.
+- **Os 8 registros nacionais preliminares saíram da produção** por falta de fonte verificável. O catálogo local passa de 1.486 para 1.478 perfumes.
+- Scento Perfume API **validada ao vivo** (`npm run test:live`, 8/8) e diagnóstico no navegador (`tests/live/diagnostico.html`).
+- Links opcionais do Fragrantica desativados até a verificação dos termos.
+- Seção "Metodologia, fontes e privacidade" ampliada: atribuição, licença, versão, alterações e escopo da licença.
+- Novos documentos: `docs/DATA-SOURCES.md`, `docs/CATALOG-COVERAGE.md` (gerado), `docs/PROGRESS.md`, `docs/AUTHORIZATION-REQUEST-TEMPLATE.md`.
+- Workflow de atualização do catálogo passa a ser só sob demanda.
+- Testes: 77 unitários e de integração (buscas obrigatórias, flankers, concentrações, público, dados incompletos, só base local, ausência de preços) e e2e atualizado.
+
 ## 1.0.0 — 2026-12-08
 
 Primeira versão pública.
@@ -13,4 +26,4 @@ Primeira versão pública.
 - Registro manual de perfumes não encontrados.
 - Service worker para funcionamento parcial sem conexão.
 - Testes unitários (41) e de ponta a ponta (Instagram/iPhone, Android, desktop).
-- Workflows: testes em Pull Requests e atualização mensal do catálogo.
+- Workflows: testes em Pull Requests e atualização do catálogo.

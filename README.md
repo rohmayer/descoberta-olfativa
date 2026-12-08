@@ -28,15 +28,15 @@ Publicação: `https://rohmayer.github.io/descoberta-olfativa/` (GitHub Pages, b
 
 | Fonte | Situação | Uso |
 |---|---|---|
-| **Scento Perfume Database** (snapshot 29/10/2026) | **Integrada** — licença CC BY 4.0, redistribuição permitida com atribuição | Catálogo local: 1.478 perfumes, 160 casas, 420 matérias-primas |
-| **Scento Perfume API** | **Integrada** — gratuita, sem chave, CORS aberto, cache de 1 h solicitado pelos termos | Busca complementar quando a base local traz poucos resultados |
-| Curadoria editorial (nacional) | Integrada, **pendente de revisão** | 8 perfumes brasileiros só com família e características gerais |
+| **Scento Perfume Database** (versão 2026.10.29, a mais recente em 08/12/2026) | **Integrada** — licença CC BY 4.0, redistribuição permitida com atribuição | Catálogo local: 1.478 perfumes, 160 casas, 420 matérias-primas |
+| **Scento Perfume API** | **Integrada e validada ao vivo** em 08/12/2026. Gratuita, sem chave, CORS aberto, termos lidos | Busca complementar quando a base local traz poucos resultados; respostas não são incorporadas à base |
+| Catálogo próprio por marca (Brasil) | Estrutura e validação prontas; **nenhum perfume verificado ainda** | 18 marcas (12 prioritárias). Os 8 registros preliminares da v1.0 ficaram fora da produção por falta de fonte |
 | Noteboxd | Desativada | Exige chave Bearer → precisa de proxy no servidor e revisão dos termos |
-| Fragrantica | Desativada (dados) | Sem API oficial autorizada; apenas link externo de pesquisa |
+| Fragrantica | Desativada (dados e links) | Termos não verificados (o site recusou acesso automatizado) |
 
-Detalhes, avaliação de cada fornecedor e limitações: [`docs/PROVIDERS.md`](docs/PROVIDERS.md).
+Licenças e permissões por fonte: [`docs/DATA-SOURCES.md`](docs/DATA-SOURCES.md). Cobertura do catálogo: [`docs/CATALOG-COVERAGE.md`](docs/CATALOG-COVERAGE.md) (gerado automaticamente). Avaliação técnica dos fornecedores: [`docs/PROVIDERS.md`](docs/PROVIDERS.md).
 
-Atribuição: dados olfativos de **Scento — https://www.scento.com/perfume-database** (CC BY 4.0). Notas traduzidas e dimensões olfativas classificadas pela Descoberta Olfativa.
+Atribuição: dados olfativos de **Scento — https://www.scento.com/perfume-database** (CC BY 4.0, versão 2026.10.29). Alterações: notas traduzidas, famílias mapeadas, concentrações normalizadas, duplicatas removidas, dimensões olfativas, intensidade, clima e ocasião estimados pela Descoberta Olfativa.
 
 ## Estrutura
 
@@ -89,15 +89,23 @@ npm test
 npm install --no-save playwright@1 && npx playwright install chromium && npm run test:e2e
 ```
 
+Testes ao vivo da Scento API (rede real, cerca de 10 requisições):
+
+```bash
+npm run test:live
+```
+
+Depois de publicar, abra `tests/live/diagnostico.html` no site para testar a API a partir do navegador.
+
 ### Atualizar ou ampliar o catálogo
 
 ```bash
 npm run update:scento
 ```
 
-Baixa o snapshot aberto mais recente da Scento (interrompe se a licença mudar), reconstrói o catálogo e gera `data/catalog/build-report.json` com adições, remoções, duplicados e avisos. O workflow **Atualizar catálogo** faz o mesmo todo mês e abre um Pull Request para revisão.
+Baixa o snapshot aberto mais recente da Scento (interrompe se a licença mudar), reconstrói o catálogo e gera `data/catalog/build-report.json` com adições, remoções, duplicados e avisos. O workflow **Atualizar catálogo** faz o mesmo sob demanda (Actions → Run workflow) e abre um Pull Request para revisão. Nenhuma rotina agendada está ativa. `npm run build:catalog` também regenera `docs/CATALOG-COVERAGE.md`.
 
-Para adicionar perfumes de outra fonte autorizada, coloque um JSON ou CSV em `data/source/imports/` no formato de [`docs/DATA.md`](docs/DATA.md) e rode `npm run build:catalog`.
+Para catalogar perfumes de uma marca, edite `data/source/brands/<região>/<marca>.json` (formato e regras em [`docs/DATA.md`](docs/DATA.md)). Para adicionar perfumes de outra fonte autorizada, coloque um JSON ou CSV em `data/source/imports/` no formato de [`docs/DATA.md`](docs/DATA.md) e rode `npm run build:catalog`.
 
 ## Publicação no GitHub Pages
 
@@ -110,9 +118,13 @@ Depois de publicar, coloque o endereço no link da bio do Instagram. Se usar um 
 - [Arquitetura](docs/ARCHITECTURE.md)
 - [Metodologia do algoritmo](docs/METHODOLOGY.md)
 - [Formato dos dados e importação](docs/DATA.md)
-- [Fornecedores de dados: avaliação, permissões e limitações](docs/PROVIDERS.md)
+- [Controle de fontes e licenças](docs/DATA-SOURCES.md)
+- [Cobertura do catálogo](docs/CATALOG-COVERAGE.md)
+- [Progresso e continuidade](docs/PROGRESS.md)
+- [Modelo de solicitação de autorização](docs/AUTHORIZATION-REQUEST-TEMPLATE.md)
+- [Fornecedores de dados: avaliação técnica](docs/PROVIDERS.md)
 - [Registro de alterações](CHANGELOG.md)
 
 ## Licenças
 
-Código: todos os direitos reservados a Roger Mayer, salvo indicação em contrário. Dados da Scento Perfume Database: CC BY 4.0 (ver `data/source/scento/LICENSE`). Marcas e nomes de perfumes pertencem aos respectivos titulares e são citados apenas para identificação; não há associação, parceria ou endosso de marcas ou plataformas.
+Código, design e textos: todos os direitos reservados a Roger Mayer, salvo indicação em contrário. A licença CC BY 4.0 **não** se aplica ao código. Dados da Scento Perfume Database: CC BY 4.0 (ver `data/source/scento/LICENSE`). Respostas da Scento API: termos de uso da Scento. Marcas e nomes de perfumes pertencem aos respectivos titulares e são citados apenas para identificação; não há associação, parceria ou endosso de marcas ou plataformas.

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Descoberta Olfativa · Roger Mayer</title>
+  <meta name="description" content="Descubra seu perfil olfativo a partir dos perfumes que você ama e encontre sua próxima fragrância favorita. Gratuito, personalizado e sem cadastro.">
+  <meta name="theme-color" content="#101210">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://www.scento.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Descoberta Olfativa · Roger Mayer">
+  <meta property="og:description" content="Existe uma identidade por trás dos perfumes que você ama. Descubra seu perfil olfativo.">
+  <meta property="og:image" content="https://rohmayer.github.io/descoberta-olfativa/assets/og-image.png">
+  <meta property="og:url" content="https://rohmayer.github.io/descoberta-olfativa/">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="modulepreload" href="js/app.js">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <div id="sr-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="topbar" id="topbar" hidden>
+    <button type="button" class="brand-mini" data-nav="inicio" aria-label="Voltar ao início">
+      <span class="brand-mini__sign">Roger Mayer</span>
+      <span class="brand-mini__title">Descoberta Olfativa</span>
+    </button>
+    <ol class="stepper" aria-label="Etapas">
+      <li data-step="perfumes"><span>1</span> Perfumes</li>
+      <li data-step="preferencias"><span>2</span> Preferências</li>
+      <li data-step="resultado"><span>3</span> Resultado</li>
+    </ol>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ============ INÍCIO ============ -->
+    <section class="view view--home" id="view-inicio" data-view="inicio" aria-labelledby="home-title">
+      <div class="home">
+        <div class="home__halo" aria-hidden="true">
+          <svg viewBox="0 0 400 400" class="halo-svg">
+            <circle cx="200" cy="200" r="190" />
+            <circle cx="200" cy="200" r="150" />
+            <circle cx="200" cy="200" r="110" />
+            <path d="M200 10 V390 M10 200 H390" />
+          </svg>
+        </div>
+        <p class="signature">Roger Mayer</p>
+        <h1 class="home__title" id="home-title">Descoberta <em>Olfativa</em></h1>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="home__headline">Existe uma identidade por trás dos perfumes que você ama.</p>
+        <p class="home__subtitle">Descubra seu perfil olfativo, conheça suas preferências e encontre sua próxima fragrância favorita.</p>
+        <button type="button" class="btn btn--primary btn--lg" data-nav="perfumes" id="cta-start">Descobrir meu perfil olfativo</button>
+        <p class="home__meta">Gratuito. Personalizado. Sem cadastro.</p>
+        <p class="home__resume" id="home-resume" hidden>
+          <button type="button" class="link-btn" data-nav="perfumes">Continuar de onde parei</button>
+        </p>
+      </div>
+      <ol class="how" aria-label="Como funciona">
+        <li><span class="how__n">I</span><strong>Escolha</strong> os perfumes que você ama, gosta ou não gosta.</li>
+        <li><span class="how__n">II</span><strong>Refine</strong> com preferências de intensidade, clima e ocasião.</li>
+        <li><span class="how__n">III</span><strong>Receba</strong> seu DNA olfativo e recomendações fundamentadas.</li>
+      </ol>
+    </section>
+
+    <!-- ============ ETAPA 1 ============ -->
+    <section class="view" id="view-perfumes" data-view="perfumes" aria-labelledby="sel-title" hidden>
+      <div class="container">
+        <p class="eyebrow">Etapa 1 de 2</p>
+        <h2 class="view__title" id="sel-title">Quais perfumes fazem parte da sua história?</h2>
+        <p class="view__lead">Pesquise pelo nome ou pela marca e avalie quantos quiser. Três avaliações positivas ou mais tornam a análise mais consistente.</p>
+
+        <div class="search" role="search">
+          <label for="search-input" class="sr-only">Pesquisar perfume ou marca</label>
+          <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input id="search-input" class="search__input" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+                 placeholder="Ex.: Sauvage, Khamrah, Malbec, Creed…" aria-controls="search-results" aria-describedby="search-help" maxlength="80">
+          <span class="search__spinner" id="search-spinner" hidden aria-hidden="true"></span>
+        </div>
+        <p class="search__help" id="search-help">Toque em um resultado para avaliá-lo.</p>
+
+        <div class="results" id="search-results" aria-live="polite"></div>
+        <div class="results__footer" id="search-footer"></div>
+
+        <div class="selection" aria-labelledby="selection-title">
+          <div class="selection__head">
+            <h3 id="selection-title">Sua seleção <span class="count" id="selection-count">0</span></h3>
+            <p class="selection__hint" id="selection-hint"></p>
+          </div>
+          <ul class="selection__list" id="selection-list"></ul>
+          <div class="empty" id="selection-empty">
+            <p>Nenhum perfume selecionado ainda.</p>
+          </div>
+          <button type="button" class="link-btn" id="open-manual">Não encontrou um perfume? Informe manualmente</button>
+        </div>
+      </div>
+      <div class="actionbar">
+        <button type="button" class="btn btn--ghost" data-nav="inicio">Voltar</button>
+        <button type="button" class="btn btn--primary" id="to-prefs" data-nav="preferencias" disabled>Continuar</button>
+      </div>
+    </section>
+
+    <!-- ============ ETAPA 2 ============ -->
+    <section class="view" id="view-preferencias" data-view="preferencias" aria-labelledby="pref-title" hidden>
+      <div class="container">
+        <p class="eyebrow">Etapa 2 de 2 · Opcional</p>
+        <h2 class="view__title" id="pref-title">Refine suas preferências</h2>
+        <p class="view__lead">Todas as perguntas são opcionais. Responda apenas o que fizer sentido para você.</p>
+        <form id="prefs-form" class="prefs" novalidate></form>
+      </div>
+      <div class="actionbar">
+        <button type="button" class="btn btn--ghost" data-nav="perfumes">Voltar</button>
+        <button type="button" class="btn btn--primary" id="to-result">Ver meu perfil olfativo</button>
+      </div>
+    </section>
+
+    <!-- ============ PROCESSAMENTO ============ -->
+    <section class="view view--loading" id="view-analise" data-view="analise" hidden aria-live="polite">
+      <div class="loading">
+        <div class="loading__orb" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="loading__text" id="loading-text">Lendo as notas dos seus perfumes…</p>
+      </div>
+    </section>
+
+    <!-- ============ RESULTADO ============ -->
+    <section class="view view--result" id="view-resultado" data-view="resultado" aria-labelledby="result-title" hidden>
+      <div id="result-root"></div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <p class="footer__sign">Descoberta Olfativa · por Roger Mayer</p>
+    <p class="footer__sources" id="footer-sources">Dados olfativos: <a href="https://www.scento.com/perfume-database" rel="noopener" target="_blank">Scento Perfume Database</a> (CC BY 4.0).</p>
+    <p class="footer__links">
+      <button type="button" class="link-btn" id="open-about">Metodologia, fontes e privacidade</button>
+      <span aria-hidden="true">·</span>
+      <button type="button" class="link-btn" id="clear-data">Apagar meus dados</button>
+    </p>
+  </footer>
+
+  <!-- Janela modal genérica -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal__close" data-close aria-label="Fechar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <noscript><p class="noscript">A Descoberta Olfativa precisa de JavaScript ativado para funcionar.</p></noscript>
+</body>
+</html>

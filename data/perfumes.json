@@ -1,0 +1,59 @@
+{
+ "schemaVersion": 1,
+ "catalogVersion": "2026-10-29+1486",
+ "generatedAt": "2026-12-08T17:26:10.005Z",
+ "recordCount": 1486,
+ "index": "catalog/index.json",
+ "taxonomy": "olfactory-taxonomy.json",
+ "shards": [
+  {
+   "file": "catalog/shard-000.json",
+   "count": 500
+  },
+  {
+   "file": "catalog/shard-001.json",
+   "count": 500
+  },
+  {
+   "file": "catalog/shard-002.json",
+   "count": 486
+  }
+ ],
+ "sources": [
+  {
+   "id": "scento-db",
+   "name": "Scento Perfume Database",
+   "publisher": "Scento",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Scento — https://www.scento.com/perfume-database",
+   "url": "https://www.scento.com/perfume-database",
+   "snapshot": "2026-10-29",
+   "records": 1479
+  },
+  {
+   "id": "editorial:nacional-brasil.json",
+   "name": "Curadoria editorial Descoberta Olfativa",
+   "license": "Classificação editorial própria",
+   "status": "pending_review",
+   "records": 8
+  }
+ ],
+ "stats": {
+  "byCategory": {
+   "designer": 609,
+   "tradicional": 150,
+   "nicho": 386,
+   "arabe": 323,
+   "artesanal": 10,
+   "nacional": 8
+  },
+  "byAudience": {
+   "desconhecido": 1269,
+   "masculino": 129,
+   "feminino": 88
+  },
+  "withPyramid": 1387,
+  "withPrice": 0
+ }
+}

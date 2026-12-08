@@ -1,0 +1,145 @@
+# Metodologia do algoritmo olfativo
+
+Todo o cálculo é **determinístico**: as mesmas respostas com a mesma versão dos dados produzem sempre o mesmo resultado. Não há aleatoriedade, e a ordem em que os perfumes são adicionados não altera nada (as avaliações são ordenadas por identificador antes do cálculo; empates no ranking são desfeitos por popularidade e identificador).
+
+O resultado descreve **preferências olfativas**. Não é diagnóstico psicológico nem inferência de personalidade, e o índice de afinidade mede **semelhança olfativa**, não probabilidade real de satisfação.
+
+Código: `js/engine/`. Testes: `tests/engine.test.mjs`.
+
+## 1. Espaço de características
+
+Cada perfume é representado por um vetor em 17 dimensões:
+
+fresco, cítrico, amadeirado, adocicado, gourmand, floral, especiado, ambarado, aromático, aquático, frutado, atalcado, couro, oud, incensado, verde, almiscarado.
+
+As 16 primeiras correspondem às características que o usuário pode preferir ou evitar na Etapa 2; “almiscarado” cobre a família de almíscares.
+
+### Blocos de evidência (`features.js`)
+
+| Bloco | Origem | Peso |
+|---|---|---|
+| Família | família (1,0) + subfamília (0,5) da fonte, mapeadas para dimensões | 0,32 |
+| Caráter/acordes | palavras de caráter da fonte (ex.: *warm*, *woody*) ou características editoriais/manuais | 0,33 |
+| Notas | cada nota da pirâmide → dimensões da sua família de matéria-prima; saída 0,8 · coração 1,0 · fundo 1,1 | 0,35 |
+
+Família e acordes somam 0,65 contra 0,35 das notas: **famílias e acordes predominam sobre notas isoladas**. Como cada nota é diluída na média do bloco, uma nota sozinha tem pouco peso.
+
+Cada bloco é normalizado (L1) antes da ponderação, e o vetor final é normalizado (L2).
+
+### Dados incompletos
+
+- Só os blocos existentes entram; os pesos são **redistribuídos proporcionalmente** entre eles.
+- Nada é inferido para preencher lacunas: um perfume sem dados olfativos tem vetor nulo e não participa.
+- Como os vetores são normalizados, um perfume com 20 notas não “vale mais” do que um com 3 — **a quantidade de informação não favorece o perfume** na similaridade.
+- A *evidência* (soma dos pesos dos blocos presentes) reduz levemente a influência de perfumes pouco documentados no perfil do usuário (fator 0,6 + 0,4 · evidência) e entra na confiança.
+
+### Sinônimos
+
+As notas são resolvidas para matérias-primas canônicas pelo nome, nomes alternativos da fonte e tradução em português (`data/olfactory-taxonomy.json`). Ingredientes distintos **não são fundidos** (ex.: âmbar, âmbar cinza e Ambroxan permanecem separados, cada um com seu mapeamento).
+
+## 2. Perfil do usuário (`olfactory-profile.js`)
+
+### Pesos das avaliações (ajustáveis em `DEFAULT_ENGINE_CONFIG`)
+
+| Avaliação | Peso |
+|---|---|
+| Amo | +3 |
+| Gosto | +1 |
+| Não gosto | −2 |
+
+Relação com o perfume: uso atualmente ×1,0 · já usei ×1,0 · conheço bem ×0,9 · experimentei ×0,8 · não informado ×0,9.
+
+### Agregação positiva com recorrência
+
+`P = Σ wᵢ · eᵢ · vᵢ / Σ wᵢ · eᵢ` (perfumes positivos; `e` = evidência).
+
+Para cada dimensão calcula-se o **suporte**: a fração do peso positivo cujos perfumes apresentam a dimensão com intensidade relativa ≥ 30%. A dimensão é multiplicada por `0,55 + 0,45 · suporte`. Uma característica presente em vários perfumes amados ganha relevância; uma que aparece em um só perde.
+
+### Penalização negativa com contexto
+
+Para cada dimensão:
+
+`penalidade = 0,6 · N · recorrência · volume · (1 − 0,8 · presença_positiva)`
+
+- `N`: média ponderada da dimensão entre os perfumes rejeitados;
+- `recorrência`: fração dos rejeitados em que a dimensão é relevante;
+- `volume`: `min(1, nº de rejeitados / 3)` — uma única rejeição penaliza pouco;
+- `presença_positiva`: força relativa da dimensão entre os aprovados — uma característica que também aparece forte nos perfumes amados é tratada como contexto, não como rejeição (contradições).
+
+**Notas** só são marcadas como “possivelmente evitadas” quando aparecem em **dois ou mais** perfumes rejeitados e em **nenhum** aprovado. Uma nota isolada nunca é considerada responsável pela rejeição.
+
+### Preferências explícitas
+
+Características marcadas como preferidas somam 0,25 × a dimensão dominante; as evitadas somam 0,5 × à penalidade. O vetor final é `max(0, P + preferidas − penalidades)`, normalizado.
+
+### Leituras derivadas
+
+- **Acordes principais**: dimensões ≥ 55% da dominante (mínimo de três, se ≥ 30%).
+- **Características secundárias**: entre 25% e 55%.
+- **Afinidade por família**: cosseno entre o perfil e o protótipo de cada família.
+- **Notas de maior afinidade**: relevância = Σ peso · posição × (0,4 + 0,6 · recorrência); notas presentes em 2+ perfumes positivos aparecem primeiro.
+- **Intensidade**: a informada; senão, média ponderada da intensidade estimada dos perfumes positivos.
+- **Climas e ocasiões**: os informados; senão, os que aparecem em ≥ 50% do peso positivo (estações e horários de uso da fonte).
+- **Contradições**: perfume rejeitado com cosseno ≥ 0,88 em relação a um aprovado.
+
+### Perfis editoriais (`archetypes.js`)
+
+Cada perfil (Elegância Contemporânea, Amadeirado Sofisticado, Gourmand Envolvente, Cítrico Refrescante, Oriental Intenso, Floral Atemporal, Aromático Versátil, Frescor Aquático, Intensidade Especiada, Âmbar Magnético, Minimalismo Olfativo, Exclusividade Resinosa, Frutado Luminoso, Verde Natural, Delicadeza Atalcada, Couro Marcante) tem um protótipo nas dimensões. O perfil predominante é o de maior cosseno; o secundário é o seguinte, se tiver cosseno ≥ 0,5 e diferença ≤ 0,2.
+
+- **Contrastes Olfativos**: 3+ perfumes positivos com coerência média (cosseno entre pares) < 0,35.
+- **Explorador Olfativo**: entropia normalizada do perfil ≥ 0,86 sem protótipo dominante.
+
+O gênero não participa da escolha do nome.
+
+### Confiança (estimativa metodológica)
+
+| Fator | Peso | Cálculo |
+|---|---|---|
+| Quantidade | 0,35 | 0,8 · min(1, positivos/5) + 0,2 · min(1, negativos/2) |
+| Completude | 0,20 | média da completude dos registros avaliados |
+| Consistência | 0,20 | coerência entre os positivos, reescalada |
+| Diversidade | 0,15 | marcas e famílias distintas |
+| Complementares | 0,10 | preferências respondidas (até 4) |
+
+Multiplicada por 0,85 se houver contradições. Tetos: 1 positivo → 0,40; 2 positivos → 0,60. Níveis: alta ≥ 0,70 · moderada ≥ 0,45 · baixa. É apresentada como **estimativa metodológica, não como medida de precisão científica validada**.
+
+## 3. Recomendações (`recommendation.js`)
+
+### Pré-seleção de candidatos
+
+O provedor local ordena **todo o índice** por cosseno entre o perfil e o vetor quantizado de cada perfume (menos 0,3 × semelhança ao vetor de rejeição), pega os 200 melhores + os 15 melhores de cada categoria e só então baixa os registros completos. Nenhuma consulta massiva é feita a APIs externas.
+
+### Pontuação
+
+`score = (0,62 · perfil + 0,18 · notas + 0,20 · contexto) / pesos disponíveis − penalidades`
+
+- **perfil**: cosseno (vetor do usuário × vetor do perfume);
+- **notas**: fração da pirâmide do candidato composta por notas relevantes para o usuário (média ponderada da relevância normalizada);
+- **contexto**: média dos itens aplicáveis — intensidade (1 − |Δ|/3), clima, ocasião, público — **somente quando o usuário e o registro têm a informação**. Itens sem dado não são aplicados e a limitação é exibida (ex.: preço).
+
+Penalidades:
+
+- semelhança > 0,82 com um perfume rejeitado: até −0,6;
+- semelhança > 0,3 com o vetor de rejeição: até −0,25 × excesso;
+- notas possivelmente evitadas: −0,015 cada;
+- público explicitamente diferente do preferido: −0,15.
+
+### Exclusões, diversidade e limiar
+
+- Excluídos: perfumes avaliados e outras concentrações do mesmo perfume (mesma marca + nome). Flankers podem aparecer, sinalizados.
+- Reordenação gulosa determinística: −0,02 por perfume da mesma marca já escolhido; −0,04 para quase-duplicatas (cosseno > 0,985).
+- Só são exibidos candidatos com score ≥ 0,55 e cosseno ≥ 0,6. Se nenhum atingir o limiar, a interface comunica a limitação em vez de mostrar recomendações artificiais.
+- **Afinidade exibida** = score × 100.
+
+### Justificativa
+
+Composta apenas com dados compartilhados: características em comum com os acordes do perfil, notas relevantes presentes, perfume avaliado mais próximo, linha (flanker) e alerta quando o candidato tem traços que o usuário tende a evitar.
+
+## 4. Estimativas do algoritmo
+
+São sempre identificadas como estimativas:
+
+- **Intensidade** (1–4): concentração (Cologne 1,3 · EDT 2,0 · EDP 2,6 · Parfum 3,1 · Extrait 3,2 · Elixir 3,4; desconhecida 2,4) ajustada pelo caráter (dimensões densas sobem, frescas descem).
+- **Acordes predominantes** de cada perfume: dimensões ≥ 30% da dominante do seu vetor.
+- **Clima**: verão → quente · inverno → frio · primavera/outono → ameno (estações da fonte).
+- **Ocasiões**: dia → dia a dia, trabalho · noite (evening) → encontros, eventos · madrugada (night) → uso noturno, festas.

@@ -1,0 +1,37 @@
+name: Atualizar catálogo (Scento CC BY 4.0)
+
+# Atualização mensal e sob demanda. Abre um Pull Request para revisão humana:
+# nada é publicado automaticamente no site.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 3 * *'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Baixar snapshot aberto e reconstruir o catálogo
+        run: |
+          node tools/fetch-scento-dataset.mjs
+          node tools/build-catalog.mjs
+      - name: Testes
+        run: node --test tests/*.test.mjs
+      - name: Abrir Pull Request com as alterações
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automacao/atualizar-catalogo
+          commit-message: 'Atualiza catálogo a partir da Scento Perfume Database'
+          title: 'Atualização do catálogo (Scento Perfume Database)'
+          body: |
+            Atualização automática do snapshot aberto da Scento Perfume Database (CC BY 4.0).
+            Consulte `data/catalog/build-report.json` para perfumes adicionados/removidos, avisos e notas sem correspondência.
+            Revise antes de mesclar.

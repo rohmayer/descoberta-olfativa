@@ -5,12 +5,13 @@
   "type": "module",
   "description": "Descoberta Olfativa by Roger Mayer — perfil olfativo e recomendações de perfumes.",
   "scripts": {
-    "build:catalog": "node tools/build-catalog.mjs",
-    "update:scento": "node tools/fetch-scento-dataset.mjs && node tools/build-catalog.mjs",
+    "build:catalog": "node tools/build-catalog.mjs && node tools/coverage-report.mjs",
+    "update:scento": "node tools/fetch-scento-dataset.mjs && npm run build:catalog",
     "test": "node --test tests/*.test.mjs",
     "test:e2e": "node tests/e2e/smoke.cjs",
     "serve": "python3 -m http.server 8080",
-    "test:live": "NODE_USE_ENV_PROXY=1 node --test tests/live/*.test.mjs"
+    "test:live": "NODE_USE_ENV_PROXY=1 node --test tests/live/*.test.mjs",
+    "report:coverage": "node tools/coverage-report.mjs"
   },
   "engines": {
     "node": ">=20"

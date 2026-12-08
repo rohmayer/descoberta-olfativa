@@ -1,11 +1,13 @@
 name: Atualizar catálogo (Scento CC BY 4.0)
 
-# Atualização mensal e sob demanda. Abre um Pull Request para revisão humana:
-# nada é publicado automaticamente no site.
+# Atualização SOB DEMANDA (Actions > Atualizar catálogo > Run workflow). Abre um Pull Request
+# para revisão humana: nada é publicado automaticamente no site.
+# Nenhuma rotina agendada está ativa. Para ativar uma atualização mensal (gratuita em repositório
+# público, dentro da cota do GitHub Actions), o proprietário pode acrescentar:
+#   schedule:
+#     - cron: '17 6 3 * *'
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '17 6 3 * *'
 
 permissions:
   contents: write
@@ -23,6 +25,7 @@ jobs:
         run: |
           node tools/fetch-scento-dataset.mjs
           node tools/build-catalog.mjs
+          node tools/coverage-report.mjs
       - name: Testes
         run: node --test tests/*.test.mjs
       - name: Abrir Pull Request com as alterações

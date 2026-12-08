@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T19:10:24.821Z",
+ "generatedAt": "2026-12-08T19:12:48.060Z",
  "recordCount": 1478,
  "errors": [],
  "warnings": [],
@@ -13,16 +13,7 @@
  "untranslatedMaterials": [],
  "changes": {
   "added": [],
-  "removed": [
-   "ed-natura-essencial",
-   "ed-natura-kaiak",
-   "ed-o-boticario-arbo",
-   "ed-o-boticario-egeo-dolce",
-   "ed-o-boticario-floratta-in-blue",
-   "ed-o-boticario-lily",
-   "ed-o-boticario-malbec",
-   "ed-o-boticario-quasar"
-  ]
+  "removed": []
  },
  "scentoCsvCheck": {
   "file": "perfumes.csv",

@@ -1,0 +1,113 @@
+#!/usr/bin/env node
+/**
+ * Gera docs/CATALOG-COVERAGE.md a partir do catálogo construído (data/), do relatório de build,
+ * dos arquivos por marca e de data/source/catalog-priorities.json. Não acessa a rede.
+ *
+ * Uso: node tools/coverage-report.mjs   (rodar depois de npm run build:catalog)
+ */
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { LocalProvider } from '../js/providers/local-provider.js';
+import { normalize } from '../js/utils/text.js';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
+
+const manifest = readJson('data/perfumes.json');
+const report = readJson('data/catalog/build-report.json');
+const prio = readJson('data/source/catalog-priorities.json');
+const records = manifest.shards.flatMap((s) => readJson(`data/${s.file}`).records);
+
+const hasPyramid = (r) => ['top', 'heart', 'base'].every((t) => r.notes?.[t]?.length);
+const hasAnyNotes = (r) => ['top', 'heart', 'base', 'flat'].some((t) => r.notes?.[t]?.length);
+const byBrand = new Map();
+for (const r of records) byBrand.set(r.brand, (byBrand.get(r.brand) || 0) + 1);
+const brandCount = (name) => {
+  const n = normalize(name).replace(/\s+/g, '');
+  for (const [b, c] of byBrand) if (normalize(b).replace(/\s+/g, '') === n) return c;
+  return 0;
+};
+const cat = (c) => records.filter((r) => r.category === c).length;
+const pending = report.brands.reduce((s, b) => s + b.held.length, 0);
+
+const local = new LocalProvider({ loader: async (p) => readJson(`data/${p}`) });
+await local.init();
+const searchRows = [];
+for (const q of prio.mandatorySearches) {
+  const res = await local.search(q, { offset: 0, limit: 3 });
+  const top = res.items[0];
+  const nq = normalize(q);
+  const exact = top && (nq.includes(normalize(top.name)) || normalize(`${top.brand} ${top.name}`).includes(nq));
+  searchRows.push(`| ${q} | ${top ? `${top.name} — ${top.brand}` : '—'} | ${top && exact ? 'sim' : 'não'} |`);
+}
+
+const L = [];
+const today = manifest.generatedAt.slice(0, 10);
+L.push('# Cobertura do catálogo', '');
+L.push(`> Gerado automaticamente por \`tools/coverage-report.mjs\` em ${today} (catálogo ${manifest.catalogVersion}). Não edite à mão.`, '');
+L.push('## Totais (base local em produção)', '');
+L.push('| Indicador | Quantidade |', '|---|---:|');
+L.push(`| Perfumes | ${records.length} |`);
+L.push(`| Marcas | ${byBrand.size} |`);
+L.push(`| Nacionais (Brasil) | ${cat('nacional')} |`);
+L.push(`| Árabes | ${cat('arabe')} |`);
+L.push(`| Designer | ${cat('designer')} |`);
+L.push(`| Nicho | ${cat('nicho')} |`);
+L.push(`| Tradicionais / artesanais | ${cat('tradicional')} / ${cat('artesanal')} |`);
+L.push(`| Com pirâmide completa (saída, coração e fundo) | ${records.filter(hasPyramid).length} |`);
+L.push(`| Com dados parciais (notas incompletas ou só família/acordes) | ${records.filter((r) => !hasPyramid(r)).length} |`);
+L.push(`| Sem nenhuma nota (só família/caráter) | ${records.filter((r) => !hasAnyNotes(r)).length} |`);
+L.push(`| Pendentes de revisão (fora da produção) | ${pending} |`);
+L.push(`| Duplicados removidos no build | ${report.duplicatesRemoved.length} |`, '');
+
+L.push('## Fontes e licenças', '');
+L.push('| Fonte | Licença / classificação | Registros | Versão |', '|---|---|---:|---|');
+for (const s of manifest.sources) L.push(`| ${s.name} | ${s.license} | ${s.records} | ${s.version || s.snapshot || '—'} |`);
+L.push('', `Conferência do \`perfumes.csv\`: ${report.scentoCsvCheck.rows} linhas, ${report.scentoCsvCheck.sameIds} com o mesmo id do JSONL, ${report.scentoCsvCheck.divergent.length} divergentes, ${report.scentoCsvCheck.added} adicionadas.`);
+L.push('Scento Perfume API (ao vivo): consultada sob demanda quando a busca local encontra poucos resultados; respostas não são incorporadas à base. Detalhes em `docs/DATA-SOURCES.md`.', '');
+
+L.push('## Perfumaria brasileira — progresso por marca', '');
+L.push('| Marca | Prioridade | Em produção | Pendentes | Classificação da fonte | Situação |', '|---|---|---:|---:|---|---|');
+const brSlugs = [...prio.brazil.prioritarias, ...prio.brazil.complementares];
+for (const slug of brSlugs) {
+  const b = report.brands.find((x) => x.slug === slug);
+  if (!b) { L.push(`| ${slug} | — | 0 | 0 | arquivo ausente | — |`); continue; }
+  const sit = b.production ? 'catalogação iniciada (cobertura do catálogo não comprovada)' : 'não catalogada — aguarda fonte verificável/autorização';
+  L.push(`| ${b.brand} | ${b.tier} | ${b.production} | ${b.held.length} | ${b.sourcePolicy.classification} | ${sit} |`);
+}
+L.push('', 'Nenhuma marca é considerada completamente catalogada sem evidência de cobertura do catálogo oficial.', '');
+const held = report.brands.flatMap((b) => b.held.map((h) => `- ${b.brand} — ${h.name}: ${h.status}`));
+if (held.length) L.push('### Registros pendentes (fora da produção)', '', ...held, '');
+
+L.push('## Casas internacionais prioritárias', '');
+for (const [group, label] of [['designer', 'Designer'], ['nicho', 'Nicho'], ['arabe', 'Árabe']]) {
+  const rows = prio.international[group].map((b) => [b, brandCount(b)]);
+  L.push(`### ${label}`, '', '| Casa | Perfumes na base local | Scento API (consulta pontual) |', '|---|---:|---|');
+  for (const [b, c] of rows) L.push(`| ${b} | ${c} | ${prio.apiCheck.brands[b] || (c ? '—' : 'não consultada')} |`);
+  L.push('');
+}
+
+L.push('## Chanel', '');
+const ch = prio.chanel;
+L.push(`Situação: **${ch.status}**. Perfumes na base local: ${brandCount('Chanel')}.`, '', ch.note, '');
+L.push('| Linha | Situação |', '|---|---|');
+for (const line of ch.lines) L.push(`| ${line} | ausente — aguarda autorização ou fonte aberta |`);
+L.push('', 'Enquanto isso, o usuário pode cadastrar manualmente um perfume Chanel com as características que conhece (dados identificados como informados pelo usuário).', '');
+
+L.push('## Buscas obrigatórias na base local', '');
+L.push('| Busca | Primeiro resultado local | Encontrado |', '|---|---|---|', ...searchRows, '');
+L.push(`Verificação na API ao vivo em ${prio.apiCheck.checkedAt}:`, '');
+for (const [k, v] of Object.entries(prio.apiCheck.perfumes)) L.push(`- ${k}: ${v}`);
+L.push('');
+
+L.push('## Lacunas identificadas', '');
+const missing = Object.values(prio.international).flat().filter((b) => !brandCount(b));
+L.push(`- Casas internacionais prioritárias ausentes da base local: ${missing.join(', ')}.`);
+L.push(`- Perfumaria brasileira: ${brSlugs.length} marcas sem registros verificados em produção; os sites oficiais da Natura, O Boticário e Granado recusaram acesso automatizado (HTTP 403) e os demais domínios oficiais ainda precisam ser confirmados.`);
+L.push('- Chanel: termos do site oficial exigem consentimento prévio por escrito para reprodução de conteúdo.');
+L.push(`- Público (masculino/feminino) conhecido em ${records.filter((r) => r.audience).length} de ${records.length} perfumes.`);
+L.push('');
+
+writeFileSync(join(ROOT, 'docs', 'CATALOG-COVERAGE.md'), L.join('\n'));
+console.log(`docs/CATALOG-COVERAGE.md gerado (${records.length} perfumes, ${byBrand.size} marcas).`);

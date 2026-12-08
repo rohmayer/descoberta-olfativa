@@ -7,6 +7,11 @@ export const APP_CONFIG = Object.freeze({
   author: 'Roger Mayer',
   instagramHandle: '@rogermayer_',
   instagramUrl: 'https://www.instagram.com/rogermayer_/',
+  /**
+   * Grupo de ofertas do Roger Mayer (link definitivo a ser fornecido pelo proprietário).
+   * Vazio ou inválido = seção de conversão OCULTA. Só aceita https.
+   */
+  offersGroupUrl: '',
   /** Endereço público exibido na imagem de compartilhamento. */
   siteUrl: 'https://rohmayer.github.io/descoberta-olfativa/',
   siteLabel: 'rohmayer.github.io/descoberta-olfativa',
@@ -39,7 +44,6 @@ export const APP_CONFIG = Object.freeze({
    * endereços reais e ativos. Seções vazias não são exibidas.
    */
   futureLinks: {
-    offersGroup: '',
     educationalContent: '',
     recommendationLinks: '',
     affiliateProgram: '',

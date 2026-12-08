@@ -129,3 +129,76 @@ test('ausência completa de preços: código, dados e interface', () => {
   assert.ok(!allRecords().some((r) => 'price' in r || 'price_range' in r));
   assert.ok(!('withPrice' in readJson('data/perfumes.json').stats));
 });
+
+// ---------------------------------------------------------------- Fase 3: popularidade
+import { prioritizeByPopularity, DEFAULT_RECOMMENDATION_CONFIG, CATEGORY_GROUPS } from '../js/engine/recommendation.js';
+
+const cand = (name, affinity, tier) => ({ affinity, score: affinity / 100, record: { id: name, name, brand: 'X', ...(tier ? { popularityBR: { tier } } : {}) } });
+const POP = DEFAULT_RECOMMENDATION_CONFIG.popularity;
+
+test('popularidade: perfume popular com 87% passa à frente de desconhecido com 90%', () => {
+  const out = prioritizeByPopularity([cand('Desconhecido', 90), cand('Popular', 87, 'muito-popular')], POP);
+  assert.deepEqual(out.map((c) => c.record.name), ['Popular', 'Desconhecido']);
+  assert.deepEqual(out.map((c) => c.affinity), [87, 90], 'percentuais originais preservados');
+});
+
+test('popularidade: fora da margem de 7 pontos ou abaixo de 80% não é priorizado', () => {
+  assert.equal(prioritizeByPopularity([cand('A', 90), cand('P', 82, 'muito-popular')], POP)[0].record.name, 'A', 'margem');
+  assert.equal(prioritizeByPopularity([cand('A', 84), cand('B', 81), cand('P', 79, 'muito-popular')], POP)[0].record.name, 'A', 'afinidade mínima');
+  assert.equal(prioritizeByPopularity([cand('A', 78), cand('P', 77, 'muito-popular')], POP)[0].record.name, 'A', 'sem candidatos acima de 80%: melhores disponíveis');
+});
+
+test('popularidade: níveis ordenados e empates mantêm a ordem por afinidade', () => {
+  const out = prioritizeByPopularity([cand('N1', 90), cand('E', 89, 'entusiastas'), cand('P', 88, 'popular'), cand('MP', 85, 'muito-popular'), cand('N2', 84)], POP);
+  assert.deepEqual(out.map((c) => c.record.name), ['MP', 'P', 'E', 'N1', 'N2']);
+});
+
+test('popularidade: parâmetros configuráveis e desativáveis', () => {
+  const items = [cand('A', 90), cand('P', 87, 'popular')];
+  assert.equal(prioritizeByPopularity(items, { ...POP, enabled: false })[0].record.name, 'A');
+  assert.equal(prioritizeByPopularity(items, { ...POP, margin: 2 })[0].record.name, 'A');
+});
+
+test('popularidade (dados reais): não altera afinidade nem inclui perfume incompatível só por ser popular', () => {
+  const entries = [entry('Sauvage', 'Dior', 'amo'), entry('Acqua di Giò', 'Armani', 'amo')];
+  const ex = entries.map((e) => e.record);
+  const prof = computeProfile(entries, {}, model);
+  const on = rankRecommendations(prof, allRecords(), {}, model, ex);
+  const off = rankRecommendations(prof, allRecords(), {}, model, ex, { ...DEFAULT_RECOMMENDATION_CONFIG, popularity: { ...POP, enabled: false } });
+  const aff = (l) => Object.fromEntries(l.items.map((i) => [i.record.id, i.affinity]));
+  assert.deepEqual(aff(on), aff(off), 'mesmos candidatos e mesmos percentuais');
+  assert.ok(!on.items.some((i) => i.record.name === 'Khamrah'), 'Khamrah (muito popular, gourmand) não entra num perfil fresco');
+  for (const i of on.items) assert.ok(i.components.profile >= DEFAULT_RECOMMENDATION_CONFIG.minProfileSimilarity);
+});
+
+test('popularidade: estrutura independente, por fragrância e não por marca', () => {
+  const pop = readJson('data/source/popularity-br.json');
+  assert.equal(pop.market, 'BR');
+  assert.ok(pop.methodNote && pop.reviewStatus);
+  const dior = allRecords().filter((r) => r.brand === 'Dior');
+  assert.ok(dior.some((r) => !r.popularityBR), 'nem todo perfume da Dior é popular');
+  assert.ok(!JSON.stringify(pop).match(/vendas?\s*:\s*\d|unidades|buscas\s*:\s*\d/i), 'sem números inventados');
+});
+
+// ---------------------------------------------------------------- Fase 3: classificação das casas
+test('classificação: Amouage é nicho (origem Omã), independentemente da região', () => {
+  const am = allRecords().filter((r) => r.brand === 'Amouage');
+  assert.ok(am.length > 0);
+  for (const r of am) {
+    assert.equal(r.category, 'nicho');
+    assert.equal(r.origin, 'Oman');
+    assert.ok(CATEGORY_GROUPS.find((g) => g.id === 'nicho').match(r));
+    assert.ok(!CATEGORY_GROUPS.find((g) => g.id === 'arabe').match(r));
+  }
+});
+
+test('classificação: casas reconhecidas de nicho aparecem na aba Nicho; árabes e designers corretos', () => {
+  const cat = (b) => [...new Set(allRecords().filter((r) => r.brand === b).map((r) => r.category))];
+  for (const b of ['Creed', 'Nishane', 'Parfums de Marly', 'Maison Crivelli', "Penhaligon's", 'Mancera', 'Montale', 'Roja Parfums', 'Initio Parfums Prives']) assert.deepEqual(cat(b), ['nicho'], b);
+  for (const b of ['Lattafa', 'Armaf', 'Afnan']) assert.deepEqual(cat(b), ['arabe'], b);
+  assert.deepEqual(cat('Elie Saab'), ['designer'], 'origem no Líbano não define categoria');
+  const t = readJson('data/olfactory-taxonomy.json').houseCategories;
+  assert.equal(t.xerjoff, 'nicho');
+  assert.equal(t.chanel, 'designer');
+  assert.equal(t.zara, 'designer');
+});

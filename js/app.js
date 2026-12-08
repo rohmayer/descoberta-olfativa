@@ -174,6 +174,14 @@ export async function startApp() {
     return undefined;
   };
 
+  /** Reabre o teste recém-concluído para edição (volta a ser um teste em andamento). */
+  app.editAnswers = () => {
+    app.completed = null;
+    resultView.clear();
+    app.save();
+    app.navigate('perfumes');
+  };
+
   app.restart = () => {
     if (!app.completed && app.state.selections.length && !confirm('Começar uma nova análise? Suas avaliações atuais serão apagadas deste aparelho.')) return;
     app.resetTest();

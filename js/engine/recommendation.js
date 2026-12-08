@@ -25,7 +25,34 @@ export const DEFAULT_RECOMMENDATION_CONFIG = Object.freeze({
   sameBrandPenalty: 0.02,
   nearDuplicatePenalty: 0.04,
   initialCount: 6,
+  /**
+   * Etapa C — priorização por popularidade no Brasil (só ORDENAÇÃO; a afinidade exibida não muda).
+   * Dentro da faixa [max(minAffinity, melhor − margin), melhor], perfumes mais reconhecidos sobem.
+   * Fora da faixa, vale a ordem por afinidade. Sem candidatos na faixa, nada muda.
+   */
+  popularity: { enabled: true, minAffinity: 80, margin: 7 },
 });
+
+/** Nível de popularidade (estrutura independente, data/source/popularity-br.json). */
+export const POPULARITY_RANK = { 'muito-popular': 4, popular: 3, entusiastas: 2, 'menos-conhecida': 1, 'nao-verificada': 0 };
+export const popularityTier = (record) => record?.popularityBR?.tier || 'nao-verificada';
+
+/**
+ * Reordena candidatos JÁ elegíveis: dentro da faixa de afinidade próxima ao melhor candidato,
+ * prioriza os mais populares (empate → ordem original, que já considera afinidade e diversidade).
+ * Nunca inclui candidatos novos nem altera percentuais.
+ */
+export function prioritizeByPopularity(items, opts = DEFAULT_RECOMMENDATION_CONFIG.popularity) {
+  if (!opts?.enabled || items.length < 2) return items.slice();
+  const best = Math.max(...items.map((c) => c.affinity));
+  const floor = Math.max(opts.minAffinity, best - opts.margin);
+  const indexed = items.map((c, i) => ({ c, i }));
+  const band = indexed.filter((x) => x.c.affinity >= floor);
+  if (band.length < 2) return items.slice();
+  band.sort((a, b) => POPULARITY_RANK[popularityTier(b.c.record)] - POPULARITY_RANK[popularityTier(a.c.record)] || a.i - b.i);
+  const inBand = new Set(band.map((x) => x.i));
+  return [...band.map((x) => x.c), ...indexed.filter((x) => !inBand.has(x.i)).map((x) => x.c)];
+}
 
 export const CATEGORY_GROUPS = [
   // Agrupamento pelo posicionamento de mercado (category). A origem geográfica não interfere:
@@ -190,13 +217,15 @@ export function rankRecommendations(profile, candidates, prefs, model, excluded 
     if (ordered.length >= 60) break;
   }
 
-  const relevant = ordered.filter((c) => c.score >= config.minScore && c.components.profile >= config.minProfileSimilarity);
+  const eligible = ordered.filter((c) => c.score >= config.minScore && c.components.profile >= config.minProfileSimilarity);
+  const relevant = prioritizeByPopularity(eligible, config.popularity);
   relevant.forEach((c) => { c.reasons = explain(c, profile, model); });
 
   const byCategory = CATEGORY_GROUPS.map((g) => ({
     id: g.id,
     label: g.label,
-    items: relevant.filter((c) => g.match(c.record)).slice(0, 3),
+    // Faixa de priorização calculada dentro da própria categoria (melhores candidatos elegíveis da categoria).
+    items: prioritizeByPopularity(eligible.filter((c) => g.match(c.record)), config.popularity).slice(0, 3),
   })).filter((g) => g.items.length);
 
   return {

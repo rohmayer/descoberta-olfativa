@@ -9,6 +9,16 @@ import { renderRadar, renderBars, renderConfidenceRing, radarValues } from './ch
 import { drawShareCard, canvasToBlob } from './share-card.js';
 import { CATEGORY_LABELS, CONCENTRATION_LABELS, PROVENANCE_LABELS } from './labels.js';
 
+// Selo exibido só para os níveis superiores (curadoria editorial; ver Metodologia).
+const POPULARITY_TAGS = { 'muito-popular': 'Muito popular no Brasil', popular: 'Popular no Brasil', entusiastas: 'Reconhecido por entusiastas' };
+
+/** Endereço do grupo de ofertas: somente https válido; caso contrário a seção fica oculta. */
+export function offersGroupLink(config) {
+  const u = String(config?.offersGroupUrl || '').trim();
+  if (!u) return null;
+  try { const url = new URL(u); return url.protocol === 'https:' ? url.href : null; } catch { return null; }
+}
+
 const INTENSITY_BY_NUM = { 1: 'discreta', 2: 'moderada', 3: 'intensa', 4: 'extrema' };
 const LIMITATION_TEXT = {
   público: 'O público sugerido pela marca não é conhecido para parte dos perfumes; eles não foram excluídos.',
@@ -41,7 +51,8 @@ export function createResultView(app) {
       h('div', { class: 'rec__tags' },
         r.category ? h('span', { class: 'tag' }, CATEGORY_LABELS[r.category] || r.category) : null,
         r.family ? h('span', { class: 'tag tag--muted' }, L.family(r.family)) : null,
-        r.concentration ? h('span', { class: 'tag tag--muted' }, CONCENTRATION_LABELS[r.concentration]) : null),
+        r.concentration ? h('span', { class: 'tag tag--muted' }, CONCENTRATION_LABELS[r.concentration]) : null,
+        POPULARITY_TAGS[r.popularityBR?.tier] ? h('span', { class: 'tag tag--pop' }, POPULARITY_TAGS[r.popularityBR.tier]) : null),
       h('p', { class: 'rec__why' }, describeRecommendation(item, L)),
       h('div', { class: 'rec__facts' },
         (r.accords || []).length ? h('span', {}, h('b', {}, 'Acordes: '), (r.accords || []).map(L.dim).join(', ')) : null,
@@ -238,6 +249,8 @@ export function createResultView(app) {
         recsContainer,
         h('p', { class: 'notice' }, 'O índice de afinidade mede semelhança olfativa com o seu perfil — não é garantia de satisfação. Antes de comprar um frasco completo, experimente: um decant ou uma amostra revelam como a fragrância se comporta na sua pele.'),
 
+        offersSection(),
+
         h('h3', { class: 'section-title' }, 'Compartilhe seu perfil'),
         h('section', { class: 'panel' },
           h('p', { class: 'section-lead', style: { margin: 0 } }, 'Uma imagem vertical para Stories, gerada no seu aparelho.'),
@@ -252,13 +265,26 @@ export function createResultView(app) {
 
         h('div', { style: { textAlign: 'center', marginTop: '2rem' } },
           h('button', { type: 'button', class: 'btn btn--ghost', onclick: () => app.restart() }, 'Refazer a análise'),
-          h('p', { class: 'panel__note' }, h('button', { type: 'button', class: 'link-btn', onclick: () => app.navigate('perfumes') }, 'Editar minhas avaliações')))),
+          h('p', { class: 'panel__note' }, h('button', { type: 'button', class: 'link-btn', onclick: () => app.editAnswers() }, 'Editar minhas avaliações')))),
 
       h('section', { class: 'closing' },
         h('p', {}, 'Gostou de descobrir seu perfil olfativo? Explore ainda mais o universo da perfumaria comigo.'),
         h('a', { class: 'btn btn--primary btn--lg', href: app.config.instagramUrl, target: '_blank', rel: 'noopener noreferrer' }, 'Seguir Roger Mayer'),
         h('p', { class: 'panel__note' }, app.config.instagramHandle)),
     );
+  }
+
+  /** Conversão para o grupo de ofertas: só aparece com link configurado; nunca condiciona o resultado. */
+  function offersSection() {
+    const url = offersGroupLink(app.config);
+    if (!url) return null;
+    return h('section', { class: 'offers', 'aria-labelledby': 'offers-title' },
+      h('p', { class: 'panel__kicker' }, 'Próximo passo'),
+      h('h3', { class: 'offers__title', id: 'offers-title' }, 'Agora você sabe o que procurar.'),
+      h('p', { class: 'offers__text' }, 'Descobriu quais perfumes combinam com seu DNA olfativo? Participe gratuitamente do meu grupo de ofertas e acompanhe oportunidades no universo da perfumaria.'),
+      h('a', { class: 'btn btn--primary btn--lg', id: 'offers-cta', href: url, target: '_blank', rel: 'noopener noreferrer' }, 'Quero entrar no grupo de ofertas'),
+      h('p', { class: 'offers__alt' }, 'Ou acompanhe no Instagram: ',
+        h('a', { href: app.config.instagramUrl, target: '_blank', rel: 'noopener noreferrer' }, app.config.instagramHandle)));
   }
 
   /** Remove o resultado da página (usado ao iniciar um novo teste). */

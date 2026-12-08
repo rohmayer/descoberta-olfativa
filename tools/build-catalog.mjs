@@ -389,6 +389,12 @@ if (existsSync(imDir)) {
   }
 }
 
+// Popularidade no mercado brasileiro (estrutura independente; só ordena candidatos de afinidade próxima).
+const popularity = readJson(join(SRC, 'popularity-br.json'));
+const popularityByKey = new Map(popularity.entries.map((e) => [`${normalize(e.brand)}|${normalize(e.name)}`, e]));
+const popularityUsed = new Set();
+for (const e of popularity.entries) if (!popularity.tiers[e.tier]) throw new Error(`popularity-br.json: nível inválido ${e.tier} (${e.brand} ${e.name})`);
+
 // ---------------------------------------------------- 4. Validação e deduplicação
 const errors = [...brandErrors];
 const seenIds = new Set();
@@ -407,6 +413,13 @@ for (const r of records) {
   seenIds.add(r.id);
   seenKeys.set(key, r.id);
 
+  const popKey = `${normalize(r.brand)}|${normalize(r.name)}`;
+  const pop = popularityByKey.get(popKey);
+  if (pop && (!pop.concentration || pop.concentration === r.concentration)) {
+    r.popularityBR = { tier: pop.tier, method: popularity.method, reviewStatus: popularity.reviewStatus };
+    popularityUsed.add(popKey);
+  }
+
   const f = model.vectorize(r);
   if (!f.blocks.length) { errors.push(`${r.id}: sem dados olfativos utilizáveis`); continue; }
   const ctx = deriveContext(r);
@@ -424,6 +437,11 @@ for (const r of records) {
   for (const k of ['year', 'region', 'audienceSource', 'subfamily', 'categorySource']) if (r[k] == null) delete r[k];
   if (r.dims && !Object.keys(r.dims).length) delete r.dims;
   final.push(r);
+}
+
+for (const e of popularity.entries) {
+  const k = `${normalize(e.brand)}|${normalize(e.name)}`;
+  if (!popularityUsed.has(k)) errors.push(`popularity-br.json: "${e.brand} — ${e.name}" não existe no catálogo`);
 }
 
 // Ordem estável: popularidade (quando existe) e depois id — garante builds determinísticos.
@@ -473,6 +491,7 @@ const manifest = {
   stats: {
     byCategory: count((r) => r.category),
     byAudience: count((r) => r.audience),
+    withPopularityBR: final.filter((r) => r.popularityBR).length,
     withPyramid: final.filter((r) => ['top', 'heart', 'base'].some((t) => r.notes[t]?.length)).length,
   },
 };

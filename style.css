@@ -587,3 +587,28 @@ body.is-home .footer { padding-bottom: 2rem; }
   .container { padding-top: 2.5rem; }
   .panel { padding: 2rem; }
 }
+
+/* ---------- Fase 3: popularidade, conversão e imagens ---------- */
+.tag--pop { border-color: var(--gold-line); color: var(--gold); background: transparent; }
+
+.offers {
+  margin: 2.5rem 0 1rem; padding: 2.25rem 1.5rem; text-align: center;
+  border: 1px solid var(--gold-line); border-radius: 18px;
+  background: linear-gradient(180deg, rgba(200, 172, 125, 0.08), rgba(200, 172, 125, 0.02));
+}
+.offers__title { font-family: var(--serif); font-weight: 500; font-size: clamp(1.7rem, 5vw, 2.2rem); line-height: 1.15; margin: .35rem 0 .9rem; }
+.offers__text { max-width: 34rem; margin: 0 auto 1.5rem; opacity: .85; line-height: 1.6; }
+.offers__alt { margin: 1.1rem 0 0; font-size: .85rem; opacity: .7; }
+
+/* Frasco: imagem autorizada ou placeholder neutro, sem distorção nem corte (object-fit: contain). */
+.bottle {
+  flex: 0 0 auto; display: grid; place-items: center; overflow: hidden;
+  width: 56px; height: 72px; border-radius: 10px;
+  background: radial-gradient(circle at 50% 35%, #232924 0%, #171b18 70%);
+  border: 1px solid rgba(245, 242, 235, 0.06);
+}
+.bottle--sm { width: 40px; height: 52px; border-radius: 8px; }
+.bottle--lg { width: 72px; height: 96px; }
+.bottle img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.bottle svg { width: 46%; height: auto; color: var(--gold); opacity: .55; }
+.bottle-credit { font-size: .7rem; opacity: .55; margin: .25rem 0 0; }

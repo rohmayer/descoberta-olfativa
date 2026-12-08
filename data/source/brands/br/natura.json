@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "brand": "Natura",
+  "slug": "natura",
+  "country": "Brazil",
+  "category": "nacional",
+  "tier": "prioritaria",
+  "officialSite": "https://www.natura.com.br",
+  "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "Site oficial recusa acesso automatizado (HTTP 403) neste ambiente; termos de uso não lidos."
+  },
+  "records": [
+    {
+      "name": "Kaiak",
+      "sources": [],
+      "verification": {
+        "status": "pendente",
+        "method": "ia",
+        "note": "Registro preliminar da v1.0 (classificação estimada sem fonte verificável). Mantido fora da produção até verificação na fonte oficial da marca; a classificação anterior foi descartada."
+      }
+    },
+    {
+      "name": "Essencial",
+      "aliases": [
+        "Essencial Masculino"
+      ],
+      "sources": [],
+      "verification": {
+        "status": "pendente",
+        "method": "ia",
+        "note": "Registro preliminar da v1.0 (classificação estimada sem fonte verificável). Mantido fora da produção até verificação na fonte oficial da marca; a classificação anterior foi descartada."
+      }
+    }
+  ]
+}

@@ -14,6 +14,7 @@
  *
  * Fontes suportadas:
  *   data/source/scento/            Scento Perfume Database (CC BY 4.0)
+ *   data/source/brands/<região>/*.json catálogo próprio por marca (só verificados/parciais entram)
  *   data/source/editorial/*.json   registros editoriais (formato interno simplificado)
  *   data/source/imports/*.json|csv importações autorizadas (ver docs/DATA.md)
  */
@@ -23,6 +24,7 @@ import { fileURLToPath } from 'node:url';
 import { normalize, slugify } from '../js/utils/text.js';
 import { createFeatureModel } from '../js/engine/features.js';
 import { quantize } from '../js/engine/similarity.js';
+import { validateBrandFile } from './lib/brand-records.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'data', 'source');
@@ -142,8 +144,17 @@ const SCENTO_SOURCE = {
   licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
   attribution: 'Scento — https://www.scento.com/perfume-database',
   url: 'https://www.scento.com/perfume-database',
-  snapshot: '2026-10-29',
+  snapshot: null,
+  version: null,
+  changes: 'Notas e matérias-primas traduzidas para pt-BR; famílias mapeadas para a taxonomia própria; concentrações normalizadas; '
+    + 'vetores olfativos, acordes, intensidade, clima e ocasião derivados pelo algoritmo; público inferido apenas do nome comercial; '
+    + 'descrições em inglês não utilizadas; registros deduplicados.',
 };
+{
+  const pkg = readJson(join(SRC, 'scento', 'datapackage.json'));
+  SCENTO_SOURCE.version = pkg.version;
+  SCENTO_SOURCE.snapshot = String(pkg.version).replace(/\./g, '-');
+}
 
 const warnings = [];
 const unmatchedNotes = new Set();
@@ -216,6 +227,44 @@ function fromEditorial(r, file, source) {
   };
 }
 
+/** Registro do catálogo próprio por marca (já validado por tools/lib/brand-records.mjs). */
+function fromBrand(r, file, meta) {
+  const unmatched = new Set();
+  const n = r.notes || {};
+  const notes = { top: resolveNotes(n.top || [], unmatched), heart: resolveNotes(n.heart || [], unmatched), base: resolveNotes(n.base || [], unmatched) };
+  if (n.flat?.length) notes.flat = resolveNotes(n.flat, unmatched);
+  const id = `br-${meta.slug}-${slugify(r.name)}${r.concentration ? '-' + slugify(r.concentration) : ''}`;
+  const dims = Object.fromEntries((r.accords || []).map((a, i) => [a, Math.max(0.4, 1 - i * 0.15)]));
+  const src = r.sources[0];
+  return {
+    id,
+    name: r.name,
+    brand: r.brand || meta.brand,
+    aliases: r.aliases || [],
+    year: r.year || null,
+    perfumers: r.perfumers || [],
+    concentration: r.concentration || null,
+    category: meta.category || 'outra',
+    region: null,
+    origin: meta.country || null,
+    audience: r.audience || null,
+    audienceSource: r.audience ? 'marca' : null,
+    family: r.family || null,
+    subfamily: r.subfamily || null,
+    character: r.character || [],
+    dims,
+    notes,
+    unmatchedNotes: [...unmatched],
+    seasons: [],
+    times: [],
+    climatesDeclared: r.climates || [],
+    occasionsDeclared: r.occasions || [],
+    popularity: null,
+    source: { provider: `marca:${meta.slug}`, sourceId: id, url: src.url, verifiedAt: src.checkedAt, sourceType: src.type, file, sources: r.sources },
+    provenance: { type: 'curadoria-marca', status: r.verification.status, note: r.verification.note || null },
+  };
+}
+
 /** Importação genérica autorizada (JSON array ou CSV) no formato documentado em docs/DATA.md. */
 function fromImport(r, file) {
   const unmatched = new Set();
@@ -261,6 +310,57 @@ const scentoRows = readFileSync(join(SRC, 'scento', 'perfumes.jsonl'), 'utf8').s
 scentoRows.forEach((p) => records.push(fromScento(p)));
 sources.push({ ...SCENTO_SOURCE, records: scentoRows.length });
 
+// perfumes.csv: mesma base em outro formato. Só entram linhas ausentes do JSONL; divergências são relatadas.
+const csvCheck = { file: 'perfumes.csv', present: false, rows: 0, sameIds: 0, added: 0, divergent: [] };
+const csvPath = join(SRC, 'scento', 'perfumes.csv');
+if (existsSync(csvPath)) {
+  csvCheck.present = true;
+  const byId = new Map(scentoRows.map((p) => [String(p.id), p]));
+  for (const c of parseCsv(readFileSync(csvPath, 'utf8'))) {
+    csvCheck.rows++;
+    const j = byId.get(c.id);
+    const asJson = {
+      ...c, year: Number(c.year) || null, popularity_rank: Number(c.popularity_rank) || null,
+      perfumers: listSplit(c.perfumers), character: listSplit(c.character), seasons: listSplit(c.seasons), times_of_day: listSplit(c.times_of_day),
+      top_notes: listSplit(c.top_notes), heart_notes: listSplit(c.heart_notes), base_notes: listSplit(c.base_notes), notes: listSplit(c.notes),
+    };
+    if (!j) { records.push(fromScento(asJson)); csvCheck.added++; continue; }
+    csvCheck.sameIds++;
+    const same = j.name === c.name && j.house === c.house && (j.notes || []).join(';') === asJson.notes.join(';') && (j.family || '') === c.family;
+    if (!same) csvCheck.divergent.push(c.id);
+  }
+}
+
+// Catálogo próprio por marca: data/source/brands/<região>/<marca>.json
+const brandsDir = join(SRC, 'brands');
+const brandReport = [];
+const brandErrors = [];
+const brandCtx = {
+  dims: new Set(taxonomy.dimensions.map((d) => (typeof d === 'string' ? d : d.id))),
+  families: new Set(Object.keys(taxonomy.families)),
+  characters: new Set(Object.keys(taxonomy.character)),
+  resolveNote: (n) => model.resolveNote(n),
+};
+if (existsSync(brandsDir)) {
+  for (const region of readdirSync(brandsDir).sort()) {
+    const dir = join(brandsDir, region);
+    for (const file of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
+      const rel = `brands/${region}/${file}`;
+      const data = readJson(join(dir, file));
+      const v = validateBrandFile(data, brandCtx, rel);
+      brandErrors.push(...v.errors);
+      warnings.push(...v.warnings);
+      v.production.forEach((r) => records.push(fromBrand(r, rel, data)));
+      brandReport.push({
+        file: rel, brand: data.brand, slug: data.slug, region, tier: data.tier || null, category: data.category,
+        officialSite: data.officialSite || null, sourcePolicy: data.sourcePolicy,
+        production: v.production.length, held: v.held.map((h) => ({ name: h.name, status: h.verification?.status || null, reason: h.heldReason })),
+      });
+      if (v.production.length) sources.push({ id: `marca:${data.slug}`, name: `Curadoria — ${data.brand}`, license: data.sourcePolicy.classification, records: v.production.length });
+    }
+  }
+}
+
 const edDir = join(SRC, 'editorial');
 if (existsSync(edDir)) {
   for (const file of readdirSync(edDir).filter((f) => f.endsWith('.json')).sort()) {
@@ -282,7 +382,7 @@ if (existsSync(imDir)) {
 }
 
 // ---------------------------------------------------- 4. Validação e deduplicação
-const errors = [];
+const errors = [...brandErrors];
 const seenIds = new Set();
 const seenKeys = new Map();
 const duplicates = [];
@@ -302,8 +402,11 @@ for (const r of records) {
   const f = model.vectorize(r);
   if (!f.blocks.length) { errors.push(`${r.id}: sem dados olfativos utilizáveis`); continue; }
   const ctx = deriveContext(r);
-  r.climates = ctx.climates;
-  r.occasions = ctx.occasions;
+  // Clima e ocasião declarados pela marca têm prioridade sobre os derivados.
+  r.climates = r.climatesDeclared?.length ? r.climatesDeclared : ctx.climates;
+  r.occasions = r.occasionsDeclared?.length ? r.occasionsDeclared : ctx.occasions;
+  delete r.climatesDeclared;
+  delete r.occasionsDeclared;
   r.accords = model.topDims(f.vector, 5);
   r.intensity = model.estimateIntensity(r, f.vector);
   r.completeness = model.completeness(r);
@@ -374,6 +477,8 @@ const report = {
   changes: previousIds
     ? { added: final.filter((r) => !previousIds.has(r.id)).map((r) => r.id), removed: [...previousIds].filter((id) => !seenIds.has(id)) }
     : null,
+  scentoCsvCheck: csvCheck,
+  brands: brandReport,
   lowCompleteness: final.filter((r) => r.completeness < 0.5).map((r) => r.id),
 };
 writeFileSync(join(CATALOG, 'build-report.json'), JSON.stringify(report, null, 1));

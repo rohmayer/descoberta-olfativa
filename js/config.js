@@ -28,7 +28,7 @@ export const APP_CONFIG = Object.freeze({
     /** Requer chave Bearer: só pode ser ativado com um proxy no servidor. */
     noteboxd: { enabled: false, proxyUrl: '' },
     /** Sem API oficial autorizada: apenas links externos de consulta. */
-    fragrantica: { linksEnabled: true, dataEnabled: false },
+    fragrantica: { linksEnabled: false, dataEnabled: false },
   },
 
   /**

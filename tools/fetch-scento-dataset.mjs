@@ -9,7 +9,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const BASE = 'https://raw.githubusercontent.com/Scento-com/perfume-dataset/main';
-const FILES = ['LICENSE', 'datapackage.json', 'perfumes.jsonl', 'houses.csv', 'materials.csv'];
+const FILES = ['LICENSE', 'datapackage.json', 'perfumes.jsonl', 'perfumes.csv', 'houses.csv', 'materials.csv'];
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'source', 'scento');
 
 mkdirSync(OUT, { recursive: true });

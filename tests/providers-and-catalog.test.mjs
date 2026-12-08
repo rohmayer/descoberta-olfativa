@@ -40,9 +40,27 @@ test('catálogo: famílias e notas válidas; campos desconhecidos permanecem vaz
   }
 });
 
-test('catálogo: cobre categorias árabe, designer, nicho e nacional', () => {
+test('catálogo: cobre categorias árabe, designer e nicho; nacional só com registros verificados', () => {
   const by = manifest.stats.byCategory;
-  for (const c of ['arabe', 'designer', 'nicho', 'nacional']) assert.ok(by[c] > 0, c);
+  for (const c of ['arabe', 'designer', 'nicho']) assert.ok(by[c] > 0, c);
+  for (const r of allRecords().filter((x) => x.category === 'nacional')) {
+    assert.ok(['verificado', 'parcial'].includes(r.provenance.status), `${r.id}: nacional sem verificação não entra em produção`);
+    assert.match(r.source.url, /^https:\/\//, `${r.id}: fonte`);
+  }
+});
+
+test('catálogo: registros preliminares sem evidência não estão em produção', () => {
+  const ids = new Set(allRecords().map((r) => r.id));
+  for (const id of ['ed-o-boticario-malbec', 'ed-natura-kaiak', 'ed-o-boticario-egeo-dolce']) assert.ok(!ids.has(id), id);
+  assert.ok(!allRecords().some((r) => r.provenance.type === 'editorial' && r.provenance.status === 'pending_review'));
+});
+
+test('catálogo: perfumes.csv confere com perfumes.jsonl e não gera duplicatas', () => {
+  const report = readJson('data/catalog/build-report.json');
+  assert.equal(report.scentoCsvCheck.divergent.length, 0);
+  assert.equal(report.scentoCsvCheck.added, 0);
+  const keys = allRecords().map((r) => `${r.brand}|${r.name}|${r.concentration || ''}`.toLowerCase());
+  assert.equal(new Set(keys).size, keys.length);
 });
 
 test('catálogo: atribuição da licença CC BY 4.0 registrada', () => {
@@ -154,7 +172,8 @@ test('provedores sem autorização permanecem desativados', () => {
   const fr = new FragranticaProvider();
   assert.equal(fr.isAvailable(), false);
   assert.equal(fr.dataEnabled, false);
-  assert.match(fr.externalLink({ name: 'Layton', brand: 'Parfums de Marly' }), /^https:\/\/www\.fragrantica\.com\/search\/\?query=/);
+  assert.equal(fr.externalLink({ name: 'Layton', brand: 'Parfums de Marly' }), null, 'links desativados por padrão');
+  assert.equal(APP_CONFIG.providers.fragrantica.linksEnabled, false, 'links desativados até a verificação dos termos');
   assert.equal(APP_CONFIG.providers.noteboxd.enabled, false);
   assert.equal(APP_CONFIG.providers.fragrantica.dataEnabled, false);
 });

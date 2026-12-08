@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-08T19:00:54.130Z",
- "recordCount": 1486,
+ "generatedAt": "2026-12-08T19:10:24.821Z",
+ "recordCount": 1478,
  "errors": [],
  "warnings": [],
  "duplicatesRemoved": [
@@ -13,16 +13,356 @@
  "untranslatedMaterials": [],
  "changes": {
   "added": [],
-  "removed": []
+  "removed": [
+   "ed-natura-essencial",
+   "ed-natura-kaiak",
+   "ed-o-boticario-arbo",
+   "ed-o-boticario-egeo-dolce",
+   "ed-o-boticario-floratta-in-blue",
+   "ed-o-boticario-lily",
+   "ed-o-boticario-malbec",
+   "ed-o-boticario-quasar"
+  ]
  },
- "lowCompleteness": [
-  "ed-natura-essencial",
-  "ed-natura-kaiak",
-  "ed-o-boticario-arbo",
-  "ed-o-boticario-egeo-dolce",
-  "ed-o-boticario-floratta-in-blue",
-  "ed-o-boticario-lily",
-  "ed-o-boticario-malbec",
-  "ed-o-boticario-quasar"
- ]
+ "scentoCsvCheck": {
+  "file": "perfumes.csv",
+  "present": true,
+  "rows": 1479,
+  "sameIds": 1479,
+  "added": 0,
+  "divergent": []
+ },
+ "brands": [
+  {
+   "file": "brands/br/adel-perfumes.json",
+   "brand": "Adel Perfumes",
+   "slug": "adel-perfumes",
+   "region": "br",
+   "tier": "prioritaria",
+   "category": "nacional",
+   "officialSite": null,
+   "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+   },
+   "production": 0,
+   "held": []
+  },
+  {
+   "file": "brands/br/agua-de-cheiro.json",
+   "brand": "Água de Cheiro",
+   "slug": "agua-de-cheiro",
+   "region": "br",
+   "tier": "complementar",
+   "category": "nacional",
+   "officialSite": null,
+   "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+   },
+   "production": 0,
+   "held": []
+  },
+  {
+   "file": "brands/br/amyi.json",
+   "brand": "Amyi",
+   "slug": "amyi",
+   "region": "br",
+   "tier": "prioritaria",
+   "category": "nacional",
+   "officialSite": null,
+   "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+   },
+   "production": 0,
+   "held": []
+  },
+  {
+   "file": "brands/br/avatim.json",
+   "brand": "Avatim",
+   "slug": "avatim",
+   "region": "br",
+   "tier": "complementar",
+   "category": "nacional",
+   "officialSite": null,
+   "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+   },
+   "production": 0,
+   "held": []
+  },
+  {
+   "file": "brands/br/azza-parfums.json",
+   "brand": "Azza Parfums",
+   "slug": "azza-parfums",
+   "region": "br",
+   "tier": "prioritaria",
+   "category": "nacional",
+   "officialSite": null,
+   "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+   },
+   "production": 0,
+   "held": []
+  },
+  {
+   "file": "brands/br/eudora.json",
+   "brand": "Eudora",
+   "slug": "eudora",
+   "region": "br",
+   "tier": "complementar",
+   "category": "nacional",
+   "officialSite": null,
+   "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+   },
+   "production": 0,
+   "held": []
+  },
+  {
+   "file": "brands/br/granado.json",
+   "brand": "Granado",
+   "slug": "granado",
+   "region": "br",
+   "tier": "prioritaria",
+   "category": "nacional",
+   "officialSite": "https://www.granado.com.br",
+   "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "Site oficial recusa acesso automatizado (HTTP 403) neste ambiente; termos de uso não lidos."
+   },
+   "production": 0,
+   "held": []
+  },
+  {
+   "file": "brands/br/in-the-box.json",
+   "brand": "In The Box",
+   "slug": "in-the-box",
+   "region": "br",
+   "tier": "prioritaria",
+   "category": "nacional",
+   "officialSite": null,
+   "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+   },
+   "production": 0,
+   "held": []
+  },
+  {
+   "file": "brands/br/lab8.json",
+   "brand": "LAB 8",
+   "slug": "lab8",
+   "region": "br",
+   "tier": "prioritaria",
+   "category": "nacional",
+   "officialSite": null,
+   "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+   },
+   "production": 0,
+   "held": []
+  },
+  {
+   "file": "brands/br/loccitane-au-bresil.json",
+   "brand": "L'Occitane au Brésil",
+   "slug": "loccitane-au-bresil",
+   "region": "br",
+   "tier": "complementar",
+   "category": "nacional",
+   "officialSite": null,
+   "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+   },
+   "production": 0,
+   "held": []
+  },
+  {
+   "file": "brands/br/mahogany.json",
+   "brand": "Mahogany",
+   "slug": "mahogany",
+   "region": "br",
+   "tier": "complementar",
+   "category": "nacional",
+   "officialSite": null,
+   "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+   },
+   "production": 0,
+   "held": []
+  },
+  {
+   "file": "brands/br/maison-viegas.json",
+   "brand": "Maison Viegas",
+   "slug": "maison-viegas",
+   "region": "br",
+   "tier": "prioritaria",
+   "category": "nacional",
+   "officialSite": null,
+   "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+   },
+   "production": 0,
+   "held": []
+  },
+  {
+   "file": "brands/br/natura.json",
+   "brand": "Natura",
+   "slug": "natura",
+   "region": "br",
+   "tier": "prioritaria",
+   "category": "nacional",
+   "officialSite": "https://www.natura.com.br",
+   "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "Site oficial recusa acesso automatizado (HTTP 403) neste ambiente; termos de uso não lidos."
+   },
+   "production": 0,
+   "held": [
+    {
+     "name": "Kaiak",
+     "status": "pendente",
+     "reason": "Registro preliminar da v1.0 (classificação estimada sem fonte verificável). Mantido fora da produção até verificação na fonte oficial da marca; a classificação anterior foi descartada."
+    },
+    {
+     "name": "Essencial",
+     "status": "pendente",
+     "reason": "Registro preliminar da v1.0 (classificação estimada sem fonte verificável). Mantido fora da produção até verificação na fonte oficial da marca; a classificação anterior foi descartada."
+    }
+   ]
+  },
+  {
+   "file": "brands/br/nuancielo.json",
+   "brand": "Nuancielo",
+   "slug": "nuancielo",
+   "region": "br",
+   "tier": "prioritaria",
+   "category": "nacional",
+   "officialSite": null,
+   "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+   },
+   "production": 0,
+   "held": []
+  },
+  {
+   "file": "brands/br/o-boticario.json",
+   "brand": "O Boticário",
+   "slug": "o-boticario",
+   "region": "br",
+   "tier": "prioritaria",
+   "category": "nacional",
+   "officialSite": "https://www.boticario.com.br",
+   "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "Site oficial recusa acesso automatizado (HTTP 403) neste ambiente; termos de uso não lidos."
+   },
+   "production": 0,
+   "held": [
+    {
+     "name": "Malbec",
+     "status": "pendente",
+     "reason": "Registro preliminar da v1.0 (classificação estimada sem fonte verificável). Mantido fora da produção até verificação na fonte oficial da marca; a classificação anterior foi descartada."
+    },
+    {
+     "name": "Arbo",
+     "status": "pendente",
+     "reason": "Registro preliminar da v1.0 (classificação estimada sem fonte verificável). Mantido fora da produção até verificação na fonte oficial da marca; a classificação anterior foi descartada."
+    },
+    {
+     "name": "Quasar",
+     "status": "pendente",
+     "reason": "Registro preliminar da v1.0 (classificação estimada sem fonte verificável). Mantido fora da produção até verificação na fonte oficial da marca; a classificação anterior foi descartada."
+    },
+    {
+     "name": "Egeo Dolce",
+     "status": "pendente",
+     "reason": "Registro preliminar da v1.0 (classificação estimada sem fonte verificável). Mantido fora da produção até verificação na fonte oficial da marca; a classificação anterior foi descartada."
+    },
+    {
+     "name": "Lily",
+     "status": "pendente",
+     "reason": "Registro preliminar da v1.0 (classificação estimada sem fonte verificável). Mantido fora da produção até verificação na fonte oficial da marca; a classificação anterior foi descartada."
+    },
+    {
+     "name": "Floratta in Blue",
+     "status": "pendente",
+     "reason": "Registro preliminar da v1.0 (classificação estimada sem fonte verificável). Mantido fora da produção até verificação na fonte oficial da marca; a classificação anterior foi descartada."
+    }
+   ]
+  },
+  {
+   "file": "brands/br/phebo.json",
+   "brand": "Phebo",
+   "slug": "phebo",
+   "region": "br",
+   "tier": "complementar",
+   "category": "nacional",
+   "officialSite": null,
+   "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+   },
+   "production": 0,
+   "held": []
+  },
+  {
+   "file": "brands/br/sapientiae-niche.json",
+   "brand": "Sapientiae Niche",
+   "slug": "sapientiae-niche",
+   "region": "br",
+   "tier": "prioritaria",
+   "category": "nacional",
+   "officialSite": null,
+   "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+   },
+   "production": 0,
+   "held": []
+  },
+  {
+   "file": "brands/br/thera-perfumes.json",
+   "brand": "Thera Perfumes",
+   "slug": "thera-perfumes",
+   "region": "br",
+   "tier": "prioritaria",
+   "category": "nacional",
+   "officialSite": null,
+   "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+   },
+   "production": 0,
+   "held": []
+  }
+ ],
+ "lowCompleteness": []
 }

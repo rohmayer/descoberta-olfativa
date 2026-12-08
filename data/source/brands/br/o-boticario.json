@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "brand": "O Boticário",
+  "slug": "o-boticario",
+  "country": "Brazil",
+  "category": "nacional",
+  "tier": "prioritaria",
+  "officialSite": "https://www.boticario.com.br",
+  "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "Site oficial recusa acesso automatizado (HTTP 403) neste ambiente; termos de uso não lidos."
+  },
+  "records": [
+    {
+      "name": "Malbec",
+      "sources": [],
+      "verification": {
+        "status": "pendente",
+        "method": "ia",
+        "note": "Registro preliminar da v1.0 (classificação estimada sem fonte verificável). Mantido fora da produção até verificação na fonte oficial da marca; a classificação anterior foi descartada."
+      }
+    },
+    {
+      "name": "Arbo",
+      "sources": [],
+      "verification": {
+        "status": "pendente",
+        "method": "ia",
+        "note": "Registro preliminar da v1.0 (classificação estimada sem fonte verificável). Mantido fora da produção até verificação na fonte oficial da marca; a classificação anterior foi descartada."
+      }
+    },
+    {
+      "name": "Quasar",
+      "sources": [],
+      "verification": {
+        "status": "pendente",
+        "method": "ia",
+        "note": "Registro preliminar da v1.0 (classificação estimada sem fonte verificável). Mantido fora da produção até verificação na fonte oficial da marca; a classificação anterior foi descartada."
+      }
+    },
+    {
+      "name": "Egeo Dolce",
+      "sources": [],
+      "verification": {
+        "status": "pendente",
+        "method": "ia",
+        "note": "Registro preliminar da v1.0 (classificação estimada sem fonte verificável). Mantido fora da produção até verificação na fonte oficial da marca; a classificação anterior foi descartada."
+      }
+    },
+    {
+      "name": "Lily",
+      "sources": [],
+      "verification": {
+        "status": "pendente",
+        "method": "ia",
+        "note": "Registro preliminar da v1.0 (classificação estimada sem fonte verificável). Mantido fora da produção até verificação na fonte oficial da marca; a classificação anterior foi descartada."
+      }
+    },
+    {
+      "name": "Floratta in Blue",
+      "sources": [],
+      "verification": {
+        "status": "pendente",
+        "method": "ia",
+        "note": "Registro preliminar da v1.0 (classificação estimada sem fonte verificável). Mantido fora da produção até verificação na fonte oficial da marca; a classificação anterior foi descartada."
+      }
+    }
+  ]
+}

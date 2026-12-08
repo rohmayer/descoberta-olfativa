@@ -41,11 +41,9 @@ test('busca: acentos são opcionais nos dois sentidos', async () => {
   assert.ok((await names('lancome')).every((n) => n.endsWith('| Lancôme')));
 });
 
-test('busca: perfumaria árabe e nacional', async () => {
+test('busca: perfumaria árabe', async () => {
   assert.equal((await names('khamrah'))[0], 'Khamrah | Lattafa');
   assert.ok((await names('club de nuit')).some((n) => n.includes('| Armaf')));
-  assert.equal((await names('malbec'))[0], 'Malbec | O Boticário');
-  assert.equal((await names('kaiak natura'))[0], 'Kaiak | Natura');
 });
 
 test('busca por marca com paginação', async () => {

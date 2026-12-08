@@ -14,7 +14,7 @@
 import { DataProvider } from './base-provider.js';
 
 export class FragranticaProvider extends DataProvider {
-  constructor({ linksEnabled = true, dataEnabled = false } = {}) {
+  constructor({ linksEnabled = false, dataEnabled = false } = {}) {
     super({ id: 'fragrantica', label: 'Fragrantica', kind: 'links', enabled: false });
     this.linksEnabled = linksEnabled;
     this.dataEnabled = dataEnabled; // permanece false sem autorização expressa

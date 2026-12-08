@@ -5,11 +5,205 @@
   "country": "Brazil",
   "category": "nacional",
   "tier": "complementar",
-  "officialSite": null,
+  "officialSite": "https://br.loccitaneaubresil.com",
   "sourcePolicy": {
-    "classification": "Não verificada",
+    "classification": "Curadoria permitida",
     "checkedAt": "2026-12-08",
-    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+    "termsUrl": "https://br.loccitaneaubresil.com/pt-br/termoscondicoes.html",
+    "note": "Termos e condições tratam de compras, entregas e trocas, sem cláusula sobre reprodução de conteúdo. Curadoria manual de fatos olfativos (notas declaradas pela marca), com citação da página de cada produto; sem reprodução de textos, imagens ou do catálogo. Coleta em lote não realizada."
   },
-  "records": []
+  "records": [
+    {
+      "name": "Deo Colônia Brésil",
+      "aliases": [
+        "Brésil"
+      ],
+      "notes": {
+        "top": [
+          "Lavender",
+          "Mandarin",
+          "Grapefruit"
+        ],
+        "heart": [
+          "Magnolia",
+          "Mango",
+          "Blackcurrant"
+        ],
+        "base": [
+          "Cedar",
+          "Vetiver",
+          "Musk",
+          "Vanilla"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://br.loccitaneaubresil.com/pt-br/p/deo-colonia-bresil/BROBVS100425.html",
+          "checkedAt": "2026-12-08",
+          "title": "Página oficial do produto — L'Occitane au Brésil"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "leitura-manual-fonte-oficial",
+        "checkedAt": "2026-12-08",
+        "note": "Pirâmide conforme a página oficial (Topo/Corpo/Fundo). Concentração não informada como EDT/EDP: a marca usa a categoria \"Deo Colônia\"."
+      }
+    },
+    {
+      "name": "Deo Colônia Capim-Limão",
+      "aliases": [
+        "Capim-Limão",
+        "Capim Limao"
+      ],
+      "notes": {
+        "top": [
+          "Lemon",
+          "Lime"
+        ],
+        "heart": [
+          "Artemisia",
+          "Freesia"
+        ],
+        "base": [
+          "Amber"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://br.loccitaneaubresil.com/pt-br/p/deo-colonia-capim-limao/BROBVS100354.html",
+          "checkedAt": "2026-12-08",
+          "title": "Página oficial do produto — L'Occitane au Brésil"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "leitura-manual-fonte-oficial",
+        "checkedAt": "2026-12-08",
+        "note": "Pirâmide da página oficial. \"Flor de Artemísia\" registrada como artemísia; \"Bálsamo\" omitido por não ter correspondência inequívoca na taxonomia."
+      }
+    },
+    {
+      "name": "Deo Colônia Cumaru Instinto",
+      "aliases": [
+        "Cumaru Instinto"
+      ],
+      "notes": {
+        "top": [
+          "Black Pepper",
+          "Ginger",
+          "Bergamot"
+        ],
+        "heart": [
+          "Cinnamon",
+          "Cedar",
+          "Nutmeg",
+          "Tonka Bean"
+        ],
+        "base": [
+          "Leather",
+          "Vanilla",
+          "Amber",
+          "Vetiver"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://br.loccitaneaubresil.com/pt-br/deo-colonia-cumaru-instinto-100ml/BROBVS100719.html",
+          "checkedAt": "2026-12-08",
+          "title": "Página oficial do produto — L'Occitane au Brésil"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "leitura-manual-fonte-oficial",
+        "checkedAt": "2026-12-08",
+        "note": "Pirâmide da página oficial. Cumaru registrado como fava tonka (a própria marca usa \"Fava Tonka (Cumaru)\"); \"Acorde Couro\" como couro; \"Acorde Lactônico\" omitido."
+      }
+    },
+    {
+      "name": "Caju",
+      "concentration": "eau-de-parfum",
+      "aliases": [
+        "Eau de Parfum Caju"
+      ],
+      "notes": {
+        "top": [
+          "Cherry",
+          "Pear",
+          "Pineapple"
+        ],
+        "heart": [
+          "Freesia",
+          "Cedar",
+          "Tonka Bean"
+        ],
+        "base": [
+          "Sandalwood",
+          "Amber",
+          "Musk"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://br.loccitaneaubresil.com/pt-br/eau-de-parfum-caju-100ml/BROBVS100813.html",
+          "checkedAt": "2026-12-08",
+          "title": "Página oficial do produto — L'Occitane au Brésil"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "leitura-manual-fonte-oficial",
+        "checkedAt": "2026-12-08",
+        "note": "Pirâmide da página oficial. Omitidos por falta de correspondência na taxonomia: \"Frutas Exóticas\", \"Acordes Inspiracionais de Caju\" e \"Musgo\"."
+      }
+    },
+    {
+      "name": "Luz de Amburana",
+      "concentration": "eau-de-parfum",
+      "aliases": [
+        "Eau de Parfum em Óleo Luz de Amburana"
+      ],
+      "notes": {
+        "top": [
+          "Bergamot",
+          "Apple",
+          "Pineapple"
+        ],
+        "heart": [
+          "Magnolia",
+          "Rose",
+          "Jasmine",
+          "Frangipani"
+        ],
+        "base": [
+          "Amber",
+          "Sandalwood",
+          "Cashmere Wood",
+          "Benzoin",
+          "Vanilla",
+          "Musk"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://br.loccitaneaubresil.com/pt-br/p/eau-de-parfum-em-oleo-luz-de-amburana-75ml/BROBVS100685.html",
+          "checkedAt": "2026-12-08",
+          "title": "Página oficial do produto — L'Occitane au Brésil"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "leitura-manual-fonte-oficial",
+        "checkedAt": "2026-12-08",
+        "note": "Eau de Parfum em óleo. Pirâmide da página oficial; \"Frutas Tropicais\" omitido."
+      }
+    }
+  ],
+  "pendingNotes": "Páginas consultadas sem pirâmide publicada (não catalogadas): Água de Colônia Bagunça, Deo Colônia Café Verde, Olinda de Viver, Olinda, Eau de Parfum Café Espresso."
 }

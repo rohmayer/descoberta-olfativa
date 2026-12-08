@@ -11,7 +11,7 @@ const path = require('node:path');
 const { chromium, devices } = require('playwright');
 
 const ROOT = path.join(__dirname, '..', '..');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webmanifest': 'application/manifest+json' };
 const IG_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 330.0.0.0 (iPhone14,3; iOS 17_5; pt_BR)';
 
 function serve() {
@@ -220,6 +220,75 @@ async function persistence(browser, base) {
   await ctx.close();
 }
 
+// Fase 3: miniaturas de frascos (imagem autorizada, placeholder, falha de carregamento) e CTA do grupo de ofertas.
+async function imagesAndCta(browser, base, { offersUrl = null, breakImages = false, label }) {
+  const ctx = await browser.newContext({ ...devices['Pixel 7'], serviceWorkers: 'block' });
+  await ctx.route('https://www.scento.com/**', (route) => route.abort('failed'));
+  await ctx.route('https://fonts.googleapis.com/**', (route) => route.abort('failed'));
+  await ctx.route('https://fonts.gstatic.com/**', (route) => route.abort('failed'));
+  if (breakImages) await ctx.route('**/assets/bottles/**', (route) => route.fulfill({ status: 404, body: '' }));
+  if (offersUrl) {
+    const cfg = fs.readFileSync(path.join(ROOT, 'js', 'config.js'), 'utf8').replace("offersGroupUrl: ''", `offersGroupUrl: '${offersUrl}'`);
+    await ctx.route('**/js/config.js', (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: cfg }));
+  }
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(base);
+  await page.click('#cta-start');
+  const search = async (q, name) => {
+    await page.fill('#search-input', q);
+    await page.waitForFunction((n) => [...document.querySelectorAll('.result__name')].some((e) => e.textContent === n), name, { timeout: 5000 });
+    return page.$$eval('.result__name', (els, n) => els.findIndex((e) => e.textContent === n), name);
+  };
+  const rate = async (q, name, label2) => {
+    const idx = await search(q, name);
+    await page.locator('.result__main').nth(idx).click();
+    await page.locator('.result.is-open .result__rate button', { hasText: new RegExp(`^${label2}$`) }).click();
+    await page.waitForFunction((n) => [...document.querySelectorAll('.pick__name')].some((e) => e.textContent === n), name);
+  };
+
+  let idx = await search('chanel no 5', 'Nº 5');
+  const row = page.locator('.result').nth(idx);
+  if (!breakImages) {
+    await page.waitForFunction((i) => { const img = document.querySelectorAll('.result')[i]?.querySelector('.bottle img'); return img && img.complete && img.naturalWidth > 0; }, idx, { timeout: 5000 });
+    const info = await row.locator('.bottle img').evaluate((img) => ({ lazy: img.loading, fit: getComputedStyle(img).objectFit, alt: img.alt, w: img.naturalWidth, h: img.naturalHeight, src: img.getAttribute('src') }));
+    check(info.lazy === 'lazy' && info.fit === 'contain' && info.alt.includes('Nº 5') && info.src.startsWith('assets/bottles/'), `${label}: sugestão de busca com imagem autorizada, lazy, sem corte nem distorção`);
+  } else {
+    await page.waitForFunction((i) => document.querySelectorAll('.result')[i]?.querySelector('.bottle[data-placeholder] svg'), idx, { timeout: 5000 });
+    check(await row.locator('.bottle img').count() === 0, `${label}: imagem indisponível vira placeholder neutro`);
+  }
+  idx = await search('sauvage', 'Sauvage');
+  check(await page.locator('.result').nth(idx).locator('.bottle[data-placeholder] svg').count() === 1, `${label}: perfume sem imagem autorizada exibe placeholder`);
+
+  await rate('chanel no 5', 'Nº 5', 'Amo');
+  await rate('coco mademoiselle', 'Coco Mademoiselle', 'Gosto');
+  await rate('la vie est belle', 'La Vie Est Belle', 'Gosto');
+  check(await page.locator('.pick .bottle').count() === 3, `${label}: lista de selecionados com miniatura ou placeholder`);
+  if (!breakImages) check(await page.locator('.pick .bottle img').count() === 1, `${label}: só o Nº 5 EDP usa foto na seleção`);
+
+  await page.click('#to-prefs');
+  await page.click('#to-result');
+  await page.waitForSelector('#view-resultado:not([hidden]) .rec', { timeout: 15000 });
+  const recs = await page.locator('.rec').count();
+  check(recs > 0 && await page.locator('.rec .bottle').count() === recs, `${label}: recomendações com miniatura ou placeholder (${recs})`);
+  const cta = page.locator('#offers-cta');
+  if (offersUrl) {
+    check(await cta.isVisible() && (await cta.getAttribute('href')) === offersUrl && (await cta.textContent()).trim() === 'Quero entrar no grupo de ofertas', `${label}: CTA do grupo visível com o link configurado`);
+    check((await page.textContent('#offers-title')).trim() === 'Agora você sabe o que procurar.', `${label}: título do CTA`);
+    const after = await page.evaluate(() => { const o = document.querySelector('.offers'); const r = [...document.querySelectorAll('.rec')].pop(); return Boolean(o && r && (r.compareDocumentPosition(o) & Node.DOCUMENT_POSITION_FOLLOWING)); });
+    check(after, `${label}: CTA aparece depois das recomendações`);
+    check(await page.locator('.offers a[href*="instagram.com/rogermayer_"]').count() === 1, `${label}: Instagram @rogermayer_ mantido no CTA`);
+  } else {
+    check(await page.locator('.offers').count() === 0 && await cta.count() === 0, `${label}: sem link válido, a seção do grupo fica oculta`);
+  }
+  check(!/R\$|preço/i.test(await page.textContent('body')), `${label}: sem preços`);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  check(!overflow, `${label}: sem rolagem horizontal no celular`);
+  check(errors.length === 0, `${label}: sem erros de JavaScript ${errors.join(' | ')}`);
+  await ctx.close();
+}
+
 (async () => {
   const server = await serve();
   const base = `http://localhost:${server.address().port}/`;
@@ -229,6 +298,9 @@ async function persistence(browser, base) {
     await journey(browser, base, { ...devices['Pixel 7'] }, 'Android (Chrome)');
     await journey(browser, base, { viewport: { width: 1280, height: 900 } }, 'Desktop');
     await persistence(browser, base);
+    await imagesAndCta(browser, base, { label: 'Imagens e CTA sem link' });
+    await imagesAndCta(browser, base, { label: 'CTA com link', offersUrl: 'https://example.com/grupo-de-teste' });
+    await imagesAndCta(browser, base, { label: 'Imagens indisponíveis', breakImages: true });
   } finally {
     await browser.close();
     server.close();

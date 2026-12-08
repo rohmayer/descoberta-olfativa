@@ -5,11 +5,54 @@
   "country": "Brazil",
   "category": "nacional",
   "tier": "prioritaria",
-  "officialSite": null,
+  "officialSite": "https://www.azzaparfums.com.br",
   "sourcePolicy": {
-    "classification": "Não verificada",
+    "classification": "Autorização pendente",
     "checkedAt": "2026-12-08",
-    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+    "note": "Casa de \"inspirações olfativas\" (contratipos). As páginas de produto publicam notas, família e concentração próprias da Azza, mas não foram localizados termos de uso (apenas políticas de privacidade, frete e trocas). A coleta em lote do catálogo foi recusada pelo controle de segurança do ambiente e não foi feita. Registros ficam fora da produção até autorização da marca (ver docs/AUTHORIZATION-REQUEST-TEMPLATE.md)."
   },
-  "records": []
+  "records": [
+    {
+      "name": "Laide Selle",
+      "concentration": "eau-de-parfum",
+      "inspiredBy": {
+        "brand": "Lancôme",
+        "name": "La Vie Est Belle"
+      },
+      "family": "floral",
+      "subfamily": "frutada",
+      "notes": {
+        "top": [
+          "Blackcurrant",
+          "Pear"
+        ],
+        "heart": [
+          "Iris",
+          "Jasmine",
+          "Orange Blossom"
+        ],
+        "base": [
+          "Patchouli",
+          "Tonka Bean",
+          "Vanilla",
+          "Praline"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.azzaparfums.com.br/produtos/laide-selle-inspiracao-olfativa-la-vie-est-belle/",
+          "checkedAt": "2026-12-08",
+          "title": "Página oficial do produto — Azza Parfums"
+        }
+      ],
+      "verification": {
+        "status": "pendente",
+        "method": "leitura-manual-fonte-oficial",
+        "checkedAt": "2026-12-08",
+        "contratipoNotesFromBrand": true,
+        "note": "Notas e família \"Floral Frutado\" declaradas pela própria Azza (não herdadas do original). Aguardando autorização da marca para entrar em produção."
+      }
+    }
+  ]
 }

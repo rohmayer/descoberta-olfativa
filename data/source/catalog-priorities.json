@@ -1,5 +1,5 @@
 {
-  "_comment": "Prioridades de catalogação (Fase 2). Usado por tools/coverage-report.mjs. Listas são prioridades, não limites.",
+  "_comment": "Prioridades de catalogação (Fases 2 e 3). Usado por tools/coverage-report.mjs. Listas são prioridades, não limites. Fase 3: ZARA adicionada como prioritária (moda acessível; categoria de recomendação designer).",
   "brazil": {
     "prioritarias": [
       "natura",
@@ -27,6 +27,7 @@
   "international": {
     "designer": [
       "Chanel",
+      "ZARA",
       "Dior",
       "Yves Saint Laurent",
       "Giorgio Armani",
@@ -113,8 +114,8 @@
     "officialSite": "https://www.chanel.com/br/",
     "termsUrl": "https://www.chanel.com/br/aviso-legal/",
     "termsCheckedAt": "2026-12-08",
-    "status": "Uso restrito — autorização pendente",
-    "note": "Os Termos e Condições de Uso do site (cláusula 3) vedam copiar, reproduzir, salvar ou republicar conteúdo sem consentimento prévio por escrito da CHANEL. Ausente do dataset Scento (2026.10.29) e da Scento API (consulta de 2026-12-08)."
+    "status": "Uso restrito no site oficial — dados parciais via Wikipédia (CC BY-SA)",
+    "note": "Os Termos e Condições de Uso do site (cláusula 3) vedam copiar, reproduzir, salvar ou republicar conteúdo sem consentimento prévio por escrito da CHANEL; o site oficial não foi usado. Ausente do dataset Scento (2026.10.29) e da Scento API (consulta de 2026-12-08). Na Fase 3, fatos olfativos de artigos da Wikipédia em inglês (CC BY-SA 4.0, com atribuição) foram catalogados como \"parcial\"; Allure, Chance e Gabrielle não têm artigo próprio."
   },
   "mandatorySearches": [
     "Natura Kaiak",

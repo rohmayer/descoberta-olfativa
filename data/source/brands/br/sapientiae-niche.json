@@ -5,11 +5,11 @@
   "country": "Brazil",
   "category": "nacional",
   "tier": "prioritaria",
-  "officialSite": null,
+  "officialSite": "https://www.sapientiaeniche.com.br",
   "sourcePolicy": {
     "classification": "Não verificada",
     "checkedAt": "2026-12-08",
-    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+    "note": "Domínio responde com página protegida por senha (loja fechada ao público); nada consultado."
   },
   "records": []
 }

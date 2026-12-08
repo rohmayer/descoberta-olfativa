@@ -8,6 +8,7 @@ import { INTENSITY_LABELS } from '../engine/olfactory-profile.js';
 import { renderRadar, renderBars, renderConfidenceRing, radarValues } from './charts.js';
 import { drawShareCard, canvasToBlob } from './share-card.js';
 import { CATEGORY_LABELS, CONCENTRATION_LABELS, PROVENANCE_LABELS } from './labels.js';
+import { bottle, bottleCredit } from './bottle.js';
 
 // Selo exibido só para os níveis superiores (curadoria editorial; ver Metodologia).
 const POPULARITY_TAGS = { 'muito-popular': 'Muito popular no Brasil', popular: 'Popular no Brasil', entusiastas: 'Reconhecido por entusiastas' };
@@ -42,12 +43,14 @@ export function createResultView(app) {
     const links = app.catalog.externalLinks(r);
     const intensity = r.intensity ? INTENSITY_LABELS[INTENSITY_BY_NUM[r.intensity]] : null;
     return h('article', { class: 'rec' },
+      h('div', { class: 'rec__head' },
+      bottle(r.image, { size: 'lg', alt: `Frasco de ${r.name}` }),
       h('div', { class: 'rec__top' },
         h('div', { class: 'rec__title' },
           h('h4', { class: 'rec__name' }, r.name),
           h('p', { class: 'rec__brand' }, r.brand)),
         h('div', { class: 'rec__score', 'aria-label': `Afinidade estimada de ${item.affinity}%` },
-          h('strong', {}, `${item.affinity}%`), h('span', {}, 'afinidade'))),
+          h('strong', {}, `${item.affinity}%`), h('span', {}, 'afinidade')))),
       h('div', { class: 'rec__tags' },
         r.category ? h('span', { class: 'tag' }, CATEGORY_LABELS[r.category] || r.category) : null,
         r.family ? h('span', { class: 'tag tag--muted' }, L.family(r.family)) : null,
@@ -60,9 +63,24 @@ export function createResultView(app) {
         (r.climates || []).length ? h('span', {}, h('b', {}, 'Clima: '), r.climates.map((c) => (CLIMATE_LABELS[c] || c).replace('clima ', '')).join(', ')) : null,
         (r.occasions || []).length ? h('span', {}, h('b', {}, 'Ocasiões: '), r.occasions.slice(0, 4).map((o) => OCCASION_LABELS[o] || o).join(', ')) : null,
         intensity ? h('span', {}, h('b', {}, 'Intensidade: '), `${intensity} (estimativa)`) : null),
-      h('p', { class: 'rec__source' }, `Fonte dos dados: ${PROVENANCE_LABELS[r.provenance?.type] || 'não informada'}${r.provenance?.type === 'curadoria-marca' && r.provenance?.status === 'parcial' ? ' — dados parciais' : ''}${r.source?.verifiedAt && r.provenance?.type === 'curadoria-marca' ? `, consultada em ${r.source.verifiedAt.split('-').reverse().join('/')}` : ''}.`),
+      sourceLine(r),
+      bottleCredit(r.image),
       links.length ? h('div', { class: 'rec__links' }, links.map((l) => h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.label))) : null,
     );
+  }
+
+  function sourceLine(r) {
+    const curated = r.provenance?.type === 'curadoria-marca';
+    const src = curated ? (r.source?.sources || [])[0] : null;
+    const when = curated && r.source?.verifiedAt ? `, consultada em ${r.source.verifiedAt.split('-').reverse().join('/')}` : '';
+    const partial = curated && r.provenance?.status === 'parcial' ? ' — dados parciais' : '';
+    if (src?.type === 'base-aberta-licenciada') {
+      // Fonte aberta de terceiros (ex.: Wikipédia, CC BY-SA): atribuição com link e licença.
+      return h('p', { class: 'rec__source' }, 'Fonte dos dados: ',
+        h('a', { href: src.url, target: '_blank', rel: 'noopener noreferrer' }, src.title || src.url),
+        src.license ? ` (${src.license})` : '', `${partial}${when}.`);
+    }
+    return h('p', { class: 'rec__source' }, `Fonte dos dados: ${PROVENANCE_LABELS[r.provenance?.type] || 'não informada'}${partial}${when}.`);
   }
 
   function renderRecs(container, recs, filter = 'todas') {
@@ -199,7 +217,7 @@ export function createResultView(app) {
     getShareCanvas().then((c) => { preview.src = c.toDataURL('image/png'); }).catch(() => { preview.remove(); });
 
     const future = Object.entries(app.config.futureLinks).filter(([, v]) => v);
-    const FUTURE_LABELS = { offersGroup: 'Grupo de ofertas', educationalContent: 'Conteúdos educativos', recommendationLinks: 'Links de recomendações', affiliateProgram: 'Programa de afiliados', decantStore: 'Loja de decants', consulting: 'Consultoria olfativa' };
+    const FUTURE_LABELS = { educationalContent: 'Conteúdos educativos', recommendationLinks: 'Links de recomendações', affiliateProgram: 'Programa de afiliados', decantStore: 'Loja de decants', consulting: 'Consultoria olfativa' };
 
     replace(root,
       h('header', { class: 'result-hero' },

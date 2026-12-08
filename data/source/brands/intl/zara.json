@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "brand": "ZARA",
+  "slug": "zara",
+  "country": "Spain",
+  "category": "designer",
+  "tier": "prioritaria",
+  "officialSite": "https://www.zara.com",
+  "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "www.zara.com responde ao acesso automatizado com página de verificação anti-robô (~2 KB), sem conteúdo nem termos legíveis. Posicionamento: moda acessível (categoria de recomendação designer). Nenhum dado extraído; aguardando fonte oficial ou autorização."
+  },
+  "records": []
+}

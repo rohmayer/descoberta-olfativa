@@ -5,11 +5,11 @@
   "country": "Brazil",
   "category": "nacional",
   "tier": "complementar",
-  "officialSite": null,
+  "officialSite": "https://www.avatim.com.br",
   "sourcePolicy": {
     "classification": "Não verificada",
     "checkedAt": "2026-12-08",
-    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+    "note": "Site oficial recusa acesso automatizado (HTTP 403) neste ambiente; termos não lidos."
   },
   "records": []
 }

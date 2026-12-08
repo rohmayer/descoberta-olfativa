@@ -25,6 +25,7 @@ import { normalize, slugify } from '../js/utils/text.js';
 import { createFeatureModel } from '../js/engine/features.js';
 import { quantize } from '../js/engine/similarity.js';
 import { validateBrandFile } from './lib/brand-records.mjs';
+import { validateImageEntry, publicImage } from './lib/images.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'data', 'source');
@@ -241,7 +242,8 @@ function fromBrand(r, file, meta) {
   const n = r.notes || {};
   const notes = { top: resolveNotes(n.top || [], unmatched), heart: resolveNotes(n.heart || [], unmatched), base: resolveNotes(n.base || [], unmatched) };
   if (n.flat?.length) notes.flat = resolveNotes(n.flat, unmatched);
-  const id = `br-${meta.slug}-${slugify(r.name)}${r.concentration ? '-' + slugify(r.concentration) : ''}`;
+  const region = file.split('/')[1] || 'br';
+  const id = `${region}-${meta.slug}-${slugify(r.name)}${r.concentration ? '-' + slugify(r.concentration) : ''}`;
   const dims = Object.fromEntries((r.accords || []).map((a, i) => [a, Math.max(0.4, 1 - i * 0.15)]));
   const src = r.sources[0];
   return {
@@ -257,6 +259,7 @@ function fromBrand(r, file, meta) {
     origin: meta.country || null,
     audience: r.audience || null,
     audienceSource: r.audience ? 'marca' : null,
+    inspiredBy: r.inspiredBy || null,
     family: r.family || null,
     subfamily: r.subfamily || null,
     character: r.character || [],
@@ -393,10 +396,21 @@ if (existsSync(imDir)) {
 const popularity = readJson(join(SRC, 'popularity-br.json'));
 const popularityByKey = new Map(popularity.entries.map((e) => [`${normalize(e.brand)}|${normalize(e.name)}`, e]));
 const popularityUsed = new Set();
+// Imagens de frascos: registro próprio, com licença por imagem (a licença dos dados não cobre imagens).
+const imageReg = readJson(join(SRC, 'images.json'));
+const imageByKey = new Map();
+const imageErrors = [];
+for (const e of imageReg.entries) {
+  const errs = validateImageEntry(e);
+  if (!existsSync(join(ROOT, e.src || ''))) errs.push(`arquivo ausente: ${e.src}`);
+  if (errs.length) imageErrors.push(...errs.map((x) => `images.json (${e.brand} ${e.name}): ${x}`));
+  else imageByKey.set(`${normalize(e.brand)}|${normalize(e.name)}|${e.concentration || ''}`, e);
+}
+const imageUsed = new Set();
 for (const e of popularity.entries) if (!popularity.tiers[e.tier]) throw new Error(`popularity-br.json: nível inválido ${e.tier} (${e.brand} ${e.name})`);
 
 // ---------------------------------------------------- 4. Validação e deduplicação
-const errors = [...brandErrors];
+const errors = [...brandErrors, ...imageErrors];
 const seenIds = new Set();
 const seenKeys = new Map();
 const duplicates = [];
@@ -418,6 +432,11 @@ for (const r of records) {
   if (pop && (!pop.concentration || pop.concentration === r.concentration)) {
     r.popularityBR = { tier: pop.tier, method: popularity.method, reviewStatus: popularity.reviewStatus };
     popularityUsed.add(popKey);
+  }
+  const imgKey = `${normalize(r.brand)}|${normalize(r.name)}|${r.concentration || ''}`;
+  if (imageByKey.has(imgKey)) {
+    r.image = publicImage(imageByKey.get(imgKey));
+    imageUsed.add(imgKey);
   }
 
   const f = model.vectorize(r);
@@ -444,6 +463,8 @@ for (const e of popularity.entries) {
   if (!popularityUsed.has(k)) errors.push(`popularity-br.json: "${e.brand} — ${e.name}" não existe no catálogo`);
 }
 
+for (const k of imageByKey.keys()) if (!imageUsed.has(k)) errors.push(`images.json: imagem "${k}" sem perfume correspondente (marca, nome e concentração exatos)`);
+
 // Ordem estável: popularidade (quando existe) e depois id — garante builds determinísticos.
 final.sort((a, b) => (a.popularity ?? 1e9) - (b.popularity ?? 1e9) || a.id.localeCompare(b.id));
 
@@ -456,7 +477,7 @@ if (existsSync(CATALOG)) {
 } else mkdirSync(CATALOG, { recursive: true });
 
 const shards = [];
-const INDEX_FIELDS = ['id', 'name', 'brand', 'aliases', 'category', 'audience', 'family', 'shard', 'vector', 'popularity', 'completeness', 'region', 'concentration'];
+const INDEX_FIELDS = ['id', 'name', 'brand', 'aliases', 'category', 'audience', 'family', 'shard', 'vector', 'popularity', 'completeness', 'region', 'concentration', 'image'];
 const indexRows = [];
 
 for (let s = 0; s * SHARD_SIZE < final.length; s++) {
@@ -465,7 +486,7 @@ for (let s = 0; s * SHARD_SIZE < final.length; s++) {
   writeFileSync(join(OUT, file), JSON.stringify({ schemaVersion: SCHEMA_VERSION, records: chunk }));
   shards.push({ file, count: chunk.length });
   for (const r of chunk) {
-    indexRows.push([r.id, r.name, r.brand, (r.aliases || []).join('|'), r.category, r.audience, r.family, s, r.vector, r.popularity, r.completeness, r.region, r.concentration]);
+    indexRows.push([r.id, r.name, r.brand, (r.aliases || []).join('|'), r.category, r.audience, r.family, s, r.vector, r.popularity, r.completeness, r.region, r.concentration, r.image?.src || null]);
   }
 }
 
@@ -492,6 +513,7 @@ const manifest = {
     byCategory: count((r) => r.category),
     byAudience: count((r) => r.audience),
     withPopularityBR: final.filter((r) => r.popularityBR).length,
+    withAuthorizedImage: final.filter((r) => r.image).length,
     withPyramid: final.filter((r) => ['top', 'heart', 'base'].some((t) => r.notes[t]?.length)).length,
   },
 };

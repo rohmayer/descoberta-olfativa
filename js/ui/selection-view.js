@@ -5,6 +5,7 @@ import { $, h, replace, clear, announce, debounce } from '../utils/dom.js';
 import { CATEGORY_LABELS, CONCENTRATION_LABELS, RATING_LABELS, RELATION_LABELS, PROVENANCE_LABELS } from './labels.js';
 import { sanitizeInput } from '../utils/text.js';
 import { MANUAL_CATEGORIES } from '../providers/manual-provider.js';
+import { bottle } from './bottle.js';
 
 const ICON_CHEV = () => h('svg', { class: 'result__chev', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('path', { d: 'M9 6l6 6-6 6', __svg: true }));
 const ICON_X = () => h('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', __svg: true }, h('path', { d: 'M6 6l12 12M18 6L6 18', __svg: true }));
@@ -109,6 +110,7 @@ export function createSelectionView(app) {
           type: 'button', class: 'result__main', 'aria-expanded': String(isOpen),
           onclick: () => { openId = isOpen ? null : item.id; renderResults(); if (!isOpen) resultsEl.querySelector('.result.is-open .chip')?.focus(); },
         },
+        bottle(item.image, { size: 'md', alt: `Frasco de ${item.name}` }),
         h('span', { class: 'result__text' },
           h('span', { class: 'result__name' }, item.name),
           h('span', { class: 'result__meta' }, metaLine(item)),
@@ -176,6 +178,7 @@ export function createSelectionView(app) {
       const prov = r.provenance?.type;
       list.append(h('li', { class: 'pick' },
         h('div', { class: 'pick__head' },
+          bottle(r.image, { size: 'sm', alt: `Frasco de ${r.name}` }),
           h('div', { class: 'pick__title' },
             h('span', { class: 'pick__name' }, r.name),
             h('span', { class: 'pick__brand' }, [r.brand, CATEGORY_LABELS[r.category], CONCENTRATION_LABELS[r.concentration]].filter(Boolean).join(' · '))),
@@ -189,7 +192,7 @@ export function createSelectionView(app) {
             type: 'button', class: 'chip chip--sm', 'aria-pressed': String(s.relation === k),
             onclick: () => { s.relation = s.relation === k ? null : k; app.save(); renderSelection(); },
           }, label)))),
-        prov && prov !== 'fonte-licenciada' ? h('div', { class: 'pick__flags' }, h('span', { class: 'tag tag--muted' }, PROVENANCE_LABELS[prov] || prov)) : null,
+        prov && prov !== 'fonte-licenciada' ? h('div', { class: 'pick__flags' }, h('span', { class: 'tag tag--muted' }, r.source?.sourceType === 'base-aberta-licenciada' ? 'Fonte aberta · dados parciais' : (PROVENANCE_LABELS[prov] || prov))) : null,
       ));
     });
 

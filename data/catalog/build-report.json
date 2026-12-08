@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-08T19:34:04.323Z",
- "recordCount": 1478,
+ "generatedAt": "2026-12-08T19:55:59.993Z",
+ "recordCount": 1489,
  "errors": [],
  "warnings": [],
  "duplicatesRemoved": [
@@ -35,7 +35,7 @@
    "sourcePolicy": {
     "classification": "Não verificada",
     "checkedAt": "2026-12-08",
-    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+    "note": "Domínio presumido (adelperfumes.com.br) não existe (falha de DNS); domínio oficial a confirmar pelo proprietário."
    },
    "production": 0,
    "held": []
@@ -47,11 +47,11 @@
    "region": "br",
    "tier": "complementar",
    "category": "nacional",
-   "officialSite": null,
+   "officialSite": "https://www.aguadecheiro.com.br",
    "sourcePolicy": {
     "classification": "Não verificada",
     "checkedAt": "2026-12-08",
-    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+    "note": "Site oficial acessível (HTTP 200), mas nenhum link para termos de uso foi localizado na página inicial; sem autorização, nenhum dado foi extraído."
    },
    "production": 0,
    "held": []
@@ -67,7 +67,7 @@
    "sourcePolicy": {
     "classification": "Não verificada",
     "checkedAt": "2026-12-08",
-    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+    "note": "amyi.com.br redireciona para amyi.co (fora da lista de hosts liberados); confirmar com o proprietário se é o domínio oficial antes de liberar."
    },
    "production": 0,
    "held": []
@@ -79,11 +79,11 @@
    "region": "br",
    "tier": "complementar",
    "category": "nacional",
-   "officialSite": null,
+   "officialSite": "https://www.avatim.com.br",
    "sourcePolicy": {
     "classification": "Não verificada",
     "checkedAt": "2026-12-08",
-    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+    "note": "Site oficial recusa acesso automatizado (HTTP 403) neste ambiente; termos não lidos."
    },
    "production": 0,
    "held": []
@@ -95,14 +95,20 @@
    "region": "br",
    "tier": "prioritaria",
    "category": "nacional",
-   "officialSite": null,
+   "officialSite": "https://www.azzaparfums.com.br",
    "sourcePolicy": {
-    "classification": "Não verificada",
+    "classification": "Autorização pendente",
     "checkedAt": "2026-12-08",
-    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+    "note": "Casa de \"inspirações olfativas\" (contratipos). As páginas de produto publicam notas, família e concentração próprias da Azza, mas não foram localizados termos de uso (apenas políticas de privacidade, frete e trocas). A coleta em lote do catálogo foi recusada pelo controle de segurança do ambiente e não foi feita. Registros ficam fora da produção até autorização da marca (ver docs/AUTHORIZATION-REQUEST-TEMPLATE.md)."
    },
    "production": 0,
-   "held": []
+   "held": [
+    {
+     "name": "Laide Selle",
+     "status": "pendente",
+     "reason": "Notas e família \"Floral Frutado\" declaradas pela própria Azza (não herdadas do original). Aguardando autorização da marca para entrar em produção."
+    }
+   ]
   },
   {
    "file": "brands/br/eudora.json",
@@ -111,11 +117,11 @@
    "region": "br",
    "tier": "complementar",
    "category": "nacional",
-   "officialSite": null,
+   "officialSite": "https://www.eudora.com.br",
    "sourcePolicy": {
     "classification": "Não verificada",
     "checkedAt": "2026-12-08",
-    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+    "note": "Site oficial recusa acesso automatizado (HTTP 403) neste ambiente; termos não lidos."
    },
    "production": 0,
    "held": []
@@ -147,7 +153,7 @@
    "sourcePolicy": {
     "classification": "Não verificada",
     "checkedAt": "2026-12-08",
-    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+    "note": "www.intheboxperfumes.com.br redireciona para o domínio sem \"www\" (intheboxperfumes.com.br), não liberado no ambiente; confirmar o domínio e liberar o host exato."
    },
    "production": 0,
    "held": []
@@ -159,11 +165,11 @@
    "region": "br",
    "tier": "prioritaria",
    "category": "nacional",
-   "officialSite": null,
+   "officialSite": "https://www.lab8.com.br",
    "sourcePolicy": {
     "classification": "Não verificada",
     "checkedAt": "2026-12-08",
-    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+    "note": "Site responde HTTP 200 com corpo vazio (conteúdo carregado por script); termos não lidos."
    },
    "production": 0,
    "held": []
@@ -175,13 +181,14 @@
    "region": "br",
    "tier": "complementar",
    "category": "nacional",
-   "officialSite": null,
+   "officialSite": "https://br.loccitaneaubresil.com",
    "sourcePolicy": {
-    "classification": "Não verificada",
+    "classification": "Curadoria permitida",
     "checkedAt": "2026-12-08",
-    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+    "termsUrl": "https://br.loccitaneaubresil.com/pt-br/termoscondicoes.html",
+    "note": "Termos e condições tratam de compras, entregas e trocas, sem cláusula sobre reprodução de conteúdo. Curadoria manual de fatos olfativos (notas declaradas pela marca), com citação da página de cada produto; sem reprodução de textos, imagens ou do catálogo. Coleta em lote não realizada."
    },
-   "production": 0,
+   "production": 5,
    "held": []
   },
   {
@@ -191,11 +198,11 @@
    "region": "br",
    "tier": "complementar",
    "category": "nacional",
-   "officialSite": null,
+   "officialSite": "https://www.mahogany.com.br",
    "sourcePolicy": {
     "classification": "Não verificada",
     "checkedAt": "2026-12-08",
-    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+    "note": "Site oficial acessível (HTTP 200), mas nenhum link para termos de uso foi localizado na página inicial; sem autorização, nenhum dado foi extraído."
    },
    "production": 0,
    "held": []
@@ -211,7 +218,7 @@
    "sourcePolicy": {
     "classification": "Não verificada",
     "checkedAt": "2026-12-08",
-    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+    "note": "www.maisonviegas.com.br responde, mas termos e produtos redirecionam para maisonviegas.com.br (sem \"www\"), não liberado no ambiente."
    },
    "production": 0,
    "held": []
@@ -250,11 +257,11 @@
    "region": "br",
    "tier": "prioritaria",
    "category": "nacional",
-   "officialSite": null,
+   "officialSite": "https://www.nuancielo.com.br",
    "sourcePolicy": {
     "classification": "Não verificada",
     "checkedAt": "2026-12-08",
-    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+    "note": "Site oficial recusa acesso automatizado (HTTP 403) neste ambiente; termos não lidos."
    },
    "production": 0,
    "held": []
@@ -313,11 +320,11 @@
    "region": "br",
    "tier": "complementar",
    "category": "nacional",
-   "officialSite": null,
+   "officialSite": "https://www.phebo.com.br",
    "sourcePolicy": {
     "classification": "Não verificada",
     "checkedAt": "2026-12-08",
-    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+    "note": "Site oficial recusa acesso automatizado (HTTP 403) neste ambiente; termos não lidos."
    },
    "production": 0,
    "held": []
@@ -329,11 +336,11 @@
    "region": "br",
    "tier": "prioritaria",
    "category": "nacional",
-   "officialSite": null,
+   "officialSite": "https://www.sapientiaeniche.com.br",
    "sourcePolicy": {
     "classification": "Não verificada",
     "checkedAt": "2026-12-08",
-    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+    "note": "Domínio responde com página protegida por senha (loja fechada ao público); nada consultado."
    },
    "production": 0,
    "held": []
@@ -349,11 +356,51 @@
    "sourcePolicy": {
     "classification": "Não verificada",
     "checkedAt": "2026-12-08",
-    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+    "note": "Domínio presumido (theraperfumes.com.br) não existe (falha de DNS); domínio oficial a confirmar pelo proprietário."
+   },
+   "production": 0,
+   "held": []
+  },
+  {
+   "file": "brands/intl/chanel.json",
+   "brand": "Chanel",
+   "slug": "chanel",
+   "region": "intl",
+   "tier": "prioritaria",
+   "category": "designer",
+   "officialSite": "https://www.chanel.com",
+   "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "Site oficial não usado: sem termos que autorizem reutilização de conteúdo. Fatos olfativos tomados da Wikipédia em inglês (CC BY-SA 4.0, com atribuição por registro); status \"parcial\" até conferência com fonte oficial."
+   },
+   "production": 6,
+   "held": []
+  },
+  {
+   "file": "brands/intl/zara.json",
+   "brand": "ZARA",
+   "slug": "zara",
+   "region": "intl",
+   "tier": "prioritaria",
+   "category": "designer",
+   "officialSite": "https://www.zara.com",
+   "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "www.zara.com responde ao acesso automatizado com página de verificação anti-robô (~2 KB), sem conteúdo nem termos legíveis. Posicionamento: moda acessível (categoria de recomendação designer). Nenhum dado extraído; aguardando fonte oficial ou autorização."
    },
    "production": 0,
    "held": []
   }
  ],
- "lowCompleteness": []
+ "lowCompleteness": [
+  "br-loccitane-au-bresil-caju-eau-de-parfum",
+  "br-loccitane-au-bresil-deo-colonia-bresil",
+  "br-loccitane-au-bresil-deo-colonia-capim-limao",
+  "br-loccitane-au-bresil-deo-colonia-cumaru-instinto",
+  "br-loccitane-au-bresil-luz-de-amburana-eau-de-parfum",
+  "intl-chanel-antaeus",
+  "intl-chanel-egoiste"
+ ]
 }

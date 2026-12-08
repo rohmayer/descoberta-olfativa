@@ -92,7 +92,11 @@ L.push('## Chanel', '');
 const ch = prio.chanel;
 L.push(`Situação: **${ch.status}**. Perfumes na base local: ${brandCount('Chanel')}.`, '', ch.note, '');
 L.push('| Linha | Situação |', '|---|---|');
-for (const line of ch.lines) L.push(`| ${line} | ausente — aguarda autorização ou fonte aberta |`);
+for (const line of ch.lines) {
+  const found = records.filter((r) => r.brand === 'Chanel' && r.name === line);
+  const conc = (r) => r.concentration || 'concentração não informada pela fonte';
+  L.push(`| ${line} | ${found.length ? `na base — ${found.map(conc).join(', ')} (${found[0].provenance?.status || '—'}, ${found[0].source?.sourceType || '—'})` : 'ausente — aguarda autorização ou fonte aberta'} |`);
+}
 L.push('', 'Enquanto isso, o usuário pode cadastrar manualmente um perfume Chanel com as características que conhece (dados identificados como informados pelo usuário).', '');
 
 L.push('## Buscas obrigatórias na base local', '');
@@ -101,11 +105,26 @@ L.push(`Verificação na API ao vivo em ${prio.apiCheck.checkedAt}:`, '');
 for (const [k, v] of Object.entries(prio.apiCheck.perfumes)) L.push(`- ${k}: ${v}`);
 L.push('');
 
+L.push('## Imagens de frascos', '');
+const withImg = records.filter((r) => r.image);
+L.push(`Perfumes com imagem autorizada: **${withImg.length}** de ${records.length}. Os demais exibem um placeholder neutro. Regras em docs/IMAGES.md.`, '');
+if (withImg.length) {
+  L.push('| Perfume | Concentração | Licença | Origem |', '|---|---|---|---|');
+  for (const r of withImg) L.push(`| ${r.name} — ${r.brand} | ${r.concentration || '—'} | ${r.image.license} | ${r.image.sourceUrl} |`);
+  L.push('');
+}
+
+L.push('## Popularidade no Brasil (curadoria editorial)', '');
+const popCount = records.reduce((m, r) => { const t = r.popularityBR?.tier || 'nao-verificada'; m[t] = (m[t] || 0) + 1; return m; }, {});
+L.push('| Nível | Perfumes |', '|---|---:|', ...Object.entries(popCount).sort((a, b) => b[1] - a[1]).map(([k, v]) => `| ${k} | ${v} |`), '');
+L.push('Classificação preliminar, sem métricas de vendas, avaliações ou buscas; pendente de revisão do curador (ver docs/METHODOLOGY.md).', '');
+
 L.push('## Lacunas identificadas', '');
 const missing = Object.values(prio.international).flat().filter((b) => !brandCount(b));
 L.push(`- Casas internacionais prioritárias ausentes da base local: ${missing.join(', ')}.`);
-L.push(`- Perfumaria brasileira: ${brSlugs.length} marcas sem registros verificados em produção; os sites oficiais da Natura, O Boticário e Granado recusaram acesso automatizado (HTTP 403) e os demais domínios oficiais ainda precisam ser confirmados.`);
-L.push('- Chanel: termos do site oficial exigem consentimento prévio por escrito para reprodução de conteúdo.');
+L.push(`- Perfumaria brasileira: ${brSlugs.length} marcas sem registros em produção. Situação de cada site oficial na tabela "Perfumaria brasileira" acima e em docs/DATA-SOURCES.md (HTTP 403, domínios inexistentes ou não confirmados, termos não localizados).`);
+L.push('- Chanel: termos do site oficial exigem consentimento prévio por escrito para reprodução de conteúdo; os registros atuais vêm da Wikipédia (CC BY-SA) e ficam como "parcial".');
+L.push('- ZARA: o site oficial responde com verificação anti-robô; nenhum dado extraído.');
 L.push(`- Público (masculino/feminino) conhecido em ${records.filter((r) => r.audience).length} de ${records.length} perfumes.`);
 L.push('');
 

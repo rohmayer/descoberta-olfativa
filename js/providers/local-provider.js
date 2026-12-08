@@ -55,6 +55,7 @@ export class LocalProvider extends DataProvider {
         completeness: r[f.completeness],
         region: r[f.region],
         concentration: r[f.concentration],
+        image: f.image === undefined ? null : r[f.image] || null,
         provider: 'local',
       }));
       this.byId = new Map(this.rows.map((r) => [r.id, r]));

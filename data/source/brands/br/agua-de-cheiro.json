@@ -5,11 +5,11 @@
   "country": "Brazil",
   "category": "nacional",
   "tier": "complementar",
-  "officialSite": null,
+  "officialSite": "https://www.aguadecheiro.com.br",
   "sourcePolicy": {
     "classification": "Não verificada",
     "checkedAt": "2026-12-08",
-    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+    "note": "Site oficial acessível (HTTP 200), mas nenhum link para termos de uso foi localizado na página inicial; sem autorização, nenhum dado foi extraído."
   },
   "records": []
 }

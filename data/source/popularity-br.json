@@ -1,902 +1,918 @@
 {
- "_comment": "Classificação de popularidade por fragrância específica no mercado brasileiro. Usada SOMENTE para ordenar candidatos de afinidade próxima; não altera o perfil nem o percentual de afinidade.",
- "market": "BR",
- "version": "2026-12-08",
- "method": "curadoria-editorial",
- "reviewStatus": "pendente-revisao-curador",
- "methodNote": "Não há métricas quantitativas autorizadas e verificáveis de vendas, buscas ou avaliações no Brasil disponíveis para o projeto. Esta é uma classificação editorial qualitativa preliminar (elaborada com assistência de IA a partir do reconhecimento público das fragrâncias, sem números), pendente de revisão por Roger Mayer. Não atribui popularidade a todos os perfumes de uma marca: cada fragrância é classificada individualmente; as não listadas ficam como 'nao-verificada'.",
- "tiers": {
-  "muito-popular": "Muito popular",
-  "popular": "Popular",
-  "entusiastas": "Reconhecida entre entusiastas",
-  "menos-conhecida": "Menos conhecida",
-  "nao-verificada": "Popularidade não verificada"
- },
- "entries": [
-  {
-   "brand": "Dior",
-   "name": "Sauvage",
-   "tier": "muito-popular"
-  },
-  {
-   "brand": "Dior",
-   "name": "J'adore",
-   "tier": "muito-popular"
-  },
-  {
-   "brand": "Rabanne",
-   "name": "1 Million",
-   "tier": "muito-popular"
-  },
-  {
-   "brand": "Rabanne",
-   "name": "Invictus",
-   "tier": "muito-popular"
-  },
-  {
-   "brand": "Rabanne",
-   "name": "Olympéa",
-   "tier": "muito-popular"
-  },
-  {
-   "brand": "Carolina Herrera",
-   "name": "212 VIP Men",
-   "tier": "muito-popular"
-  },
-  {
-   "brand": "Carolina Herrera",
-   "name": "212 VIP",
-   "tier": "muito-popular"
-  },
-  {
-   "brand": "Carolina Herrera",
-   "name": "Good Girl",
-   "tier": "muito-popular"
-  },
-  {
-   "brand": "Lancôme",
-   "name": "La Vie Est Belle",
-   "tier": "muito-popular"
-  },
-  {
-   "brand": "Giorgio Armani",
-   "name": "Acqua di Giò",
-   "tier": "muito-popular"
-  },
-  {
-   "brand": "Versace",
-   "name": "Eros Eau de Toilette",
-   "tier": "muito-popular"
-  },
-  {
-   "brand": "Armaf",
-   "name": "Club de Nuit Intense Man",
-   "tier": "muito-popular"
-  },
-  {
-   "brand": "Lattafa",
-   "name": "Khamrah",
-   "tier": "muito-popular"
-  },
-  {
-   "brand": "Yves Saint Laurent",
-   "name": "Black Opium",
-   "tier": "muito-popular"
-  },
-  {
-   "brand": "Calvin Klein",
-   "name": "CK One",
-   "tier": "muito-popular"
-  },
-  {
-   "brand": "Hugo Boss",
-   "name": "Boss Bottled",
-   "tier": "muito-popular"
-  },
-  {
-   "brand": "Lacoste",
-   "name": "L.12.12 Blanc",
-   "tier": "muito-popular"
-  },
-  {
-   "brand": "Dior",
-   "name": "Sauvage Eau de Parfum",
-   "tier": "popular"
-  },
-  {
-   "brand": "Dior",
-   "name": "Sauvage Elixir",
-   "tier": "popular"
-  },
-  {
-   "brand": "Dior",
-   "name": "Dior Homme Intense",
-   "tier": "popular"
-  },
-  {
-   "brand": "Dior",
-   "name": "Fahrenheit",
-   "tier": "popular"
-  },
-  {
-   "brand": "Dior",
-   "name": "Hypnotic Poison",
-   "tier": "popular"
-  },
-  {
-   "brand": "Dior",
-   "name": "Poison",
-   "tier": "popular"
-  },
-  {
-   "brand": "Rabanne",
-   "name": "Phantom",
-   "tier": "popular"
-  },
-  {
-   "brand": "Rabanne",
-   "name": "Fame",
-   "tier": "popular"
-  },
-  {
-   "brand": "Rabanne",
-   "name": "Pure XS",
-   "tier": "popular"
-  },
-  {
-   "brand": "Rabanne",
-   "name": "1 Million Lucky",
-   "tier": "popular"
-  },
-  {
-   "brand": "Rabanne",
-   "name": "Invictus Victory",
-   "tier": "popular"
-  },
-  {
-   "brand": "Carolina Herrera",
-   "name": "CH",
-   "tier": "popular"
-  },
-  {
-   "brand": "Carolina Herrera",
-   "name": "Very Good Girl",
-   "tier": "popular"
-  },
-  {
-   "brand": "Carolina Herrera",
-   "name": "212 Sexy",
-   "tier": "popular"
-  },
-  {
-   "brand": "Carolina Herrera",
-   "name": "212 VIP Black",
-   "tier": "popular"
-  },
-  {
-   "brand": "Carolina Herrera",
-   "name": "212 VIP Rosé",
-   "tier": "popular"
-  },
-  {
-   "brand": "Carolina Herrera",
-   "name": "Good Girl Supreme",
-   "tier": "popular"
-  },
-  {
-   "brand": "Carolina Herrera",
-   "name": "Bad Boy Cobalt",
-   "tier": "popular"
-  },
-  {
-   "brand": "Giorgio Armani",
-   "name": "Stronger With You",
-   "tier": "popular"
-  },
-  {
-   "brand": "Giorgio Armani",
-   "name": "Armani Code",
-   "tier": "popular"
-  },
-  {
-   "brand": "Giorgio Armani",
-   "name": "Sì Passione",
-   "tier": "popular"
-  },
-  {
-   "brand": "Giorgio Armani",
-   "name": "Acqua di Gio Parfum",
-   "tier": "popular"
-  },
-  {
-   "brand": "Giorgio Armani",
-   "name": "Acqua Di Giò Profondo",
-   "tier": "popular"
-  },
-  {
-   "brand": "Giorgio Armani",
-   "name": "My Way Intense",
-   "tier": "popular"
-  },
-  {
-   "brand": "Versace",
-   "name": "Eros Eau de Parfum",
-   "tier": "popular"
-  },
-  {
-   "brand": "Versace",
-   "name": "Dylan Blue",
-   "tier": "popular"
-  },
-  {
-   "brand": "Versace",
-   "name": "Bright Crystal Absolu",
-   "tier": "popular"
-  },
-  {
-   "brand": "Versace",
-   "name": "Pour Homme",
-   "tier": "popular"
-  },
-  {
-   "brand": "Versace",
-   "name": "Eros Parfum",
-   "tier": "popular"
-  },
-  {
-   "brand": "Jean Paul Gaultier",
-   "name": "Le Male",
-   "tier": "popular"
-  },
-  {
-   "brand": "Jean Paul Gaultier",
-   "name": "Le Male Le Parfum",
-   "tier": "popular"
-  },
-  {
-   "brand": "Jean Paul Gaultier",
-   "name": "Le Male Elixir",
-   "tier": "popular"
-  },
-  {
-   "brand": "Jean Paul Gaultier",
-   "name": "Scandal",
-   "tier": "popular"
-  },
-  {
-   "brand": "Jean Paul Gaultier",
-   "name": "Scandal Pour Homme",
-   "tier": "popular"
-  },
-  {
-   "brand": "Jean Paul Gaultier",
-   "name": "La Belle",
-   "tier": "popular"
-  },
-  {
-   "brand": "Jean Paul Gaultier",
-   "name": "Le Beau",
-   "tier": "popular"
-  },
-  {
-   "brand": "Yves Saint Laurent",
-   "name": "Libre",
-   "tier": "popular"
-  },
-  {
-   "brand": "Yves Saint Laurent",
-   "name": "La Nuit de L'Homme",
-   "tier": "popular"
-  },
-  {
-   "brand": "Yves Saint Laurent",
-   "name": "Mon Paris",
-   "tier": "popular"
-  },
-  {
-   "brand": "Yves Saint Laurent",
-   "name": "Libre Intense",
-   "tier": "popular"
-  },
-  {
-   "brand": "Yves Saint Laurent",
-   "name": "Black Opium Intense",
-   "tier": "popular"
-  },
-  {
-   "brand": "Yves Saint Laurent",
-   "name": "Kouros",
-   "tier": "popular"
-  },
-  {
-   "brand": "Lancôme",
-   "name": "Idôle",
-   "tier": "popular"
-  },
-  {
-   "brand": "Lancôme",
-   "name": "La Nuit Trésor",
-   "tier": "popular"
-  },
-  {
-   "brand": "Lancôme",
-   "name": "Trésor",
-   "tier": "popular"
-  },
-  {
-   "brand": "Lancôme",
-   "name": "La Vie est Belle Intensément",
-   "tier": "popular"
-  },
-  {
-   "brand": "Lattafa",
-   "name": "Asad",
-   "tier": "popular"
-  },
-  {
-   "brand": "Lattafa",
-   "name": "Yara",
-   "tier": "popular"
-  },
-  {
-   "brand": "Lattafa",
-   "name": "Fakhar Black",
-   "tier": "popular"
-  },
-  {
-   "brand": "Lattafa",
-   "name": "Khamrah Qahwa",
-   "tier": "popular"
-  },
-  {
-   "brand": "Lattafa",
-   "name": "Ana Abiyedh",
-   "tier": "popular"
-  },
-  {
-   "brand": "Armaf",
-   "name": "Club de Nuit Milestone",
-   "tier": "popular"
-  },
-  {
-   "brand": "Armaf",
-   "name": "Club de Nuit Iconic",
-   "tier": "popular"
-  },
-  {
-   "brand": "Armaf",
-   "name": "Odyssey Mega",
-   "tier": "popular"
-  },
-  {
-   "brand": "Afnan",
-   "name": "9 PM",
-   "tier": "popular"
-  },
-  {
-   "brand": "Afnan",
-   "name": "Supremacy Silver",
-   "tier": "popular"
-  },
-  {
-   "brand": "Afnan",
-   "name": "Turathi Blue",
-   "tier": "popular"
-  },
-  {
-   "brand": "Al Haramain",
-   "name": "Amber Oud Gold Edition",
-   "tier": "popular"
-  },
-  {
-   "brand": "Rasasi",
-   "name": "Hawas for Him",
-   "tier": "popular"
-  },
-  {
-   "brand": "Azzaro",
-   "name": "Wanted by Night",
-   "tier": "popular"
-  },
-  {
-   "brand": "Azzaro",
-   "name": "The Most Wanted Parfum",
-   "tier": "popular"
-  },
-  {
-   "brand": "Azzaro",
-   "name": "Chrome",
-   "tier": "popular"
-  },
-  {
-   "brand": "Hugo Boss",
-   "name": "HUGO Man",
-   "tier": "popular"
-  },
-  {
-   "brand": "Hugo Boss",
-   "name": "BOSS The Scent",
-   "tier": "popular"
-  },
-  {
-   "brand": "Hugo Boss",
-   "name": "Boss Bottled Infinite",
-   "tier": "popular"
-  },
-  {
-   "brand": "Hugo Boss",
-   "name": "Boss Bottled Elixir",
-   "tier": "popular"
-  },
-  {
-   "brand": "Montblanc",
-   "name": "Explorer",
-   "tier": "popular"
-  },
-  {
-   "brand": "Montblanc",
-   "name": "Legend Spirit",
-   "tier": "popular"
-  },
-  {
-   "brand": "Montblanc",
-   "name": "Legend Eau de Parfum",
-   "tier": "popular"
-  },
-  {
-   "brand": "Calvin Klein",
-   "name": "Euphoria",
-   "tier": "popular"
-  },
-  {
-   "brand": "Calvin Klein",
-   "name": "Eternity",
-   "tier": "popular"
-  },
-  {
-   "brand": "Calvin Klein",
-   "name": "Obsession",
-   "tier": "popular"
-  },
-  {
-   "brand": "Calvin Klein",
-   "name": "CK Be",
-   "tier": "popular"
-  },
-  {
-   "brand": "Ralph Lauren",
-   "name": "Polo Blue",
-   "tier": "popular"
-  },
-  {
-   "brand": "Ralph Lauren",
-   "name": "Polo Red",
-   "tier": "popular"
-  },
-  {
-   "brand": "Ralph Lauren",
-   "name": "Polo Black",
-   "tier": "popular"
-  },
-  {
-   "brand": "Givenchy",
-   "name": "Gentleman",
-   "tier": "popular"
-  },
-  {
-   "brand": "Givenchy",
-   "name": "L'Interdit",
-   "tier": "popular"
-  },
-  {
-   "brand": "Givenchy",
-   "name": "Very Irresistible",
-   "tier": "popular"
-  },
-  {
-   "brand": "Givenchy",
-   "name": "Pi",
-   "tier": "popular"
-  },
-  {
-   "brand": "Givenchy",
-   "name": "Play",
-   "tier": "popular"
-  },
-  {
-   "brand": "Dolce&Gabbana",
-   "name": "Light Blue",
-   "tier": "popular"
-  },
-  {
-   "brand": "Dolce&Gabbana",
-   "name": "The One for Men Eau de Parfum",
-   "tier": "popular"
-  },
-  {
-   "brand": "Dolce&Gabbana",
-   "name": "K by Dolce&Gabbana",
-   "tier": "popular"
-  },
-  {
-   "brand": "Dolce&Gabbana",
-   "name": "Devotion",
-   "tier": "popular"
-  },
-  {
-   "brand": "Mugler",
-   "name": "Angel",
-   "tier": "popular"
-  },
-  {
-   "brand": "Mugler",
-   "name": "Alien",
-   "tier": "popular"
-  },
-  {
-   "brand": "Mugler",
-   "name": "Angel Elixir",
-   "tier": "popular"
-  },
-  {
-   "brand": "Mugler",
-   "name": "Alien Man",
-   "tier": "popular"
-  },
-  {
-   "brand": "Creed",
-   "name": "Aventus",
-   "tier": "popular"
-  },
-  {
-   "brand": "Parfums de Marly",
-   "name": "Layton",
-   "tier": "popular"
-  },
-  {
-   "brand": "Parfums de Marly",
-   "name": "Delina",
-   "tier": "popular"
-  },
-  {
-   "brand": "Maison Francis Kurkdjian",
-   "name": "Baccarat Rouge 540",
-   "tier": "popular"
-  },
-  {
-   "brand": "Tom Ford",
-   "name": "Oud Wood",
-   "tier": "popular"
-  },
-  {
-   "brand": "Tom Ford",
-   "name": "Tobacco Vanille",
-   "tier": "popular"
-  },
-  {
-   "brand": "Tom Ford",
-   "name": "Lost Cherry",
-   "tier": "popular"
-  },
-  {
-   "brand": "Tom Ford",
-   "name": "Black Orchid",
-   "tier": "popular"
-  },
-  {
-   "brand": "Tom Ford",
-   "name": "Ombré Leather",
-   "tier": "popular"
-  },
-  {
-   "brand": "Valentino",
-   "name": "Born In Roma Uomo",
-   "tier": "popular"
-  },
-  {
-   "brand": "Valentino",
-   "name": "Donna Born in Roma",
-   "tier": "popular"
-  },
-  {
-   "brand": "Valentino",
-   "name": "Uomo Born in Roma Intense",
-   "tier": "popular"
-  },
-  {
-   "brand": "Prada",
-   "name": "Paradoxe",
-   "tier": "popular"
-  },
-  {
-   "brand": "Prada",
-   "name": "Luna Rossa Carbon",
-   "tier": "popular"
-  },
-  {
-   "brand": "Prada",
-   "name": "L'Homme Prada",
-   "tier": "popular"
-  },
-  {
-   "brand": "Prada",
-   "name": "Candy",
-   "tier": "popular"
-  },
-  {
-   "brand": "Bvlgari",
-   "name": "Aqva Pour Homme",
-   "tier": "popular"
-  },
-  {
-   "brand": "Bvlgari",
-   "name": "Man In Black",
-   "tier": "popular"
-  },
-  {
-   "brand": "Gucci",
-   "name": "Bloom",
-   "tier": "popular"
-  },
-  {
-   "brand": "Gucci",
-   "name": "Guilty",
-   "tier": "popular"
-  },
-  {
-   "brand": "Gucci",
-   "name": "Flora Gorgeous Gardenia",
-   "tier": "popular"
-  },
-  {
-   "brand": "Kenzo",
-   "name": "Kenzo Homme",
-   "tier": "popular"
-  },
-  {
-   "brand": "Kenzo",
-   "name": "Flower by Kenzo",
-   "tier": "popular"
-  },
-  {
-   "brand": "Nina Ricci",
-   "name": "Nina",
-   "tier": "popular"
-  },
-  {
-   "brand": "Ariana Grande",
-   "name": "Cloud",
-   "tier": "popular"
-  },
-  {
-   "brand": "Jimmy Choo",
-   "name": "Jimmy Choo Man",
-   "tier": "popular"
-  },
-  {
-   "brand": "Narciso Rodriguez",
-   "name": "For Her",
-   "tier": "popular"
-  },
-  {
-   "brand": "Burberry",
-   "name": "Her",
-   "tier": "popular"
-  },
-  {
-   "brand": "Viktor&Rolf",
-   "name": "Flowerbomb",
-   "tier": "popular"
-  },
-  {
-   "brand": "Viktor&Rolf",
-   "name": "Spicebomb Extreme",
-   "tier": "popular"
-  },
-  {
-   "brand": "Guerlain",
-   "name": "La Petite Robe Noire",
-   "tier": "popular"
-  },
-  {
-   "brand": "Guerlain",
-   "name": "Shalimar",
-   "tier": "popular"
-  },
-  {
-   "brand": "Davidoff",
-   "name": "Cool Water",
-   "tier": "popular"
-  },
-  {
-   "brand": "Issey Miyake",
-   "name": "L'Eau d'Issey Pour Homme",
-   "tier": "popular"
-  },
-  {
-   "brand": "Moschino",
-   "name": "Toy Boy",
-   "tier": "popular"
-  },
-  {
-   "brand": "Moschino",
-   "name": "Toy 2",
-   "tier": "popular"
-  },
-  {
-   "brand": "Cacharel",
-   "name": "Amor Amor",
-   "tier": "popular"
-  },
-  {
-   "brand": "Cacharel",
-   "name": "Anaïs Anaïs",
-   "tier": "popular"
-  },
-  {
-   "brand": "Lacoste",
-   "name": "L.12.12 Rouge",
-   "tier": "popular"
-  },
-  {
-   "brand": "Lacoste",
-   "name": "Touch of Pink",
-   "tier": "popular"
-  },
-  {
-   "brand": "Kilian Paris",
-   "name": "Angels' Share",
-   "tier": "popular"
-  },
-  {
-   "brand": "Kilian Paris",
-   "name": "Good Girl Gone Bad",
-   "tier": "popular"
-  },
-  {
-   "brand": "Nishane",
-   "name": "Hacivat",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Nishane",
-   "name": "Ani",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Mancera",
-   "name": "Red Tobacco",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Mancera",
-   "name": "Instant Crush",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Mancera",
-   "name": "Cedrat Boise",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Mancera",
-   "name": "Coco Vanille",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Montale",
-   "name": "Arabians Tonka",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Montale",
-   "name": "Intense Cafe",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Montale",
-   "name": "Black Aoud",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Initio Parfums Prives",
-   "name": "Oud for Greatness",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Initio Parfums Prives",
-   "name": "Side Effect",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Parfums de Marly",
-   "name": "Pegasus",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Parfums de Marly",
-   "name": "Herod",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Parfums de Marly",
-   "name": "Percival",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Creed",
-   "name": "Green Irish Tweed",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Creed",
-   "name": "Silver Mountain Water",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Maison Francis Kurkdjian",
-   "name": "Grand Soir",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Maison Francis Kurkdjian",
-   "name": "Oud Satin Mood",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Tom Ford",
-   "name": "Tuscan Leather",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Tom Ford",
-   "name": "Noir de Noir",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Tom Ford",
-   "name": "Neroli Portofino",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Lattafa",
-   "name": "Asad Elixir",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Lattafa",
-   "name": "Oud Mood",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Lattafa",
-   "name": "Bade'e Al Oud Amethyst",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Afnan",
-   "name": "9 PM Elixir",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Afnan",
-   "name": "Supremacy Not Only Intense",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Armaf",
-   "name": "Club de Nuit Precieux",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Amouage",
-   "name": "Reflection Man",
-   "tier": "entusiastas"
-  },
-  {
-   "brand": "Amouage",
-   "name": "Guidance",
-   "tier": "entusiastas"
-  }
- ]
+  "_comment": "Classificação de popularidade por fragrância específica no mercado brasileiro. Usada SOMENTE para ordenar candidatos de afinidade próxima; não altera o perfil nem o percentual de afinidade.",
+  "market": "BR",
+  "version": "2026-12-08",
+  "method": "curadoria-editorial",
+  "reviewStatus": "pendente-revisao-curador",
+  "methodNote": "Não há métricas quantitativas autorizadas e verificáveis de vendas, buscas ou avaliações no Brasil disponíveis para o projeto. Esta é uma classificação editorial qualitativa preliminar (elaborada com assistência de IA a partir do reconhecimento público das fragrâncias, sem números), pendente de revisão por Roger Mayer. Não atribui popularidade a todos os perfumes de uma marca: cada fragrância é classificada individualmente; as não listadas ficam como 'nao-verificada'.",
+  "tiers": {
+    "muito-popular": "Muito popular",
+    "popular": "Popular",
+    "entusiastas": "Reconhecida entre entusiastas",
+    "menos-conhecida": "Menos conhecida",
+    "nao-verificada": "Popularidade não verificada"
+  },
+  "entries": [
+    {
+      "brand": "Dior",
+      "name": "Sauvage",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "Dior",
+      "name": "J'adore",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "Rabanne",
+      "name": "1 Million",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "Rabanne",
+      "name": "Invictus",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "Rabanne",
+      "name": "Olympéa",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "Carolina Herrera",
+      "name": "212 VIP Men",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "Carolina Herrera",
+      "name": "212 VIP",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "Carolina Herrera",
+      "name": "Good Girl",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "Lancôme",
+      "name": "La Vie Est Belle",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "Giorgio Armani",
+      "name": "Acqua di Giò",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "Versace",
+      "name": "Eros Eau de Toilette",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Club de Nuit Intense Man",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Khamrah",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "Yves Saint Laurent",
+      "name": "Black Opium",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "Calvin Klein",
+      "name": "CK One",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "Hugo Boss",
+      "name": "Boss Bottled",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "Lacoste",
+      "name": "L.12.12 Blanc",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "Dior",
+      "name": "Sauvage Eau de Parfum",
+      "tier": "popular"
+    },
+    {
+      "brand": "Dior",
+      "name": "Sauvage Elixir",
+      "tier": "popular"
+    },
+    {
+      "brand": "Dior",
+      "name": "Dior Homme Intense",
+      "tier": "popular"
+    },
+    {
+      "brand": "Dior",
+      "name": "Fahrenheit",
+      "tier": "popular"
+    },
+    {
+      "brand": "Dior",
+      "name": "Hypnotic Poison",
+      "tier": "popular"
+    },
+    {
+      "brand": "Dior",
+      "name": "Poison",
+      "tier": "popular"
+    },
+    {
+      "brand": "Rabanne",
+      "name": "Phantom",
+      "tier": "popular"
+    },
+    {
+      "brand": "Rabanne",
+      "name": "Fame",
+      "tier": "popular"
+    },
+    {
+      "brand": "Rabanne",
+      "name": "Pure XS",
+      "tier": "popular"
+    },
+    {
+      "brand": "Rabanne",
+      "name": "1 Million Lucky",
+      "tier": "popular"
+    },
+    {
+      "brand": "Rabanne",
+      "name": "Invictus Victory",
+      "tier": "popular"
+    },
+    {
+      "brand": "Carolina Herrera",
+      "name": "CH",
+      "tier": "popular"
+    },
+    {
+      "brand": "Carolina Herrera",
+      "name": "Very Good Girl",
+      "tier": "popular"
+    },
+    {
+      "brand": "Carolina Herrera",
+      "name": "212 Sexy",
+      "tier": "popular"
+    },
+    {
+      "brand": "Carolina Herrera",
+      "name": "212 VIP Black",
+      "tier": "popular"
+    },
+    {
+      "brand": "Carolina Herrera",
+      "name": "212 VIP Rosé",
+      "tier": "popular"
+    },
+    {
+      "brand": "Carolina Herrera",
+      "name": "Good Girl Supreme",
+      "tier": "popular"
+    },
+    {
+      "brand": "Carolina Herrera",
+      "name": "Bad Boy Cobalt",
+      "tier": "popular"
+    },
+    {
+      "brand": "Giorgio Armani",
+      "name": "Stronger With You",
+      "tier": "popular"
+    },
+    {
+      "brand": "Giorgio Armani",
+      "name": "Armani Code",
+      "tier": "popular"
+    },
+    {
+      "brand": "Giorgio Armani",
+      "name": "Sì Passione",
+      "tier": "popular"
+    },
+    {
+      "brand": "Giorgio Armani",
+      "name": "Acqua di Gio Parfum",
+      "tier": "popular"
+    },
+    {
+      "brand": "Giorgio Armani",
+      "name": "Acqua Di Giò Profondo",
+      "tier": "popular"
+    },
+    {
+      "brand": "Giorgio Armani",
+      "name": "My Way Intense",
+      "tier": "popular"
+    },
+    {
+      "brand": "Versace",
+      "name": "Eros Eau de Parfum",
+      "tier": "popular"
+    },
+    {
+      "brand": "Versace",
+      "name": "Dylan Blue",
+      "tier": "popular"
+    },
+    {
+      "brand": "Versace",
+      "name": "Bright Crystal Absolu",
+      "tier": "popular"
+    },
+    {
+      "brand": "Versace",
+      "name": "Pour Homme",
+      "tier": "popular"
+    },
+    {
+      "brand": "Versace",
+      "name": "Eros Parfum",
+      "tier": "popular"
+    },
+    {
+      "brand": "Jean Paul Gaultier",
+      "name": "Le Male",
+      "tier": "popular"
+    },
+    {
+      "brand": "Jean Paul Gaultier",
+      "name": "Le Male Le Parfum",
+      "tier": "popular"
+    },
+    {
+      "brand": "Jean Paul Gaultier",
+      "name": "Le Male Elixir",
+      "tier": "popular"
+    },
+    {
+      "brand": "Jean Paul Gaultier",
+      "name": "Scandal",
+      "tier": "popular"
+    },
+    {
+      "brand": "Jean Paul Gaultier",
+      "name": "Scandal Pour Homme",
+      "tier": "popular"
+    },
+    {
+      "brand": "Jean Paul Gaultier",
+      "name": "La Belle",
+      "tier": "popular"
+    },
+    {
+      "brand": "Jean Paul Gaultier",
+      "name": "Le Beau",
+      "tier": "popular"
+    },
+    {
+      "brand": "Yves Saint Laurent",
+      "name": "Libre",
+      "tier": "popular"
+    },
+    {
+      "brand": "Yves Saint Laurent",
+      "name": "La Nuit de L'Homme",
+      "tier": "popular"
+    },
+    {
+      "brand": "Yves Saint Laurent",
+      "name": "Mon Paris",
+      "tier": "popular"
+    },
+    {
+      "brand": "Yves Saint Laurent",
+      "name": "Libre Intense",
+      "tier": "popular"
+    },
+    {
+      "brand": "Yves Saint Laurent",
+      "name": "Black Opium Intense",
+      "tier": "popular"
+    },
+    {
+      "brand": "Yves Saint Laurent",
+      "name": "Kouros",
+      "tier": "popular"
+    },
+    {
+      "brand": "Lancôme",
+      "name": "Idôle",
+      "tier": "popular"
+    },
+    {
+      "brand": "Lancôme",
+      "name": "La Nuit Trésor",
+      "tier": "popular"
+    },
+    {
+      "brand": "Lancôme",
+      "name": "Trésor",
+      "tier": "popular"
+    },
+    {
+      "brand": "Lancôme",
+      "name": "La Vie est Belle Intensément",
+      "tier": "popular"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Asad",
+      "tier": "popular"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Yara",
+      "tier": "popular"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Fakhar Black",
+      "tier": "popular"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Khamrah Qahwa",
+      "tier": "popular"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Ana Abiyedh",
+      "tier": "popular"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Club de Nuit Milestone",
+      "tier": "popular"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Club de Nuit Iconic",
+      "tier": "popular"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Odyssey Mega",
+      "tier": "popular"
+    },
+    {
+      "brand": "Afnan",
+      "name": "9 PM",
+      "tier": "popular"
+    },
+    {
+      "brand": "Afnan",
+      "name": "Supremacy Silver",
+      "tier": "popular"
+    },
+    {
+      "brand": "Afnan",
+      "name": "Turathi Blue",
+      "tier": "popular"
+    },
+    {
+      "brand": "Al Haramain",
+      "name": "Amber Oud Gold Edition",
+      "tier": "popular"
+    },
+    {
+      "brand": "Rasasi",
+      "name": "Hawas for Him",
+      "tier": "popular"
+    },
+    {
+      "brand": "Azzaro",
+      "name": "Wanted by Night",
+      "tier": "popular"
+    },
+    {
+      "brand": "Azzaro",
+      "name": "The Most Wanted Parfum",
+      "tier": "popular"
+    },
+    {
+      "brand": "Azzaro",
+      "name": "Chrome",
+      "tier": "popular"
+    },
+    {
+      "brand": "Hugo Boss",
+      "name": "HUGO Man",
+      "tier": "popular"
+    },
+    {
+      "brand": "Hugo Boss",
+      "name": "BOSS The Scent",
+      "tier": "popular"
+    },
+    {
+      "brand": "Hugo Boss",
+      "name": "Boss Bottled Infinite",
+      "tier": "popular"
+    },
+    {
+      "brand": "Hugo Boss",
+      "name": "Boss Bottled Elixir",
+      "tier": "popular"
+    },
+    {
+      "brand": "Montblanc",
+      "name": "Explorer",
+      "tier": "popular"
+    },
+    {
+      "brand": "Montblanc",
+      "name": "Legend Spirit",
+      "tier": "popular"
+    },
+    {
+      "brand": "Montblanc",
+      "name": "Legend Eau de Parfum",
+      "tier": "popular"
+    },
+    {
+      "brand": "Calvin Klein",
+      "name": "Euphoria",
+      "tier": "popular"
+    },
+    {
+      "brand": "Calvin Klein",
+      "name": "Eternity",
+      "tier": "popular"
+    },
+    {
+      "brand": "Calvin Klein",
+      "name": "Obsession",
+      "tier": "popular"
+    },
+    {
+      "brand": "Calvin Klein",
+      "name": "CK Be",
+      "tier": "popular"
+    },
+    {
+      "brand": "Ralph Lauren",
+      "name": "Polo Blue",
+      "tier": "popular"
+    },
+    {
+      "brand": "Ralph Lauren",
+      "name": "Polo Red",
+      "tier": "popular"
+    },
+    {
+      "brand": "Ralph Lauren",
+      "name": "Polo Black",
+      "tier": "popular"
+    },
+    {
+      "brand": "Givenchy",
+      "name": "Gentleman",
+      "tier": "popular"
+    },
+    {
+      "brand": "Givenchy",
+      "name": "L'Interdit",
+      "tier": "popular"
+    },
+    {
+      "brand": "Givenchy",
+      "name": "Very Irresistible",
+      "tier": "popular"
+    },
+    {
+      "brand": "Givenchy",
+      "name": "Pi",
+      "tier": "popular"
+    },
+    {
+      "brand": "Givenchy",
+      "name": "Play",
+      "tier": "popular"
+    },
+    {
+      "brand": "Dolce&Gabbana",
+      "name": "Light Blue",
+      "tier": "popular"
+    },
+    {
+      "brand": "Dolce&Gabbana",
+      "name": "The One for Men Eau de Parfum",
+      "tier": "popular"
+    },
+    {
+      "brand": "Dolce&Gabbana",
+      "name": "K by Dolce&Gabbana",
+      "tier": "popular"
+    },
+    {
+      "brand": "Dolce&Gabbana",
+      "name": "Devotion",
+      "tier": "popular"
+    },
+    {
+      "brand": "Mugler",
+      "name": "Angel",
+      "tier": "popular"
+    },
+    {
+      "brand": "Mugler",
+      "name": "Alien",
+      "tier": "popular"
+    },
+    {
+      "brand": "Mugler",
+      "name": "Angel Elixir",
+      "tier": "popular"
+    },
+    {
+      "brand": "Mugler",
+      "name": "Alien Man",
+      "tier": "popular"
+    },
+    {
+      "brand": "Creed",
+      "name": "Aventus",
+      "tier": "popular"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Layton",
+      "tier": "popular"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Delina",
+      "tier": "popular"
+    },
+    {
+      "brand": "Maison Francis Kurkdjian",
+      "name": "Baccarat Rouge 540",
+      "tier": "popular"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Oud Wood",
+      "tier": "popular"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Tobacco Vanille",
+      "tier": "popular"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Lost Cherry",
+      "tier": "popular"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Black Orchid",
+      "tier": "popular"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Ombré Leather",
+      "tier": "popular"
+    },
+    {
+      "brand": "Valentino",
+      "name": "Born In Roma Uomo",
+      "tier": "popular"
+    },
+    {
+      "brand": "Valentino",
+      "name": "Donna Born in Roma",
+      "tier": "popular"
+    },
+    {
+      "brand": "Valentino",
+      "name": "Uomo Born in Roma Intense",
+      "tier": "popular"
+    },
+    {
+      "brand": "Prada",
+      "name": "Paradoxe",
+      "tier": "popular"
+    },
+    {
+      "brand": "Prada",
+      "name": "Luna Rossa Carbon",
+      "tier": "popular"
+    },
+    {
+      "brand": "Prada",
+      "name": "L'Homme Prada",
+      "tier": "popular"
+    },
+    {
+      "brand": "Prada",
+      "name": "Candy",
+      "tier": "popular"
+    },
+    {
+      "brand": "Bvlgari",
+      "name": "Aqva Pour Homme",
+      "tier": "popular"
+    },
+    {
+      "brand": "Bvlgari",
+      "name": "Man In Black",
+      "tier": "popular"
+    },
+    {
+      "brand": "Gucci",
+      "name": "Bloom",
+      "tier": "popular"
+    },
+    {
+      "brand": "Gucci",
+      "name": "Guilty",
+      "tier": "popular"
+    },
+    {
+      "brand": "Gucci",
+      "name": "Flora Gorgeous Gardenia",
+      "tier": "popular"
+    },
+    {
+      "brand": "Kenzo",
+      "name": "Kenzo Homme",
+      "tier": "popular"
+    },
+    {
+      "brand": "Kenzo",
+      "name": "Flower by Kenzo",
+      "tier": "popular"
+    },
+    {
+      "brand": "Nina Ricci",
+      "name": "Nina",
+      "tier": "popular"
+    },
+    {
+      "brand": "Ariana Grande",
+      "name": "Cloud",
+      "tier": "popular"
+    },
+    {
+      "brand": "Jimmy Choo",
+      "name": "Jimmy Choo Man",
+      "tier": "popular"
+    },
+    {
+      "brand": "Narciso Rodriguez",
+      "name": "For Her",
+      "tier": "popular"
+    },
+    {
+      "brand": "Burberry",
+      "name": "Her",
+      "tier": "popular"
+    },
+    {
+      "brand": "Viktor&Rolf",
+      "name": "Flowerbomb",
+      "tier": "popular"
+    },
+    {
+      "brand": "Viktor&Rolf",
+      "name": "Spicebomb Extreme",
+      "tier": "popular"
+    },
+    {
+      "brand": "Guerlain",
+      "name": "La Petite Robe Noire",
+      "tier": "popular"
+    },
+    {
+      "brand": "Guerlain",
+      "name": "Shalimar",
+      "tier": "popular"
+    },
+    {
+      "brand": "Davidoff",
+      "name": "Cool Water",
+      "tier": "popular"
+    },
+    {
+      "brand": "Issey Miyake",
+      "name": "L'Eau d'Issey Pour Homme",
+      "tier": "popular"
+    },
+    {
+      "brand": "Moschino",
+      "name": "Toy Boy",
+      "tier": "popular"
+    },
+    {
+      "brand": "Moschino",
+      "name": "Toy 2",
+      "tier": "popular"
+    },
+    {
+      "brand": "Cacharel",
+      "name": "Amor Amor",
+      "tier": "popular"
+    },
+    {
+      "brand": "Cacharel",
+      "name": "Anaïs Anaïs",
+      "tier": "popular"
+    },
+    {
+      "brand": "Lacoste",
+      "name": "L.12.12 Rouge",
+      "tier": "popular"
+    },
+    {
+      "brand": "Lacoste",
+      "name": "Touch of Pink",
+      "tier": "popular"
+    },
+    {
+      "brand": "Kilian Paris",
+      "name": "Angels' Share",
+      "tier": "popular"
+    },
+    {
+      "brand": "Kilian Paris",
+      "name": "Good Girl Gone Bad",
+      "tier": "popular"
+    },
+    {
+      "brand": "Nishane",
+      "name": "Hacivat",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Nishane",
+      "name": "Ani",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Mancera",
+      "name": "Red Tobacco",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Mancera",
+      "name": "Instant Crush",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Mancera",
+      "name": "Cedrat Boise",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Mancera",
+      "name": "Coco Vanille",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Montale",
+      "name": "Arabians Tonka",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Montale",
+      "name": "Intense Cafe",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Montale",
+      "name": "Black Aoud",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Initio Parfums Prives",
+      "name": "Oud for Greatness",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Initio Parfums Prives",
+      "name": "Side Effect",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Pegasus",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Herod",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Percival",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Creed",
+      "name": "Green Irish Tweed",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Creed",
+      "name": "Silver Mountain Water",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Maison Francis Kurkdjian",
+      "name": "Grand Soir",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Maison Francis Kurkdjian",
+      "name": "Oud Satin Mood",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Tuscan Leather",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Noir de Noir",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Neroli Portofino",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Asad Elixir",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Oud Mood",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Bade'e Al Oud Amethyst",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Afnan",
+      "name": "9 PM Elixir",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Afnan",
+      "name": "Supremacy Not Only Intense",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Club de Nuit Precieux",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Amouage",
+      "name": "Reflection Man",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Amouage",
+      "name": "Guidance",
+      "tier": "entusiastas"
+    },
+    {
+      "brand": "Chanel",
+      "name": "Bleu de Chanel",
+      "tier": "popular"
+    },
+    {
+      "brand": "Chanel",
+      "name": "Coco Mademoiselle",
+      "tier": "popular"
+    },
+    {
+      "brand": "Chanel",
+      "name": "Nº 5",
+      "tier": "popular",
+      "concentration": "eau-de-parfum"
+    }
+  ]
 }

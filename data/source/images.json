@@ -1,0 +1,27 @@
+{
+  "_comment": "Imagens de frascos com origem e permissão registradas. A licença dos dados olfativos não cobre imagens. Regras em docs/IMAGES.md; validação em tools/lib/images.mjs.",
+  "version": "2026-12-08",
+  "entries": [
+    {
+      "brand": "Chanel",
+      "name": "Nº 5",
+      "concentration": "eau-de-parfum",
+      "src": "assets/bottles/chanel-n5-eau-de-parfum.jpg",
+      "width": 176,
+      "height": 320,
+      "alt": "Frasco de Chanel Nº 5 Eau de Parfum",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:CHANEL_No5_parfum.jpg",
+      "license": "Domínio público",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:CHANEL_No5_parfum.jpg",
+      "author": "arz (Wikimedia Commons)",
+      "attribution": "Foto: arz, domínio público, via Wikimedia Commons",
+      "matchesConcentration": true,
+      "verifiedAt": "2026-12-08",
+      "note": "Descrição no Commons: \"Chanel No.5 eau de parfum\"; o rótulo visível na foto confirma \"Eau de Parfum\". Redimensionada para 176×320 sem corte."
+    }
+  ],
+  "rejected": [
+    { "file": "https://commons.wikimedia.org/wiki/File:%C3%89go%C3%AFste.jpg", "reason": "CC BY-SA 2.0, mas sem descrição: não é possível confirmar a concentração exata." },
+    { "file": "Bleu de Chanel (en.wikipedia)", "reason": "Arquivo local da Wikipédia em inglês, provavelmente uso não livre (fair use); não reutilizável." }
+  ]
+}

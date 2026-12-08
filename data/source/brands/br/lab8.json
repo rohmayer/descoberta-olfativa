@@ -5,11 +5,11 @@
   "country": "Brazil",
   "category": "nacional",
   "tier": "prioritaria",
-  "officialSite": null,
+  "officialSite": "https://www.lab8.com.br",
   "sourcePolicy": {
     "classification": "Não verificada",
     "checkedAt": "2026-12-08",
-    "note": "Domínio oficial a confirmar pelo proprietário; não consultado."
+    "note": "Site responde HTTP 200 com corpo vazio (conteúdo carregado por script); termos não lidos."
   },
   "records": []
 }

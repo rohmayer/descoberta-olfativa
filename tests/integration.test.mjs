@@ -28,12 +28,18 @@ const PRESENT = [
   ['Club de Nuit Intense Man', 'Club de Nuit Intense Man', 'Armaf'],
   ['Amber Oud Gold', 'Amber Oud Gold Edition', 'Al Haramain'],
   ['Red Tobacco', 'Red Tobacco', 'Mancera'],
+  // Fase 3: Chanel via Wikipédia (CC BY-SA, status parcial).
+  ['Chanel Nº 5', 'Nº 5', 'Chanel'],
+  ['Chanel No 5', 'Nº 5', 'Chanel'],
+  ['Coco Mademoiselle', 'Coco Mademoiselle', 'Chanel'],
+  ['Bleu de Chanel', 'Bleu de Chanel', 'Chanel'],
 ];
 // Ausentes da base local (sem fonte aberta/autorizada): a busca não pode inventar nem confundir.
+// Bleu de Chanel EDP/Parfum: a fonte não separa as pirâmides por concentração, então não há registro específico.
 const ABSENT = [
   ['Natura Kaiak', 'kaiak'], ['Natura Essencial', 'essencial'], ['Malbec', 'malbec'], ['Egeo Dolce', 'egeo dolce'],
   ['LAB 8 Effervescent', 'effervescent'], ['Bleu de Chanel EDP', 'bleu de chanel'], ['Bleu de Chanel Parfum', 'bleu de chanel'],
-  ['Chanel Nº 5', 'chanel'], ['Coco Mademoiselle', 'coco mademoiselle'], ['Naxos', 'naxos'], ['Alexandria II', 'alexandria ii'],
+  ['Naxos', 'naxos'], ['Alexandria II', 'alexandria ii'],
   ['Oud for Glory', 'oud for glory'], ['Hawas Black', 'hawas'],
 ];
 
@@ -49,7 +55,7 @@ for (const [q, target] of ABSENT) {
     const items = await top(q, 8);
     for (const it of items) {
       assert.ok(!normalize(`${it.brand} ${it.name}`).includes(target), `${q}: ${it.name} — ${it.brand}`);
-      assert.ok(!['natura', 'o boticario', 'chanel', 'lab 8'].includes(normalize(it.brand)));
+      assert.ok(!['natura', 'o boticario', 'lab 8'].includes(normalize(it.brand)));
     }
   });
 }

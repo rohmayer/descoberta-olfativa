@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "catalogVersion": "2026-10-29+1478",
- "generatedAt": "2026-12-08T19:34:04.323Z",
- "recordCount": 1478,
+ "catalogVersion": "2026-10-29+1489",
+ "generatedAt": "2026-12-08T19:55:59.993Z",
+ "recordCount": 1489,
  "index": "catalog/index.json",
  "taxonomy": "olfactory-taxonomy.json",
  "shards": [
@@ -16,7 +16,7 @@
   },
   {
    "file": "catalog/shard-002.json",
-   "count": 478
+   "count": 489
   }
  ],
  "sources": [
@@ -32,22 +32,36 @@
    "version": "2026.10.29",
    "changes": "Notas e matérias-primas traduzidas para pt-BR; famílias mapeadas para a taxonomia própria; concentrações normalizadas; vetores olfativos, acordes, intensidade, clima e ocasião derivados pelo algoritmo; público inferido apenas do nome comercial; descrições em inglês não utilizadas; registros deduplicados.",
    "records": 1479
+  },
+  {
+   "id": "marca:loccitane-au-bresil",
+   "name": "Curadoria — L'Occitane au Brésil",
+   "license": "Curadoria permitida",
+   "records": 5
+  },
+  {
+   "id": "marca:chanel",
+   "name": "Curadoria — Chanel",
+   "license": "Não verificada",
+   "records": 6
   }
  ],
  "stats": {
   "byCategory": {
-   "designer": 609,
+   "designer": 615,
    "tradicional": 78,
    "nicho": 461,
    "arabe": 320,
-   "artesanal": 10
+   "artesanal": 10,
+   "nacional": 5
   },
   "byAudience": {
-   "desconhecido": 1269,
+   "desconhecido": 1280,
    "masculino": 124,
    "feminino": 85
   },
-  "withPopularityBR": 177,
-  "withPyramid": 1387
+  "withPopularityBR": 180,
+  "withAuthorizedImage": 1,
+  "withPyramid": 1397
  }
 }

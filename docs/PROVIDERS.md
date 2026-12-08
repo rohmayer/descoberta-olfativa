@@ -17,7 +17,7 @@ Levantamento feito em dezembro de 2026. Itens marcados “não verificado” nã
 - Repositório: https://github.com/Scento-com/perfume-dataset — página: https://www.scento.com/perfume-database
 - **Licença: CC BY 4.0** (verificada no README e no arquivo LICENSE do repositório). Atribuição exigida: “Scento — https://www.scento.com/perfume-database”, exibida no rodapé, em “Metodologia, fontes e privacidade”, em cada recomendação e no manifesto do catálogo.
 - Snapshot 29/10/2026: 1.479 perfumes (1.478 após deduplicação), 160 casas, 420 matérias-primas.
-- Campos: família, família secundária, caráter, estações, horários, pirâmide (1.387 com pirâmide), concentração (1.228), popularidade, ano (80) e perfumista (69) **somente quando verificados**; sem gênero e sem preço.
+- Campos: família, família secundária, caráter, estações, horários, pirâmide (1.387 com pirâmide), concentração (1.228), popularidade, ano (80) e perfumista (69) **somente quando verificados**; sem gênero.
 - Política da fonte: fatos retirados das páginas das próprias casas e de revendedores autorizados; descrições escritas pela Scento (não reproduzidas aqui).
 - Cobertura por tipo de casa: designer 609 · nicho 386 · árabe 323 (Armaf, Afnan, Lattafa, Ajmal, Al Haramain, Rasasi, Swiss Arabian e outras 9) · tradicional 150 · artesanal 10.
 - **Lacunas relevantes**: sem perfumaria brasileira; algumas casas muito conhecidas não estão na base (ex.: Chanel). Perfumes fora da base podem ser encontrados pela API (se existirem lá) ou informados manualmente.
@@ -57,4 +57,4 @@ Levantamento feito em dezembro de 2026. Itens marcados “não verificado” nã
 
 ## Casas oficiais
 
-Informações das próprias marcas (pirâmides oficiais, público, preço sugerido) podem ser incorporadas via `data/source/imports/` quando a reutilização for permitida, com `provider`, `license` e `verified_at` preenchidos. Prioridade sugerida: casas brasileiras (O Boticário, Natura, Eudora, Granado, Phebo) e verificação dos registros editoriais atuais.
+Informações das próprias marcas (pirâmides oficiais, público declarado) podem ser incorporadas via `data/source/imports/` quando a reutilização for permitida, com `provider`, `license` e `verified_at` preenchidos. Prioridade sugerida: casas brasileiras (O Boticário, Natura, Eudora, Granado, Phebo) e verificação dos registros editoriais atuais.

@@ -74,8 +74,6 @@ function contextFit(record, prefs, profile) {
     } else notApplied.push('público');
   }
 
-  if (prefs.price && prefs.price !== 'sem-limite' && !record.price) notApplied.push('preço');
-
   return { value: parts.length ? parts.reduce((s, v) => s + v, 0) / parts.length : null, notApplied, audienceMismatch };
 }
 

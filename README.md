@@ -17,7 +17,7 @@ Publicação: `https://rohmayer.github.io/descoberta-olfativa/` (GitHub Pages, b
 |---|---|
 | Página inicial | Assinatura, título, headline, CTA “Descobrir meu perfil olfativo”. |
 | Etapa 1 — perfumes | Busca com autocomplete, debounce, tolerância a erros de digitação, sem acentos, por nome parcial ou marca, paginação. Avaliação Amo / Gosto / Não gosto e relação (uso atualmente, já usei, experimentei, conheço bem). Sem limite de seleções e sem duplicados. Cadastro manual de perfumes não encontrados (identificados como “informado por você”). |
-| Etapa 2 — preferências | Intensidade, características preferidas/evitadas, ocasiões, clima, público e faixa de preço — todas opcionais. |
+| Etapa 2 — preferências | Intensidade, características preferidas/evitadas, ocasiões, clima e público — todas opcionais. O projeto não trabalha com preços. |
 | Resultado | Perfil predominante e secundário, descrição personalizada, radar, afinidade por família, acordes, notas, características secundárias e evitadas, intensidade, climas, ocasiões e indicador de confiança. |
 | Recomendações | Até 6 iniciais + “ver mais”, filtros por categoria (árabe, designer, nicho, nacional), índice de afinidade, justificativa, notas, clima, ocasião e fonte. |
 | Compartilhamento | Imagem 1080 × 1920 gerada localmente, compartilhamento nativo, salvar imagem (com alternativa para o navegador do Instagram), copiar link, refazer análise. |

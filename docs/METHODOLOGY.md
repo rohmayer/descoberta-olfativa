@@ -115,7 +115,7 @@ O provedor local ordena **todo o índice** por cosseno entre o perfil e o vetor 
 
 - **perfil**: cosseno (vetor do usuário × vetor do perfume);
 - **notas**: fração da pirâmide do candidato composta por notas relevantes para o usuário (média ponderada da relevância normalizada);
-- **contexto**: média dos itens aplicáveis — intensidade (1 − |Δ|/3), clima, ocasião, público — **somente quando o usuário e o registro têm a informação**. Itens sem dado não são aplicados e a limitação é exibida (ex.: preço).
+- **contexto**: média dos itens aplicáveis — intensidade (1 − |Δ|/3), clima, ocasião, público — **somente quando o usuário e o registro têm a informação**. Itens sem dado não são aplicados e a limitação é exibida (ex.: público desconhecido).
 
 Penalidades:
 

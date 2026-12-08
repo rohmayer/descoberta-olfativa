@@ -31,7 +31,7 @@ test('catálogo: famílias e notas válidas; campos desconhecidos permanecem vaz
   for (const r of allRecords()) {
     if (r.family) assert.ok(taxonomy.families[r.family], `${r.id}: família`);
     for (const tier of ['top', 'heart', 'base', 'flat']) for (const n of r.notes[tier] || []) assert.ok(materials.has(n), `${r.id}: nota ${n}`);
-    assert.equal(r.price ?? null, null, 'preço não verificado não é preenchido');
+    assert.ok(!('price' in r) && !('price_range' in r), `${r.id}: sem campo de preço`);
     assert.ok(r.source?.provider, `${r.id}: proveniência`);
     if (r.provenance.type === 'editorial') {
       assert.equal(r.provenance.status, 'pending_review');

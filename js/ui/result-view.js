@@ -11,7 +11,6 @@ import { CATEGORY_LABELS, CONCENTRATION_LABELS, PROVENANCE_LABELS } from './labe
 
 const INTENSITY_BY_NUM = { 1: 'discreta', 2: 'moderada', 3: 'intensa', 4: 'extrema' };
 const LIMITATION_TEXT = {
-  preço: 'Os preços não estão disponíveis nas fontes atuais; a faixa de preço informada não foi aplicada.',
   público: 'O público sugerido pela marca não é conhecido para parte dos perfumes; eles não foram excluídos.',
   clima: 'Alguns perfumes não informam clima recomendado; para eles, o clima não foi considerado.',
   ocasião: 'Alguns perfumes não informam horários de uso; para eles, a ocasião não foi considerada.',

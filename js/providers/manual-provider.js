@@ -41,7 +41,6 @@ export class ManualProvider extends DataProvider {
       dims: Object.fromEntries(validDims.map((d) => [d, 1])),
       notes: { flat: [...new Set(noteIds)] },
       intensity: [1, 2, 3, 4].includes(Number(intensity)) ? Number(intensity) : null,
-      price: null,
       source: { provider: 'manual', sourceId: null, url: null },
       provenance: { type: 'usuario' },
     };

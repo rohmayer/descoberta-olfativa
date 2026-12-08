@@ -159,7 +159,6 @@ export class ScentoProvider extends DataProvider {
       unmatchedNotes: [...unmatched],
       seasons: strList(wears.seasons).map((s) => s.toLowerCase()).filter((s) => SEASONS.has(s)),
       times: strList(wears.hours).map((h) => TIMES[h.toLowerCase()]).filter(Boolean),
-      price: null,
       source: {
         provider: this.id,
         sourceId: slug,

@@ -24,7 +24,6 @@ Campos ausentes são omitidos ou `null`. **Nunca** preencha um campo com suposi�
 | `climates`, `occasions` | string[] | **derivados** (estimativa do algoritmo) |
 | `accords` | string[] | dimensões predominantes **derivadas** |
 | `intensity` | 1–4 | **estimativa** do algoritmo |
-| `price` | string | faixa de preço; só se verificável (atualmente sempre ausente) |
 | `popularity` | número | posição de popularidade na fonte (1 = mais conhecido) |
 | `completeness` | 0–1 | completude dos dados |
 | `vector` | string | vetor quantizado (base 36) — derivado |
@@ -47,7 +46,7 @@ Use somente dados com permissão de reutilização. Colunas (listas separadas po
 ```
 name, brand, concentration, category, audience, family, subfamily, character,
 top_notes, heart_notes, base_notes, notes, aliases, year, perfumers, seasons, times,
-price_range, popularity, provider, source_id, url, license, verified_at, provenance, provenance_note
+popularity, provider, source_id, url, license, verified_at, provenance, provenance_note
 ```
 
 - `family`: id da taxonomia (`data/olfactory-taxonomy.json → families`).

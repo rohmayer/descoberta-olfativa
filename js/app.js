@@ -19,7 +19,9 @@ import { createPreferencesView } from './ui/preferences-view.js';
 import { createResultView } from './ui/result-view.js';
 
 const VIEWS = ['inicio', 'perfumes', 'preferencias', 'analise', 'resultado'];
-const emptyState = () => ({ version: 1, selections: [], prefs: { intensity: null, liked: [], avoided: [], occasions: [], climates: [], audience: [], price: null } });
+const emptyState = () => ({ version: 1, selections: [], prefs: { intensity: null, liked: [], avoided: [], occasions: [], climates: [], audience: [] } });
+// Mantém apenas as preferências conhecidas (descarta campos de versões anteriores, como faixa de preço).
+const pickPrefs = (p = {}) => { const base = emptyState().prefs; for (const k of Object.keys(base)) if (p[k] !== undefined) base[k] = p[k]; return base; };
 
 export async function startApp() {
   const store = createStore(APP_CONFIG.storageKey);
@@ -27,7 +29,7 @@ export async function startApp() {
   const app = {
     config: APP_CONFIG,
     engineConfig: DEFAULT_ENGINE_CONFIG,
-    state: saved && saved.version === 1 ? { ...emptyState(), ...saved, prefs: { ...emptyState().prefs, ...saved.prefs } } : emptyState(),
+    state: saved && saved.version === 1 ? { ...emptyState(), ...saved, prefs: pickPrefs(saved.prefs) } : emptyState(),
     save: () => store.save(app.state),
   };
 
@@ -193,7 +195,7 @@ function aboutContent(app) {
       h('li', {}, 'Pesquisa complementar: ', h('a', { href: 'https://www.scento.com/developers/perfume-api', target: '_blank', rel: 'noopener' }, 'Scento Perfume API'), ', consultada apenas quando a base local traz poucos resultados. Somente o termo pesquisado é enviado.'),
       h('li', {}, 'Perfumaria nacional: classificação editorial preliminar (família e características gerais), pendente de revisão e sem notas cadastradas.'),
       h('li', {}, 'Links para o Fragrantica são apenas atalhos de pesquisa externa. Não há parceria, associação ou endosso, e nenhum dado do Fragrantica é utilizado.')),
-    h('p', {}, 'Intensidade, acordes predominantes, climas e ocasiões exibidos nos perfumes são derivados pelo algoritmo a partir dos dados da fonte e identificados como estimativas. Público (masculino/feminino) só é indicado quando declarado no próprio nome comercial ou pela classificação editorial. Preços não estão disponíveis nesta versão.'),
+    h('p', {}, 'Intensidade, acordes predominantes, climas e ocasiões exibidos nos perfumes são derivados pelo algoritmo a partir dos dados da fonte e identificados como estimativas. Público (masculino/feminino) só é indicado quando declarado no próprio nome comercial ou pela classificação editorial.'),
     h('h3', {}, 'Privacidade'),
     h('p', {}, 'Não há cadastro, login ou coleta de dados pessoais. Suas avaliações ficam somente no armazenamento local do seu navegador e podem ser apagadas a qualquer momento em “Apagar meus dados”. As fontes tipográficas são carregadas do Google Fonts.'),
     h('p', { class: 'panel__note' }, 'Marcas e nomes de perfumes pertencem aos seus respectivos titulares e são citados apenas para identificação.'));

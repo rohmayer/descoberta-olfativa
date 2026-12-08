@@ -147,12 +147,6 @@ test('recomendações: limitação comunicada quando não há candidatos relevan
   assert.ok(recs.items.every((i) => i.components.profile >= 0.6));
 });
 
-test('preferência de preço sem dados é informada como limitação', () => {
-  const profile = computeProfile(base, { price: 'ate-150' }, model);
-  const recs = rankRecommendations(profile, allRecords().slice(0, 200), { price: 'ate-150' }, model, []);
-  assert.ok(recs.limitations.includes('preço'));
-});
-
 test('categorias de recomendação incluem árabe, designer e nicho quando compatíveis', () => {
   const profile = computeProfile(base, {}, model);
   const recs = rankRecommendations(profile, allRecords(), {}, model, base.map((e) => e.record));

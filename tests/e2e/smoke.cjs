@@ -81,7 +81,6 @@ async function journey(browser, base, contextOptions, label) {
   await page.locator('#prefs-form button', { hasText: /^Moderada$/ }).click();
   await page.locator('#prefs-form button', { hasText: /^Gourmand$/ }).click();
   await page.locator('#prefs-form button', { hasText: /^Gourmand$/ }).click(); // evito
-  await page.locator('#prefs-form button', { hasText: /^Até R\$ 150$/ }).click();
   await page.click('#to-result');
   await page.waitForSelector('#view-resultado:not([hidden]) .rec', { timeout: 15000 });
   const title = await page.textContent('#result-title');
@@ -89,7 +88,8 @@ async function journey(browser, base, contextOptions, label) {
   const recs = await page.$$eval('.rec__name', (e) => e.map((x) => x.textContent));
   check(recs.length === 6, `${label}: seis recomendações iniciais`);
   check(!recs.some((n) => ['Sauvage', 'Aventus', 'Acqua di Giò', 'Khamrah', 'Malbec'].includes(n)), `${label}: avaliados não são recomendados`);
-  check(await page.isVisible('text=a faixa de preço informada não foi aplicada'), `${label}: limitação de preço informada`);
+  const bodyText = await page.textContent('body');
+  check(!/R\$|preço|orçamento/i.test(bodyText), `${label}: nenhuma menção a preço na interface`);
   check(await page.isVisible('.radar'), `${label}: gráfico radar`);
 
   // reprodutibilidade: recarregar e recalcular gera o mesmo resultado

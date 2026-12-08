@@ -181,7 +181,6 @@ function fromScento(p) {
     unmatchedNotes: [...unmatched],
     seasons: p.seasons || [],
     times: p.times_of_day || [],
-    price: null,
     popularity: p.popularity_rank || null,
     source: { provider: 'scento-db', sourceId: p.id, url: p.url, verifiedAt: SCENTO_SOURCE.snapshot },
     provenance: { type: 'fonte-licenciada' },
@@ -211,7 +210,6 @@ function fromEditorial(r, file, source) {
     unmatchedNotes: [],
     seasons: r.seasons || [],
     times: r.times || [],
-    price: null,
     popularity: null,
     source: { provider: 'editorial', sourceId: id, url: null, verifiedAt: null, file },
     provenance: { type: 'editorial', status: source.status || 'pending_review' },
@@ -249,7 +247,6 @@ function fromImport(r, file) {
     unmatchedNotes: [...unmatched],
     seasons: listSplit(r.seasons),
     times: listSplit(r.times),
-    price: r.price_range || null,
     popularity: Number(r.popularity) || null,
     source: { provider: r.provider || 'import', sourceId: r.source_id || id, url: r.url || null, license: r.license || null, verifiedAt: r.verified_at || null, file },
     provenance: { type: r.provenance || 'importacao', note: r.provenance_note || 'Importação autorizada.' },
@@ -313,7 +310,7 @@ for (const r of records) {
   r.vector = quantize(f.vector);
   if (!r.unmatchedNotes.length) delete r.unmatchedNotes;
   for (const k of ['aliases', 'perfumers', 'character', 'seasons', 'times']) if (Array.isArray(r[k]) && !r[k].length) delete r[k];
-  for (const k of ['year', 'region', 'audienceSource', 'price', 'subfamily']) if (r[k] == null) delete r[k];
+  for (const k of ['year', 'region', 'audienceSource', 'subfamily']) if (r[k] == null) delete r[k];
   if (r.dims && !Object.keys(r.dims).length) delete r.dims;
   final.push(r);
 }
@@ -362,7 +359,6 @@ const manifest = {
     byCategory: count((r) => r.category),
     byAudience: count((r) => r.audience),
     withPyramid: final.filter((r) => ['top', 'heart', 'base'].some((t) => r.notes[t]?.length)).length,
-    withPrice: final.filter((r) => r.price).length,
   },
 };
 writeFileSync(join(OUT, 'perfumes.json'), JSON.stringify(manifest, null, 1));

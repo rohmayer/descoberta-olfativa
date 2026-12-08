@@ -41,9 +41,4 @@ export const PREFERENCE_GROUPS = [
     help: 'O público sugerido pela marca só é conhecido para parte do catálogo. Perfumes sem essa informação não são excluídos.',
     options: [['masculino', 'Masculinas'], ['feminino', 'Femininas'], ['unissex', 'Unissex'], ['sem-preferencia', 'Sem preferência']],
   },
-  {
-    id: 'price', type: 'single', title: 'Faixa de preço',
-    help: 'As fontes atuais não informam preços verificados. Sua faixa fica registrada, mas ainda não filtra as recomendações.',
-    options: [['ate-150', 'Até R$ 150'], ['150-300', 'R$ 150 a R$ 300'], ['300-600', 'R$ 300 a R$ 600'], ['600-1000', 'R$ 600 a R$ 1.000'], ['acima-1000', 'Acima de R$ 1.000'], ['sem-limite', 'Sem limite definido']],
-  },
 ];

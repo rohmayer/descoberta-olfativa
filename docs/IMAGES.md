@@ -32,17 +32,35 @@ Para imagens cedidas pela marca, use `"license": "Autorização da marca"` e `au
 
 `npm run build:catalog` valida tudo (`tools/lib/images.mjs`): licença aceita, atribuição quando exigida, origem https e não proibida, arquivo existente e perfume correspondente (marca + nome + concentração). Qualquer falha interrompe o build.
 
-## Situação (2026-12-08)
+## Situação (2026-12-09)
 
-| Perfume | Licença | Origem | Situação |
-|---|---|---|---|
-| Chanel Nº 5 Eau de Parfum | Domínio público | Wikimedia Commons, `File:CHANEL_No5_parfum.jpg` (autor: arz) | **Em uso**: a descrição diz "eau de parfum" e o rótulo da foto confirma |
-| Chanel Égoïste | CC BY-SA 2.0 | Wikimedia Commons, `File:Égoïste.jpg` | Recusada: sem descrição, não dá para confirmar a concentração |
-| Bleu de Chanel | — | Arquivo local da Wikipédia em inglês | Recusada: uso não livre (fair use), não reutilizável |
+| Perfume | Licença | Origem |
+|---|---|---|
+| Chanel Nº 5 Eau de Parfum | Domínio público | Wikimedia Commons, `File:CHANEL_No5_parfum.jpg` (autor: arz) |
+| Issey Miyake L'Eau d'Issey Pour Homme EDT | CC BY-SA 3.0 | Open Beauty Facts |
+| Armaf Odyssey Mandarin Sky EDP | CC BY-SA 3.0 | Open Beauty Facts |
+| Elie Saab Le Parfum EDP | CC BY-SA 3.0 | Open Beauty Facts |
+| Hermès Barénia EDP | CC BY-SA 3.0 | Open Beauty Facts |
+| Giorgio Armani Armani Code EDT | CC BY-SA 3.0 | Open Beauty Facts |
+| Calvin Klein Eternity for Men EDT | CC BY-SA 3.0 | Open Beauty Facts |
+| Guerlain La Petite Robe Noire EDP | CC BY-SA 3.0 | Open Beauty Facts |
+| Givenchy L'Interdit EDP | CC BY-SA 3.0 | Open Beauty Facts |
+| Hermès Terre d'Hermès Eau Intense Vétiver EDP | CC BY-SA 3.0 | Open Beauty Facts |
+| Carolina Herrera Good Girl Blush EDP | CC BY-SA 3.0 | Open Beauty Facts |
+| Narciso Rodriguez Narciso Poudrée EDP | CC BY-SA 3.0 | Open Beauty Facts |
+| Hermès Twilly d'Hermès EDP | CC BY-SA 3.0 | Open Beauty Facts |
+| Yves Saint Laurent Mon Paris EDP | CC BY-SA 3.0 | Open Beauty Facts |
 
-**1 de 1.489 perfumes** tem imagem autorizada. Ampliar a cobertura depende de:
+**14 de 2.095 perfumes** têm imagem autorizada. As fotos do Open Beauty Facts são de colaboradores, sob CC BY-SA 3.0: o crédito "Foto: colaboradores do Open Beauty Facts, CC BY-SA 3.0" aparece no cartão, com link para a página do produto. Os termos do Open Beauty Facts avisam que desenhos de embalagem e marcas podem ter direitos de terceiros; as fotos são usadas só para identificar o perfume.
 
-- **autorização das marcas** (o modelo de `docs/AUTHORIZATION-REQUEST-TEMPLATE.md` pode incluir o pedido de imagens de frascos); ou
+Como foram escolhidas: dos 464 produtos de perfume do Open Beauty Facts, só entraram os que têm marca, nome e concentração **idênticos** a um registro do catálogo (flankers como "Sport", "Intense" ou "In White" não contam) e cuja foto mostra a concentração legível no rótulo. 13 candidatas foram recusadas (rótulo ilegível, frasco cortado ou foto de caixa); estão listadas em `rejected` em `data/source/images.json`.
+
+Recusadas anteriormente: Chanel Égoïste (Commons, sem descrição da concentração) e Bleu de Chanel (arquivo de uso não livre da Wikipédia).
+
+Ampliar a cobertura depende de:
+
+- **autorização das marcas** (o modelo de `docs/AUTHORIZATION-REQUEST-TEMPLATE.md` pode incluir o pedido de imagens de frascos);
+- novas fotos no Open Beauty Facts ou no Wikimedia Commons, conferidas uma a uma; ou
 - fotos tiradas pelo próprio Roger Mayer, publicadas por ele sob licença aberta (por exemplo `"CC BY 4.0"`, com `author` e `attribution`). O rótulo da foto precisa mostrar a concentração.
 
-A busca em massa por imagens no Wikimedia Commons não foi feita: a API do Commons recusou consultas deste ambiente (HTTP 429), e cada imagem exige conferência manual da concentração.
+Nenhuma imagem é gerada por inteligência artificial.

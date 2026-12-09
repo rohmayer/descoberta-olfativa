@@ -162,3 +162,13 @@ São sempre identificadas como estimativas:
 - **Acordes predominantes** de cada perfume: dimensões ≥ 30% da dominante do seu vetor.
 - **Clima**: verão → quente · inverno → frio · primavera/outono → ameno (estações da fonte).
 - **Ocasiões**: dia → dia a dia, trabalho · noite (evening) → encontros, eventos · madrugada (night) → uso noturno, festas.
+
+## 5. Catálogo com várias fontes
+
+O build (`tools/build-catalog.mjs`) junta as fontes nesta ordem de prioridade: Scento Perfume Database, catálogo por marca, importações autorizadas, Fragrance Hunter. O primeiro registro de cada perfume prevalece; uma fonte posterior só **adiciona** perfumes ausentes e nunca troca um dado verificado por outro menos confiável.
+
+- **Mesmo perfume**: mesma marca (com apelidos normalizados, como Paco Rabanne → Rabanne) e mesmo nome (com e sem o prefixo da marca), e mesma concentração. Uma concentração não informada conta como igual a qualquer outra, para não duplicar.
+- **Perfumes diferentes não são fundidos**: flankers ("Sport", "Intense", "Le Parfum"), concentrações diferentes e versões masculina e feminina com o mesmo nome continuam separados (nesse caso o nome ganha "for Men" ou "for Women", como no rótulo).
+- **Enriquecimento por campo**: o Wikidata só completa campos vazios (ano, perfumistas), quando há um único item correspondente, e o campo guarda a origem (`fieldSources`).
+- **Contratipos** nunca recebem a pirâmide do perfume original: cada registro usa só as notas publicadas para ele.
+- O relatório do build (`data/catalog/build-report.json`) lista adições, duplicados, exclusões, novas casas e correspondências ambíguas.

@@ -4,7 +4,7 @@ Registro das fontes avaliadas para o catálogo da Descoberta Olfativa, com licen
 A disponibilidade pública de um site **não** é tratada como autorização para reproduzir seu catálogo, e o `robots.txt` **não** é tratado como licença.
 Quando os termos não puderam ser lidos, a fonte fica como **Não verificada** e nenhuma integração dependente dela é habilitada.
 
-Última revisão: **2026-12-08**.
+Última revisão: **2026-12-09** (Fase 4: expansão do catálogo).
 
 ## Classificações
 
@@ -23,6 +23,9 @@ Quando os termos não puderam ser lidos, a fonte fica como **Não verificada** e
 |---|---|---|
 | Scento Perfume Database (dataset) | Licença aberta verificada | **Ativa**: base local |
 | Scento Perfume API | Consulta autorizada | **Ativa**: busca complementar ao vivo, validada em 2026-12-08 |
+| Fragrance Hunter — Fragrance Notes Dataset | Licença aberta verificada (CC BY 4.0) | **Ativa**: +606 perfumes e 25 casas, como "dados parciais" |
+| Wikidata | Licença aberta verificada (CC0) | **Ativa**: só completa ano e perfumistas vazios |
+| Open Beauty Facts | Licença aberta verificada (base ODbL; fotos CC BY-SA 3.0) | **Ativa**: 13 imagens de frascos; dados de produto não usados (só INCI, sem notas) |
 | Fragrantica | Não verificada | **Desativada**: dados e links |
 | Noteboxd | Uso restrito (exige autenticação e tem limites) | **Desativada** |
 | Chanel (chanel.com/br) | Uso restrito, autorização pendente | Nenhuma (site não usado) |
@@ -86,6 +89,36 @@ Testes ao vivo executados (`npm run test:live`, 8/8 aprovados):
 Também foi executado o diagnóstico no navegador (Chromium) a partir de outra origem, e todas as etapas passaram. Após a publicação, abra `https://rohmayer.github.io/descoberta-olfativa/tests/live/diagnostico.html` e clique em **Executar diagnóstico**.
 
 Cobertura extra da API em relação ao dataset: o OpenAPI informa "1,600+" perfumes. Em consulta pontual, Xerjoff (Naxos, Alexandria II) está na API mas não no dataset. Esses perfumes aparecem na busca ao vivo e **não** são copiados para a base local.
+
+### Fragrance Hunter — Fragrance Notes Dataset
+
+| Campo | Registro |
+|---|---|
+| Página oficial | https://fragrancehunter.ai/studies/fragrance-notes-dataset |
+| Arquivo | https://fragrancehunter.ai/studies/data/fragrance-notes-dataset.json (espelho publicado pelo autor: `github.com/jfp-lets-go/fragrance-notes-dataset`) |
+| Licença | **CC BY 4.0** ("licensed CC BY 4.0 and free to reuse with credit"), declarada na página e no próprio arquivo (`licenseName`) |
+| Proveniência | Cada lista de notas aponta a página de onde foi tirada (site oficial da marca ou varejista). A página declara que as 14 famílias de acordes **não** vêm do Fragrantica. Nenhum campo do Fragrantica é usado |
+| Cobertura | Versão 01/12/2026: 1.315 linhas, 1.064 fragrâncias, 100 marcas. Notas em topo/coração/fundo quando a fonte separa; sem ano, perfumista ou imagens |
+| Integração | `tools/lib/fragrance-hunter.mjs` limpa títulos de varejo (tamanho, "spray", "Cologne for Men"…), extrai a concentração, normaliza a marca e descarta não perfumes (sabonete líquido, desodorante) e títulos truncados. Entram só perfumes ausentes do catálogo: 606 adicionados, 406 já existentes, 49 duplicados internos, 3 excluídos |
+| Exibição | "Fonte dos dados: Fragrance Hunter (CC BY 4.0), notas publicadas no site oficial da marca / pela varejista X — dados parciais", com links. Crédito também em "Sobre" |
+| Atualização | `npm run update:sources` ou `node tools/fetch-fragrance-hunter.mjs` (recusa o arquivo se a licença mudar) |
+
+### Wikidata
+
+| Campo | Registro |
+|---|---|
+| Licença | **CC0** (dados estruturados) |
+| Consulta | Uma única consulta SPARQL em `query.wikidata.org` (`tools/fetch-wikidata.mjs`): itens que são perfume (P31/P279* Q131746) com marca, data e criador |
+| Cobertura | 414 perfumes, 224 com marca. Não traz notas |
+| Integração | Só preenche `year` e `perfumers` vazios, quando marca e nome batem com um único item; grava `fieldSources` (`wikidata:Q…`). Resultado: 57 correspondências, 18 anos, 7 perfumistas, 2 ambíguas ignoradas |
+
+### Open Beauty Facts
+
+| Campo | Registro |
+|---|---|
+| Licença | Base: ODbL; conteúdos individuais: DbCL; **fotos de produtos: CC BY-SA 3.0**. Os termos avisam que marcas e desenhos de embalagem podem ter direitos de terceiros |
+| Cobertura | 464 produtos de perfume consultados. Os dados trazem ingredientes INCI, **não notas olfativas**: não foram usados como notas |
+| Integração | Imagens: comparação exata de marca, nome e concentração e conferência visual do rótulo. 13 aceitas, 13 recusadas (rótulo ilegível ou foto ruim). Ver `docs/IMAGES.md` |
 
 ### Fragrantica
 
@@ -181,9 +214,29 @@ O bloqueio 403 não foi contornado. Caminhos possíveis, por marca:
 2. **Autorização.** Envie o modelo de `docs/AUTHORIZATION-REQUEST-TEMPLATE.md`. O envio é decisão do proprietário: nenhuma mensagem foi enviada.
 3. **Revendedor autorizado ou loja especializada**, se os termos permitirem. Nesse caso o status máximo é `parcial`.
 
+## Fontes investigadas na Fase 4 e não integradas
+
+| Fonte | Situação | Motivo |
+|---|---|---|
+| Parfum Bible | Descartada | "Public API access is closed" |
+| FragDB, ParfumDB, conjuntos do Kaggle com dados do Fragrantica, TidyTuesday (Parfumo), fragscrape | Descartadas | Extração não autorizada de Fragrantica ou Parfumo |
+| MainMaxton/scent-shelf-data | Descartada | Mistura linhas copiadas do Parfumo |
+| Fragella API | Descartada por ora | Plano gratuito de 20 requisições por mês; proveniência dos dados não documentada |
+| Fragplace (RapidAPI) | **Autorização pendente** | Exige chave do proprietário (1.000 requisições/mês grátis) e leitura dos termos de armazenamento |
+| Fraganty | **Autorização pendente** | Chave gratuita pedida por e-mail pelo proprietário |
+| ScentRev | **Autorização pendente** | Exige chave |
+| Noteboxd | **Autorização pendente** | Exige chave e um proxy no servidor (a chave não pode ir para o site) |
+| Perfume Picks, ScentVerdict, Parfica (MCP) | Não verificadas | Proveniência dos dados não comprovada |
+| Lista "awesome-perfume-apis" (Scento, CC0) | Consultada | Usada como roteiro de investigação |
+| Azza Parfums | Autorização pendente | A coleta em lote do catálogo foi recusada pelo controle de segurança; 1 registro de amostra retido |
+
+Para as fontes pendentes, o proprietário pode usar o modelo de `docs/AUTHORIZATION-REQUEST-TEMPLATE.md` no canal de contato indicado na página de cada API. Nenhuma mensagem foi enviada e nenhum contrato foi aceito. Chaves nunca vão para o site nem para o GitHub: uma API com chave só pode entrar por um proxy no servidor ou por importação offline.
+
 ## Rede do ambiente de desenvolvimento
 
 Neste ambiente (Claude Code na nuvem), o proprietário autorizou um ambiente dedicado, `descoberta-olfativa`, com estes domínios liberados: `www.scento.com`, `www.fragrantica.com`, `www.chanel.com`, `www.natura.com.br`, `www.boticario.com.br` e `www.granado.com.br`. Na Fase 3 entraram `www.zara.com`, `en.wikipedia.org`, `pt.wikipedia.org`, `commons.wikimedia.org`, `upload.wikimedia.org` e os sites das marcas brasileiras (`www.lab8.com.br`, `www.azzaparfums.com.br`, `www.nuancielo.com.br`, `www.amyi.com.br`, `www.intheboxperfumes.com.br`, `www.adelperfumes.com.br`, `www.maisonviegas.com.br`, `www.theraperfumes.com.br`, `www.sapientiaeniche.com.br`, `www.eudora.com.br`, `www.phebo.com.br`, `www.mahogany.com.br`, `br.loccitaneaubresil.com`, `www.avatim.com.br`, `www.aguadecheiro.com.br`).
+
+Na Fase 4 entraram `query.wikidata.org`, `www.wikidata.org`, `world.openbeautyfacts.org`, `static.openbeautyfacts.org`, `images.openbeautyfacts.org`, `parfumbible.com` e `fragrancehunter.ai`.
 
 Domínios que ainda faltam, **só depois de o proprietário confirmar que são oficiais**: `amyi.co`, `intheboxperfumes.com.br`, `maisonviegas.com.br` e os domínios reais de Adel Perfumes e Thera Perfumes.
 Para incluir outros domínios (por exemplo, os sites oficiais das demais marcas), use o menu do ambiente na barra de título da sessão: **Edit → Network access → Allowed domains**. As instruções estão em https://code.claude.com/docs/en/cloud-environments#network-access.

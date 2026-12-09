@@ -30,16 +30,19 @@ Publicação: `https://rohmayer.github.io/descoberta-olfativa/` (GitHub Pages, b
 
 | Fonte | Situação | Uso |
 |---|---|---|
-| **Scento Perfume Database** (versão 2026.10.29, a mais recente em 08/12/2026) | **Integrada** — licença CC BY 4.0, redistribuição permitida com atribuição | Catálogo local: 1.478 perfumes da Scento (1.489 no total), 160 casas, 420 matérias-primas |
+| **Scento Perfume Database** (versão 2026.10.29, a mais recente em 08/12/2026) | **Integrada** — licença CC BY 4.0, redistribuição permitida com atribuição | Catálogo local: 1.478 perfumes da Scento (2.095 no total, 187 casas), 420 matérias-primas |
 | **Scento Perfume API** | **Integrada e validada ao vivo** em 08/12/2026. Gratuita, sem chave, CORS aberto, termos lidos | Busca complementar quando a base local traz poucos resultados; respostas não são incorporadas à base |
 | Catálogo próprio por marca | Estrutura e validação prontas | L'Occitane au Brésil: 5 perfumes do site oficial. Chanel: 6 perfumes da Wikipédia (CC BY-SA, parciais). 18 marcas brasileiras e ZARA estruturadas; as demais aguardam fonte ou autorização |
+| **Fragrance Hunter — Fragrance Notes Dataset** (versão 01/12/2026) | **Integrada** — CC BY 4.0, notas com a página de origem de cada lista | +606 perfumes e 25 casas, como "dados parciais" (não substitui a Scento) |
+| **Wikidata** | **Integrada** — CC0 | Só completa ano e perfumistas vazios (18 anos, 7 perfumistas), com origem por campo |
+| **Open Beauty Facts** (imagens) | **Integrada** — fotos CC BY-SA 3.0, conferidas uma a uma | 13 imagens de frascos (14 no total) |
 | Popularidade no Brasil | Curadoria editorial preliminar (180 fragrâncias), pendente de revisão | Só desempata afinidades próximas; não altera a afinidade |
 | Noteboxd | Desativada | Exige chave Bearer → precisa de proxy no servidor e revisão dos termos |
 | Fragrantica | Desativada (dados e links) | Termos não verificados (o site recusou acesso automatizado) |
 
 Licenças e permissões por fonte: [`docs/DATA-SOURCES.md`](docs/DATA-SOURCES.md). Cobertura do catálogo: [`docs/CATALOG-COVERAGE.md`](docs/CATALOG-COVERAGE.md) (gerado automaticamente). Avaliação técnica dos fornecedores: [`docs/PROVIDERS.md`](docs/PROVIDERS.md).
 
-Atribuição: dados olfativos de **Scento — https://www.scento.com/perfume-database** (CC BY 4.0, versão 2026.10.29). Alterações: notas traduzidas, famílias mapeadas, concentrações normalizadas, duplicatas removidas, dimensões olfativas, intensidade, clima e ocasião estimados pela Descoberta Olfativa.
+Atribuição: dados olfativos de **Scento — https://www.scento.com/perfume-database** (CC BY 4.0, versão 2026.10.29) e **Fragrance Hunter — https://fragrancehunter.ai/studies/fragrance-notes-dataset** (CC BY 4.0, versão 01/12/2026); ano e perfumistas complementares do **Wikidata** (CC0); fotos de frascos do **Open Beauty Facts** (CC BY-SA 3.0). Alterações: notas traduzidas, famílias mapeadas, concentrações normalizadas, duplicatas removidas, dimensões olfativas, intensidade, clima e ocasião estimados pela Descoberta Olfativa.
 
 ## Estrutura
 
@@ -103,10 +106,20 @@ Depois de publicar, abra `tests/live/diagnostico.html` no site para testar a API
 ### Atualizar ou ampliar o catálogo
 
 ```bash
-npm run update:scento
+npm run update:sources
 ```
 
-Baixa o snapshot aberto mais recente da Scento (interrompe se a licença mudar), reconstrói o catálogo e gera `data/catalog/build-report.json` com adições, remoções, duplicados e avisos. O workflow **Atualizar catálogo** faz o mesmo sob demanda (Actions → Run workflow) e abre um Pull Request para revisão. Nenhuma rotina agendada está ativa. `npm run build:catalog` também regenera `docs/CATALOG-COVERAGE.md`.
+Baixa as versões mais recentes das fontes abertas (Scento, Fragrance Hunter e Wikidata; cada script interrompe se a licença mudar), reconstrói o catálogo e gera `data/catalog/build-report.json` com adições, remoções, duplicados e avisos. `npm run build:catalog` também regenera `docs/CATALOG-COVERAGE.md` e a auditoria de busca `docs/COVERAGE-AUDIT.md`. O workflow **Atualizar catálogo** faz o mesmo sob demanda (Actions → Run workflow) e abre um Pull Request para revisão. Nenhuma rotina agendada está ativa.
+
+Para importar uma planilha autorizada (CSV ou JSON), valide primeiro e depois aplique:
+
+```bash
+npm run import:check -- caminho/arquivo.csv
+```
+
+```bash
+npm run import:check -- caminho/arquivo.csv --aplicar
+```
 
 Para catalogar perfumes de uma marca, edite `data/source/brands/<região>/<marca>.json` (formato e regras em [`docs/DATA.md`](docs/DATA.md)). Para adicionar perfumes de outra fonte autorizada, coloque um JSON ou CSV em `data/source/imports/` no formato de [`docs/DATA.md`](docs/DATA.md) e rode `npm run build:catalog`.
 
@@ -130,4 +143,4 @@ Depois de publicar, coloque o endereço no link da bio do Instagram. Se usar um 
 
 ## Licenças
 
-Código, design e textos: todos os direitos reservados a Roger Mayer, salvo indicação em contrário. A licença CC BY 4.0 **não** se aplica ao código. Dados da Scento Perfume Database: CC BY 4.0 (ver `data/source/scento/LICENSE`). Respostas da Scento API: termos de uso da Scento. Marcas e nomes de perfumes pertencem aos respectivos titulares e são citados apenas para identificação; não há associação, parceria ou endosso de marcas ou plataformas.
+Código, design e textos: todos os direitos reservados a Roger Mayer, salvo indicação em contrário. A licença CC BY 4.0 **não** se aplica ao código. Dados da Scento Perfume Database e do Fragrance Hunter: CC BY 4.0 (ver `data/source/scento/LICENSE` e `docs/DATA-SOURCES.md`). Wikidata: CC0. Fotos do Open Beauty Facts: CC BY-SA 3.0, com crédito no cartão. Respostas da Scento API: termos de uso da Scento. Marcas e nomes de perfumes pertencem aos respectivos titulares e são citados apenas para identificação; não há associação, parceria ou endosso de marcas ou plataformas.

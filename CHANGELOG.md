@@ -1,5 +1,15 @@
 # Registro de alterações
 
+## 1.3.0 — 2026-12-09 (Fase 4: expansão do catálogo)
+
+- **Catálogo**: 1.489 → 2.095 perfumes e 162 → 187 casas. Nova base aberta **Fragrance Hunter** (CC BY 4.0): +606 perfumes como "dados parciais", com a página de origem de cada lista de notas. Nunca substitui a Scento nem a curadoria por marca.
+- **Wikidata** (CC0): completa ano e perfumistas vazios, com origem registrada por campo.
+- **Imagens**: 13 fotos de frascos do Open Beauty Facts (CC BY-SA 3.0), conferidas uma a uma (14 no total).
+- **Busca**: apelidos de marca (ysl, ck, mfk, pdm, jpg, d&g…), nomes compactos (n5, 9pm) e nome sem a marca ("Code"). Desempate leve para perfumes com popularidade documentada.
+- **Auditoria de cobertura** (`docs/COVERAGE-AUDIT.md`): amostra fixa de 100 perfumes populares no Brasil, independente das listas do proprietário. 80/100 encontrados (74 antes dos ajustes de busca); nenhum perfume do catálogo deixa de ser encontrado.
+- **Atualização contínua**: `npm run update:sources` (Scento, Fragrance Hunter, Wikidata), `npm run import:check` para planilhas CSV/JSON autorizadas, workflow manual ampliado.
+- Testes: 105 unitários e de integração; e2e completo aprovado.
+
 ## 1.2.0 — 2026-12-08 (Fase 3)
 
 - **Persistência corrigida**: só testes incompletos ficam salvos (chave `progresso:v2`). Ao gerar o resultado, as respostas são apagadas; o resultado fica só na memória da página. Voltar ao início, reabrir, usar o histórico do navegador ou abrir `#resultado` começa do zero. Dados de versões antigas são descartados. Cache de catálogo preservado. "Editar minhas avaliações" continua funcionando.

@@ -65,7 +65,19 @@ Exemplo JSON:
    "provider": "minha-fonte", "license": "autorizado por contrato X", "verified_at": "2026-12-01" }]
 ```
 
-Depois: `npm run build:catalog` e `npm test`.
+Antes de importar, valide o arquivo com a ferramenta do proprietário:
+
+```bash
+npm run import:check -- caminho/arquivo.csv
+```
+
+Ela recusa linhas sem `name`, `brand`, `license`, `url` (https) ou `verified_at` (AAAA-MM-DD), qualquer coluna de preço e fontes do Fragrantica, e avisa sobre notas fora da taxonomia (INCI não é nota). Com `--aplicar`, copia o arquivo para `data/source/imports/` e reconstrói o catálogo. Depois: `npm test`.
+
+## Bases abertas e enriquecimento por campo
+
+- **Base aberta** (`provenance.type: "base-aberta"`, sempre `status: "parcial"`): registros do Fragrance Hunter (CC BY 4.0). `source` traz a página de onde veio cada lista de notas (`url`, `sourceName`, `sourceType: site-oficial|varejista`), o título original e a atribuição. Só entram perfumes que ainda não existem com a mesma marca, nome e concentração (ou concentração não informada); a Scento e a curadoria por marca sempre têm prioridade. Os acordes da base são rótulos editoriais do Fragrance Hunter e alimentam apenas o caráter.
+- **Origem por campo** (`fieldSources`): quando o Wikidata (CC0) completa um campo vazio, o registro guarda `fieldSources.year` ou `fieldSources.perfumers` = `wikidata:Q…`. O Wikidata nunca substitui um valor existente e só é usado quando marca e nome correspondem a um único item.
+- **Apelidos** (`aliases`): nomes sem o prefixo da marca ("Code" para "Armani Code") e apelidos de marca na busca (ysl, ck, mfk, pdm, jpg, d&g…) ajudam a encontrar o perfume, sem criar registros novos.
 
 ## Catálogo próprio por marca (`data/source/brands/<região>/<marca>.json`)
 

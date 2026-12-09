@@ -13,7 +13,7 @@ export const AUDIENCE_LABELS = { masculino: 'Masculino', feminino: 'Feminino', u
 export const PROVENANCE_LABELS = {
   'fonte-licenciada': 'Scento Perfume Database (CC BY 4.0)',
   'base-aberta': 'Base aberta licenciada',
-  'api-externa': 'Scento Perfume API',
+  'api-externa': 'Fonte externa',
   editorial: 'Classificação editorial',
   'curadoria-marca': 'Curadoria a partir de fonte da marca',
   usuario: 'Informado por você',

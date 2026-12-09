@@ -63,6 +63,8 @@ export function createResultView(app) {
         fact('Notas', noteIds.map((n) => L.note(n)), false),
         fact('Clima', climates, true),
         fact('Ocasiões', occasions, true)),
+      // Crédito visível quando a fonte exige (10ML: "Data: 10ML Fragrance Index", com link).
+      r.credit ? h('p', { class: 'rec__credit' }, h('a', { href: r.credit.url, target: '_blank', rel: 'noopener noreferrer' }, r.credit.text)) : null,
       h('details', { class: 'rec__more' },
         h('summary', {}, 'Fonte dos dados'),
         sourceLine(r),
@@ -79,6 +81,11 @@ export function createResultView(app) {
   }
 
   function sourceLine(r) {
+    if (r.source?.provider === '10ml') {
+      return h('p', { class: 'rec__source' }, 'Fonte dos dados: perfil editorial do ',
+        h('a', { href: r.credit?.url || r.source.url, target: '_blank', rel: 'noopener noreferrer' }, '10ML Fragrance Index'),
+        r.source.familyLabel ? ` (família original: ${r.source.familyLabel})` : '', '. Acordes, clima e ocasiões adaptados pelo algoritmo.');
+    }
     const curated = r.provenance?.type === 'curadoria-marca';
     const src = curated ? (r.source?.sources || [])[0] : null;
     const when = curated && r.source?.verifiedAt ? `, consultada em ${r.source.verifiedAt.split('-').reverse().join('/')}` : '';

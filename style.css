@@ -660,3 +660,6 @@ body.is-home .footer { padding-bottom: 2rem; }
   .cta-inline { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .rec { animation: none; } }
+
+.rec__credit { margin: 0; font-size: .72rem; }
+.rec__credit a, .credit-link { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold-line); font-size: .72rem; }

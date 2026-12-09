@@ -6,6 +6,7 @@ import { $, $$, h, replace, announce } from './utils/dom.js';
 import { createStore } from './utils/storage.js';
 import { LocalProvider } from './providers/local-provider.js';
 import { ScentoProvider } from './providers/scento-provider.js';
+import { TenMlProvider, TENML_CREDIT } from './providers/tenml-provider.js';
 import { NoteboxdProvider } from './providers/noteboxd-provider.js';
 import { FragranticaProvider } from './providers/fragrantica-provider.js';
 import { ManualProvider } from './providers/manual-provider.js';
@@ -94,10 +95,11 @@ export async function startApp() {
   const cfg = APP_CONFIG.providers;
   const local = new LocalProvider({ baseUrl: cfg.local.baseUrl });
   const scento = new ScentoProvider(cfg.scento);
+  const tenml = new TenMlProvider(cfg.tenml);
   const noteboxd = new NoteboxdProvider(cfg.noteboxd);
   const fragrantica = new FragranticaProvider(cfg.fragrantica);
   app.manual = new ManualProvider();
-  app.catalog = new CatalogService({ providers: { local, manual: app.manual, remote: [scento, noteboxd], links: [fragrantica] }, config: APP_CONFIG });
+  app.catalog = new CatalogService({ providers: { local, manual: app.manual, remote: [scento, tenml, noteboxd], links: [fragrantica] }, config: APP_CONFIG });
 
   try {
     await app.catalog.init();
@@ -119,6 +121,7 @@ export async function startApp() {
   app.model = createFeatureModel(app.taxonomy);
   app.labels = createLabeler(app.taxonomy);
   scento.setContext({ taxonomy: app.taxonomy, model: app.model });
+  tenml.setContext({ taxonomy: app.taxonomy, model: app.model });
   app.manual.setContext({ model: app.model });
 
   // ---------------------------------------------------------------- Telas
@@ -252,6 +255,7 @@ function aboutContent(app) {
         `, versão ${scento?.version || '—'}, obtida do `, h('a', { href: 'https://github.com/Scento-com/perfume-dataset', target: '_blank', rel: 'noopener' }, 'repositório oficial'), '.'),
       h('li', {}, 'Alterações realizadas sobre a base da Scento: notas e matérias-primas traduzidas para o português; famílias mapeadas para a taxonomia própria; concentrações normalizadas; registros duplicados removidos; acordes, presença, clima e ocasião estimados pelo algoritmo. Descrições textuais da fonte não são reproduzidas.'),
       h('li', {}, 'Pesquisa complementar: ', h('a', { href: 'https://www.scento.com/developers/perfume-api', target: '_blank', rel: 'noopener' }, 'Scento Perfume API'), ' (termos de uso da Scento), consultada apenas quando a base local traz poucos resultados. Somente o termo pesquisado é enviado e as respostas não são incorporadas à base.'),
+      h('li', {}, 'Pesquisa e recomendações complementares: ', h('a', { href: TENML_CREDIT.url, target: '_blank', rel: 'noopener' }, TENML_CREDIT.text), ' (uso comercial gratuito com crédito, termos de 07/11/2026). Consultada quando a base local não encontra o perfume e para ampliar as recomendações. Somente o termo pesquisado ou as características predominantes do perfil são enviados; nada é salvo no catálogo publicado.'),
       h('li', {}, 'Perfumaria brasileira: catálogo próprio por marca em construção. Só entram perfumes com fonte verificável (preferencialmente o site oficial da marca), URL e data da consulta — por exemplo, as notas publicadas pela L\'Occitane au Brésil. Perfumes ainda não catalogados podem ser cadastrados manualmente — nesse caso os dados são os informados por você.'),
       h('li', {}, 'Base aberta complementar: ',
         h('a', { href: 'https://fragrancehunter.ai/studies/fragrance-notes-dataset', target: '_blank', rel: 'noopener' }, 'Fragrance Hunter — Fragrance Notes Dataset'),

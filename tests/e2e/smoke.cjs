@@ -32,6 +32,7 @@ async function journey(browser, base, contextOptions, label) {
   const ctx = await browser.newContext(contextOptions);
   // API externa indisponível: toda chamada para scento.com falha.
   await ctx.route('https://www.scento.com/**', (route) => route.abort('failed'));
+  await ctx.route('https://mcp.10ml.com/**', (route) => route.abort('failed'));
   await ctx.route('https://fonts.googleapis.com/**', (route) => route.abort('failed'));
   await ctx.route('https://fonts.gstatic.com/**', (route) => route.abort('failed'));
   const page = await ctx.newPage();
@@ -176,6 +177,7 @@ async function journey(browser, base, contextOptions, label) {
 async function persistence(browser, base) {
   const ctx = await browser.newContext({ ...devices['iPhone 13'], userAgent: IG_UA });
   await ctx.route('https://www.scento.com/**', (route) => route.abort('failed'));
+  await ctx.route('https://mcp.10ml.com/**', (route) => route.abort('failed'));
   await ctx.route('https://fonts.googleapis.com/**', (route) => route.abort('failed'));
   await ctx.route('https://fonts.gstatic.com/**', (route) => route.abort('failed'));
   // dado obsoleto da v1.0 com respostas de outra pessoa: nunca é restaurado
@@ -255,6 +257,7 @@ async function imagesAndCta(browser, base, { offersUrl, breakImages = false, lab
   const expected = offersUrl === undefined ? 'https://chat.whatsapp.com/C6Pg1bydRKvFms4UUFyoVg' : offersUrl;
   const ctx = await browser.newContext({ ...devices['Pixel 7'], serviceWorkers: 'block' });
   await ctx.route('https://www.scento.com/**', (route) => route.abort('failed'));
+  await ctx.route('https://mcp.10ml.com/**', (route) => route.abort('failed'));
   await ctx.route('https://fonts.googleapis.com/**', (route) => route.abort('failed'));
   await ctx.route('https://fonts.gstatic.com/**', (route) => route.abort('failed'));
   if (breakImages) await ctx.route('**/assets/bottles/**', (route) => route.fulfill({ status: 404, body: '' }));
@@ -328,6 +331,7 @@ async function stickySidebar(browser, base) {
   const label = 'Painel lateral (desktop)';
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });
   await ctx.route('https://www.scento.com/**', (route) => route.abort('failed'));
+  await ctx.route('https://mcp.10ml.com/**', (route) => route.abort('failed'));
   await ctx.route('https://fonts.googleapis.com/**', (route) => route.abort('failed'));
   await ctx.route('https://fonts.gstatic.com/**', (route) => route.abort('failed'));
   const page = await ctx.newPage();
@@ -374,6 +378,39 @@ async function stickySidebar(browser, base) {
   await ctx.close();
 }
 
+/** Fonte externa 10ML (respostas reais gravadas): resultado, crédito visível e sem selo "Externo". */
+async function externalSource(browser, base) {
+  const label = 'Fonte externa 10ML';
+  const fx = (f) => fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', f), 'utf8');
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+  await ctx.route('https://www.scento.com/**', (route) => route.abort('failed'));
+  await ctx.route('https://fonts.googleapis.com/**', (route) => route.abort('failed'));
+  await ctx.route('https://fonts.gstatic.com/**', (route) => route.abort('failed'));
+  await ctx.route('https://mcp.10ml.com/**', (route) => {
+    const u = route.request().url();
+    const body = u.includes('/perfumes/french-avenue-vulcan-feu') ? fx('10ml-detail-vulcan-feu.json')
+      : /[?&]q=vulcan/.test(u) ? fx('10ml-search-vulcan-feu.json') : '{"total":0,"results":[]}';
+    return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body });
+  });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(base);
+  await page.click('#cta-start');
+  await page.fill('#search-input', 'vulcan feu');
+  await page.waitForFunction(() => [...document.querySelectorAll('.result__name')].some((e) => e.textContent === 'Vulcan Feu'), null, { timeout: 8000 });
+  const listText = await page.textContent('#search-results');
+  check(!/Externo/.test(listText), `${label}: sem selo "Externo" nos resultados`);
+  check(await page.locator('#search-footer a.credit-link[href="https://10ml.com/perfume-api"]', { hasText: 'Data: 10ML Fragrance Index' }).isVisible(), `${label}: crédito "Data: 10ML Fragrance Index" visível com link`);
+  const i = await page.$$eval('.result__name', (els) => els.findIndex((e) => e.textContent === 'Vulcan Feu'));
+  await page.locator('.result__main').nth(i).click();
+  await page.locator('.result.is-open .result__rate button', { hasText: /^Amo$/ }).click();
+  await page.waitForFunction(() => [...document.querySelectorAll('.pick__name')].some((e) => e.textContent === 'Vulcan Feu'), null, { timeout: 8000 });
+  check(await page.locator('.pick a.credit-link', { hasText: 'Data: 10ML Fragrance Index' }).count() === 1, `${label}: perfume selecionado mostra o crédito da fonte`);
+  check(errors.length === 0, `${label}: sem erros de JavaScript ${errors.join(' | ')}`);
+  await ctx.close();
+}
+
 (async () => {
   const server = await serve();
   const base = `http://localhost:${server.address().port}/`;
@@ -386,6 +423,7 @@ async function stickySidebar(browser, base) {
     await imagesAndCta(browser, base, { label: 'Imagens e CTA sem link', offersUrl: '' });
     await imagesAndCta(browser, base, { label: 'CTA com o link real' });
     await stickySidebar(browser, base);
+    await externalSource(browser, base);
     await imagesAndCta(browser, base, { label: 'Imagens indisponíveis', breakImages: true });
   } finally {
     await browser.close();

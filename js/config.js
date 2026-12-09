@@ -35,6 +35,8 @@ export const APP_CONFIG = Object.freeze({
     local: { enabled: true, baseUrl: 'data/' },
     /** API pública e gratuita, sem chave, CORS aberto; cache de 1 h permitido pelos termos. */
     scento: { enabled: true, baseUrl: 'https://www.scento.com/api/perfume/v1', timeoutMs: 7000 },
+    /** 10ML Fragrance Index: gratuita, sem chave, CORS aberto; uso comercial com crédito visível (termos de 07/11/2026). */
+    tenml: { enabled: true, baseUrl: 'https://mcp.10ml.com/api/v1', timeoutMs: 7000, useForCandidates: true },
     /** Requer chave Bearer: só pode ser ativado com um proxy no servidor. */
     noteboxd: { enabled: false, proxyUrl: '' },
     /** Sem API oficial autorizada: apenas links externos de consulta. */

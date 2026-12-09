@@ -124,9 +124,36 @@ export class CatalogService {
       ...this.remoteProviders().filter((p) => p.useForCandidates).map((p) => p.getCandidates(profile, opts)),
     ]);
     const out = new Map();
+    const byName = new Map();
     for (const l of lists) {
       if (l.status !== 'fulfilled') continue;
-      for (const r of l.value) if (!out.has(looseKey(r) + (r.concentration || ''))) out.set(looseKey(r) + (r.concentration || ''), r);
+      for (const r of l.value) {
+        const k = looseKey(r);
+        const same = byName.get(k) || [];
+        // Mesmo perfume quando a concentração coincide ou uma delas é desconhecida (a base local vem primeiro).
+        if (same.some((x) => !x.concentration || !r.concentration || x.concentration === r.concentration)) continue;
+        same.push(r);
+        byName.set(k, same);
+        out.set(`${k}|${r.concentration || ''}`, r);
+      }
+    }
+    // Candidato externo que já existe na base local: usa o registro local (fonte verificada).
+    const localRows = this.local.rows || [];
+    if (!this.localByName) this.localByName = new Map(localRows.map((row) => [looseKey(row), row]));
+    const swaps = [];
+    for (const [key, r] of out) {
+      if (r.provenance?.type !== 'api-externa') continue;
+      const row = this.localByName.get(looseKey(r));
+      if (row && (!row.concentration || !r.concentration || row.concentration === r.concentration)) swaps.push([key, row.id]);
+    }
+    if (swaps.length) {
+      const recs = await this.local.getMany(swaps.map(([, id]) => id));
+      const byId = new Map(recs.map((x) => [x.id, x]));
+      const present = new Set([...out.values()].map((x) => x.id));
+      for (const [key, id] of swaps) {
+        out.delete(key);
+        if (byId.has(id) && !present.has(id)) { out.set(`local|${id}`, byId.get(id)); present.add(id); }
+      }
     }
     return [...out.values()];
   }

@@ -127,6 +127,9 @@ export function createSelectionView(app) {
     const remoteOk = current.remote.filter((r) => r.status === 'ok');
     const remoteFail = current.remote.filter((r) => r.status !== 'ok');
     if (remoteOk.length) footerEl.append(h('p', { class: 'results__note' }, `Também consultamos uma fonte externa (${remoteOk.map((r) => r.label).join(', ')}), porque a base local trouxe poucos resultados. Somente o termo pesquisado é enviado.`));
+    // Crédito visível exigido pelos termos de fontes externas (ex.: "Data: 10ML Fragrance Index").
+    const credits = new Map(current.items.filter((it) => it.credit?.url).map((it) => [it.credit.url, it.credit]));
+    for (const c of credits.values()) footerEl.append(h('p', { class: 'results__note' }, h('a', { class: 'credit-link', href: c.url, target: '_blank', rel: 'noopener noreferrer' }, c.text)));
     if (remoteFail.length) footerEl.append(h('p', { class: 'results__note' }, 'A fonte externa não respondeu a tempo. Exibindo apenas a base local.'));
   }
 
@@ -191,7 +194,8 @@ export function createSelectionView(app) {
             type: 'button', class: 'chip chip--sm', 'aria-pressed': String(s.relation === k),
             onclick: () => { s.relation = s.relation === k ? null : k; app.save(); renderSelection(); },
           }, label)))),
-        prov && prov !== 'fonte-licenciada' ? h('div', { class: 'pick__flags' }, h('span', { class: 'tag tag--muted' }, r.source?.sourceType === 'base-aberta-licenciada' || prov === 'base-aberta' ? 'Fonte aberta · dados parciais' : (PROVENANCE_LABELS[prov] || prov))) : null,
+        r.credit ? h('div', { class: 'pick__flags' }, h('a', { class: 'credit-link', href: r.credit.url, target: '_blank', rel: 'noopener noreferrer' }, r.credit.text))
+          : prov && prov !== 'fonte-licenciada' ? h('div', { class: 'pick__flags' }, h('span', { class: 'tag tag--muted' }, r.source?.sourceType === 'base-aberta-licenciada' || prov === 'base-aberta' ? 'Fonte aberta · dados parciais' : prov === 'api-externa' ? (r.source?.cite || PROVENANCE_LABELS[prov]) : (PROVENANCE_LABELS[prov] || prov))) : null,
       ));
     });
 

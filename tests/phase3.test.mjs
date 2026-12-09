@@ -51,7 +51,12 @@ test('imagens: Nº 5 EDP tem imagem autorizada; outras concentrações e flanker
   const reg = readJson('data/source/images.json').entries;
   assert.equal(withImage.length, reg.length);
   assert.ok(!byName('Chanel', 'Coco Mademoiselle')?.image);
-  assert.ok(!records.some((r) => r.brand === 'Dior' && r.image), 'nenhuma imagem herdada por marca');
+  // Imagem só por correspondência exata: J'adore EDP tem, as demais versões de J'adore e a marca não herdam.
+  const key = (x) => `${x.brand}|${x.name}|${x.concentration}`;
+  const regKeys = new Set(reg.map(key));
+  for (const r of withImage) assert.ok(regKeys.has(key(r)), `imagem sem entrada exata: ${r.id}`);
+  assert.ok(!records.some((r) => r.brand === 'Dior' && r.image && !/^(J'adore|Fahrenheit)$/.test(r.name)), 'nenhuma imagem herdada por marca');
+  assert.ok(!records.some((r) => r.brand === 'Dior' && r.name === "J'adore" && r.concentration !== 'eau-de-parfum' && r.image), 'outras concentrações não herdam');
 });
 
 test('imagens: índice de busca leva só o caminho da miniatura; sem imagem = placeholder', async () => {

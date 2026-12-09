@@ -239,6 +239,96 @@
       "matchesConcentration": true,
       "verifiedAt": "2026-12-09",
       "note": "Produto 3614270561634 no Open Beauty Facts (\"YSL Mon Paris - Eau de Parfum    90ml\"). Conferência visual: \"EAU DE PARFUM\" visível na caixa. Redimensionada sem corte."
+    },
+    {
+      "brand": "Maison Francis Kurkdjian",
+      "name": "Baccarat Rouge 540",
+      "concentration": "eau-de-parfum",
+      "src": "assets/bottles/maison-francis-kurkdjian-baccarat-rouge-540-eau-de-parfum.jpg",
+      "width": 196,
+      "height": 320,
+      "alt": "Frasco de Baccarat Rouge 540 Eau de Parfum, Maison Francis Kurkdjian",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3700559603116",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.pt",
+      "author": "Colaboradores do Open Beauty Facts",
+      "attribution": "Foto: colaboradores do Open Beauty Facts, CC BY-SA 3.0",
+      "matchesConcentration": true,
+      "verifiedAt": "2026-12-09",
+      "gtin": "3700559603116",
+      "note": "Produto 3700559603116 no Open Beauty Facts. Conferência visual: \"Eau de parfum\" impresso na caixa; foto de embalagem real feita por colaborador (não é imagem publicitária). Redimensionada sem corte."
+    },
+    {
+      "brand": "Mugler",
+      "name": "Angel",
+      "concentration": "eau-de-parfum",
+      "src": "assets/bottles/mugler-angel-eau-de-parfum.jpg",
+      "width": 240,
+      "height": 320,
+      "alt": "Frasco de Angel Eau de Parfum, Mugler",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3439600200126",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.pt",
+      "author": "Colaboradores do Open Beauty Facts",
+      "attribution": "Foto: colaboradores do Open Beauty Facts, CC BY-SA 3.0",
+      "matchesConcentration": true,
+      "verifiedAt": "2026-12-09",
+      "gtin": "3439600200126",
+      "note": "Produto 3439600200126 no Open Beauty Facts. Conferência visual: \"EAU DE PARFUM\" impresso na caixa (estrela recarregável); foto de embalagem real feita por colaborador (não é imagem publicitária). Redimensionada sem corte."
+    },
+    {
+      "brand": "Mugler",
+      "name": "Aura",
+      "concentration": "eau-de-parfum",
+      "src": "assets/bottles/mugler-aura-eau-de-parfum.jpg",
+      "width": 240,
+      "height": 320,
+      "alt": "Frasco de Aura Eau de Parfum, Mugler",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3439600018424",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.pt",
+      "author": "Colaboradores do Open Beauty Facts",
+      "attribution": "Foto: colaboradores do Open Beauty Facts, CC BY-SA 3.0",
+      "matchesConcentration": true,
+      "verifiedAt": "2026-12-09",
+      "gtin": "3439600018424",
+      "note": "Produto 3439600018424 no Open Beauty Facts. Conferência visual: \"EAU DE PARFUM\" impresso na caixa; foto de embalagem real feita por colaborador (não é imagem publicitária). Redimensionada sem corte."
+    },
+    {
+      "brand": "Dior",
+      "name": "J'adore",
+      "concentration": "eau-de-parfum",
+      "src": "assets/bottles/dior-j-adore-eau-de-parfum.jpg",
+      "width": 122,
+      "height": 320,
+      "alt": "Frasco de J'adore Eau de Parfum, Dior",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3348900417878",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.pt",
+      "author": "Colaboradores do Open Beauty Facts",
+      "attribution": "Foto: colaboradores do Open Beauty Facts, CC BY-SA 3.0",
+      "matchesConcentration": true,
+      "verifiedAt": "2026-12-09",
+      "gtin": "3348900417878",
+      "note": "Produto 3348900417878 no Open Beauty Facts. Conferência visual: \"EAU DE PARFUM\" impresso na caixa; foto de embalagem real feita por colaborador (não é imagem publicitária). Redimensionada sem corte."
+    },
+    {
+      "brand": "Dior",
+      "name": "Fahrenheit",
+      "concentration": "eau-de-toilette",
+      "src": "assets/bottles/dior-fahrenheit-eau-de-toilette.jpg",
+      "width": 157,
+      "height": 320,
+      "alt": "Frasco de Fahrenheit Eau de Toilette, Dior",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3348900012189",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.pt",
+      "author": "Colaboradores do Open Beauty Facts",
+      "attribution": "Foto: colaboradores do Open Beauty Facts, CC BY-SA 3.0",
+      "matchesConcentration": true,
+      "verifiedAt": "2026-12-09",
+      "gtin": "3348900012189",
+      "note": "Produto 3348900012189 no Open Beauty Facts. Conferência visual: \"EAU DE TOILETTE\" impresso na caixa; foto de embalagem real feita por colaborador (não é imagem publicitária). Redimensionada sem corte."
     }
   ],
   "rejected": [
@@ -253,6 +343,10 @@
     {
       "file": "Open Beauty Facts (13 produtos)",
       "reason": "Concentração ilegível na foto (Sauvage, Euphoria Men, Lacoste Essential, Fever, L'Interdit Absolu Intense, Perfect, Le Male, Libre, Man Eau Fraiche, 1 Million) ou foto segurada na mão/fundo poluído (Acqua di Giò EDT, Addict, Eros EDP)."
+    },
+    {
+      "file": "Open Beauty Facts (15 produtos, v1.4.3)",
+      "reason": "Flanker diferente (Gucci Flora Gorgeous Magnolia), concentração do registro desconhecida (Alive EDP e Parfum, Bright Crystal Parfum, Guilty Pour Homme, Legend, Dahlia Divin, Chance Eau Tendre, Miss Dior), concentração diferente da do registro (Kenzo Homme EDT × EDP, Shalimar EDT × EDP), versão ambígua (Y, embalagem antiga), imagem publicitária da marca (Odyssey Spectra, Flowerbomb) ou nome ilegível (Ex Nihilo)."
     }
   ]
 }

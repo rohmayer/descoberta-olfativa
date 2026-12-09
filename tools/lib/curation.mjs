@@ -113,11 +113,11 @@ const OLFACTORY_FACTS = ['notes', 'familySourceLabel'];
  * fatos; textos e imagens nunca vêm de lote; restrição registrada bloqueia só os campos que ela cobre.
  * Retorna { fieldReview, decision: 'incorporado'|'parcial'|'pendente', pendingFields, reasons, dataLevel }.
  */
-export function reviewFields(record, brandFile, { secondary = false, conflicts = [] } = {}) {
+export function reviewFields(record, brandFile, { secondary = false, conflicts = [], method: forcedMethod = null } = {}) {
   const restrictions = (brandFile?.sourcePolicy?.restrictions || []).filter((r) => RESTRICTIONS.has(r));
   const refused = restrictions.includes('uso-nao-aprovado');
   const olfactoryBlocked = restrictions.some((r) => BLOCKS_OLFACTORY.has(r));
-  const method = secondary ? 'leitura-manual-fonte-secundaria' : 'leitura-manual-fonte-oficial';
+  const method = forcedMethod || (secondary ? 'leitura-manual-fonte-secundaria' : 'leitura-manual-fonte-oficial');
   const present = (f) => {
     const v = record[f];
     if (f === 'notes') return ['top', 'heart', 'base', 'flat'].some((t) => (v?.[t] || []).length);

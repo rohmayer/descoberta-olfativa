@@ -1,10 +1,10 @@
 {
   "_comment": "Classificação de popularidade por fragrância específica no mercado brasileiro. Usada SOMENTE para ordenar candidatos de afinidade próxima; não altera o perfil nem o percentual de afinidade.",
   "market": "BR",
-  "version": "2026-12-08",
+  "version": "2026-12-09",
   "method": "curadoria-editorial",
   "reviewStatus": "pendente-revisao-curador",
-  "methodNote": "Não há métricas quantitativas autorizadas e verificáveis de vendas, buscas ou avaliações no Brasil disponíveis para o projeto. Esta é uma classificação editorial qualitativa preliminar (elaborada com assistência de IA a partir do reconhecimento público das fragrâncias, sem números), pendente de revisão por Roger Mayer. Não atribui popularidade a todos os perfumes de uma marca: cada fragrância é classificada individualmente; as não listadas ficam como 'nao-verificada'.",
+  "methodNote": "Não há métricas quantitativas autorizadas e verificáveis de vendas, buscas ou avaliações no Brasil disponíveis para o projeto. Esta é uma classificação editorial qualitativa preliminar (elaborada com assistência de IA a partir do reconhecimento público das fragrâncias, sem números), pendente de revisão por Roger Mayer. Não atribui popularidade a todos os perfumes de uma marca: cada fragrância é classificada individualmente; as não listadas ficam como 'nao-verificada'. v1.4.3: incluídas fragrâncias nacionais de grande distribuição (Natura, O Boticário, Eudora) que entraram no catálogo pela curadoria por campo; mesmo método, mesma revisão pendente.",
   "tiers": {
     "muito-popular": "Muito popular",
     "popular": "Popular",
@@ -913,6 +913,34 @@
       "name": "Nº 5",
       "tier": "popular",
       "concentration": "eau-de-parfum"
+    },
+    {
+      "brand": "Natura",
+      "name": "Kaiak Masculino",
+      "tier": "muito-popular",
+      "addedIn": "1.4.3",
+      "basis": "linha nacional de grande distribuição (venda direta e lojas próprias da marca em todo o país); classificação editorial qualitativa, sem números"
+    },
+    {
+      "brand": "Natura",
+      "name": "Kaiak Urbe Masculino",
+      "tier": "popular",
+      "addedIn": "1.4.3",
+      "basis": "linha nacional de grande distribuição (venda direta e lojas próprias da marca em todo o país); classificação editorial qualitativa, sem números"
+    },
+    {
+      "brand": "O Boticário",
+      "name": "Egeo Bomb Black",
+      "tier": "popular",
+      "addedIn": "1.4.3",
+      "basis": "linha nacional de grande distribuição (venda direta e lojas próprias da marca em todo o país); classificação editorial qualitativa, sem números"
+    },
+    {
+      "brand": "Eudora",
+      "name": "Club 6",
+      "tier": "popular",
+      "addedIn": "1.4.3",
+      "basis": "linha nacional de grande distribuição (venda direta e lojas próprias da marca em todo o país); classificação editorial qualitativa, sem números"
     }
   ]
 }

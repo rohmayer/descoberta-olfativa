@@ -1,52 +1,53 @@
 # Cobertura do catálogo
 
-> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-09 (catálogo 2026-10-29+2105+d137dd15e9). Não edite à mão.
+> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-09 (catálogo 2026-10-29+3232+ea4f0a83b1). Não edite à mão.
 
 ## Totais (base local em produção)
 
 | Indicador | Quantidade |
 |---|---:|
-| Perfumes | 2105 |
-| Marcas | 204 |
-| Nacionais (Brasil) | 28 |
-| Árabes | 472 |
-| Designer | 838 |
-| Nicho | 663 |
-| Tradicionais / artesanais | 89 / 11 |
-| Com pirâmide completa (saída, coração e fundo) | 1859 |
-| Com dados parciais (notas incompletas ou só família/acordes) | 246 |
-| Sem nenhuma nota (só família/caráter) | 2 |
-| Pendentes de revisão (fora da produção) | 9 |
-| Duplicados removidos no build | 8 |
+| Perfumes | 3232 |
+| Marcas | 264 |
+| Nacionais (Brasil) | 737 |
+| Árabes | 771 |
+| Designer | 851 |
+| Nicho | 678 |
+| Tradicionais / artesanais | 94 / 11 |
+| Com pirâmide completa (saída, coração e fundo) | 2510 |
+| Com dados parciais (notas incompletas ou só família/acordes) | 722 |
+| Sem nenhuma nota (só família/caráter) | 399 |
+| Pendentes de revisão (fora da produção) | 8 |
+| Duplicados removidos no build | 25 |
 
 ## Fontes e licenças
 
 | Fonte | Licença / classificação | Registros | Versão |
 |---|---|---:|---|
 | Scento Perfume Database | CC BY 4.0 | 1479 | 2026.10.29 |
-| Curadoria — Adel Perfumes | Curadoria factual permitida | 1 | — |
-| Curadoria — Amyi | Curadoria factual permitida | 1 | — |
+| Curadoria — Adel Perfumes | Curadoria factual permitida | 103 | — |
+| Curadoria — Amyi | Curadoria factual permitida | 21 | — |
 | Curadoria — Avatim | Curadoria factual permitida | 2 | — |
-| Curadoria — Azza Parfums | Curadoria factual permitida | 3 | — |
+| Curadoria — Azza Parfums | Curadoria factual permitida | 139 | — |
 | Curadoria — Eudora | Curadoria factual permitida | 1 | — |
 | Curadoria — Granado | Curadoria factual permitida | 1 | — |
-| Curadoria — In The Box | Curadoria factual permitida | 2 | — |
-| Curadoria — LAB 8 | Curadoria factual permitida | 2 | — |
+| Curadoria — In The Box | Curadoria factual permitida | 169 | — |
+| Curadoria — LAB 8 | Curadoria factual permitida | 50 | — |
 | Curadoria — L'Occitane au Brésil | Curadoria permitida | 5 | — |
-| Curadoria — Maison Viegas | Uso restrito | 1 | — |
+| Curadoria — Maison Viegas | Uso restrito | 16 | — |
 | Curadoria — Natura | Curadoria factual permitida | 2 | — |
 | Curadoria — Nuancielo | Curadoria factual permitida | 1 | — |
 | Curadoria — O Boticário | Curadoria factual permitida | 1 | — |
 | Curadoria — Phebo | Curadoria factual permitida | 2 | — |
-| Curadoria — Sapientiae Niche | Curadoria factual permitida | 1 | — |
-| Curadoria — Thera Perfumes | Curadoria factual permitida | 2 | — |
+| Curadoria — Sapientiae Niche | Curadoria factual permitida | 30 | — |
+| Curadoria — Thera Perfumes | Curadoria factual permitida | 209 | — |
 | Curadoria — Chanel | Não verificada | 6 | — |
 | Curadoria — French Avenue | Uso restrito | 1 | — |
-| Curadoria — Paris Corner | Curadoria factual permitida | 1 | — |
-| Curadoria — Rayhaan | Curadoria factual permitida | 1 | — |
+| Curadoria — Paris Corner | Curadoria factual permitida | 255 | — |
+| Curadoria — Rayhaan | Curadoria factual permitida | 46 | — |
 | Curadoria — ZARA | Curadoria factual permitida | 1 | — |
 | Fragrance Hunter — Fragrance Notes Dataset | CC BY 4.0 | 596 | 2026-12-01 |
 | Wikidata | CC0 1.0 | 25 | 2026-12-09 |
+| Wikidata (registros só de identificação) | CC0 1.0 | 121 | 2026-12-09 |
 
 Conferência do `perfumes.csv`: 1479 linhas, 1479 com o mesmo id do JSONL, 0 divergentes, 0 adicionadas.
 Scento Perfume API (ao vivo): consultada sob demanda quando a busca local encontra poucos resultados; respostas não são incorporadas à base. Detalhes em `docs/DATA-SOURCES.md`.
@@ -57,16 +58,16 @@ Scento Perfume API (ao vivo): consultada sob demanda quando a busca local encont
 |---|---|---:|---:|---|---|
 | Natura | prioritaria | 2 | 2 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | O Boticário | prioritaria | 1 | 6 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
-| LAB 8 | prioritaria | 2 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
-| Azza Parfums | prioritaria | 3 | 1 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| LAB 8 | prioritaria | 50 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| Azza Parfums | prioritaria | 139 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | Nuancielo | prioritaria | 1 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | Granado | prioritaria | 1 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
-| Amyi | prioritaria | 1 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
-| In The Box | prioritaria | 2 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
-| Adel Perfumes | prioritaria | 1 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
-| Maison Viegas | prioritaria | 1 | 0 | Uso restrito | catalogação iniciada (cobertura do catálogo não comprovada) |
-| Thera Perfumes | prioritaria | 2 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
-| Sapientiae Niche | prioritaria | 1 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| Amyi | prioritaria | 21 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| In The Box | prioritaria | 169 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| Adel Perfumes | prioritaria | 103 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| Maison Viegas | prioritaria | 16 | 0 | Uso restrito | catalogação iniciada (cobertura do catálogo não comprovada) |
+| Thera Perfumes | prioritaria | 209 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| Sapientiae Niche | prioritaria | 30 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | Eudora | complementar | 1 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | Phebo | complementar | 2 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | Mahogany | complementar | 0 | 0 | Não verificada | não catalogada — aguarda fonte verificável/autorização |
@@ -78,7 +79,6 @@ Nenhuma marca é considerada completamente catalogada sem evidência de cobertur
 
 ### Registros pendentes (fora da produção)
 
-- Azza Parfums — Laide Selle: pendente
 - Natura — Kaiak: pendente
 - Natura — Essencial: pendente
 - O Boticário — Malbec: pendente
@@ -94,31 +94,31 @@ Nenhuma marca é considerada completamente catalogada sem evidência de cobertur
 
 | Casa | Perfumes na base local | Scento API (consulta pontual) |
 |---|---:|---|
-| Chanel | 14 | 0 resultados |
+| Chanel | 16 | 0 resultados |
 | ZARA | 1 | — |
 | Dior | 34 | — |
-| Yves Saint Laurent | 36 | — |
+| Yves Saint Laurent | 39 | — |
 | Giorgio Armani | 31 | — |
 | Jean Paul Gaultier | 28 | — |
 | Carolina Herrera | 27 | — |
 | Rabanne | 36 | — |
 | Versace | 28 | — |
-| Dolce&Gabbana | 29 | — |
+| Dolce&Gabbana | 31 | — |
 | Givenchy | 26 | — |
 | Hugo Boss | 17 | — |
 | Valentino | 19 | — |
 | Prada | 30 | — |
 | Hermès | 22 | — |
-| Guerlain | 34 | — |
+| Guerlain | 35 | — |
 | Lancôme | 13 | — |
 | Burberry | 19 | — |
 | Azzaro | 13 | — |
 | Montblanc | 15 | — |
 | Ralph Lauren | 9 | — |
-| Mugler | 13 | — |
+| Mugler | 14 | — |
 | Narciso Rodriguez | 13 | — |
 | Viktor&Rolf | 12 | — |
-| Tom Ford | 42 | — |
+| Tom Ford | 43 | — |
 
 ### Nicho
 
@@ -129,28 +129,28 @@ Nenhuma marca é considerada completamente catalogada sem evidência de cobertur
 | Amouage | 38 | — |
 | Creed | 46 | — |
 | Parfums de Marly | 31 | — |
-| Mancera | 46 | — |
+| Mancera | 48 | — |
 | Montale | 39 | — |
 | Maison Francis Kurkdjian | 13 | — |
 | Roja Parfums | 10 | — |
 | Initio Parfums Prives | 14 | — |
 | Tiziana Terenzi | 20 | — |
 | Kilian Paris | 25 | — |
-| Maison Crivelli | 2 | — |
-| Louis Vuitton | 2 | 0 resultados da casa |
+| Maison Crivelli | 3 | — |
+| Louis Vuitton | 3 | 0 resultados da casa |
 | Sospiro | 1 | — |
 | Orto Parisi | 6 | — |
 | Nasomatto | 5 | — |
 | BDK Parfums | 0 | 0 resultados |
 | Frédéric Malle | 24 | — |
-| Essential Parfums | 0 | 0 resultados da casa |
-| Penhaligon's | 12 | — |
+| Essential Parfums | 2 | 0 resultados da casa |
+| Penhaligon's | 13 | — |
 
 ### Árabe
 
 | Casa | Perfumes na base local | Scento API (consulta pontual) |
 |---|---:|---|
-| Lattafa | 68 | — |
+| Lattafa | 69 | — |
 | Armaf | 212 | — |
 | Afnan | 54 | — |
 | Rasasi | 17 | — |
@@ -158,20 +158,20 @@ Nenhuma marca é considerada completamente catalogada sem evidência de cobertur
 | French Avenue | 2 | — |
 | Fragrance World | 0 | 0 resultados da casa |
 | Maison Alhambra | 3 | 0 resultados da casa |
-| Paris Corner | 1 | 0 resultados da casa |
-| Swiss Arabian | 3 | — |
+| Paris Corner | 255 | 0 resultados da casa |
+| Swiss Arabian | 4 | — |
 | Ajmal | 21 | — |
 | Al Wataniah | 0 | 0 resultados da casa |
 | Khadlaj | 1 | — |
 | Orientica | 2 | — |
 | Ahmed Al Maghribi | 0 | 0 resultados da casa |
 | Zimaya | 0 | 0 resultados |
-| Rayhaan | 3 | — |
+| Rayhaan | 46 | — |
 | Gulf Orchid | 0 | 0 resultados da casa |
 
 ## Chanel
 
-Situação: **Uso restrito no site oficial — dados parciais via Wikipédia (CC BY-SA)**. Perfumes na base local: 14.
+Situação: **Uso restrito no site oficial — dados parciais via Wikipédia (CC BY-SA)**. Perfumes na base local: 16.
 
 Os Termos e Condições de Uso do site (cláusula 3) vedam copiar, reproduzir, salvar ou republicar conteúdo sem consentimento prévio por escrito da CHANEL; o site oficial não foi usado. Ausente do dataset Scento (2026.10.29) e da Scento API (consulta de 2026-12-08). Na Fase 3, fatos olfativos de artigos da Wikipédia em inglês (CC BY-SA 4.0, com atribuição) foram catalogados como "parcial"; Allure, Chance e Gabrielle não têm artigo próprio.
 
@@ -230,16 +230,20 @@ Verificação na API ao vivo em 2026-12-08:
 
 ## Imagens de frascos
 
-Perfumes com imagem autorizada: **14** de 2105. Os demais exibem um placeholder neutro. Regras em docs/IMAGES.md.
+Perfumes com imagem autorizada: **19** de 3232. Os demais exibem um placeholder neutro. Regras em docs/IMAGES.md.
 
 | Perfume | Concentração | Licença | Origem |
 |---|---|---|---|
+| Baccarat Rouge 540 — Maison Francis Kurkdjian | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3700559603116 |
+| J'adore — Dior | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3348900417878 |
+| Angel — Mugler | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3439600200126 |
 | Twilly d'Hermès — Hermès | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3346130010364 |
 | Mon Paris — Yves Saint Laurent | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3614270561634 |
 | L'Interdit — Givenchy | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3274872372146 |
 | L'Eau d'Issey Pour Homme — Issey Miyake | eau-de-toilette | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3423470311365 |
 | Le Parfum — Elie Saab | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/7640233340028 |
 | Good Girl Blush — Carolina Herrera | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/8411061056769 |
+| Aura — Mugler | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3439600018424 |
 | Barénia — Hermès | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3346130421344 |
 | La Petite Robe Noire — Guerlain | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3346470114814 |
 | Narciso Poudrée — Narciso Rodriguez | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3423478840652 |
@@ -247,16 +251,17 @@ Perfumes com imagem autorizada: **14** de 2105. Os demais exibem um placeholder 
 | Odyssey Mandarin Sky — Armaf | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/0467188195803 |
 | Armani Code Eau de Toilette — Giorgio Armani | eau-de-toilette | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3614273636513 |
 | Eternity for Men — Calvin Klein | eau-de-toilette | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/0088300605309 |
+| Fahrenheit — Dior | eau-de-toilette | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3348900012189 |
 | Terre d'Hermès Eau Intense Vétiver — Hermès | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3346131430741 |
 
 ## Popularidade no Brasil (curadoria editorial)
 
 | Nível | Perfumes |
 |---|---:|
-| nao-verificada | 1925 |
-| popular | 134 |
+| nao-verificada | 3048 |
+| popular | 137 |
 | entusiastas | 29 |
-| muito-popular | 17 |
+| muito-popular | 18 |
 
 Classificação preliminar, sem métricas de vendas, avaliações ou buscas; pendente de revisão do curador (ver docs/METHODOLOGY.md).
 
@@ -302,9 +307,9 @@ Registros pesquisados um a um em fontes citadas e revisados **campo a campo** (d
 
 ## Lacunas identificadas
 
-- Casas internacionais prioritárias ausentes da base local: BDK Parfums, Essential Parfums, Fragrance World, Al Wataniah, Ahmed Al Maghribi, Zimaya, Gulf Orchid.
+- Casas internacionais prioritárias ausentes da base local: BDK Parfums, Fragrance World, Al Wataniah, Ahmed Al Maghribi, Zimaya, Gulf Orchid.
 - Perfumaria brasileira: 18 marcas sem registros em produção. Situação de cada site oficial na tabela "Perfumaria brasileira" acima e em docs/DATA-SOURCES.md (HTTP 403, domínios inexistentes ou não confirmados, termos não localizados).
 - Chanel: termos do site oficial exigem consentimento prévio por escrito para reprodução de conteúdo; os registros atuais vêm da Wikipédia (CC BY-SA) e ficam como "parcial".
 - ZARA: o site oficial responde com verificação anti-robô; nenhum dado extraído.
 - Curadoria externa lote-01: 2 registro(s) com campos pendentes e 0 pendente(s) por inteiro (tabela acima).
-- Público (masculino/feminino) conhecido em 219 de 2105 perfumes.
+- Público (masculino/feminino) conhecido em 505 de 3232 perfumes.

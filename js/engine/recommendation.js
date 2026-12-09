@@ -26,6 +26,12 @@ export const DEFAULT_RECOMMENDATION_CONFIG = Object.freeze({
   nearDuplicatePenalty: 0.04,
   initialCount: 6,
   /**
+   * Perfume sem notas publicadas (só a família, classificação editorial): a semelhança vem apenas
+   * da família, então a pontuação é reduzida por este fator. Afinidade nunca chega a 100 (certeza).
+   */
+  familyOnlyFactor: 0.9,
+  maxScore: 0.99,
+  /**
    * Etapa C — priorização por popularidade no Brasil (só ORDENAÇÃO; a afinidade exibida não muda).
    * Dentro da faixa [max(minAffinity, melhor − margin), melhor], perfumes mais reconhecidos sobem.
    * Fora da faixa, vale a ordem por afinidade. Sem candidatos na faixa, nada muda.
@@ -173,7 +179,9 @@ export function rankRecommendations(profile, candidates, prefs, model, excluded 
     if (avoidedNotesHere.length) penalties.notes = 0.015 * avoidedNotesHere.length;
     if (ctx.audienceMismatch) penalties.audience = 0.15;
     const totalPenalty = Object.values(penalties).reduce((s, v) => s + v, 0);
-    const finalScore = round(clamp(score - totalPenalty), 6);
+    const hasNotes = Object.keys(f.noteWeights).length > 0;
+    const completeness = hasNotes ? 1 : config.familyOnlyFactor ?? 1;
+    const finalScore = round(Math.min(config.maxScore ?? 1, clamp(score * completeness - totalPenalty)), 6);
 
     // Perfume avaliado mais próximo (âncora da justificativa).
     let anchor = null;

@@ -14,7 +14,8 @@
       "textos"
     ],
     "termsUrl": "https://www.sapientiaeniche.com.br/",
-    "note": "Loja Nuvemshop lida em 2026-12-09: sem termos de uso (rodapé só tem Sobre, Loja, Prazos, Contato); apenas aviso \"Todos os direitos reservados\", que protege textos e imagens, não fatos. Nenhuma restrição a fatos encontrada. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
+    "note": "Loja Nuvemshop lida em 2026-12-09: sem termos de uso (rodapé só tem Sobre, Loja, Prazos, Contato); apenas aviso \"Todos os direitos reservados\", que protege textos e imagens, não fatos. Nenhuma restrição a fatos encontrada. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados.",
+    "collectedAt": "2026-12-09"
   },
   "records": [
     {
@@ -98,6 +99,2602 @@
           "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
           "source": 0,
           "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Heroin - Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "Extrait",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Almond",
+          "Absinthe"
+        ],
+        "heart": [
+          "Ylang-Ylang",
+          "Absinthe",
+          "Cedarwood"
+        ],
+        "base": [
+          "Patchouli",
+          "Vanilla",
+          "Leather",
+          "Oakmoss",
+          "Sandalwood",
+          "Resins"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-heroin-extrait-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Overpower - Ultra Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "Extrait",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Galbanum"
+        ],
+        "heart": [
+          "Palo Santo"
+        ],
+        "base": [
+          "Vanilla",
+          "Ambergris",
+          "Oud"
+        ]
+      },
+      "unmatchedNotes": [
+        "Canela da China",
+        "Orquídea Negra",
+        "Cedro Branco",
+        "Jasmim Real"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-overpower-ultra-extrait-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "S.S Marítima - Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "Extrait",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Lemon",
+          "Orange"
+        ],
+        "heart": [],
+        "base": [
+          "Musk",
+          "Sandalwood"
+        ]
+      },
+      "unmatchedNotes": [
+        "Flor de Grapefruit"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-s-s-maritima-extrait-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Graal - Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "Extrait",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Bergamot",
+          "Rosemary",
+          "Lavender",
+          "Nutmeg",
+          "Rum"
+        ],
+        "heart": [
+          "Jasmine",
+          "Lily of the Valley",
+          "Palo Santo"
+        ],
+        "base": [
+          "Oud",
+          "Leather",
+          "Tobacco",
+          "Vanilla",
+          "Patchouli",
+          "Sandalwood",
+          "Amber",
+          "Beeswax"
+        ]
+      },
+      "unmatchedNotes": [
+        "Folhas de Cravo",
+        "Pimenta Bay",
+        "Mel Silvestre",
+        "Mirra do Sião"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-graal-extrait-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ícarus - Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "Extrait",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Bergamot",
+          "Lemon",
+          "Petitgrain",
+          "Basil",
+          "Cardamom"
+        ],
+        "heart": [
+          "Ginger",
+          "Neroli"
+        ],
+        "base": [
+          "Sandalwood",
+          "Oakmoss"
+        ]
+      },
+      "unmatchedNotes": [
+        "Mandarina Amarela",
+        "Hortelã Limão",
+        "Murta dos Andes",
+        "Cedro Patchouly"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-icarus-extrait-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Saphir Rosé - Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "Extrait",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Geranium",
+          "Pepper"
+        ],
+        "heart": [],
+        "base": [
+          "Incense",
+          "Tuberose",
+          "Patchouli",
+          "Sandalwood",
+          "Chocolate"
+        ]
+      },
+      "unmatchedNotes": [
+        "Café Torrado",
+        "Rosa do Marrocos",
+        "Jasmim do Egito",
+        "Absoluto de Açafrão"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-saphir-rose-extrait-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Vanille Noir - Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "Extrait",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Nutmeg",
+          "Cinnamon",
+          "Vanilla"
+        ],
+        "heart": [
+          "Apricot",
+          "Lily of the Valley",
+          "Rosewood",
+          "Cedarwood"
+        ],
+        "base": [
+          "Leather",
+          "Tobacco",
+          "Patchouli",
+          "Vanilla",
+          "Tonka Bean",
+          "Vetiver"
+        ]
+      },
+      "unmatchedNotes": [
+        "Folhas de Cravo"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-vanille-noir-extrait-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cocoventura",
+      "concentration": "eau-de-parfum",
+      "concentrationLabel": "Eau de Parfum",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Pineapple",
+          "Apple",
+          "Lime",
+          "Bergamot",
+          "Orange",
+          "Coconut"
+        ],
+        "heart": [
+          "Geranium",
+          "Grapefruit",
+          "Cedarwood"
+        ],
+        "base": [
+          "Patchouli",
+          "Oakmoss",
+          "Cedarwood"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/cocoventura-eau-de-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Lemonice",
+      "concentration": "eau-de-parfum",
+      "concentrationLabel": "Eau de Parfum",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Almond"
+        ],
+        "heart": [
+          "Grapefruit",
+          "Mint"
+        ],
+        "base": [
+          "Cedarwood",
+          "Musk"
+        ]
+      },
+      "unmatchedNotes": [
+        "Limão Siciliano Orgânico",
+        "Murta Limão",
+        "Flor de Neroli"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/lemonice-eau-de-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Bergalicius",
+      "concentration": "eau-de-parfum",
+      "concentrationLabel": "Eau de Parfum",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Bergamot",
+          "Sage"
+        ],
+        "heart": [
+          "Geranium"
+        ],
+        "base": [
+          "Patchouli",
+          "Oakmoss",
+          "Vetiver"
+        ]
+      },
+      "unmatchedNotes": [
+        "laranja Madura",
+        "Patitgrain",
+        "Absoluto de Cardamomo",
+        "Flor de Grapefruit Rosa"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/bergalicius-eau-de-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Marvelous Concentré",
+      "concentration": "eau-de-parfum",
+      "concentrationLabel": "Eau de Parfum",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Vanilla"
+        ],
+        "heart": [
+          "Iris"
+        ],
+        "base": [
+          "Caramel",
+          "Musk"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/marvelous-eau-de-parfum-concentre/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Black Heroin - Ultra Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "Extrait",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Vanilla"
+        ],
+        "heart": [
+          "Absinthe"
+        ],
+        "base": [
+          "Patchouli"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-black-ultra-extrait-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Djinn - Concentré",
+      "concentration": "eau-de-parfum",
+      "concentrationLabel": "Eau de Parfum",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Vanilla"
+        ],
+        "heart": [
+          "Geranium",
+          "Jasmine",
+          "Cedarwood"
+        ],
+        "base": [
+          "Patchouli",
+          "Incense",
+          "Benzoin"
+        ]
+      },
+      "unmatchedNotes": [
+        "Âmbar Negro"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-djinn-eau-de-parfum-concentre/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Satin Bloom Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "Extrait",
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-satin-bloom-extrait-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Etéreo - Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "Extrait",
+      "origin": "Brazil",
+      "notes": {
+        "top": [],
+        "heart": [
+          "Cedarwood"
+        ],
+        "base": [
+          "Patchouli"
+        ]
+      },
+      "unmatchedNotes": [
+        "A explosão inicial de",
+        "Bergamota fresca",
+        "a",
+        "O luxo inebriante do"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-etereo-extrait-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Above All - Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "Extrait",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Bergamot",
+          "Pink Pepper"
+        ],
+        "heart": [
+          "Cedarwood"
+        ],
+        "base": [
+          "Tonka Bean"
+        ]
+      },
+      "unmatchedNotes": [
+        "Oud de Laos",
+        "Ambergriss"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-above-all-extrait-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Heroin Sport - Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "EXTRAIT",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Bergamot",
+          "Juniper",
+          "Rosemary",
+          "Pink Pepper"
+        ],
+        "heart": [
+          "Iris"
+        ],
+        "base": [
+          "Patchouli",
+          "Oakmoss",
+          "Suede",
+          "Cedarwood"
+        ]
+      },
+      "unmatchedNotes": [
+        "Alforvas",
+        "Lavanda da Bulgária",
+        "Absoluto de Cannabis",
+        "Extrato de Absinto",
+        "chá de Amêndoas Amargas",
+        "Ambargriss"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-heroin-sport-extrait-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Mary O. - Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "EXTRAIT",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Bergamot",
+          "Lemon",
+          "Coconut",
+          "Passion fruit",
+          "Blackcurrant",
+          "Rosemary"
+        ],
+        "heart": [
+          "Cedarwood",
+          "Ylang-Ylang",
+          "Lime"
+        ],
+        "base": [
+          "Patchouli",
+          "Ambroxan",
+          "Musk",
+          "Heliotrope",
+          "Oakmoss"
+        ]
+      },
+      "unmatchedNotes": [
+        "Jasmim Manga"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-mary-o-extrait-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Black Mamba - Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "EXTRAIT",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Hazelnut"
+        ],
+        "heart": [
+          "Ylang-Ylang",
+          "Cedarwood",
+          "Iris"
+        ],
+        "base": [
+          "Patchouli",
+          "Balsam of Peru",
+          "Ebony Wood",
+          "Vanilla",
+          "Myrrh"
+        ]
+      },
+      "unmatchedNotes": [
+        "Café Arábica",
+        "Fumaça de Agarwood",
+        "Gerânio Egípcio",
+        "Mel da Etiópia",
+        "Labdadum",
+        "Sampaquita"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-black-mamba-extrait-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Estelar - Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "EXTRAIT",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Pink Pepper",
+          "Blackcurrant",
+          "Anise",
+          "Mandarin",
+          "Bergamot"
+        ],
+        "heart": [
+          "Cedarwood",
+          "Iris"
+        ],
+        "base": [
+          "Amber",
+          "Ambroxan",
+          "Patchouli",
+          "Oud",
+          "Caramel"
+        ]
+      },
+      "unmatchedNotes": [
+        "Canela Chinesa",
+        "Cashemira",
+        "Tabaco da Bulgaria"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-estelar-extrait-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "FOG",
+      "concentration": "extrait",
+      "concentrationLabel": "Extrait de Parfum",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Lime",
+          "Bergamot",
+          "Blackcurrant",
+          "Apple",
+          "Pineapple"
+        ],
+        "heart": [],
+        "base": [
+          "Woody notes",
+          "Ambergris",
+          "Oakmoss"
+        ]
+      },
+      "unmatchedNotes": [
+        "Oriza",
+        "Jasmim dos Poetas"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-fog-extrait-de-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Bólido - Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "EXTRAIT",
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-bolido-sapientiaeniche/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Seabeast - Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "EXTRAIT",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Bergamot",
+          "Mandarin",
+          "Smoke"
+        ],
+        "heart": [
+          "Iris",
+          "Oakwood",
+          "Cedarwood"
+        ],
+        "base": [
+          "Leather",
+          "Oakmoss",
+          "Hazelnut",
+          "Patchouli"
+        ]
+      },
+      "unmatchedNotes": [
+        "Maracujá Maduro",
+        "Flores Marinhas",
+        "Pedra de sal abissal",
+        "Oud Petrificado"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-seabeast-extrait-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Fortuna - Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "EXTRAIT",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Lime",
+          "Bergamot",
+          "Mandarin"
+        ],
+        "heart": [
+          "Lily of the Valley"
+        ],
+        "base": [
+          "Patchouli",
+          "Musk",
+          "Cedarwood"
+        ]
+      },
+      "unmatchedNotes": [
+        "chá de menta",
+        "Smooth de Limão",
+        "Inspiração Mitológica"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-fortuna-sapientiaenichr1/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Caos - Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "EXTRAIT",
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-caos-extrait-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Milk Way - Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "EXTRAIT",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Bergamot",
+          "Orange"
+        ],
+        "heart": [
+          "Cedarwood",
+          "Fig",
+          "Lychee",
+          "Musk"
+        ],
+        "base": [
+          "Patchouli",
+          "Oakmoss",
+          "Ambergris"
+        ]
+      },
+      "unmatchedNotes": [
+        "Smooth de Manga",
+        "Coumarina"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-milk-way-extrait-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Luminescence - Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "EXTRAIT",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Lilac",
+          "Mandarin",
+          "Cardamom"
+        ],
+        "heart": [
+          "Iris",
+          "Sandalwood",
+          "Nutmeg"
+        ],
+        "base": [
+          "Ambergris",
+          "Oakmoss",
+          "Musk"
+        ]
+      },
+      "unmatchedNotes": [
+        "Lavanda Francesa",
+        "Absoluto de Lavanda",
+        "Características"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-luminescence-extrait-parfum-xo6y8/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Jade Heart - Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "EXTRAIT",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Lime"
+        ],
+        "heart": [
+          "Iris"
+        ],
+        "base": [
+          "Ambergris"
+        ]
+      },
+      "unmatchedNotes": [
+        "Sua saída vibrante combina",
+        "Uma base refinada",
+        "marcante",
+        "com"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-jade-heart-extrait-parfum-mvu4w/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Heroin Overdose - Parfum",
+      "concentration": "extrait",
+      "concentrationLabel": "EXTRAIT",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Cardamom"
+        ],
+        "heart": [
+          "Iris",
+          "Violet",
+          "Coconut"
+        ],
+        "base": [
+          "Cedarwood",
+          "Vanilla",
+          "Tonka Bean",
+          "Benzoin"
+        ]
+      },
+      "unmatchedNotes": [
+        "Folha de Figo Verde",
+        "baunilhas nobres",
+        "musks limpos",
+        "âmbar mineral",
+        "Acordo Lactônico (Figo",
+        "Complexo de Sândalo"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-heroin-overdose-extrait-parfum-qnuw2/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
           "restrictions": [
             "imagens",
             "textos"

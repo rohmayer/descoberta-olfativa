@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "catalogVersion": "2026-10-29+2105+d137dd15e9",
- "generatedAt": "2026-12-09T13:24:33.028Z",
- "recordCount": 2105,
+ "catalogVersion": "2026-10-29+3232+ea4f0a83b1",
+ "generatedAt": "2026-12-09T13:59:11.122Z",
+ "recordCount": 3232,
  "index": "catalog/index.json",
  "taxonomy": "olfactory-taxonomy.json",
  "shards": [
@@ -24,7 +24,15 @@
   },
   {
    "file": "catalog/shard-004.json",
-   "count": 105
+   "count": 500
+  },
+  {
+   "file": "catalog/shard-005.json",
+   "count": 500
+  },
+  {
+   "file": "catalog/shard-006.json",
+   "count": 232
   }
  ],
  "sources": [
@@ -45,13 +53,13 @@
    "id": "marca:adel-perfumes",
    "name": "Curadoria — Adel Perfumes",
    "license": "Curadoria factual permitida",
-   "records": 1
+   "records": 103
   },
   {
    "id": "marca:amyi",
    "name": "Curadoria — Amyi",
    "license": "Curadoria factual permitida",
-   "records": 1
+   "records": 21
   },
   {
    "id": "marca:avatim",
@@ -63,7 +71,7 @@
    "id": "marca:azza-parfums",
    "name": "Curadoria — Azza Parfums",
    "license": "Curadoria factual permitida",
-   "records": 3
+   "records": 139
   },
   {
    "id": "marca:eudora",
@@ -81,13 +89,13 @@
    "id": "marca:in-the-box",
    "name": "Curadoria — In The Box",
    "license": "Curadoria factual permitida",
-   "records": 2
+   "records": 169
   },
   {
    "id": "marca:lab8",
    "name": "Curadoria — LAB 8",
    "license": "Curadoria factual permitida",
-   "records": 2
+   "records": 50
   },
   {
    "id": "marca:loccitane-au-bresil",
@@ -99,7 +107,7 @@
    "id": "marca:maison-viegas",
    "name": "Curadoria — Maison Viegas",
    "license": "Uso restrito",
-   "records": 1
+   "records": 16
   },
   {
    "id": "marca:natura",
@@ -129,13 +137,13 @@
    "id": "marca:sapientiae-niche",
    "name": "Curadoria — Sapientiae Niche",
    "license": "Curadoria factual permitida",
-   "records": 1
+   "records": 30
   },
   {
    "id": "marca:thera-perfumes",
    "name": "Curadoria — Thera Perfumes",
    "license": "Curadoria factual permitida",
-   "records": 2
+   "records": 209
   },
   {
    "id": "marca:chanel",
@@ -153,13 +161,13 @@
    "id": "marca:paris-corner",
    "name": "Curadoria — Paris Corner",
    "license": "Curadoria factual permitida",
-   "records": 1
+   "records": 255
   },
   {
    "id": "marca:rayhaan",
    "name": "Curadoria — Rayhaan",
    "license": "Curadoria factual permitida",
-   "records": 1
+   "records": 46
   },
   {
    "id": "marca:zara",
@@ -184,25 +192,33 @@
    "version": "2026-12-09",
    "records": 25,
    "note": "Enriquecimento de campos (ano, perfumista)"
+  },
+  {
+   "id": "wikidata-identificacao",
+   "name": "Wikidata (registros só de identificação)",
+   "license": "CC0 1.0",
+   "url": "https://www.wikidata.org",
+   "version": "2026-12-09",
+   "records": 121
   }
  ],
  "stats": {
   "byCategory": {
-   "designer": 838,
-   "tradicional": 89,
-   "nicho": 663,
-   "arabe": 472,
+   "designer": 851,
+   "tradicional": 94,
+   "nicho": 678,
+   "arabe": 771,
    "artesanal": 11,
-   "nacional": 28,
-   "outra": 4
+   "nacional": 737,
+   "outra": 90
   },
   "byAudience": {
-   "desconhecido": 1886,
-   "masculino": 131,
-   "feminino": 88
+   "desconhecido": 2727,
+   "masculino": 317,
+   "feminino": 188
   },
-  "withPopularityBR": 180,
-  "withAuthorizedImage": 14,
-  "withPyramid": 1908
+  "withPopularityBR": 184,
+  "withAuthorizedImage": 19,
+  "withPyramid": 2622
  }
 }

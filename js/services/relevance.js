@@ -100,8 +100,11 @@ export function relevanceScore(parsed, item, brandAliases = []) {
   for (const t of q.soft) if (bestQuality(t, nameWords) >= 0.8) score += 0.05;
   const full = `${nBrand} ${nName}`;
   const core = q.hard.join(' ');
-  if (nName === q.nq || full === q.nq || aliases.includes(q.nq) || nName === core || full === core) score += 1.2;
-  else if (nName.startsWith(core) || full.startsWith(core)) score += 0.6;
+  // Artigo no início do nome ("The One", "Le Male") não atrapalha a correspondência exata.
+  const nCore = nName.replace(/^(?:the|le|la|les|l|el|al|il|o|a)\s+/, '');
+  if (nName === q.nq || full === q.nq || aliases.includes(q.nq) || nName === core || full === core || nCore === core) score += 1.2;
+  else if (q.nq.includes(' ') && (nName.startsWith(q.nq) || full.startsWith(q.nq))) score += 0.8;
+  else if (nName.startsWith(core) || full.startsWith(core) || nCore.startsWith(core)) score += 0.6;
   else if (full.includes(core)) score += 0.3;
   if (q.concentration && item.concentration) score += item.concentration === q.concentration ? 0.3 : -0.3;
   return score;

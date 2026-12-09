@@ -18,37 +18,38 @@
     "file": "data/source/coverage-sample-complementar.json",
     "version": "2026-12-09",
     "total": 200,
-    "local": 120,
+    "local": 121,
     "scento-api": 69,
     "10ml": 132,
-    "combined": 151,
+    "combined": 150,
     "anywhere": 151,
-    "shownWithoutTarget": 10
+    "shownWithoutTarget": 11
    }
   ],
   "catalog": {
-   "fragrances": 2105,
-   "brands": 203,
-   "withFullPyramid": 1859,
-   "withAnyNotes": 2103,
-   "withFamily": 1499,
-   "withConcentration": 1296,
-   "withImage": 14,
-   "sufficient": 1489,
-   "recentSince2022": 18,
+   "fragrances": 3232,
+   "brands": 263,
+   "withFullPyramid": 2510,
+   "withAnyNotes": 2833,
+   "withFamily": 1861,
+   "withConcentration": 1504,
+   "withImage": 19,
+   "sufficient": 1600,
+   "recentSince2022": 52,
    "byProvider": {
     "scento-db": 1477,
-    "catálogo por marca": 38,
-    "fragrance-hunter": 590
+    "catálogo por marca": 1044,
+    "fragrance-hunter": 590,
+    "wikidata": 121
    },
    "byCategory": {
-    "designer": 838,
-    "tradicional": 89,
-    "nicho": 663,
-    "arabe": 472,
+    "designer": 851,
+    "tradicional": 94,
+    "nicho": 678,
+    "arabe": 771,
     "artesanal": 11,
-    "nacional": 28,
-    "outra": 4
+    "nacional": 737,
+    "outra": 90
    }
   }
  },
@@ -343,7 +344,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 6,
+      "shown": 7,
       "remoteQueried": false
      },
      "anywhere": true
@@ -823,8 +824,8 @@
      "audience": "masculino",
      "local": {
       "inCatalog": true,
-      "position": 5,
-      "top": "One Million — Rabanne",
+      "position": 1,
+      "top": "The One for Men Eau de Parfum — Dolce&Gabbana",
       "shownWhenAbsent": 0
      },
      "localInfo": {
@@ -857,7 +858,7 @@
       }
      },
      "combined": {
-      "position": 5,
+      "position": 1,
       "via": "local",
       "shown": 8,
       "remoteQueried": false
@@ -921,7 +922,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 7,
+      "shown": 8,
       "remoteQueried": true
      },
      "anywhere": true
@@ -2100,7 +2101,7 @@
       "pyramid": false,
       "family": true,
       "concentration": "eau-de-parfum",
-      "image": false
+      "image": true
      },
      "ext": {
       "scento-api": {
@@ -2251,7 +2252,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 1,
+      "shown": 2,
       "remoteQueried": true
      },
      "anywhere": true
@@ -2746,7 +2747,7 @@
       "pyramid": false,
       "family": true,
       "concentration": "eau-de-parfum",
-      "image": false
+      "image": true
      },
      "ext": {
       "scento-api": {
@@ -3083,8 +3084,8 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 7,
-      "remoteQueried": true
+      "shown": 4,
+      "remoteQueried": false
      },
      "anywhere": true
     },
@@ -3195,8 +3196,8 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 10,
-      "remoteQueried": true
+      "shown": 4,
+      "remoteQueried": false
      },
      "anywhere": true
     },
@@ -3381,7 +3382,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 7,
+      "shown": 8,
       "remoteQueried": false
      },
      "anywhere": true
@@ -3555,7 +3556,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 4,
+      "shown": 8,
       "remoteQueried": false
      },
      "anywhere": true
@@ -3679,7 +3680,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 4,
+      "shown": 7,
       "remoteQueried": false
      },
      "anywhere": true
@@ -3702,7 +3703,7 @@
       "pyramid": true,
       "family": true,
       "concentration": "eau-de-parfum",
-      "image": false
+      "image": true
      },
      "ext": {
       "scento-api": {
@@ -3977,7 +3978,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 1,
+      "shown": 2,
       "remoteQueried": true
      },
      "anywhere": true
@@ -4039,7 +4040,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 2,
+      "shown": 3,
       "remoteQueried": true
      },
      "anywhere": true
@@ -5864,8 +5865,8 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 2,
-      "remoteQueried": true
+      "shown": 4,
+      "remoteQueried": false
      },
      "anywhere": true
     },
@@ -5914,7 +5915,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 1,
+      "shown": 2,
       "remoteQueried": true
      },
      "anywhere": true
@@ -8664,7 +8665,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 3,
+      "shown": 4,
       "remoteQueried": true
      },
      "anywhere": true
@@ -10126,7 +10127,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 5,
+      "shown": 7,
       "remoteQueried": false
      },
      "anywhere": true
@@ -11110,8 +11111,8 @@
      "audience": "masculino",
      "local": {
       "inCatalog": true,
-      "position": 2,
-      "top": "Myslf Intense — Yves Saint Laurent",
+      "position": 1,
+      "top": "MYSLF Eau de Parfum — Yves Saint Laurent",
       "shownWhenAbsent": 0
      },
      "localInfo": {
@@ -11388,7 +11389,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 1,
+      "shown": 2,
       "remoteQueried": true
      },
      "anywhere": true
@@ -12322,7 +12323,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 2,
+      "shown": 3,
       "remoteQueried": true
      },
      "anywhere": true
@@ -13526,7 +13527,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 2,
+      "shown": 3,
       "remoteQueried": true
      },
      "anywhere": true
@@ -13994,7 +13995,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 5,
+      "shown": 6,
       "remoteQueried": false
      },
      "anywhere": true
@@ -14174,7 +14175,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 2,
+      "shown": 3,
       "remoteQueried": true
      },
      "anywhere": true
@@ -14286,8 +14287,8 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 3,
-      "remoteQueried": true
+      "shown": 4,
+      "remoteQueried": false
      },
      "anywhere": true
     },
@@ -14846,8 +14847,8 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 7,
-      "remoteQueried": true
+      "shown": 5,
+      "remoteQueried": false
      },
      "anywhere": true
     },
@@ -15042,7 +15043,7 @@
       "inCatalog": false,
       "position": null,
       "top": "Tommy Girl — Tommy Hilfiger",
-      "shownWhenAbsent": 3
+      "shownWhenAbsent": 4
      },
      "localInfo": null,
      "ext": {
@@ -15074,10 +15075,10 @@
       }
      },
      "combined": {
-      "position": 4,
-      "via": "10ml",
-      "shown": 10,
-      "remoteQueried": true
+      "position": null,
+      "via": null,
+      "shown": 4,
+      "remoteQueried": false
      },
      "anywhere": true
     },
@@ -15313,12 +15314,18 @@
      "segment": "pouco-conhecido",
      "audience": "masculino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Pour un homme — Caron",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": false,
+      "pyramid": false,
+      "family": false,
+      "concentration": null,
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -15349,8 +15356,8 @@
      },
      "combined": {
       "position": 1,
-      "via": "10ml",
-      "shown": 5,
+      "via": "local",
+      "shown": 6,
       "remoteQueried": true
      },
      "anywhere": true

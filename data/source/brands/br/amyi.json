@@ -14,7 +14,8 @@
       "textos"
     ],
     "termsUrl": "https://amyi.co/policies/terms-of-service",
-    "note": "Termos lidos em 2026-12-09 (modelo padrão Shopify): proíbem reproduzir ou revender \"qualquer parte do Serviço\" sem permissão. A cláusula trata do serviço da loja, não de fatos sobre produtos; interpretação registrada para revisão do proprietário. Nenhuma proibição de coleta automatizada. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
+    "note": "Termos lidos em 2026-12-09 (modelo padrão Shopify): proíbem reproduzir ou revender \"qualquer parte do Serviço\" sem permissão. A cláusula trata do serviço da loja, não de fatos sobre produtos; interpretação registrada para revisão do proprietário. Nenhuma proibição de coleta automatizada. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados.",
+    "collectedAt": "2026-12-09"
   },
   "records": [
     {
@@ -142,6 +143,2285 @@
           "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
           "source": 0,
           "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Booster Ousadia",
+      "family": "amadeirada",
+      "subfamily": "citrica",
+      "familySourceLabel": "Amadeirado cítrico acourado",
+      "perfumers": [
+        "Samuel Moraes"
+      ],
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Citrus",
+          "Bergamot",
+          "Green leaves"
+        ],
+        "heart": [
+          "Jasmine",
+          "Freesia",
+          "Ylang-Ylang"
+        ],
+        "base": [
+          "Patchouli",
+          "Cedarwood",
+          "Amber"
+        ]
+      },
+      "unmatchedNotes": [
+        "ciclâmen",
+        "couro vintage"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://amyi.co/products/booster-ousadia",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Amyi"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "perfumers": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Amyi 5.22",
+      "aliases": [
+        "5.22"
+      ],
+      "family": "ambarada",
+      "subfamily": "especiada",
+      "familySourceLabel": "Oriental Especiado",
+      "perfumers": [
+        "Tiago Motta"
+      ],
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://amyi.co/products/amyi-5-22",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Amyi"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "perfumers": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Amyi 5.21",
+      "aliases": [
+        "5.21"
+      ],
+      "family": "ambarada",
+      "familySourceLabel": "Oriental Ambarado",
+      "perfumers": [
+        "Thayonnan Miranda"
+      ],
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://amyi.co/products/amyi-5-21",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Amyi"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "perfumers": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Amyi 2.12",
+      "aliases": [
+        "2.12"
+      ],
+      "family": "amadeirada",
+      "subfamily": "especiada",
+      "familySourceLabel": "Amadeirado Especiado",
+      "perfumers": [
+        "Leandro Petit"
+      ],
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://amyi.co/products/amyi-2-12-2",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Amyi"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "perfumers": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Amyi V",
+      "aliases": [
+        "V"
+      ],
+      "family": "floral",
+      "familySourceLabel": "Floral Frutal",
+      "perfumers": [
+        "Cleber Bozzi"
+      ],
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://amyi.co/products/amyi-v-1",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Amyi"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "perfumers": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Amyi VIII",
+      "aliases": [
+        "VIII"
+      ],
+      "family": "ambarada",
+      "subfamily": "amadeirada",
+      "familySourceLabel": "Âmbar Amadeirado",
+      "perfumers": [
+        "Samuel Moraes"
+      ],
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://amyi.co/products/amyi-viii-1",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Amyi"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "perfumers": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Amyi I",
+      "aliases": [
+        "I"
+      ],
+      "family": "citrica",
+      "subfamily": "verde-aromatica",
+      "familySourceLabel": "Cítrico Verde",
+      "perfumers": [
+        "Sandra Casagrande"
+      ],
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://amyi.co/products/amyi-i",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Amyi"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "perfumers": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Amyi 2.11",
+      "aliases": [
+        "2.11"
+      ],
+      "family": "floral",
+      "subfamily": "almiscarada",
+      "familySourceLabel": "Floral Musk",
+      "perfumers": [
+        "Hernan Figoli"
+      ],
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://amyi.co/products/amyi-2-11",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Amyi"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "perfumers": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Amyi 4.20",
+      "aliases": [
+        "4.20"
+      ],
+      "family": "verde-aromatica",
+      "familySourceLabel": "Fougère Verde",
+      "perfumers": [
+        "Rafael Marano"
+      ],
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://amyi.co/products/amyi-4-20",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Amyi"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "perfumers": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Amyi 4.19",
+      "aliases": [
+        "4.19"
+      ],
+      "family": "floral",
+      "familySourceLabel": "Floral Frutal",
+      "perfumers": [
+        "Maria Fernanda Faigle"
+      ],
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://amyi.co/products/amyi-4-19",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Amyi"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "perfumers": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Amyi 3.16",
+      "aliases": [
+        "3.16"
+      ],
+      "family": "floral",
+      "subfamily": "aquatica-mineral",
+      "familySourceLabel": "Floral mineral",
+      "perfumers": [
+        "Maria Fernanda Faigle"
+      ],
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://amyi.co/products/amyi-3-16",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Amyi"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "perfumers": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Amyi 2.15",
+      "aliases": [
+        "2.15"
+      ],
+      "family": "floral",
+      "subfamily": "ambarada",
+      "familySourceLabel": "Floral Oriental",
+      "perfumers": [
+        "Sandra Casagrande"
+      ],
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://amyi.co/products/amyi-2-15",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Amyi"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "perfumers": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Booster Sensual",
+      "family": "ambarada",
+      "subfamily": "amadeirada",
+      "familySourceLabel": "Ambarado amadeirado",
+      "perfumers": [
+        "Samuel Moraes"
+      ],
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Bergamot",
+          "Rum"
+        ],
+        "heart": [
+          "Rose"
+        ],
+        "base": [
+          "Sandalwood",
+          "Benzoin",
+          "Vanilla",
+          "Amber"
+        ]
+      },
+      "unmatchedNotes": [
+        "caramelo brulée",
+        "maltol"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://amyi.co/products/booster-sensual",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Amyi"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "perfumers": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Booster Refrescante",
+      "family": "citrica",
+      "subfamily": "floral",
+      "familySourceLabel": "Cítrico floral amadeirado",
+      "perfumers": [
+        "Samuel Moraes"
+      ],
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Lemon",
+          "Bergamot",
+          "Mandarin",
+          "Orange",
+          "Green leaves"
+        ],
+        "heart": [
+          "Lily of the Valley",
+          "Jasmine",
+          "Rose",
+          "Freesia",
+          "Blackcurrant",
+          "Tropical fruits"
+        ],
+        "base": [
+          "Amber",
+          "Musk",
+          "Cedarwood"
+        ]
+      },
+      "unmatchedNotes": [
+        "kiwi"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://amyi.co/products/booster-refrescante",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Amyi"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "perfumers": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Amyi 3.18",
+      "aliases": [
+        "3.18"
+      ],
+      "family": "ambarada",
+      "subfamily": "gourmand",
+      "familySourceLabel": "Ambarada gourmand",
+      "perfumers": [
+        "Maria Fernanda Faigle"
+      ],
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://amyi.co/products/amyi-3-18",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Amyi"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "perfumers": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Amyi 2.14",
+      "aliases": [
+        "2.14"
+      ],
+      "family": "floral",
+      "subfamily": "verde-aromatica",
+      "familySourceLabel": "Floral Verde",
+      "perfumers": [
+        "Leandro Petit"
+      ],
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://amyi.co/products/amyi-2-14",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Amyi"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "perfumers": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Amyi 2.10",
+      "aliases": [
+        "2.10"
+      ],
+      "family": "citrica",
+      "subfamily": "especiada",
+      "familySourceLabel": "Cítrico especiado",
+      "perfumers": [
+        "Samuel Moraes"
+      ],
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://amyi.co/products/amyi-2-10",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Amyi"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "perfumers": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Amyi IX",
+      "aliases": [
+        "IX"
+      ],
+      "family": "citrica",
+      "subfamily": "especiada",
+      "familySourceLabel": "Cítrico Especiado",
+      "perfumers": [
+        "Samuel Moraes"
+      ],
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://amyi.co/products/amyi-ix",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Amyi"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "perfumers": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Amyi VI",
+      "aliases": [
+        "VI"
+      ],
+      "family": "floral",
+      "subfamily": "amadeirada",
+      "familySourceLabel": "Floral Amadeirado",
+      "perfumers": [
+        "Cleber Bozzi"
+      ],
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://amyi.co/products/amyi-vi",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Amyi"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "perfumers": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Amyi III",
+      "aliases": [
+        "III"
+      ],
+      "family": "amadeirada",
+      "subfamily": "ambarada",
+      "familySourceLabel": "Amadeirado Oriental",
+      "perfumers": [
+        "Sandra Casagrande"
+      ],
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://amyi.co/products/amyi-iii",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Amyi"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "perfumers": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
           "restrictions": [
             "imagens",
             "textos"

@@ -11,7 +11,7 @@ Fontes externas: retrato de 2026-12-09 gravado por `npm run audit:live` (Scento 
 | Amostra | Itens | Base local | Scento Perfume API | 10ML Fragrance Index | Combinado | Meta 95% |
 |---|---:|---:|---:|---:|---:|---|
 | Amostra original — 100 perfumes populares no Brasil | 100 | 83.0% | 57.0% | 79.0% | 87.0% | **não atingida** |
-| Amostra complementar — 200 itens equilibrados | 200 | 60.0% | 34.5% | 66.0% | 75.5% | **não atingida** |
+| Amostra complementar — 200 itens equilibrados | 200 | 60.5% | 34.5% | 66.0% | 75.0% | **não atingida** |
 
 ## Amostra original — 100 perfumes populares no Brasil
 
@@ -20,7 +20,7 @@ Amostra: `data/source/coverage-sample-br.json` (versão 2026-12-09), 100 itens, 
 | Métrica | Base local | Scento Perfume API | 10ML Fragrance Index | Combinado (o que o visitante vê) |
 |---|---:|---:|---:|---:|
 | Encontrados | 83/100 (83.0%) | 57/100 (57.0%) | 79/100 (79.0%) | 87/100 (87.0%) |
-| Encontrados em 1º lugar | 82/100 (82.0%) | 56/100 (56.0%) | 75/100 (75.0%) | 85/100 (85.0%) |
+| Encontrados em 1º lugar | 83/100 (83.0%) | 56/100 (56.0%) | 75/100 (75.0%) | 86/100 (86.0%) |
 | Existe na fonte | 83/100 (83.0%) | 57/100 (57.0%) | 79/100 (79.0%) | 87/100 (87.0%) |
 | Existe, mas a busca não trouxe | 0 | 0 | 0 | 0 |
 | Sem o perfume, mas mostrou outros (irrelevantes) | 2 | 8 | 1 | 1 |
@@ -55,7 +55,7 @@ Buscas em que o visitante veria resultados sem o perfume procurado: "kaiak". (Os
 | Com pirâmide completa | 67/87 (77.0%) |
 | Com família olfativa | 74/87 (85.1%) |
 | Com concentração | 69/87 (79.3%) |
-| Com imagem autorizada | 3/87 (3.4%) |
+| Com imagem autorizada | 6/87 (6.9%) |
 
 ### Por marca (marcas com 2 ou mais itens)
 
@@ -87,16 +87,16 @@ Amostra: `data/source/coverage-sample-complementar.json` (versão 2026-12-09), 2
 
 | Métrica | Base local | Scento Perfume API | 10ML Fragrance Index | Combinado (o que o visitante vê) |
 |---|---:|---:|---:|---:|
-| Encontrados | 120/200 (60.0%) | 69/200 (34.5%) | 132/200 (66.0%) | 151/200 (75.5%) |
-| Encontrados em 1º lugar | 119/200 (59.5%) | 68/200 (34.0%) | 122/200 (61.0%) | 150/200 (75.0%) |
-| Existe na fonte | 120/200 (60.0%) | 69/200 (34.5%) | 132/200 (66.0%) | 151/200 (75.5%) |
-| Existe, mas a busca não trouxe | 0 | 0 | 0 | 0 |
-| Sem o perfume, mas mostrou outros (irrelevantes) | 9 | 7 | 13 | 10 |
+| Encontrados | 121/200 (60.5%) | 69/200 (34.5%) | 132/200 (66.0%) | 150/200 (75.0%) |
+| Encontrados em 1º lugar | 121/200 (60.5%) | 68/200 (34.0%) | 122/200 (61.0%) | 150/200 (75.0%) |
+| Existe na fonte | 121/200 (60.5%) | 69/200 (34.5%) | 132/200 (66.0%) | 151/200 (75.5%) |
+| Existe, mas a busca não trouxe | 0 | 0 | 0 | 1 |
+| Sem o perfume, mas mostrou outros (irrelevantes) | 9 | 7 | 13 | 11 |
 | Resultados externos descartados pela regra de relevância | — | 511 | 903 | — |
 
 Ausências reais (o perfume não existe na base local nem nas respostas das fontes externas): **49/200**.
 
-Buscas em que o visitante veria resultados sem o perfume procurado: "essencial oud", "kalimat arabian oud", "bleu de chanel edt", "bleu de chanel edp", "bleu de chanel parfum", "zara tobacco collection", "j'adore l'or", "memoir of a trespasser", "comme des garcons 2", "dirham ard al zaafaran". (Os resultados mostrados nesses casos contêm todas as palavras distintivas da busca, exatas ou com pequeno erro de digitação — por exemplo outra versão da mesma linha, a mesma fragrância sem concentração conhecida ou outra grafia do nome, como "Kalemat" —; não são substituições só pela marca ou por uma palavra genérica. Grafias diferentes não contam como encontradas.)
+Buscas em que o visitante veria resultados sem o perfume procurado: "essencial oud", "kalimat arabian oud", "bleu de chanel edt", "bleu de chanel edp", "bleu de chanel parfum", "zara tobacco collection", "j'adore l'or", "memoir of a trespasser", "tommy hilfiger tommy", "comme des garcons 2", "dirham ard al zaafaran". (Os resultados mostrados nesses casos contêm todas as palavras distintivas da busca, exatas ou com pequeno erro de digitação — por exemplo outra versão da mesma linha, a mesma fragrância sem concentração conhecida ou outra grafia do nome, como "Kalemat" —; não são substituições só pela marca ou por uma palavra genérica. Grafias diferentes não contam como encontradas.)
 
 ### Por segmento
 
@@ -108,14 +108,14 @@ Buscas em que o visitante veria resultados sem o perfume procurado: "essencial o
 | nicho | 20/25 (80.0%) | 20/25 (80.0%) | 24/25 (96.0%) | 24/25 (96.0%) |
 | recente | 20/25 (80.0%) | 13/25 (52.0%) | 16/25 (64.0%) | 23/25 (92.0%) |
 | artesanal | 11/25 (44.0%) | 5/25 (20.0%) | 17/25 (68.0%) | 17/25 (68.0%) |
-| popular | 22/25 (88.0%) | 10/25 (40.0%) | 22/25 (88.0%) | 24/25 (96.0%) |
-| pouco-conhecido | 8/25 (32.0%) | 4/25 (16.0%) | 18/25 (72.0%) | 18/25 (72.0%) |
+| popular | 22/25 (88.0%) | 10/25 (40.0%) | 22/25 (88.0%) | 23/25 (92.0%) |
+| pouco-conhecido | 9/25 (36.0%) | 4/25 (16.0%) | 18/25 (72.0%) | 18/25 (72.0%) |
 
 ### Por público
 
 | Público | Base local | Scento Perfume API | 10ML Fragrance Index | Combinado |
 |---|---:|---:|---:|---:|
-| masculino | 44/71 (62.0%) | 28/71 (39.4%) | 45/71 (63.4%) | 54/71 (76.1%) |
+| masculino | 45/71 (63.4%) | 28/71 (39.4%) | 45/71 (63.4%) | 53/71 (74.6%) |
 | compartilhado | 40/74 (54.1%) | 22/74 (29.7%) | 55/74 (74.3%) | 59/74 (79.7%) |
 | feminino | 36/55 (65.5%) | 19/55 (34.5%) | 32/55 (58.2%) | 38/55 (69.1%) |
 
@@ -123,10 +123,10 @@ Buscas em que o visitante veria resultados sem o perfume procurado: "essencial o
 
 | Dado | Perfumes |
 |---|---:|
-| Com alguma nota | 149/151 (98.7%) |
-| Com pirâmide completa | 123/151 (81.5%) |
-| Com família olfativa | 122/151 (80.8%) |
-| Com concentração | 108/151 (71.5%) |
+| Com alguma nota | 148/151 (98.0%) |
+| Com pirâmide completa | 122/151 (80.8%) |
+| Com família olfativa | 121/151 (80.1%) |
+| Com concentração | 107/151 (70.9%) |
 | Com imagem autorizada | 3/151 (2.0%) |
 
 ### Por marca (marcas com 2 ou mais itens)
@@ -183,31 +183,32 @@ Buscas das amostras cobertas por registros de lotes de curadoria externa (revis�
 
 | Métrica | Valor |
 |---|---:|
-| Fragrâncias | 2105 |
-| Marcas | 203 |
-| Com pirâmide completa (saída, coração e fundo) | 1859/2105 (88.3%) |
-| Com alguma nota | 2103/2105 (99.9%) |
-| Com família olfativa conhecida | 1499/2105 (71.2%) |
-| Com concentração conhecida | 1296/2105 (61.6%) |
-| Com dados olfativos suficientes (completude ≥ 0,6, o limite usado pelo algoritmo) | 1489/2105 (70.7%) |
-| Com imagem autorizada | 14 |
-| Com ano ≥ 2022 conhecido (lançamentos recentes) | 18 |
+| Fragrâncias | 3232 |
+| Marcas | 263 |
+| Com pirâmide completa (saída, coração e fundo) | 2510/3232 (77.7%) |
+| Com alguma nota | 2833/3232 (87.7%) |
+| Com família olfativa conhecida | 1861/3232 (57.6%) |
+| Com concentração conhecida | 1504/3232 (46.5%) |
+| Com dados olfativos suficientes (completude ≥ 0,6, o limite usado pelo algoritmo) | 1600/3232 (49.5%) |
+| Com imagem autorizada | 19 |
+| Com ano ≥ 2022 conhecido (lançamentos recentes) | 52 |
 
 | Origem do registro | Perfumes |
 |---|---:|
 | scento-db | 1477 |
+| catálogo por marca | 1044 |
 | fragrance-hunter | 590 |
-| catálogo por marca | 38 |
+| wikidata | 121 |
 
 | Categoria | Perfumes |
 |---|---:|
-| designer | 838 |
-| nicho | 663 |
-| arabe | 472 |
-| tradicional | 89 |
-| nacional | 28 |
+| designer | 851 |
+| arabe | 771 |
+| nacional | 737 |
+| nicho | 678 |
+| tradicional | 94 |
+| outra | 90 |
 | artesanal | 11 |
-| outra | 4 |
 
 ## Itens
 
@@ -228,7 +229,7 @@ Buscas das amostras cobertas por registros de lotes de curadoria externa (revis�
 | le male elixir | Le Male Elixir — Jean Paul Gaultier | designer | 1º | 1º | 1º | 1º (local) |
 | eros versace | Eros — Versace | designer | 1º | 1º | 1º | 1º (local) |
 | light blue pour homme | Light Blue Pour Homme — Dolce&Gabbana | designer | não | não | 1º | 1º (10ML Fragrance Index) |
-| the one for men | The One for Men — Dolce&Gabbana | designer | 5º | não | não | 5º (local) |
+| the one for men | The One for Men — Dolce&Gabbana | designer | 1º | não | não | 1º (local) |
 | boss bottled | Boss Bottled — Hugo Boss | designer | 1º | 1º | 1º | 1º (local) |
 | azzaro chrome | Chrome — Azzaro | designer | 1º | 1º | 1º | 1º (local) |
 | the most wanted | The Most Wanted — Azzaro | designer | 1º | 1º | 2º | 1º (local) |
@@ -421,7 +422,7 @@ Buscas das amostras cobertas por registros de lotes de curadoria externa (revis�
 | mercurial cashmere | Mercurial Cashmere — Electimuss | nicho | não | não | 1º | 1º (10ML Fragrance Index) |
 | hibiscus mahajad | Hibiscus Mahajád — Maison Crivelli | nicho | não | não | 1º | 1º (10ML Fragrance Index) |
 | y elixir | Y Elixir — Yves Saint Laurent | recente | não | não | 1º | 1º (10ML Fragrance Index) |
-| myslf | MYSLF — Yves Saint Laurent | recente | 2º | 1º | 1º | 1º (local) |
+| myslf | MYSLF — Yves Saint Laurent | recente | 1º | 1º | 1º | 1º (local) |
 | libre flowers & flames | Libre Flowers & Flames — Yves Saint Laurent | recente | 1º | não | não | 1º (local) |
 | the most wanted parfum | The Most Wanted Parfum — Azzaro | recente | 1º | 1º | não | 1º (local) |
 | phantom parfum | Phantom Parfum — Rabanne | recente | 1º | 1º | 3º | 1º (local) |
@@ -493,12 +494,12 @@ Buscas das amostras cobertas por registros de lotes de curadoria externa (revis�
 | nina ricci nina | Nina — Nina Ricci | popular | 1º | não | 4º | 1º (local) |
 | chloe nomade | Nomade — Chloé | popular | 1º | 1º | 1º | 1º (local) |
 | boss bottled night | Boss Bottled Night — Hugo Boss | popular | 1º | 1º | 1º | 1º (local) |
-| tommy hilfiger tommy | Tommy — Tommy Hilfiger | popular | não | não | 5º | 4º (10ML Fragrance Index) |
+| tommy hilfiger tommy | Tommy — Tommy Hilfiger | popular | não | não | 5º | não (mostrou 4) |
 | scandal pour homme | Scandal Pour Homme — Jean Paul Gaultier | popular | 1º | 1º | 1º | 1º (local) |
 | encre noire | Encre Noire — Lalique | pouco-conhecido | não | não | 1º | 1º (10ML Fragrance Index) |
 | rochas moustache | Moustache — Rochas | pouco-conhecido | não | não | 1º | 1º (10ML Fragrance Index) |
 | guerlain vetiver | Vetiver — Guerlain | pouco-conhecido | 1º | 1º | 1º | 1º (local) |
-| pour un homme de caron | Pour un Homme de Caron — Caron | pouco-conhecido | não | não | 1º | 1º (10ML Fragrance Index) |
+| pour un homme de caron | Pour un Homme de Caron — Caron | pouco-conhecido | 1º | não | 1º | 1º (local) |
 | bvlgari black | Black — Bvlgari | pouco-conhecido | não | não | 2º | 1º (10ML Fragrance Index) |
 | comme des garcons 2 | 2 — Comme des Garçons | pouco-conhecido | não | não | não | não (mostrou 1) |
 | chergui | Chergui — Serge Lutens | pouco-conhecido | não | não | 1º | 1º (10ML Fragrance Index) |

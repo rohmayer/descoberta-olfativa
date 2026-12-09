@@ -28,7 +28,7 @@ import { quantize } from '../js/engine/similarity.js';
 import { validateBrandFile } from './lib/brand-records.mjs';
 import { validateImageEntry, publicImage } from './lib/images.mjs';
 import { cleanTitle, fhBrand, nameVariants, brandlessAlias, ACCORD_TO_CHARACTER } from './lib/fragrance-hunter.mjs';
-import { identityOf, samePerfume, canonicalEntry } from '../js/services/identity.js';
+import { identityOf, samePerfume, canonicalEntry, houseKey } from '../js/services/identity.js';
 import { CONCENTRATIONS, concentrationFromLabel } from '../js/utils/concentration.js';
 import { APPROVED_REVIEW } from './lib/curation.mjs';
 
@@ -542,6 +542,56 @@ const wikidataReport = { matched: 0, year: 0, perfumers: 0, ambiguous: 0 };
       if (!Object.keys(r.fieldSources).length) delete r.fieldSources;
     }
     sources.push({ id: 'wikidata', name: 'Wikidata', license: 'CC0 1.0', url: 'https://www.wikidata.org', version: wd.retrievedAt, records: wikidataReport.year + wikidataReport.perfumers, note: 'Enriquecimento de campos (ano, perfumista)' });
+    // v1.4.3: perfumes do Wikidata (CC0) ausentes do catálogo entram como registros SÓ DE IDENTIFICAÇÃO
+    // (nome, marca, ano, perfumista): aparecem na busca, sem notas inventadas, fora das recomendações.
+    // Conservador contra duplicatas: qualquer nome parecido (≥ 60% das palavras) na mesma casa barra a entrada.
+    const BRAND_ALIASES = {
+      'christian dior': 'Dior', 'parfums caron': 'Caron', 'parfums christian dior': 'Dior', 'ysl beauty': 'Yves Saint Laurent',
+      'dolce and gabbana': 'Dolce&Gabbana', 'editions de parfums frederic malle': 'Frédéric Malle', 'nicolai paris': 'Nicolaï',
+    };
+    // Fabricantes e grupos que aparecem como "marca" no Wikidata, mas não são a casa do perfume.
+    const NOT_A_HOUSE = new Set(['givaudan s a', 'loreal']);
+    const toks = (x) => new Set(normalize(x).split(' ').filter((t) => t.length > 1));
+    const byHouse = new Map();
+    for (const r of records) { const h = houseKey(r.brand); if (!byHouse.has(h)) byHouse.set(h, []); byHouse.get(h).push(r); }
+    const seenWd = new Set();
+    const wdHouses = new Map([...houses.values()].map((h) => [normalize(h.name), h]));
+    for (const it of wd.items) {
+      const brands = it.brands.map((b) => BRAND_ALIASES[normalize(b)] || b);
+      const known = brands.find((b) => byHouse.has(houseKey(b)));
+      const brand = known || brands.find((b) => normalize(b) !== 'coty') || brands[0];
+      if (NOT_A_HOUSE.has(normalize(brand))) { wikidataReport.skippedLicensee = (wikidataReport.skippedLicensee || 0) + 1; continue; }
+      if (!known && brands.length > 1 && brands.some((b) => normalize(b) === 'coty')) { wikidataReport.skippedLicensee = (wikidataReport.skippedLicensee || 0) + 1; continue; }
+      const name = it.label.replace(new RegExp(`^(${brands.concat(it.brands).map((b) => b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\s+`, 'i'), '').trim();
+      if (!name || normalize(name) === normalize(brand) || /^Q\d+$/.test(name)) continue;
+      // Perfume licenciado com o nome de outra casa do catálogo ("BOSS ALIVE" sob a Coty): fica de fora.
+      if (normalize(brand) === 'coty' && [...byHouse.keys()].some((h) => { const w = h.split(' ').at(-1); return w.length > 3 && w !== 'coty' && normalize(name).split(' ').includes(w); })) { wikidataReport.skippedLicensee = (wikidataReport.skippedLicensee || 0) + 1; continue; }
+      const T = toks(name);
+      const near = (byHouse.get(houseKey(brand)) || []).some((r) => [r.name, ...(r.aliases || [])].some((n) => {
+        const R = toks(n); const inter = [...T].filter((x) => R.has(x)).length;
+        return inter && inter / Math.min(T.size, R.size) >= 0.6;
+      }));
+      const key = `${houseKey(brand)}|${normalize(name)}`;
+      if (near || seenWd.has(key)) continue;
+      seenWd.add(key);
+      const house = wdHouses.get(normalize(brand));
+      const sameHouse = (byHouse.get(houseKey(brand)) || [])[0];
+      const cat = house ? houseCategory(house) : sameHouse ? { category: sameHouse.category, source: sameHouse.categorySource } : { category: 'outra', source: 'sem-classificacao' };
+      const rec = {
+        id: `wd-${slugify(brand)}-${slugify(name)}`, name, brand, aliases: [], year: it.years.length === 1 ? Number(it.years[0]) : null,
+        perfumers: it.perfumers, concentration: null, category: cat.category, categorySource: cat.source,
+        region: house && MIDDLE_EAST.has(house.country) ? 'oriente-medio' : null, origin: house?.country || null,
+        audience: null, audienceSource: null, family: null, subfamily: null, character: [], dims: {},
+        notes: { top: [], heart: [], base: [] }, unmatchedNotes: [], seasons: [], times: [], popularity: null,
+        source: { provider: 'wikidata', sourceId: it.qid, url: `https://www.wikidata.org/wiki/${it.qid}`, verifiedAt: wd.retrievedAt, sourceType: 'base-aberta-licenciada', license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+        provenance: { type: 'base-aberta', status: 'parcial', note: 'Registro só de identificação do Wikidata (CC0): nome, marca, ano e perfumista. Sem notas publicadas em fonte aberta; não influencia o perfil nem as recomendações.' },
+        searchOnly: true,
+      };
+      records.push(rec);
+      (byHouse.get(houseKey(brand)) || byHouse.set(houseKey(brand), []).get(houseKey(brand))).push(rec);
+      wikidataReport.identificationRecords = (wikidataReport.identificationRecords || 0) + 1;
+    }
+    if (wikidataReport.identificationRecords) sources.push({ id: 'wikidata-identificacao', name: 'Wikidata (registros só de identificação)', license: 'CC0 1.0', url: 'https://www.wikidata.org', version: wd.retrievedAt, records: wikidataReport.identificationRecords });
   }
 }
 

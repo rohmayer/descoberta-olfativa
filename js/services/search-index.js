@@ -8,7 +8,7 @@
  *   de perfumes, o que mantém a busca rápida em catálogos grandes.
  */
 import { normalize, tokenize, editDistance, typoBudget } from '../utils/text.js';
-import { parseQuery, compactWords as compactTokens } from './relevance.js';
+import { parseQuery, compactWords as compactTokens, SOFT_AUDIENCE_TOKENS } from './relevance.js';
 
 const CONCENTRATION_TOKENS = {
   'eau-de-parfum': ['eau', 'de', 'parfum', 'edp'],
@@ -140,7 +140,8 @@ export class SearchIndex {
       if (!scores.size) break;
     }
     // Termos de concentração: só reordenam.
-    const softRows = q.soft.map((t) => this.tokenMap.get(t) || []).map((l) => new Set(l));
+    // Público explícito ("for men") pesa mais que concentração na ordenação.
+    const softRows = q.soft.map((t) => ({ set: new Set(this.tokenMap.get(t) || []), w: SOFT_AUDIENCE_TOKENS.has(t) ? 0.15 : 0.05 }));
 
     const results = [];
     for (const [i, s] of scores) {
@@ -150,7 +151,14 @@ export class SearchIndex {
       if (!rest) continue;
       let score = s / qTokens.length;
       const core = qTokens.join(' ');
-      if (e.nName === nq || e.full === nq || e.aliases.includes(nq) || e.nName === core || e.full === core || e.aliases.includes(core)) score += 1.2;
+      // Núcleo do nome sem artigo inicial, público nem concentração final ("The One for Men Eau de Parfum" → "one").
+      if (e.nameCore === undefined) {
+        e.nameCore = e.nName
+          .replace(/ eau de (?:parfum|toilette|cologne)$/, '')
+          .replace(/ (?:for (?:men|women)|pour (?:homme|femme))$/, '')
+          .replace(/^(?:the|le|la|les|l|el|il) /, '');
+      }
+      if (e.nName === nq || e.full === nq || e.aliases.includes(nq) || e.nName === core || e.full === core || e.aliases.includes(core) || e.nameCore === core) score += 1.2;
       else if (e.nName.startsWith(core) || e.full.startsWith(core)) score += 0.6;
       else if (e.full.includes(core)) score += 0.3;
       if (e.nBrand === nq || e.nBrand === core) score += 0.4;
@@ -161,7 +169,7 @@ export class SearchIndex {
         if (e.nName === nameCore || squash(e.nName) === squash(nameCore) || e.aliases.includes(nameCore)) score += 1.0;
         else if (nameCore.length >= 4 && editDistance(nameCore, e.nName, typoBudget(nameCore)) <= typoBudget(nameCore)) score += 0.5;
       }
-      softRows.forEach((set) => { if (set.has(i)) score += 0.05; });
+      softRows.forEach(({ set, w }) => { if (set.has(i)) score += w; });
       if (q.concentration && e.ref.concentration) score += e.ref.concentration === q.concentration ? 0.3 : -0.3;
       // Nomes curtos primeiro (o original antes das versões e flankers).
       score -= Math.min(0.2, e.nName.length / 400);

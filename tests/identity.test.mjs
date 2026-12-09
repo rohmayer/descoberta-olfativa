@@ -102,7 +102,7 @@ test('nomes com palavras em outra ordem só se unificam com evidência registrad
   const different = [
     [{ brand: 'Valentino', name: 'Born in Roma Donna Extradose' }, { brand: 'Valentino', name: 'Born in Roma Uomo Extradose' }],
     [{ brand: 'Valentino', name: 'Uomo Born in Roma' }, { brand: 'Valentino', name: 'Uomo Born in Roma Intense' }],
-    [{ brand: 'Valentino', name: 'Born in Roma Extradose' }, { brand: 'Valentino', name: 'Donna Born in Roma Extradose' }], // ambíguo: revisão
+    [{ brand: 'Valentino', name: 'Born in Roma Extradose' }, { brand: 'Valentino', name: 'Donna Born in Roma Extradose' }], // sem notas: nome da linha, ambíguo
     [{ brand: 'Guerlain', name: 'Aqua Allegoria Nerolia Vetiver', concentration: 'eau-de-toilette' }, { brand: 'Guerlain', name: 'Aqua Allegoria Forte Nerolia Vetiver' }],
     [{ brand: 'Lancôme', name: 'La Nuit Trésor' }, { brand: 'Lancôme', name: 'La Nuit Trésor Intense' }],
   ];

@@ -54,7 +54,7 @@ Buscas em que o visitante veria resultados sem o perfume procurado: nenhuma. (Os
 | Com alguma nota | 86/86 (100.0%) |
 | Com pirâmide completa | 66/86 (76.7%) |
 | Com família olfativa | 74/86 (86.0%) |
-| Com concentração | 67/86 (77.9%) |
+| Com concentração | 68/86 (79.1%) |
 | Com imagem autorizada | 3/86 (3.5%) |
 
 ### Por marca (marcas com 2 ou mais itens)
@@ -170,29 +170,38 @@ Buscas em que o visitante veria resultados sem o perfume procurado: "essencial o
 | Commodity | 2 | 0 | 2 |
 | Kerosene | 2 | 0 | 0 |
 
+## Curadoria externa pendente
+
+Buscas das amostras que lotes de curadoria externa cobririam **se** a reutilização for autorizada. Não entram na medição acima: os registros ainda estão fora do catálogo (docs/CATALOG-COVERAGE.md, "Curadoria externa").
+
+| Lote | Amostra | Buscas cobertas se autorizado |
+|---|---|---|
+| lote-01 | `coverage-sample-br.json` | 1 (club 6 eudora) |
+| lote-01 | `coverage-sample-complementar.json` | 6 (egeo bomb black, effervescent, voux turquoise, vulcan black friday, rayhaan terra, zara red temptation) |
+
 ## Catálogo local publicado
 
 | Métrica | Valor |
 |---|---:|
-| Fragrâncias | 2080 |
+| Fragrâncias | 2078 |
 | Marcas | 186 |
-| Com pirâmide completa (saída, coração e fundo) | 1838/2080 (88.4%) |
-| Com alguma nota | 2080/2080 (100.0%) |
-| Com família olfativa conhecida | 1481/2080 (71.2%) |
-| Com concentração conhecida | 1278/2080 (61.4%) |
-| Com dados olfativos suficientes (completude ≥ 0,6, o limite usado pelo algoritmo) | 1480/2080 (71.2%) |
+| Com pirâmide completa (saída, coração e fundo) | 1837/2078 (88.4%) |
+| Com alguma nota | 2078/2078 (100.0%) |
+| Com família olfativa conhecida | 1481/2078 (71.3%) |
+| Com concentração conhecida | 1281/2078 (61.6%) |
+| Com dados olfativos suficientes (completude ≥ 0,6, o limite usado pelo algoritmo) | 1480/2078 (71.2%) |
 | Com imagem autorizada | 14 |
 | Com ano ≥ 2022 conhecido (lançamentos recentes) | 18 |
 
 | Origem do registro | Perfumes |
 |---|---:|
 | scento-db | 1477 |
-| fragrance-hunter | 592 |
+| fragrance-hunter | 590 |
 | catálogo por marca | 11 |
 
 | Categoria | Perfumes |
 |---|---:|
-| designer | 839 |
+| designer | 837 |
 | nicho | 663 |
 | arabe | 469 |
 | tradicional | 89 |

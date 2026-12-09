@@ -62,7 +62,19 @@ export const CANONICAL_NAMES = [
     name: 'Donna Born in Roma Extradose',
     aliases: ['Born in Roma Donna Extradose'],
     concentration: null,
-    evidence: 'Verificado em 2026-12-09: Fragrance Hunter ("Donna Born in Roma Extradose") e 10ML ("Born in Roma Donna Extradose") — mesmas palavras, mesma casa, rum no coração nas duas. "Uomo Born in Roma Extradose" é outro perfume. O registro Scento "Born in Roma Extradose" (sem Donna/Uomo) NÃO foi unificado: o nome é ambíguo e fica para revisão.',
+    // "Born in Roma Extradose" sozinho é o nome da LINHA (Donna e Uomo): só vale com a pirâmide da Donna.
+    conditionalAliases: [{ name: 'Born in Roma Extradose', notes: ['blackcurrant', 'rum', 'vanilla'] }],
+    evidence: 'Verificado em 2026-12-09: Fragrance Hunter ("Donna Born in Roma Extradose") e 10ML ("Born in Roma Donna Extradose") — mesmas palavras, mesma casa, rum no coração nas duas. Ficha oficial (valentino-beauty.com, MPL02808): floral ambarado com cassis, rum e baunilha; Eau de Parfum no site internacional e "Le Parfum" no site dos EUA (por isso a concentração canônica fica em aberto). A Uomo Extradose (MPL02809) é fougère amadeirada com vetiver, especiarias e lavandim. O registro Scento "Born in Roma Extradose" (Eau de Parfum; cassis, rum, baunilha) tem a pirâmide da Donna e nenhuma nota da Uomo: unificado SOMENTE quando a pirâmide confere, porque o nome sozinho é o da linha.',
+  },
+  {
+    brand: 'Valentino',
+    name: 'Donna Born in Roma Purple Melancholia',
+    aliases: ['Born in Roma Donna Purple Melancholia'],
+    // valentino.com vende a versão UOMO (Eau de Toilette) como "Born In Roma Purple Melancholia": o nome
+    // sozinho só é unificado com a Donna quando a concentração (Eau de Parfum) e a pirâmide conferem.
+    conditionalAliases: [{ name: 'Born in Roma Purple Melancholia', concentration: 'eau-de-parfum', notes: ['plum', 'osmanthus'] }],
+    concentration: 'eau-de-parfum',
+    evidence: 'Verificado em 2026-12-09: ficha oficial (valentino-beauty.us MPL028081; valentino-beauty.com MPL03006): Donna Purple Melancholia, Eau de Parfum, floral quente — ameixa; osmanthus; baunilha. Uomo Purple Melancholia (MPL028091/MPL03001): Eau de Toilette, ambarado aromático amadeirado — cardamomo; lavandim; acorde de coco. O registro Scento "Born in Roma Purple Melancholia" (Eau de Parfum; ameixa, osmanthus, baunilha) é a Donna; o Fragrance Hunter ("Donna Born in Roma Purple Melancholia": ameixa, osmanthus, jasmim) também.',
   },
   {
     brand: 'Lancôme',
@@ -84,6 +96,7 @@ const HOUSE_SUFFIXES = ['parfums prives', 'paris', 'london', 'milano', 'new york
 const CONC_SUFFIXES = [
   ['extrait de parfum', 'extrait'], ['eau de parfum intense', null], ['eau de parfum', 'eau-de-parfum'],
   ['eau de toilette', 'eau-de-toilette'], ['eau de cologne', 'eau-de-cologne'], ['extrait', 'extrait'],
+  ['deo parfum', 'deo-parfum'], ['deo colonia', 'deo-colonia'], ['desodorante colonia', 'deo-colonia'],
   ['parfum', 'parfum'], ['edp', 'eau-de-parfum'], ['edt', 'eau-de-toilette'], ['edc', 'eau-de-cologne'],
 ];
 
@@ -95,8 +108,14 @@ export function houseKey(brand) {
 }
 
 const canonicalIndex = new Map();
+/** Nomes ambíguos (o mesmo nome é usado para mais de uma versão): só valem com concentração e notas conferidas. */
+const conditionalIndex = new Map();
 for (const c of CANONICAL_NAMES) {
   for (const n of [c.name, ...c.aliases]) canonicalIndex.set(`${houseKey(c.brand)}|${normalize(n)}`, c);
+  for (const cond of c.conditionalAliases || []) {
+    const k = `${houseKey(c.brand)}|${normalize(cond.name)}`;
+    conditionalIndex.set(k, [...(conditionalIndex.get(k) || []), { entry: c, cond }]);
+  }
 }
 
 function stripBrand(n, brand) {
@@ -172,5 +191,19 @@ export function canonicalName(item) {
 export function canonicalEntry(item) {
   const house = houseKey(item.brand);
   const full = normalize(item.name);
-  return canonicalIndex.get(`${house}|${full}`) || canonicalIndex.get(`${house}|${stripBrand(full, item.brand)}`) || null;
+  const names = [full, stripBrand(full, item.brand)];
+  for (const n of names) {
+    const c = canonicalIndex.get(`${house}|${n}`);
+    // Concentração declarada diferente da versão verificada: é outro perfume, não recebe o nome canônico.
+    if (c) return c.concentration && item.concentration && item.concentration !== c.concentration ? null : c;
+  }
+  for (const n of names) {
+    for (const { entry, cond } of conditionalIndex.get(`${house}|${n}`) || []) {
+      if (cond.concentration && item.concentration !== cond.concentration) continue;
+      const ids = new Set(Object.values(item.notes || {}).flat());
+      if (cond.notes && !cond.notes.every((x) => ids.has(x))) continue;
+      return entry;
+    }
+  }
+  return null;
 }

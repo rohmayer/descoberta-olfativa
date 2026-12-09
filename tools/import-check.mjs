@@ -10,6 +10,9 @@ import { join, dirname, basename, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createFeatureModel } from '../js/engine/features.js';
+import { concentrationFromLabel } from '../js/utils/concentration.js';
+import { APPROVED_REVIEW } from './lib/curation.mjs';
+import { normalize } from '../js/utils/text.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const [file, flag] = process.argv.slice(2);
@@ -30,7 +33,12 @@ function parseCsv(text) {
 }
 
 const text = readFileSync(file, 'utf8');
-const rows = ext === '.csv' ? parseCsv(text) : JSON.parse(text);
+const parsed = ext === '.csv' ? parseCsv(text) : JSON.parse(text);
+if (!Array.isArray(parsed)) {
+  console.error(parsed?.records ? 'Este arquivo é um lote de curadoria (objeto com "records"), não uma importação autorizada. Revise-o com: npm run curation:review -- <arquivo>' : 'O JSON deve ser uma lista de registros.');
+  process.exit(2);
+}
+const rows = parsed;
 const model = createFeatureModel(JSON.parse(readFileSync(join(ROOT, 'data/olfactory-taxonomy.json'), 'utf8')));
 const list = (v) => (Array.isArray(v) ? v : String(v || '').split(';')).map((x) => String(x).trim()).filter(Boolean);
 const errors = []; const warns = []; let ok = 0;
@@ -41,6 +49,8 @@ rows.forEach((r, i) => {
   if (/fragrantica|fimgs\.net/i.test(`${r.url} ${r.provider || ''}`)) errors.push(`${at}: Fragrantica não autorizado como fonte`);
   if (r.verified_at && !/^\d{4}-\d{2}-\d{2}$/.test(r.verified_at)) errors.push(`${at}: verified_at no formato AAAA-MM-DD`);
   if (/pre[cç]o|price/i.test(Object.keys(r).join(' '))) errors.push(`${at}: o projeto não trabalha com preços`);
+  if (r.review_status && !APPROVED_REVIEW.has(normalize(r.review_status))) errors.push(`${at}: revisão de direitos "${r.review_status}" — lote de curadoria pendente não é importação autorizada (use npm run curation:review)`);
+  if (r.concentration && !concentrationFromLabel(r.concentration)) warns.push(`${at}: concentração "${r.concentration}" sem correspondência; fica sem concentração (não é convertida)`);
   const notes = ['top_notes', 'heart_notes', 'base_notes', 'notes'].flatMap((k) => list(r[k]));
   const unknown = notes.filter((n) => !model.resolveNote(n));
   if (unknown.length) warns.push(`${at}: notas sem correspondência na taxonomia (ficam registradas, sem peso): ${unknown.join(', ')}`);

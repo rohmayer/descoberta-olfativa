@@ -6,6 +6,8 @@ export const CATEGORY_LABELS = {
 export const CONCENTRATION_LABELS = {
   'eau-de-cologne': 'Eau de Cologne', 'eau-de-toilette': 'Eau de Toilette', 'eau-de-parfum': 'Eau de Parfum',
   parfum: 'Parfum', extrait: 'Extrait', elixir: 'Elixir',
+  // Denominações comerciais brasileiras, preservadas como a marca declara (não equivalem a EDP/EDC).
+  'deo-parfum': 'Deo Parfum', 'deo-colonia': 'Deo Colônia',
 };
 export const RATING_LABELS = { amo: 'Amo', gosto: 'Gosto', 'nao-gosto': 'Não gosto' };
 export const RELATION_LABELS = { uso: 'Uso atualmente', 'ja-usei': 'Já usei', experimentei: 'Experimentei', conheco: 'Conheço bem' };

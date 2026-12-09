@@ -199,6 +199,12 @@ for (const r of results) {
 }
 L.push('');
 for (const r of results) sampleSection(L, r.title, r.file, r.sample, r.rows);
+const curationLots = existsSync(join(ROOT, 'data/source/curation-status.json')) ? JSON.parse(readFileSync(join(ROOT, 'data/source/curation-status.json'), 'utf8')).lots : [];
+if (curationLots.some((l) => l.pending)) {
+  L.push('## Curadoria externa pendente', '', 'Buscas das amostras que lotes de curadoria externa cobririam **se** a reutilização for autorizada. Não entram na medição acima: os registros ainda estão fora do catálogo (docs/CATALOG-COVERAGE.md, "Curadoria externa").', '', '| Lote | Amostra | Buscas cobertas se autorizado |', '|---|---|---|');
+  for (const l of curationLots) for (const [f, hits] of Object.entries(l.auditSearchesIfAuthorized || {})) L.push(`| ${l.id} | \`${f}\` | ${hits.length}${hits.length ? ` (${hits.join(', ')})` : ''} |`);
+  L.push('');
+}
 L.push('## Catálogo local publicado', '', '| Métrica | Valor |', '|---|---:|');
 L.push(`| Fragrâncias | ${N} |`, `| Marcas | ${cat.brands} |`, `| Com pirâmide completa (saída, coração e fundo) | ${frac(cat.withFullPyramid, N)} |`, `| Com alguma nota | ${frac(cat.withAnyNotes, N)} |`, `| Com família olfativa conhecida | ${frac(cat.withFamily, N)} |`, `| Com concentração conhecida | ${frac(cat.withConcentration, N)} |`, `| Com dados olfativos suficientes (completude ≥ 0,6, o limite usado pelo algoritmo) | ${frac(cat.sufficient, N)} |`, `| Com imagem autorizada | ${cat.withImage} |`, `| Com ano ≥ 2022 conhecido (lançamentos recentes) | ${cat.recentSince2022} |`, '');
 L.push('| Origem do registro | Perfumes |', '|---|---:|', ...Object.entries(cat.byProvider).sort((a, b) => b[1] - a[1]).map(([k, v]) => `| ${k} | ${v} |`), '');

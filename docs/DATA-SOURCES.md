@@ -247,6 +247,13 @@ O bloqueio 403 não foi contornado. Caminhos possíveis, por marca:
 | Parfica (MCP) | Não verificada | Só MCP; proveniência dos dados não comprovada |
 | Lista "awesome-perfume-apis" (Scento, CC0) | Consultada | Usada como roteiro de investigação |
 | Azza Parfums | Autorização pendente | A coleta em lote do catálogo foi recusada pelo controle de segurança; 1 registro de amostra retido |
+| Perfumolic (perfumolic.com) | Indicação de parceria (lote de curadoria 01) | Possível feed/API de perfumaria nacional (a página da Nuancielo divulga 139 perfumes, número não auditado). Sem licença de reutilização confirmada; nada foi coletado. Pedir feed/API e autorização de processamento, exibição, cache e redistribuição, e imagens à parte |
+
+## Curadoria externa (lotes)
+
+Lotes de registros pesquisados um a um, com a fonte de cada um, entregues ao proprietário para revisão de direitos. Procedimento e formato em `docs/DATA.md` ("Lote de curadoria externa"); situação de cada registro em `docs/CATALOG-COVERAGE.md`.
+
+**Lote 01 (2026-12-09)**: 27 registros de 19 casas (17 nacionais e nicho brasileiro, 3 árabes, ZARA). **Incorporados: 0. Pendentes: 27.** Todos chegaram com `license: null` e `review_status: pending_reuse_review`, e nenhuma das 19 casas tem política que permita reutilização (15 "Não verificada", Azza "Autorização pendente", French Avenue, Paris Corner e Rayhaan sem ficha); Nuancielo vem ainda de fonte secundária. O arquivo bruto e a conversão ficam fora do repositório. Nenhum duplicado na base local, nas fichas por marca nem na Scento/10ML ao vivo. Se autorizado, o lote cobriria 1 busca da amostra original e 6 da complementar da auditoria (hoje nacionais 0/25).
 
 Para as fontes pendentes, o proprietário pode usar o modelo de `docs/AUTHORIZATION-REQUEST-TEMPLATE.md` no canal de contato indicado na página de cada API. Nenhuma mensagem foi enviada e nenhum contrato foi aceito. Chaves nunca vão para o site nem para o GitHub: uma API com chave só pode entrar por um proxy no servidor ou por importação offline.
 

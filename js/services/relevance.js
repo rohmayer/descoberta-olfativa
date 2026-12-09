@@ -15,7 +15,7 @@ import { normalize, editDistance, typoBudget } from '../utils/text.js';
 export const STOPWORDS = new Set(['de', 'du', 'la', 'le', 'the', 'eau', 'by', 'and', 'e', 'pour', 'of', 'des', 'di', 'da', 'do', 'al', 'el']);
 
 /** Termos que indicam concentração: nunca eliminam um perfume, só ajudam a ordenar. */
-export const SOFT_CONCENTRATION_TOKENS = new Set(['edp', 'edt', 'edc', 'extrait', 'extrato', 'toilette', 'cologne', 'colonia', 'parfum', 'perfume']);
+export const SOFT_CONCENTRATION_TOKENS = new Set(['edp', 'edt', 'edc', 'extrait', 'extrato', 'toilette', 'cologne', 'colonia', 'parfum', 'perfume', 'deo', 'desodorante']);
 
 /**
  * Público em inglês dos títulos de varejo ("Touch for Men", "Eternity for Women"): o perfume pode estar
@@ -27,6 +27,8 @@ const isSoft = (t) => SOFT_CONCENTRATION_TOKENS.has(t) || SOFT_AUDIENCE_TOKENS.h
 
 /** Concentração pedida na consulta (ou null). */
 export function queryConcentration(nq) {
+  if (/\b(deo|desodorante) (parfum|perfume)\b/.test(nq)) return 'deo-parfum';
+  if (/\b(deo|desodorante) colonia\b/.test(nq)) return 'deo-colonia';
   if (/\b(edp|eau de parfum)\b/.test(nq)) return 'eau-de-parfum';
   if (/\b(edt|eau de toilette|toilette)\b/.test(nq)) return 'eau-de-toilette';
   if (/\b(edc|eau de cologne|colonia)\b/.test(nq)) return 'eau-de-cologne';

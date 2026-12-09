@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-09T12:24:18.070Z",
- "recordCount": 2080,
+ "generatedAt": "2026-12-09T12:51:40.884Z",
+ "recordCount": 2078,
  "errors": [],
  "warnings": [],
  "duplicatesRemoved": [
@@ -36,6 +36,20 @@
    "reason": "mesma identidade (identity.js)",
    "name": "Phantom",
    "keptName": "Phantom Parfum"
+  },
+  {
+   "id": "fh-valentino-donna-born-in-roma-extradose",
+   "duplicateOf": "sc-valentino-born-in-roma-extradose",
+   "reason": "mesma identidade (identity.js)",
+   "name": "Donna Born in Roma Extradose",
+   "keptName": "Donna Born in Roma Extradose"
+  },
+  {
+   "id": "fh-valentino-donna-born-in-roma-purple-melancholia",
+   "duplicateOf": "sc-valentino-born-in-roma-purple-melancholia",
+   "reason": "mesma identidade (identity.js)",
+   "name": "Donna Born in Roma Purple Melancholia",
+   "keptName": "Donna Born in Roma Purple Melancholia"
   },
   {
    "id": "fh-valentino-uomo-born-in-roma",
@@ -483,9 +497,9 @@
  },
  "lowCompleteness": [
   "br-loccitane-au-bresil-caju-eau-de-parfum",
-  "br-loccitane-au-bresil-deo-colonia-bresil",
-  "br-loccitane-au-bresil-deo-colonia-capim-limao",
-  "br-loccitane-au-bresil-deo-colonia-cumaru-instinto",
+  "br-loccitane-au-bresil-deo-colonia-bresil-deo-colonia",
+  "br-loccitane-au-bresil-deo-colonia-capim-limao-deo-colonia",
+  "br-loccitane-au-bresil-deo-colonia-cumaru-instinto-deo-colonia",
   "br-loccitane-au-bresil-luz-de-amburana-eau-de-parfum",
   "fh-acqua-di-parma-blu-mediterraneo-fico-di-amalfi",
   "fh-afnan-supremacy-in-oud",
@@ -991,8 +1005,6 @@
   "fh-tommy-hilfiger-now",
   "fh-tommy-hilfiger-tommy-now",
   "fh-tumi-atlas",
-  "fh-valentino-donna-born-in-roma-extradose",
-  "fh-valentino-donna-born-in-roma-purple-melancholia",
   "fh-valentino-donna-born-in-roma-the-gold",
   "fh-versace-atelier-cedrat-de-diamante",
   "fh-versace-atelier-iris-delite",

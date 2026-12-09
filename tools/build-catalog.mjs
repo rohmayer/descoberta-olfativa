@@ -29,6 +29,8 @@ import { validateBrandFile } from './lib/brand-records.mjs';
 import { validateImageEntry, publicImage } from './lib/images.mjs';
 import { cleanTitle, fhBrand, nameVariants, brandlessAlias, ACCORD_TO_CHARACTER } from './lib/fragrance-hunter.mjs';
 import { identityOf, samePerfume, canonicalEntry } from '../js/services/identity.js';
+import { CONCENTRATIONS, concentrationFromLabel } from '../js/utils/concentration.js';
+import { APPROVED_REVIEW } from './lib/curation.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'data', 'source');
@@ -115,7 +117,7 @@ const model = createFeatureModel(taxonomy);
 const familyBySourceName = new Map(Object.entries(taxSrc.families).map(([src, f]) => [src, f.id]));
 
 // ------------------------------------------------------- 2. Normalização
-const CONCENTRATIONS = new Set(['eau-de-cologne', 'eau-de-toilette', 'eau-de-parfum', 'parfum', 'extrait', 'elixir']);
+// Concentrações (inclui Deo Parfum e Deo Colônia, preservadas como a marca declara): js/utils/concentration.js
 // Posicionamento de mercado (categoria de recomendação) — independente da origem geográfica.
 const houseClass = readJson(join(SRC, 'house-classification.json'));
 const CATEGORY_BY_HOUSE_TYPE = houseClass.fromScentoType;
@@ -231,7 +233,7 @@ function fromEditorial(r, file, source) {
     aliases: r.aliases || [],
     year: r.year || null,
     perfumers: r.perfumers || [],
-    concentration: CONCENTRATIONS.has(r.concentration) ? r.concentration : null,
+    concentration: concentrationFromLabel(r.concentration),
     category: r.category || 'outra',
     region: r.region || null,
     origin: r.origin || (r.category === 'nacional' ? 'Brazil' : null),
@@ -310,7 +312,7 @@ function fromImport(r, file) {
     aliases: listSplit(r.aliases),
     year: Number(r.year) || null,
     perfumers: listSplit(r.perfumers),
-    concentration: CONCENTRATIONS.has(r.concentration) ? r.concentration : null,
+    concentration: concentrationFromLabel(r.concentration),
     category: r.category || 'outra',
     region: r.region || null,
     origin: r.origin || null,
@@ -487,12 +489,21 @@ if (existsSync(edDir)) {
 }
 
 const imDir = join(SRC, 'imports');
+const importErrors = [];
 if (existsSync(imDir)) {
   for (const file of readdirSync(imDir).filter((f) => /\.(json|csv)$/.test(f)).sort()) {
     const text = readFileSync(join(imDir, file), 'utf8');
     const rows = file.endsWith('.csv') ? parseCsv(text) : readJson(join(imDir, file));
-    rows.forEach((r) => records.push(fromImport(r, `imports/${file}`)));
-    sources.push({ id: `import:${file}`, name: file, records: rows.length });
+    // Trava: importação sem licença/autorização informada, ou com revisão de direitos pendente, não entra
+    // (lotes de curadoria externa ficam em private/ e passam por npm run curation:review).
+    let accepted = 0;
+    rows.forEach((r, i) => {
+      if (!r.license) { importErrors.push(`imports/${file} linha ${i + 1} (${r.name || '?'}): sem licença/autorização de uso ("license"); registro recusado`); return; }
+      if (r.review_status && !APPROVED_REVIEW.has(normalize(r.review_status))) { importErrors.push(`imports/${file} linha ${i + 1} (${r.name || '?'}): revisão de direitos "${r.review_status}"; registro recusado`); return; }
+      records.push(fromImport(r, `imports/${file}`));
+      accepted++;
+    });
+    sources.push({ id: `import:${file}`, name: file, records: accepted });
   }
 }
 
@@ -544,7 +555,7 @@ const imageUsed = new Set();
 for (const e of popularity.entries) if (!popularity.tiers[e.tier]) throw new Error(`popularity-br.json: nível inválido ${e.tier} (${e.brand} ${e.name})`);
 
 // ---------------------------------------------------- 4. Validação e deduplicação
-const errors = [...brandErrors, ...imageErrors];
+const errors = [...brandErrors, ...imageErrors, ...importErrors];
 const seenIds = new Set();
 const seenKeys = new Map();
 const seenIdentities = new Map();

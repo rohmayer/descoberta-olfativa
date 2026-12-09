@@ -4,7 +4,7 @@ Arquivo para retomar o trabalho em outra sessão sem reconstruir o contexto. Atu
 
 Última atualização: **2026-12-09**. Branch: `claude/sharp-wozniak-o300tb`. PR: rohmayer/descoberta-olfativa#1 (para `main`, ainda não mesclado).
 
-## Estado atual (v1.4.1, Fase 4 consolidada + deduplicação entre fontes)
+## Estado atual (v1.4.2, Fase 4 consolidada + deduplicação + curadoria externa)
 
 | Item | Situação |
 |---|---|
@@ -14,18 +14,18 @@ Arquivo para retomar o trabalho em outra sessão sem reconstruir o contexto. Atu
 | Outros provedores | ⏸ Fraganty, ScentRev, Noteboxd, Fragplace, Fragella: dependem de chave do proprietário e de proxy. Perfume Picks, ScentVerdict, Parfica: só MCP |
 | Marcas brasileiras, ZARA, Chanel, Lattafa, French Avenue | ⏸ Dependem de autorização: `docs/BRAND-AUTHORIZATIONS.md` (tabela e modelos). Nenhuma mensagem enviada |
 | Interface | ✔ Presença da fragrância, sem confiança, sem faixa de público, sem "Externo", cartões objetivos, aviso de afinidade, painel lateral fixo |
-| Catálogo | ✔ 2.080 perfumes, 187 casas. v1.4.1: 5 duplicados entre fontes unificados (Phantom Parfum, Irresistible, Uomo Born in Roma, La Nuit Trésor, Aqua Allegoria Forte Nerolia Vetiver); 18 notas resolvidas |
-| Deduplicação | ✔ Regra única de identidade (`js/services/identity.js`) no build e na busca ao vivo. Tony Iommi Deified (Xerjoff) unificado. ⏸ Revisar: Scento "Born in Roma Extradose" e "Born in Roma Purple Melancholia" (sem Donna/Uomo) |
-| Curadoria externa (lote 1, 27 registros) | ⏸ Arquivo JSON não recebido nesta sessão; nada foi incorporado. Quando chegar: fora do repositório público |
+| Catálogo | ✔ 2.078 perfumes, 187 casas. v1.4.1: 5 duplicados entre fontes unificados (Phantom Parfum, Irresistible, Uomo Born in Roma, La Nuit Trésor, Aqua Allegoria Forte Nerolia Vetiver). v1.4.2: Valentino Extradose e Purple Melancholia (Scento) unificados com as versões Donna após conferir as fichas oficiais; Deo Parfum e Deo Colônia como concentrações |
+| Deduplicação | ✔ Regra única de identidade (`js/services/identity.js`) no build e na busca ao vivo. Tony Iommi Deified (Xerjoff) unificado. Nomes ambíguos da Valentino resolvidos com condição (notas e concentração) |
+| Curadoria externa (lote 01, 27 registros) | ⏸ Revisado: 0 incorporados, 27 pendentes (sem licença, revisão de direitos pendente, política das marcas não permite; Nuancielo de fonte secundária). Dados em `private/` (fora do Git); situação em `docs/CATALOG-COVERAGE.md`. Para liberar: autorização da marca → `license` + `review_status: aprovado` → `npm run curation:review -- <lote> --aplicar` |
 | Imagens | ⚠ 14 (nenhuma fonte nova com licença verificável) |
 | Popularidade | ⚠ 180 fragrâncias em curadoria editorial pendente de revisão; sem dados autorizados novos. Desempate aplicado na lista geral e em cada aba |
 | Auditoria | ⚠ Meta de 95% não atingida. Amostra original (100): base local 82%, combinado com Scento e 10ML 86%. Amostra complementar (200, 8 segmentos): local 57%, combinado 72,5%; nacionais 0/25 em todas as fontes (dependem de autorização). `docs/COVERAGE-AUDIT.md` |
-| Testes | ✔ 126 unitários e de integração; e2e 173/173 (Playwright, emulação; não houve teste em aparelho físico) |
+| Testes | ✔ 134 unitários e de integração; e2e 173/173 (Playwright, emulação; não houve teste em aparelho físico) |
 | Publicação | PR atualizado; **não mesclado**. O Pages publica a branch do PR |
 
 ### Próximos passos (v1.4)
 
-1. **Roger:** decidir os pedidos de autorização (`docs/BRAND-AUTHORIZATIONS.md`) e, se quiser, o pedido à 10ML para alto volume ou cópia no repositório.
+1. **Roger:** decidir os pedidos de autorização (`docs/BRAND-AUTHORIZATIONS.md`), começando pelas 19 casas do lote de curadoria 01 (27 registros já pesquisados, prontos para entrar assim que autorizados) e, se quiser, o pedido à 10ML para alto volume ou cópia no repositório.
 2. **Roger:** se quiser ativar um provedor com chave, criar a conta, guardar a chave num proxy próprio (nunca no site) e seguir `docs/PROVIDERS.md`.
 3. **Roger:** revisar `data/source/popularity-br.json` e mudar `reviewStatus` para `revisado`.
 4. Repetir a medição ao vivo de tempos em tempos: `npm run audit:live` e `npm run build:catalog`.

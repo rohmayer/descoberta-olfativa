@@ -26,6 +26,8 @@ const CONC_SUFFIX = {
   'eau-de-cologne': ['eau de cologne', 'edc', 'cologne'],
   parfum: ['parfum'],
   extrait: ['extrait de parfum', 'extrait'],
+  'deo-parfum': ['deo parfum'],
+  'deo-colonia': ['deo colonia', 'desodorante colonia'],
 };
 const ALL_SUFFIXES = Object.values(CONC_SUFFIX).flat().map(normalize);
 

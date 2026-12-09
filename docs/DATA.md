@@ -10,7 +10,7 @@ Campos ausentes são omitidos ou `null`. **Nunca** preencha um campo com suposi�
 | `name`, `brand` | string | obrigatórios |
 | `aliases` | string[] | nomes alternativos (buscáveis) |
 | `year`, `perfumers` | número, string[] | só quando verificados pela fonte |
-| `concentration` | `eau-de-cologne` · `eau-de-toilette` · `eau-de-parfum` · `parfum` · `extrait` · `elixir` | |
+| `concentration` | `eau-de-cologne` · `deo-colonia` · `eau-de-toilette` · `deo-parfum` · `eau-de-parfum` · `parfum` · `extrait` · `elixir` | `deo-parfum` (Deo Parfum) e `deo-colonia` (Deo Colônia / Desodorante Colônia) são denominações comerciais brasileiras preservadas como a marca declara; nunca são convertidas para EDP/EDC (`js/utils/concentration.js`) |
 | `category` | `arabe` · `designer` · `nicho` · `nacional` · `artesanal` · `contratipo` · `tradicional` · `outra` | da classificação da casa na fonte |
 | `region`, `origin` | string | `oriente-medio`; país da casa |
 | `audience` + `audienceSource` | `masculino`/`feminino` + `nome-comercial`/`marca`/`editorial`/`fonte` | público sugerido; só quando declarado |
@@ -71,7 +71,22 @@ Antes de importar, valide o arquivo com a ferramenta do proprietário:
 npm run import:check -- caminho/arquivo.csv
 ```
 
-Ela recusa linhas sem `name`, `brand`, `license`, `url` (https) ou `verified_at` (AAAA-MM-DD), qualquer coluna de preço e fontes do Fragrantica, e avisa sobre notas fora da taxonomia (INCI não é nota). Com `--aplicar`, copia o arquivo para `data/source/imports/` e reconstrói o catálogo. Depois: `npm test`.
+Ela recusa linhas sem `name`, `brand`, `license`, `url` (https) ou `verified_at` (AAAA-MM-DD), linhas com `review_status` pendente, qualquer coluna de preço e fontes do Fragrantica, e avisa sobre notas fora da taxonomia (INCI não é nota) e concentrações sem correspondência. Com `--aplicar`, copia o arquivo para `data/source/imports/` e reconstrói o catálogo. Depois: `npm test`.
+
+O build também recusa (erro) qualquer linha de `data/source/imports/` sem `license` ou com `review_status` diferente de aprovado: um arquivo colocado ali por engano não chega ao site.
+
+## Lote de curadoria externa (privado até a autorização)
+
+Um lote de curadoria é um JSON com `records` (mesmas colunas da importação, mais `review_status`, `family_source_label`, `subfamily_source_label`), pesquisado registro a registro, com a fonte de cada um. **Não é importação autorizada.** O arquivo bruto e tudo o que é gerado dele ficam em `private/` (no `.gitignore`), nunca no repositório público.
+
+```bash
+npm run curation:review -- private/curadoria/<lote>/bruto.json --ao-vivo --resumo-publico
+```
+
+- Converte cada registro para o formato do catálogo por marca (abaixo): concentração comercial preservada (`concentrationLabel` guarda o rótulo da fonte), família mapeada do rótulo da fonte (`familySourceLabel` guarda o original; sem rótulo, sem família), notas resolvidas na taxonomia (as sem correspondência ficam como texto, sem peso), lista sem estágios fica em `notes.flat` (nenhuma pirâmide inventada), contratipo declarado no endereço da própria página da marca em `inspiredBy`.
+- Permissão (dupla trava): base de reutilização (`license` no registro **ou** política da marca `Licença aberta verificada`, `Consulta autorizada` ou `Curadoria permitida`) **e** `review_status: "aprovado"` marcado pelo proprietário. Fonte secundária exige confirmação da marca.
+- Duplicidades com a regra de identidade do app (`js/services/identity.js`) contra o catálogo, as fichas por marca, o próprio lote e, com `--ao-vivo`, a Scento e a 10ML. Flankers e "mesma pirâmide em outra casa" (contratipos) são apontados, nunca unificados.
+- Saída em `private/…/`: `convertido.json`, `pendentes.json`, `elegiveis.json`, `relatorio.md`. Com `--resumo-publico`, grava `data/source/curation-status.json` só com marca, nome, situação e motivo (usado em `docs/CATALOG-COVERAGE.md` e `docs/COVERAGE-AUDIT.md`). Com `--aplicar`, acrescenta às fichas por marca **somente** os registros permitidos e valida as fichas.
 
 ## Bases abertas e enriquecimento por campo
 

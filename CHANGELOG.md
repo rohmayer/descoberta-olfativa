@@ -1,5 +1,15 @@
 # Registro de alterações
 
+## 1.4.2 — 2026-12-09 (curadoria externa, lote 01)
+
+- **Lote de curadoria 01** (27 registros, 19 casas) revisado registro a registro: **0 incorporados, 27 pendentes**. Todos chegaram sem licença de reutilização (`license: null`) e com revisão de direitos pendente, e nenhuma das casas tem política que permita reutilização no projeto; Nuancielo vem ainda de fonte secundária. O arquivo bruto e a conversão ficam fora do repositório público (`private/`, no `.gitignore`); só marca, nome, situação e motivo foram publicados (`data/source/curation-status.json`, `docs/CATALOG-COVERAGE.md`).
+- **Nova ferramenta `npm run curation:review`**: converte o lote para o formato do catálogo por marca, normaliza notas, família e concentração, verifica permissões (dupla trava: base de reutilização **e** revisão aprovada pelo proprietário), procura duplicidades na base local, nas fichas por marca e na Scento/10ML ao vivo, e só incorpora com `--aplicar` o que for permitido. Recusa gravar a saída em caminho publicado pelo Git.
+- **Deo Parfum e Deo Colônia** passam a ser concentrações do catálogo, preservadas como a marca declara (nunca convertidas para EDP/EDC; perfumes diferentes na deduplicação). Os 3 Deo Colônia da L'Occitane au Brésil ganharam a concentração declarada pela marca.
+- **Notas**: 30 sinônimos em português da mesma matéria-prima (ex.: Hortelã = menta, Groselha preta = cassis, Ládano = láudano); 13 notas distintas ou de fantasia ficaram sem correspondência, sem fusão de materiais diferentes.
+- **Valentino**: "Born in Roma Extradose" e "Born in Roma Purple Melancholia" (Scento, sem Donna/Uomo) conferidos com as fichas oficiais e unificados com as versões **Donna** (pirâmide e concentração idênticas; a Uomo tem outras notas e, no Purple Melancholia, é Eau de Toilette). Como valentino.com vende a Uomo com o nome curto, a unificação só vale quando notas e concentração conferem. Catálogo: 2.080 → 2.078.
+- **Travas**: o build recusa importações sem licença ou com revisão pendente; `import:check` recusa lotes de curadoria.
+- Testes: 134 unitários e de integração; e2e completo em navegador emulado (Playwright), não em aparelhos físicos.
+
 ## 1.4.1 — 2026-12-09 (deduplicação entre fontes)
 
 - **Tony Iommi Deified (Xerjoff)** aparece uma vez só: "Deified Tony Iommi Parfum" (Scento) e "Tony Iommi Deified" (10ML) são a mesma versão (mesma casa, Parfum, pirâmide idêntica, conferida em 2026-12-09) e viram um perfume canônico; os outros nomes ficam como apelidos de busca. "Tony Iommi Monkey Special" continua separado.

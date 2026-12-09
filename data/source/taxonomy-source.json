@@ -1187,6 +1187,126 @@
     "ginger flower": {
       "id": "ginger-lily",
       "note": "flor de gengibre = lírio-do-brejo (Hedychium)"
+    },
+    "Raiz de orris": {
+      "id": "iris",
+      "note": "raiz de orris = orris root, já sinônimo de íris (lote de curadoria 01, 2026-12-09)"
+    },
+    "Hortelã": {
+      "id": "mint",
+      "note": "hortelã = spearmint, já agrupado em menta (lote de curadoria 01, 2026-12-09)"
+    },
+    "Groselha preta": {
+      "id": "blackcurrant",
+      "note": "groselha preta = black currant (cassis) (lote de curadoria 01, 2026-12-09)"
+    },
+    "Ambreta": {
+      "id": "ambrette",
+      "note": "ambreta = semente de ambreta (lote de curadoria 01, 2026-12-09)"
+    },
+    "Imortelle": {
+      "id": "immortelle",
+      "note": "grafia francesa de imortal (helicriso) (lote de curadoria 01, 2026-12-09)"
+    },
+    "Essência de néroli": {
+      "id": "neroli",
+      "note": "essência de néroli = neroli oil (lote de curadoria 01, 2026-12-09)"
+    },
+    "Baunilha de Bourbon": {
+      "id": "vanilla",
+      "note": "'bourbon vanilla' já é sinônimo de baunilha (lote de curadoria 01, 2026-12-09)"
+    },
+    "Almíscar branco": {
+      "id": "musk",
+      "note": "'white musk' já é sinônimo de almíscar (lote de curadoria 01, 2026-12-09)"
+    },
+    "Lichia da China": {
+      "id": "litchi",
+      "note": "lichia (Litchi chinensis) (lote de curadoria 01, 2026-12-09)"
+    },
+    "Lavanda búlgara": {
+      "id": "lavender",
+      "note": "origem geográfica da lavanda, como 'English lavender' (lote de curadoria 01, 2026-12-09)"
+    },
+    "Ládano": {
+      "id": "labdanum",
+      "note": "grafia usual de láudano (Cistus ladanifer) (lote de curadoria 01, 2026-12-09)"
+    },
+    "Agulhas de pinho": {
+      "id": "pine-needle",
+      "note": "= agulhas de pinheiro (lote de curadoria 01, 2026-12-09)"
+    },
+    "Rosa de maio": {
+      "id": "rose",
+      "note": "rose de mai (Rosa centifolia), já agrupada em rosa (lote de curadoria 01, 2026-12-09)"
+    },
+    "Sementes de cenoura": {
+      "id": "carrot-seed",
+      "note": "plural de semente de cenoura (lote de curadoria 01, 2026-12-09)"
+    },
+    "Copaíba": {
+      "id": "copaiba-balm",
+      "note": "em perfumaria, copaíba = bálsamo/óleo de copaíba (lote de curadoria 01, 2026-12-09)"
+    },
+    "Notas verdes": {
+      "id": "green-leaves",
+      "note": "'green notes' já é sinônimo (lote de curadoria 01, 2026-12-09)"
+    },
+    "Notas de folha verde": {
+      "id": "green-leaves",
+      "note": "'green leaf' já é sinônimo (lote de curadoria 01, 2026-12-09)"
+    },
+    "Notas frutadas": {
+      "id": "fruit",
+      "note": "'fruity notes' já é sinônimo (lote de curadoria 01, 2026-12-09)"
+    },
+    "Sal marinho": {
+      "id": "salt",
+      "note": "'sea salt' já é sinônimo de sal (lote de curadoria 01, 2026-12-09)"
+    },
+    "Camurça branca": {
+      "id": "suede",
+      "note": "variação de acorde de camurça, como 'black suede' (lote de curadoria 01, 2026-12-09)"
+    },
+    "Tomilho vermelho": {
+      "id": "thyme",
+      "note": "óleo de tomilho vermelho (Thymus vulgaris) (lote de curadoria 01, 2026-12-09)"
+    },
+    "Âmbar branco": {
+      "id": "amber",
+      "note": "variação do acorde âmbar, como 'mineral amber' (lote de curadoria 01, 2026-12-09)"
+    },
+    "Âmbar amadeirado": {
+      "id": "amberwood",
+      "note": "'ambery woods' já é sinônimo de madeira ambarada (lote de curadoria 01, 2026-12-09)"
+    },
+    "Madeiras transparentes": {
+      "id": "transparent-wood",
+      "note": "plural de madeira transparente (lote de curadoria 01, 2026-12-09)"
+    },
+    "Nagarmota": {
+      "id": "cypriol",
+      "note": "grafia de nagarmotha (cypriol) (lote de curadoria 01, 2026-12-09)"
+    },
+    "Erva flouve": {
+      "id": "flouve",
+      "note": "flouve = erva (Anthoxanthum odoratum) (lote de curadoria 01, 2026-12-09)"
+    },
+    "Cacau": {
+      "id": "chocolate",
+      "note": "'cacao'/'cocoa' já são sinônimos de chocolate (lote de curadoria 01, 2026-12-09)"
+    },
+    "Lírio-d’água": {
+      "id": "water-lily",
+      "note": "lírio-d'água = ninfeia (lote de curadoria 01, 2026-12-09)"
+    },
+    "Lírio-d'água": {
+      "id": "water-lily",
+      "note": "lírio-d'água = ninfeia (lote de curadoria 01, 2026-12-09)"
+    },
+    "Musgo": {
+      "id": "oakmoss",
+      "note": "'moss' já é sinônimo de musgo de carvalho na taxonomia (lote de curadoria 01, 2026-12-09)"
     }
   },
   "extraMaterials": {

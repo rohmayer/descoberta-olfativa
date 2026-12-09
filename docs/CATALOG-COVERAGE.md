@@ -1,23 +1,23 @@
 # Cobertura do catálogo
 
-> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-09 (catálogo 2026-10-29+2080+7d9625ea53). Não edite à mão.
+> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-09 (catálogo 2026-10-29+2078+9015345237). Não edite à mão.
 
 ## Totais (base local em produção)
 
 | Indicador | Quantidade |
 |---|---:|
-| Perfumes | 2080 |
+| Perfumes | 2078 |
 | Marcas | 187 |
 | Nacionais (Brasil) | 5 |
 | Árabes | 469 |
-| Designer | 839 |
+| Designer | 837 |
 | Nicho | 663 |
 | Tradicionais / artesanais | 89 / 11 |
-| Com pirâmide completa (saída, coração e fundo) | 1838 |
-| Com dados parciais (notas incompletas ou só família/acordes) | 242 |
+| Com pirâmide completa (saída, coração e fundo) | 1837 |
+| Com dados parciais (notas incompletas ou só família/acordes) | 241 |
 | Sem nenhuma nota (só família/caráter) | 0 |
 | Pendentes de revisão (fora da produção) | 9 |
-| Duplicados removidos no build | 6 |
+| Duplicados removidos no build | 8 |
 
 ## Fontes e licenças
 
@@ -87,7 +87,7 @@ Nenhuma marca é considerada completamente catalogada sem evidência de cobertur
 | Dolce&Gabbana | 29 | — |
 | Givenchy | 26 | — |
 | Hugo Boss | 17 | — |
-| Valentino | 21 | — |
+| Valentino | 19 | — |
 | Prada | 30 | — |
 | Hermès | 22 | — |
 | Guerlain | 34 | — |
@@ -211,7 +211,7 @@ Verificação na API ao vivo em 2026-12-08:
 
 ## Imagens de frascos
 
-Perfumes com imagem autorizada: **14** de 2080. Os demais exibem um placeholder neutro. Regras em docs/IMAGES.md.
+Perfumes com imagem autorizada: **14** de 2078. Os demais exibem um placeholder neutro. Regras em docs/IMAGES.md.
 
 | Perfume | Concentração | Licença | Origem |
 |---|---|---|---|
@@ -234,12 +234,52 @@ Perfumes com imagem autorizada: **14** de 2080. Os demais exibem um placeholder 
 
 | Nível | Perfumes |
 |---|---:|
-| nao-verificada | 1900 |
+| nao-verificada | 1898 |
 | popular | 134 |
 | entusiastas | 29 |
 | muito-popular | 17 |
 
 Classificação preliminar, sem métricas de vendas, avaliações ou buscas; pendente de revisão do curador (ver docs/METHODOLOGY.md).
+
+## Curadoria externa (lotes)
+
+Registros pesquisados um a um em fontes citadas. Só entram no catálogo com base de reutilização (licença ou política da marca) **e** revisão de direitos aprovada pelo proprietário. Os dados dos lotes ficam fora do repositório público (`private/`); aqui aparece só a situação. Procedimento: `npm run curation:review` (docs/DATA-SOURCES.md).
+
+| Lote | Data | Registros | Casas | Incorporados | Pendentes | Duplicados (base local) | Duplicados (Scento e 10ML ao vivo) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| lote-01 | 2026-12-09 | 27 | 19 | 0 | 27 | 0 | 0 |
+
+### lote-01: registros e impedimentos
+
+| Casa | Perfume | Situação | Impedimento |
+|---|---|---|---|
+| LAB 8 | Effervescent | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| LAB 8 | Effervescent Summer | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| O Boticário | Egeo Bomb Black | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| Natura | Kaiak Masculino | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| Natura | Kaiak Urbe Masculino | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| Azza Parfums | Azza Titanium | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| Azza Parfums | Vibrattion | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| Azza Parfums | Seduction Elixir | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| Granado | Époque Tropical | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| Amyi | Amyi VIII | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| In The Box | Fresh and Senses | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| In The Box | My Duality | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| Adel Perfumes | Maison 5 | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| Maison Viegas | Private Island | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| Thera Perfumes | Amatus | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| Thera Perfumes | Bella | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| Sapientiae Niche | Etéreo | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| Eudora | Club 6 | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| Paris Corner | Voux Turquoise | pendente | sem licença de reutilização informada; marca sem ficha de política de fonte no projeto; revisão de direitos pendente |
+| French Avenue | Vulcan Black Friday | pendente | sem licença de reutilização informada; marca sem ficha de política de fonte no projeto; revisão de direitos pendente |
+| Rayhaan | Terra | pendente | sem licença de reutilização informada; marca sem ficha de política de fonte no projeto; revisão de direitos pendente |
+| ZARA | Red Temptation | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| Nuancielo | Try Me! | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente; fonte secundária (confirmar com a marca) |
+| Phebo | Aura | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| Phebo | Fava Tonka | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| Avatim | Terroir Nº 02 | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| Avatim | Gigi | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
 
 ## Lacunas identificadas
 
@@ -247,4 +287,5 @@ Classificação preliminar, sem métricas de vendas, avaliações ou buscas; pen
 - Perfumaria brasileira: 18 marcas sem registros em produção. Situação de cada site oficial na tabela "Perfumaria brasileira" acima e em docs/DATA-SOURCES.md (HTTP 403, domínios inexistentes ou não confirmados, termos não localizados).
 - Chanel: termos do site oficial exigem consentimento prévio por escrito para reprodução de conteúdo; os registros atuais vêm da Wikipédia (CC BY-SA) e ficam como "parcial".
 - ZARA: o site oficial responde com verificação anti-robô; nenhum dado extraído.
-- Público (masculino/feminino) conhecido em 209 de 2080 perfumes.
+- Curadoria externa lote-01: 27 de 27 registros aguardam autorização de reutilização e revisão de direitos (tabela acima).
+- Público (masculino/feminino) conhecido em 209 de 2078 perfumes.

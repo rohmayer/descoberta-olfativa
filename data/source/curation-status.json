@@ -1,0 +1,302 @@
+{
+  "_comment": "Situação dos lotes de curadoria externa. Só marca, nome, situação e motivo: os dados dos lotes ficam fora do repositório (private/) até a autorização. Gerado por npm run curation:review -- <lote> --resumo-publico.",
+  "lots": [
+    {
+      "id": "lote-01",
+      "date": "2026-12-09",
+      "records": 27,
+      "houses": 19,
+      "incorporated": 0,
+      "pending": 27,
+      "localDuplicates": 0,
+      "liveChecked": true,
+      "liveDuplicates": 0,
+      "auditSearchesIfAuthorized": {
+        "coverage-sample-br.json": [
+          "club 6 eudora"
+        ],
+        "coverage-sample-complementar.json": [
+          "egeo bomb black",
+          "effervescent",
+          "voux turquoise",
+          "vulcan black friday",
+          "rayhaan terra",
+          "zara red temptation"
+        ]
+      },
+      "items": [
+        {
+          "brand": "LAB 8",
+          "name": "Effervescent",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "LAB 8",
+          "name": "Effervescent Summer",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Egeo Bomb Black",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "Natura",
+          "name": "Kaiak Masculino",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "Natura",
+          "name": "Kaiak Urbe Masculino",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "Azza Parfums",
+          "name": "Azza Titanium",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "Azza Parfums",
+          "name": "Vibrattion",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "Azza Parfums",
+          "name": "Seduction Elixir",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "Granado",
+          "name": "Époque Tropical",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "Amyi",
+          "name": "Amyi VIII",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "In The Box",
+          "name": "Fresh and Senses",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "In The Box",
+          "name": "My Duality",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "Adel Perfumes",
+          "name": "Maison 5",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "Maison Viegas",
+          "name": "Private Island",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "Thera Perfumes",
+          "name": "Amatus",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "Thera Perfumes",
+          "name": "Bella",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "Sapientiae Niche",
+          "name": "Etéreo",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "Eudora",
+          "name": "Club 6",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "Paris Corner",
+          "name": "Voux Turquoise",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "marca-sem-ficha",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "French Avenue",
+          "name": "Vulcan Black Friday",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "marca-sem-ficha",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "Rayhaan",
+          "name": "Terra",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "marca-sem-ficha",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "ZARA",
+          "name": "Red Temptation",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "Nuancielo",
+          "name": "Try Me!",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente",
+            "fonte-secundaria"
+          ]
+        },
+        {
+          "brand": "Phebo",
+          "name": "Aura",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "Phebo",
+          "name": "Fava Tonka",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "Avatim",
+          "name": "Terroir Nº 02",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        },
+        {
+          "brand": "Avatim",
+          "name": "Gigi",
+          "status": "pendente",
+          "reasons": [
+            "sem-licenca",
+            "politica-da-marca",
+            "revisao-de-direitos-pendente"
+          ]
+        }
+      ]
+    }
+  ]
+}

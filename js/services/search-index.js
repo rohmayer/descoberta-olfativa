@@ -17,6 +17,8 @@ const CONCENTRATION_TOKENS = {
   parfum: ['parfum', 'perfume'],
   extrait: ['extrait', 'extrato'],
   elixir: ['elixir'],
+  'deo-parfum': ['deo', 'parfum', 'desodorante'],
+  'deo-colonia': ['deo', 'colonia', 'desodorante'],
 };
 
 

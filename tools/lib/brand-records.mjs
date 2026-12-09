@@ -11,6 +11,8 @@
  *  - Tudo que não passa fica fora da produção e aparece como pendente no relatório de cobertura.
  */
 
+import { CONCENTRATIONS } from '../../js/utils/concentration.js';
+
 export const PRODUCTION_STATUSES = new Set(['verificado', 'parcial']);
 export const ALL_STATUSES = new Set(['verificado', 'parcial', 'pendente', 'nao-verificado', 'rejeitado']);
 export const PRIMARY_SOURCE_TYPES = new Set(['site-oficial', 'catalogo-oficial', 'documentacao-oficial', 'autorizacao-da-marca']);
@@ -18,7 +20,6 @@ export const SOURCE_TYPES = new Set([...PRIMARY_SOURCE_TYPES, 'revendedor-autori
 export const SOURCE_POLICY_CLASSES = new Set([
   'Licença aberta verificada', 'Consulta autorizada', 'Curadoria permitida', 'Autorização pendente', 'Uso restrito', 'Não verificada',
 ]);
-const CONCENTRATIONS = new Set(['eau-de-cologne', 'eau-de-toilette', 'eau-de-parfum', 'parfum', 'extrait', 'elixir']);
 const AUDIENCES = new Set(['masculino', 'feminino', 'unissex']);
 const CLIMATES = new Set(['quente', 'frio', 'ameno']);
 const OCCASIONS = new Set(['dia-a-dia', 'trabalho', 'encontros', 'eventos', 'noite', 'festas']);

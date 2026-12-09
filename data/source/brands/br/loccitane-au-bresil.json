@@ -15,6 +15,7 @@
   "records": [
     {
       "name": "Deo Colônia Brésil",
+      "concentration": "deo-colonia",
       "aliases": [
         "Brésil"
       ],
@@ -48,11 +49,12 @@
         "status": "verificado",
         "method": "leitura-manual-fonte-oficial",
         "checkedAt": "2026-12-08",
-        "note": "Pirâmide conforme a página oficial (Topo/Corpo/Fundo). Concentração não informada como EDT/EDP: a marca usa a categoria \"Deo Colônia\"."
+        "note": "Pirâmide conforme a página oficial (Topo/Corpo/Fundo). Concentração não informada como EDT/EDP: a marca usa a categoria \"Deo Colônia\". Concentração registrada como \"Deo Colônia\", a categoria declarada pela marca (não convertida para Eau de Cologne)."
       }
     },
     {
       "name": "Deo Colônia Capim-Limão",
+      "concentration": "deo-colonia",
       "aliases": [
         "Capim-Limão",
         "Capim Limao"
@@ -82,11 +84,12 @@
         "status": "verificado",
         "method": "leitura-manual-fonte-oficial",
         "checkedAt": "2026-12-08",
-        "note": "Pirâmide da página oficial. \"Flor de Artemísia\" registrada como artemísia; \"Bálsamo\" omitido por não ter correspondência inequívoca na taxonomia."
+        "note": "Pirâmide da página oficial. \"Flor de Artemísia\" registrada como artemísia; \"Bálsamo\" omitido por não ter correspondência inequívoca na taxonomia. Concentração registrada como \"Deo Colônia\", a categoria declarada pela marca (não convertida para Eau de Cologne)."
       }
     },
     {
       "name": "Deo Colônia Cumaru Instinto",
+      "concentration": "deo-colonia",
       "aliases": [
         "Cumaru Instinto"
       ],
@@ -121,7 +124,7 @@
         "status": "verificado",
         "method": "leitura-manual-fonte-oficial",
         "checkedAt": "2026-12-08",
-        "note": "Pirâmide da página oficial. Cumaru registrado como fava tonka (a própria marca usa \"Fava Tonka (Cumaru)\"); \"Acorde Couro\" como couro; \"Acorde Lactônico\" omitido."
+        "note": "Pirâmide da página oficial. Cumaru registrado como fava tonka (a própria marca usa \"Fava Tonka (Cumaru)\"); \"Acorde Couro\" como couro; \"Acorde Lactônico\" omitido. Concentração registrada como \"Deo Colônia\", a categoria declarada pela marca (não convertida para Eau de Cologne)."
       }
     },
     {

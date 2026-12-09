@@ -27,22 +27,22 @@
    }
   ],
   "catalog": {
-   "fragrances": 2080,
+   "fragrances": 2078,
    "brands": 186,
-   "withFullPyramid": 1838,
-   "withAnyNotes": 2080,
+   "withFullPyramid": 1837,
+   "withAnyNotes": 2078,
    "withFamily": 1481,
-   "withConcentration": 1278,
+   "withConcentration": 1281,
    "withImage": 14,
    "sufficient": 1480,
    "recentSince2022": 18,
    "byProvider": {
     "scento-db": 1477,
     "catálogo por marca": 11,
-    "fragrance-hunter": 592
+    "fragrance-hunter": 590
    },
    "byCategory": {
-    "designer": 839,
+    "designer": 837,
     "tradicional": 89,
     "nicho": 663,
     "arabe": 469,
@@ -5557,7 +5557,7 @@
       "notes": true,
       "pyramid": true,
       "family": false,
-      "concentration": null,
+      "concentration": "deo-colonia",
       "image": false
      },
      "ext": {

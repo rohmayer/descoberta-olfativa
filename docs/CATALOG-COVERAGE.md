@@ -1,20 +1,20 @@
 # Cobertura do catálogo
 
-> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-08 (catálogo 2026-10-29+1489). Não edite à mão.
+> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-09 (catálogo 2026-10-29+2098). Não edite à mão.
 
 ## Totais (base local em produção)
 
 | Indicador | Quantidade |
 |---|---:|
-| Perfumes | 1489 |
-| Marcas | 162 |
+| Perfumes | 2098 |
+| Marcas | 187 |
 | Nacionais (Brasil) | 5 |
-| Árabes | 320 |
-| Designer | 615 |
-| Nicho | 461 |
-| Tradicionais / artesanais | 78 / 10 |
-| Com pirâmide completa (saída, coração e fundo) | 1397 |
-| Com dados parciais (notas incompletas ou só família/acordes) | 92 |
+| Árabes | 469 |
+| Designer | 856 |
+| Nicho | 663 |
+| Tradicionais / artesanais | 90 / 11 |
+| Com pirâmide completa (saída, coração e fundo) | 1847 |
+| Com dados parciais (notas incompletas ou só família/acordes) | 251 |
 | Sem nenhuma nota (só família/caráter) | 0 |
 | Pendentes de revisão (fora da produção) | 9 |
 | Duplicados removidos no build | 1 |
@@ -26,6 +26,7 @@
 | Scento Perfume Database | CC BY 4.0 | 1479 | 2026.10.29 |
 | Curadoria — L'Occitane au Brésil | Curadoria permitida | 5 | — |
 | Curadoria — Chanel | Não verificada | 6 | — |
+| Fragrance Hunter — Fragrance Notes Dataset | CC BY 4.0 | 609 | 2026-12-01 |
 
 Conferência do `perfumes.csv`: 1479 linhas, 1479 com o mesmo id do JSONL, 0 divergentes, 0 adicionadas.
 Scento Perfume API (ao vivo): consultada sob demanda quando a busca local encontra poucos resultados; respostas não são incorporadas à base. Detalhes em `docs/DATA-SOURCES.md`.
@@ -73,55 +74,55 @@ Nenhuma marca é considerada completamente catalogada sem evidência de cobertur
 
 | Casa | Perfumes na base local | Scento API (consulta pontual) |
 |---|---:|---|
-| Chanel | 6 | 0 resultados |
+| Chanel | 14 | 0 resultados |
 | ZARA | 0 | não consultada |
-| Dior | 31 | — |
-| Yves Saint Laurent | 25 | — |
-| Giorgio Armani | 22 | — |
-| Jean Paul Gaultier | 22 | — |
-| Carolina Herrera | 16 | — |
-| Rabanne | 22 | — |
-| Versace | 16 | — |
-| Dolce&Gabbana | 13 | — |
-| Givenchy | 12 | — |
-| Hugo Boss | 14 | — |
-| Valentino | 18 | — |
-| Prada | 24 | — |
-| Hermès | 8 | — |
-| Guerlain | 26 | — |
-| Lancôme | 13 | — |
-| Burberry | 15 | — |
-| Azzaro | 11 | — |
-| Montblanc | 14 | — |
-| Ralph Lauren | 6 | — |
-| Mugler | 12 | — |
+| Dior | 35 | — |
+| Yves Saint Laurent | 36 | — |
+| Giorgio Armani | 31 | — |
+| Jean Paul Gaultier | 28 | — |
+| Carolina Herrera | 27 | — |
+| Rabanne | 37 | — |
+| Versace | 28 | — |
+| Dolce&Gabbana | 32 | — |
+| Givenchy | 27 | — |
+| Hugo Boss | 17 | — |
+| Valentino | 23 | — |
+| Prada | 32 | — |
+| Hermès | 22 | — |
+| Guerlain | 35 | — |
+| Lancôme | 14 | — |
+| Burberry | 19 | — |
+| Azzaro | 13 | — |
+| Montblanc | 15 | — |
+| Ralph Lauren | 9 | — |
+| Mugler | 13 | — |
 | Narciso Rodriguez | 13 | — |
-| Viktor&Rolf | 7 | — |
-| Tom Ford | 31 | — |
+| Viktor&Rolf | 12 | — |
+| Tom Ford | 42 | — |
 
 ### Nicho
 
 | Casa | Perfumes na base local | Scento API (consulta pontual) |
 |---|---:|---|
-| Xerjoff | 0 | disponível (Naxos, Alexandria II, Erba Pura, Torino 21…) |
-| Nishane | 16 | — |
-| Amouage | 25 | — |
-| Creed | 34 | — |
-| Parfums de Marly | 29 | — |
-| Mancera | 14 | — |
-| Montale | 24 | — |
-| Maison Francis Kurkdjian | 8 | — |
-| Roja Parfums | 7 | — |
+| Xerjoff | 27 | disponível (Naxos, Alexandria II, Erba Pura, Torino 21…) |
+| Nishane | 26 | — |
+| Amouage | 38 | — |
+| Creed | 46 | — |
+| Parfums de Marly | 31 | — |
+| Mancera | 46 | — |
+| Montale | 39 | — |
+| Maison Francis Kurkdjian | 13 | — |
+| Roja Parfums | 10 | — |
 | Initio Parfums Prives | 14 | — |
-| Tiziana Terenzi | 10 | — |
-| Kilian Paris | 16 | — |
+| Tiziana Terenzi | 20 | — |
+| Kilian Paris | 25 | — |
 | Maison Crivelli | 2 | — |
-| Louis Vuitton | 0 | 0 resultados da casa |
+| Louis Vuitton | 2 | 0 resultados da casa |
 | Sospiro | 1 | — |
 | Orto Parisi | 6 | — |
 | Nasomatto | 5 | — |
 | BDK Parfums | 0 | 0 resultados |
-| Frédéric Malle | 16 | — |
+| Frédéric Malle | 24 | — |
 | Essential Parfums | 0 | 0 resultados da casa |
 | Penhaligon's | 12 | — |
 
@@ -129,14 +130,14 @@ Nenhuma marca é considerada completamente catalogada sem evidência de cobertur
 
 | Casa | Perfumes na base local | Scento API (consulta pontual) |
 |---|---:|---|
-| Lattafa | 23 | — |
-| Armaf | 189 | — |
-| Afnan | 52 | — |
-| Rasasi | 4 | — |
-| Al Haramain | 3 | — |
+| Lattafa | 68 | — |
+| Armaf | 212 | — |
+| Afnan | 54 | — |
+| Rasasi | 17 | — |
+| Al Haramain | 64 | — |
 | French Avenue | 1 | — |
 | Fragrance World | 0 | 0 resultados da casa |
-| Maison Alhambra | 0 | 0 resultados da casa |
+| Maison Alhambra | 3 | 0 resultados da casa |
 | Paris Corner | 0 | 0 resultados da casa |
 | Swiss Arabian | 3 | — |
 | Ajmal | 21 | — |
@@ -150,22 +151,22 @@ Nenhuma marca é considerada completamente catalogada sem evidência de cobertur
 
 ## Chanel
 
-Situação: **Uso restrito no site oficial — dados parciais via Wikipédia (CC BY-SA)**. Perfumes na base local: 6.
+Situação: **Uso restrito no site oficial — dados parciais via Wikipédia (CC BY-SA)**. Perfumes na base local: 14.
 
 Os Termos e Condições de Uso do site (cláusula 3) vedam copiar, reproduzir, salvar ou republicar conteúdo sem consentimento prévio por escrito da CHANEL; o site oficial não foi usado. Ausente do dataset Scento (2026.10.29) e da Scento API (consulta de 2026-12-08). Na Fase 3, fatos olfativos de artigos da Wikipédia em inglês (CC BY-SA 4.0, com atribuição) foram catalogados como "parcial"; Allure, Chance e Gabrielle não têm artigo próprio.
 
 | Linha | Situação |
 |---|---|
 | Bleu de Chanel | na base — concentração não informada pela fonte (parcial, base-aberta-licenciada) |
-| Allure Homme | ausente — aguarda autorização ou fonte aberta |
-| Allure Homme Sport | ausente — aguarda autorização ou fonte aberta |
+| Allure Homme | na base — concentração não informada pela fonte (parcial, varejista) |
+| Allure Homme Sport | na base — concentração não informada pela fonte (parcial, varejista) |
 | Égoïste | na base — concentração não informada pela fonte (parcial, base-aberta-licenciada) |
 | Platinum Égoïste | ausente — aguarda autorização ou fonte aberta |
 | Antaeus | na base — concentração não informada pela fonte (parcial, base-aberta-licenciada) |
 | Nº 5 | na base — eau-de-parfum (parcial, base-aberta-licenciada) |
 | Coco Mademoiselle | na base — eau-de-parfum (parcial, base-aberta-licenciada) |
 | Coco Noir | ausente — aguarda autorização ou fonte aberta |
-| Chance | ausente — aguarda autorização ou fonte aberta |
+| Chance | na base — concentração não informada pela fonte (parcial, varejista) |
 | Gabrielle | ausente — aguarda autorização ou fonte aberta |
 | Les Exclusifs de Chanel | ausente — aguarda autorização ou fonte aberta |
 
@@ -186,13 +187,13 @@ Enquanto isso, o usuário pode cadastrar manualmente um perfume Chanel com as ca
 | Coco Mademoiselle | Coco Mademoiselle — Chanel | sim |
 | Dior Sauvage | Sauvage — Dior | sim |
 | Hacivat | Hacivat — Nishane | sim |
-| Naxos | — | não |
-| Alexandria II | — | não |
+| Naxos | 1861 Naxos — Xerjoff | sim |
+| Alexandria II | Alexandria II — Xerjoff | sim |
 | Khamrah | Khamrah — Lattafa | sim |
 | Club de Nuit Intense Man | Club de Nuit Intense Man — Armaf | sim |
 | Amber Oud Gold | Amber Oud Gold Edition — Al Haramain | sim |
 | Oud for Glory | — | não |
-| Hawas Black | — | não |
+| Hawas Black | Hawas Black — Rasasi | sim |
 | Red Tobacco | Red Tobacco — Mancera | sim |
 
 Verificação na API ao vivo em 2026-12-08:
@@ -209,7 +210,7 @@ Verificação na API ao vivo em 2026-12-08:
 
 ## Imagens de frascos
 
-Perfumes com imagem autorizada: **1** de 1489. Os demais exibem um placeholder neutro. Regras em docs/IMAGES.md.
+Perfumes com imagem autorizada: **1** de 2098. Os demais exibem um placeholder neutro. Regras em docs/IMAGES.md.
 
 | Perfume | Concentração | Licença | Origem |
 |---|---|---|---|
@@ -219,8 +220,8 @@ Perfumes com imagem autorizada: **1** de 1489. Os demais exibem um placeholder n
 
 | Nível | Perfumes |
 |---|---:|
-| nao-verificada | 1309 |
-| popular | 134 |
+| nao-verificada | 1917 |
+| popular | 135 |
 | entusiastas | 29 |
 | muito-popular | 17 |
 
@@ -228,8 +229,8 @@ Classificação preliminar, sem métricas de vendas, avaliações ou buscas; pen
 
 ## Lacunas identificadas
 
-- Casas internacionais prioritárias ausentes da base local: ZARA, Xerjoff, Louis Vuitton, BDK Parfums, Essential Parfums, Fragrance World, Maison Alhambra, Paris Corner, Al Wataniah, Ahmed Al Maghribi, Zimaya, Gulf Orchid.
+- Casas internacionais prioritárias ausentes da base local: ZARA, BDK Parfums, Essential Parfums, Fragrance World, Paris Corner, Al Wataniah, Ahmed Al Maghribi, Zimaya, Gulf Orchid.
 - Perfumaria brasileira: 18 marcas sem registros em produção. Situação de cada site oficial na tabela "Perfumaria brasileira" acima e em docs/DATA-SOURCES.md (HTTP 403, domínios inexistentes ou não confirmados, termos não localizados).
 - Chanel: termos do site oficial exigem consentimento prévio por escrito para reprodução de conteúdo; os registros atuais vêm da Wikipédia (CC BY-SA) e ficam como "parcial".
 - ZARA: o site oficial responde com verificação anti-robô; nenhum dado extraído.
-- Público (masculino/feminino) conhecido em 209 de 1489 perfumes.
+- Público (masculino/feminino) conhecido em 209 de 2098 perfumes.

@@ -74,6 +74,14 @@ export function createResultView(app) {
     const src = curated ? (r.source?.sources || [])[0] : null;
     const when = curated && r.source?.verifiedAt ? `, consultada em ${r.source.verifiedAt.split('-').reverse().join('/')}` : '';
     const partial = curated && r.provenance?.status === 'parcial' ? ' — dados parciais' : '';
+    if (r.provenance?.type === 'base-aberta' && r.source?.dataset) {
+      // Base aberta (ex.: Fragrance Hunter, CC BY 4.0): atribuição da base e da página de onde vieram as notas.
+      return h('p', { class: 'rec__source' }, 'Fonte dos dados: ',
+        h('a', { href: r.source.datasetUrl, target: '_blank', rel: 'noopener noreferrer' }, r.source.dataset.split(' — ')[0]),
+        ` (${r.source.license})`, r.source.sourceName ? ', notas publicadas por ' : '',
+        r.source.sourceName && r.source.url ? h('a', { href: r.source.url, target: '_blank', rel: 'noopener noreferrer' }, r.source.sourceName) : '',
+        ' — dados parciais.');
+    }
     if (src?.type === 'base-aberta-licenciada') {
       // Fonte aberta de terceiros (ex.: Wikipédia, CC BY-SA): atribuição com link e licença.
       return h('p', { class: 'rec__source' }, 'Fonte dos dados: ',

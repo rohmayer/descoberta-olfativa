@@ -122,6 +122,7 @@ export class SearchIndex {
       if (e.nBrand === nq) score += 0.4;
       // Nomes curtos primeiro (o original antes das versões e flankers).
       score -= Math.min(0.2, e.nName.length / 400);
+      if (e.ref.popularity != null) score += 0.02; // desempate: perfume com posição de popularidade conhecida na fonte
       results.push({ ref: e.ref, score });
     }
     results.sort((a, b) => b.score - a.score || (a.ref.popularity ?? 1e9) - (b.ref.popularity ?? 1e9) || String(a.ref.id).localeCompare(String(b.ref.id)));

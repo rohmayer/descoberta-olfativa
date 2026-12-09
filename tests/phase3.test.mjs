@@ -81,7 +81,7 @@ test('CTA do grupo de ofertas: oculto sem link válido; só https', () => {
 });
 
 test("catálogo: Chanel (Wikipédia, parcial, designer) e L'Occitane au Brésil (site oficial) em produção", () => {
-  const chanel = records.filter((r) => r.brand === 'Chanel');
+  const chanel = records.filter((r) => r.brand === 'Chanel' && r.provenance?.type === 'curadoria-marca');
   assert.ok(chanel.length >= 6);
   for (const r of chanel) {
     assert.equal(r.category, 'designer');

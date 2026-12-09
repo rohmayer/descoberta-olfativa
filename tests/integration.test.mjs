@@ -33,14 +33,18 @@ const PRESENT = [
   ['Chanel No 5', 'Nº 5', 'Chanel'],
   ['Coco Mademoiselle', 'Coco Mademoiselle', 'Chanel'],
   ['Bleu de Chanel', 'Bleu de Chanel', 'Chanel'],
+  // Expansão multifonte: Fragrance Hunter (CC BY 4.0).
+  ['Naxos', '1861 Naxos', 'Xerjoff'],
+  ['Alexandria II', 'Alexandria II', 'Xerjoff'],
+  ['Hawas Black', 'Hawas Black', 'Rasasi'],
 ];
 // Ausentes da base local (sem fonte aberta/autorizada): a busca não pode inventar nem confundir.
 // Bleu de Chanel EDP/Parfum: a fonte não separa as pirâmides por concentração, então não há registro específico.
 const ABSENT = [
   ['Natura Kaiak', 'kaiak'], ['Natura Essencial', 'essencial'], ['Malbec', 'malbec'], ['Egeo Dolce', 'egeo dolce'],
   ['LAB 8 Effervescent', 'effervescent'], ['Bleu de Chanel EDP', 'bleu de chanel'], ['Bleu de Chanel Parfum', 'bleu de chanel'],
-  ['Naxos', 'naxos'], ['Alexandria II', 'alexandria ii'],
-  ['Oud for Glory', 'oud for glory'], ['Hawas Black', 'hawas'],
+
+  ['Oud for Glory', 'oud for glory'],
 ];
 
 for (const [q, name, brand] of PRESENT) {

@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "catalogVersion": "2026-10-29+1489",
- "generatedAt": "2026-12-08T19:55:59.993Z",
- "recordCount": 1489,
+ "catalogVersion": "2026-10-29+2098",
+ "generatedAt": "2026-12-09T01:45:08.505Z",
+ "recordCount": 2098,
  "index": "catalog/index.json",
  "taxonomy": "olfactory-taxonomy.json",
  "shards": [
@@ -16,7 +16,15 @@
   },
   {
    "file": "catalog/shard-002.json",
-   "count": 489
+   "count": 500
+  },
+  {
+   "file": "catalog/shard-003.json",
+   "count": 500
+  },
+  {
+   "file": "catalog/shard-004.json",
+   "count": 98
   }
  ],
  "sources": [
@@ -44,24 +52,34 @@
    "name": "Curadoria — Chanel",
    "license": "Não verificada",
    "records": 6
+  },
+  {
+   "id": "fragrance-hunter",
+   "name": "Fragrance Hunter — Fragrance Notes Dataset",
+   "license": "CC BY 4.0",
+   "attribution": "Source: Fragrance Hunter (fragrancehunter.ai), A Free Dataset of Sourced Note Lists for 1,064 Fragrances (Dec 2026), 2026-12-01",
+   "url": "https://fragrancehunter.ai/studies/fragrance-notes-dataset",
+   "version": "2026-12-01",
+   "records": 609
   }
  ],
  "stats": {
   "byCategory": {
-   "designer": 615,
-   "tradicional": 78,
-   "nicho": 461,
-   "arabe": 320,
-   "artesanal": 10,
-   "nacional": 5
+   "designer": 856,
+   "tradicional": 90,
+   "nicho": 663,
+   "arabe": 469,
+   "artesanal": 11,
+   "nacional": 5,
+   "outra": 4
   },
   "byAudience": {
-   "desconhecido": 1280,
+   "desconhecido": 1889,
    "masculino": 124,
    "feminino": 85
   },
-  "withPopularityBR": 180,
+  "withPopularityBR": 181,
   "withAuthorizedImage": 1,
-  "withPyramid": 1397
+  "withPyramid": 1903
  }
 }

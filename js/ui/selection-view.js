@@ -192,7 +192,7 @@ export function createSelectionView(app) {
             type: 'button', class: 'chip chip--sm', 'aria-pressed': String(s.relation === k),
             onclick: () => { s.relation = s.relation === k ? null : k; app.save(); renderSelection(); },
           }, label)))),
-        prov && prov !== 'fonte-licenciada' ? h('div', { class: 'pick__flags' }, h('span', { class: 'tag tag--muted' }, r.source?.sourceType === 'base-aberta-licenciada' ? 'Fonte aberta · dados parciais' : (PROVENANCE_LABELS[prov] || prov))) : null,
+        prov && prov !== 'fonte-licenciada' ? h('div', { class: 'pick__flags' }, h('span', { class: 'tag tag--muted' }, r.source?.sourceType === 'base-aberta-licenciada' || prov === 'base-aberta' ? 'Fonte aberta · dados parciais' : (PROVENANCE_LABELS[prov] || prov))) : null,
       ));
     });
 

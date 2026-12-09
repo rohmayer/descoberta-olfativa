@@ -26,6 +26,7 @@ import { createFeatureModel } from '../js/engine/features.js';
 import { quantize } from '../js/engine/similarity.js';
 import { validateBrandFile } from './lib/brand-records.mjs';
 import { validateImageEntry, publicImage } from './lib/images.mjs';
+import { cleanTitle, fhBrand, nameVariants, ACCORD_TO_CHARACTER } from './lib/fragrance-hunter.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'data', 'source');
@@ -372,6 +373,91 @@ if (existsSync(brandsDir)) {
   }
 }
 
+// Bases abertas licenciadas: Fragrance Hunter — Fragrance Notes Dataset (CC BY 4.0).
+// Só acrescenta perfumes que ainda não existem no catálogo (dados já presentes nunca são substituídos).
+const openReport = [];
+{
+  const fhPath = join(SRC, 'open', 'fragrance-hunter', 'fragrance-notes-dataset.json');
+  if (existsSync(fhPath)) {
+    const fh = readJson(fhPath);
+    const rep = { id: 'fragrance-hunter', name: 'Fragrance Hunter — Fragrance Notes Dataset', license: fh.licenseName, snapshot: fh.snapshotGeneratedAt, rows: fh.rows.length, fragrances: 0, added: 0, alreadyInCatalog: 0, excluded: {}, duplicatesInSource: 0, genderSuffixed: 0, newHouses: [] };
+    const houseByName = new Map([...houses.values()].map((h) => [normalize(h.name), h]));
+    const existing = new Map(); // marca|nome → concentrações já presentes
+    for (const r of records) {
+      const k = `${normalize(r.brand)}|${normalize(r.name)}`;
+      if (!existing.has(k)) existing.set(k, new Set());
+      existing.get(k).add(r.concentration || '');
+    }
+    const covered = (brand, name, conc) => nameVariants(name, brand).some((v) => {
+      const set = existing.get(`${normalize(brand)}|${v}`);
+      return set && (!conc || set.has('') || set.has(conc));
+    });
+    const candidates = [];
+    for (const row of fh.rows.filter((x) => x.canonicalRow)) {
+      rep.fragrances++;
+      const c = cleanTitle(row.name, row.brand, row.noteListConcentration);
+      if (c.excluded || !c.name) { rep.excluded[c.excluded || 'sem-nome'] = (rep.excluded[c.excluded || 'sem-nome'] || 0) + 1; continue; }
+      const brand = fhBrand(row.brand);
+      if (covered(brand, c.name, c.concentration)) { rep.alreadyInCatalog++; continue; }
+      // Título de varejo "… Cologne for Men"/"Perfume for Women" cujo nome-base já existe no catálogo com outra
+      // apresentação: mantém o público no nome para não confundir com a fragrância de mesmo nome do outro público.
+      if (c.gendered && nameVariants(c.name, brand).some((v) => existing.has(`${normalize(brand)}|${v}`))) { c.name = `${c.name} for ${c.gendered}`; rep.genderSuffixed++; }
+      if (covered(brand, c.name, c.concentration)) { rep.alreadyInCatalog++; continue; }
+      candidates.push({ row, brand, ...c });
+    }
+    // Mesmo nome-base com públicos diferentes no varejo (ex.: "Eternity" masculino e feminino): mantém o rótulo para não fundir fragrâncias distintas.
+    const byBase = new Map();
+    for (const c of candidates) { const k = `${normalize(c.brand)}|${normalize(c.name)}|${c.concentration || ''}`; if (!byBase.has(k)) byBase.set(k, []); byBase.get(k).push(c); }
+    for (const group of byBase.values()) {
+      const genders = new Set(group.map((g) => g.row.fragranceGender));
+      if (group.length > 1 && genders.size > 1) {
+        for (const g of group) if (['men', 'women'].includes(g.row.fragranceGender)) { g.name = `${g.name} for ${g.row.fragranceGender === 'men' ? 'Men' : 'Women'}`; rep.genderSuffixed++; }
+      }
+    }
+    const seenFh = new Map();
+    for (const c of candidates) {
+      const bases = nameVariants(c.name, c.brand).map((v) => `${normalize(c.brand)}|${v}`);
+      const conc = c.concentration || '';
+      if (bases.some((k) => seenFh.has(k) && (!conc || seenFh.get(k).has('') || seenFh.get(k).has(conc)))) { rep.duplicatesInSource++; continue; }
+      bases.forEach((k) => { if (!seenFh.has(k)) seenFh.set(k, new Set()); seenFh.get(k).add(conc); });
+      const unmatched = new Set();
+      const tier = (t) => resolveNotes((c.row.notes?.[t] || []).map((n) => n.slug), unmatched);
+      const notes = { top: tier('top'), heart: tier('heart'), base: tier('base') };
+      const unplaced = tier('unplaced');
+      if (unplaced.length) notes.flat = unplaced;
+      unmatched.forEach((n) => unmatchedNotes.add(n));
+      const house = houseByName.get(normalize(c.brand));
+      const extra = houseClass.extraHouses[c.brand] || houseClass.extraHouses[c.row.brand];
+      const cat = house ? houseCategory(house) : extra ? { category: extra.category, source: 'curadoria' } : { category: 'outra', source: 'sem-classificacao' };
+      if (!house && !rep.newHouses.includes(c.brand)) rep.newHouses.push(c.brand);
+      const id = `fh-${slugify(c.brand)}-${slugify(c.name)}${c.concentration ? '-' + slugify(c.concentration) : ''}`;
+      const official = c.row.sourceType === 'house-official';
+      records.push({
+        id, name: c.name, brand: c.brand, aliases: [], year: null, perfumers: [],
+        concentration: c.concentration, category: cat.category, categorySource: cat.source,
+        region: house && MIDDLE_EAST.has(house.country) ? 'oriente-medio' : null,
+        origin: house?.country || extra?.origin || null,
+        audience: null, audienceSource: null, family: null, subfamily: null,
+        character: [...new Set((c.row.accords || []).map((a) => ACCORD_TO_CHARACTER[a]).filter((x) => taxonomy.character[x]))],
+        notes, unmatchedNotes: [...unmatched], seasons: [], times: [], popularity: null,
+        source: {
+          provider: 'fragrance-hunter', sourceId: c.row.productId, url: c.row.sourceUrl, verifiedAt: fh.snapshotGeneratedAt,
+          sourceType: official ? 'site-oficial' : 'varejista', sourceName: c.row.sourceName, originalTitle: c.row.name,
+          dataset: 'Fragrance Hunter — Fragrance Notes Dataset', datasetUrl: 'https://fragrancehunter.ai/studies/fragrance-notes-dataset',
+          license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', attribution: fh.attribution,
+        },
+        provenance: {
+          type: 'base-aberta', status: 'parcial',
+          note: `Notas publicadas por ${c.row.sourceName}${official ? ' (site da marca)' : ' (varejista)'}; ${c.row.noteListConcentration === 'line' ? 'lista escrita para a linha, não para uma concentração; ' : ''}acordes são rótulos editoriais da Fragrance Hunter${c.form === 'oleo' ? '; apresentação em óleo concentrado' : ''}.`,
+        },
+      });
+      rep.added++;
+    }
+    openReport.push(rep);
+    sources.push({ id: 'fragrance-hunter', name: rep.name, license: 'CC BY 4.0', attribution: fh.attribution, url: 'https://fragrancehunter.ai/studies/fragrance-notes-dataset', version: fh.snapshotGeneratedAt, records: rep.added });
+  }
+}
+
 const edDir = join(SRC, 'editorial');
 if (existsSync(edDir)) {
   for (const file of readdirSync(edDir).filter((f) => f.endsWith('.json')).sort()) {
@@ -532,6 +618,7 @@ const report = {
     : null,
   scentoCsvCheck: csvCheck,
   brands: brandReport,
+  openSources: openReport,
   lowCompleteness: final.filter((r) => r.completeness < 0.5).map((r) => r.id),
 };
 writeFileSync(join(CATALOG, 'build-report.json'), JSON.stringify(report, null, 1));

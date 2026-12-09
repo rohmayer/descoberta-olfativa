@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-09T01:45:08.505Z",
- "recordCount": 2098,
+ "generatedAt": "2026-12-09T01:53:12.656Z",
+ "recordCount": 2095,
  "errors": [],
  "warnings": [],
  "duplicatesRemoved": [
@@ -421,13 +421,13 @@
    "snapshot": "2026-12-01",
    "rows": 1315,
    "fragrances": 1064,
-   "added": 609,
-   "alreadyInCatalog": 404,
+   "added": 606,
+   "alreadyInCatalog": 406,
    "excluded": {
     "titulo-truncado": 2,
     "nao-e-perfume": 1
    },
-   "duplicatesInSource": 48,
+   "duplicatesInSource": 49,
    "genderSuffixed": 26,
    "newHouses": [
     "Argos",
@@ -458,6 +458,12 @@
    ]
   }
  ],
+ "wikidata": {
+  "matched": 57,
+  "year": 18,
+  "perfumers": 7,
+  "ambiguous": 2
+ },
  "lowCompleteness": [
   "br-loccitane-au-bresil-caju-eau-de-parfum",
   "br-loccitane-au-bresil-deo-colonia-bresil",
@@ -656,15 +662,12 @@
   "fh-diptyque-lombre-dans-leau",
   "fh-diptyque-ofresia",
   "fh-dolce-and-gabbana-blue-jasmine",
-  "fh-dolce-and-gabbana-d-and-g-light-blue",
   "fh-dolce-and-gabbana-d-and-g-light-blue-capri-in-love",
   "fh-dolce-and-gabbana-d-and-g-light-blue-eau-intense",
   "fh-dolce-and-gabbana-d-and-g-light-blue-forever",
-  "fh-dolce-and-gabbana-d-and-g-light-blue-summer-vibes",
   "fh-dolce-and-gabbana-dolce-and-gabbana-k",
   "fh-dolce-and-gabbana-garden",
   "fh-dolce-and-gabbana-k-intense-eau-de-parfum",
-  "fh-dolce-and-gabbana-light-blue-eau-intense-for-women",
   "fh-dolce-and-gabbana-pour-femme",
   "fh-dolce-and-gabbana-q",
   "fh-dolce-and-gabbana-q-intense-eau-de-parfum",
@@ -695,7 +698,6 @@
   "fh-giorgio-armani-emporio-armani-stronger-with-you",
   "fh-giorgio-armani-stronger-with-you-intensely",
   "fh-giorgio-beverly-hills-red",
-  "fh-givenchy-amarige",
   "fh-givenchy-ange-ou-demon-le-secret",
   "fh-givenchy-blue-label",
   "fh-givenchy-dahlia-divin",
@@ -905,7 +907,6 @@
   "fh-montale-paris-aoud-lime",
   "fh-montale-paris-aoud-musk",
   "fh-montblanc-legend",
-  "fh-mugler-alien-goddess-intense-eau-de-parfum",
   "fh-nishane-ambra-calabria",
   "fh-nishane-ani-x",
   "fh-nishane-hacivat-oud",

@@ -51,6 +51,7 @@ export function cleanTitle(rawName, rawBrand, listConcentration = null) {
   s = s.replace(/\(\s*new packaging\s*\)/ig, ' ')
     .replace(/\bspray on card\b|\brefill bottle\b|\bspray\b|\bsplash\b|\bpurse\b|\bpen\b/ig, ' ')
     .replace(/\s-\s*[\d.,]+\s*(oz|ml)\.?/ig, ' ')
+    .replace(/\b\d+(?:[.,]\d+)?\s*(?:fl\.?\s*)?(?:oz|ml)\b\.?/ig, ' ')
     .replace(/\(\s*\)/g, ' ')
     .replace(/\s-\s*\.\s*$/g, ' ')
     .replace(/&\s*eau de parfum\b/ig, ' ')
@@ -61,7 +62,7 @@ export function cleanTitle(rawName, rawBrand, listConcentration = null) {
     .replace(/\bfor\s+(men|women|unisex)\s*$/ig, ' ')
     .replace(/\(\s*edition\s+\d{4}\s*\)/ig, ' ');
   if (retail) s = s.replace(/\bfor\s+(men|women|unisex)\b/ig, ' ');
-  const brands = [rawBrand, BRAND_ALIASES[rawBrand], String(rawBrand).replace(/&/g, 'and'), 'Christian Dior', 'Dolce and Gabbana', 'Dolce & Gabbana', 'Hermes', 'Calvin Klein', 'Creed', 'Giorgio Armani', 'Givenchy', 'Guerlain', 'Lancome', 'Gucci', 'Hugo Boss', 'Jean Paul Gaultier', 'John Varvatos', 'Mancera', 'Afnan', 'Armaf', 'Al Haramain', 'Bond No. 9', 'Jo Malone', 'lattafa', 'YSL', 'Paco Rabanne', 'Prada', 'Rasasi', 'Tom Ford', 'Xerjoff', 'Lancome']
+  const brands = [rawBrand, BRAND_ALIASES[rawBrand], String(rawBrand).replace(/&/g, 'and'), 'Christian Dior', 'Dolce and Gabbana', 'Dolce & Gabbana', 'Hermes', 'Calvin Klein', 'Creed', 'Giorgio Armani', 'Givenchy', 'Guerlain', 'Lancome', 'Gucci', 'Hugo Boss', 'Jean Paul Gaultier', 'John Varvatos', 'Mancera', 'Afnan', 'Armaf', 'Al Haramain', 'Bond No. 9', 'Jo Malone', 'lattafa', 'YSL', 'D & G', 'D&G', 'Paco Rabanne', 'Prada', 'Rasasi', 'Tom Ford', 'Xerjoff', 'Lancome']
     .filter(Boolean);
   for (const b of brands) s = s.replace(new RegExp(`\\bby\\s+${escape(b)}\\b`, 'ig'), ' ');
   // concentração escrita por extenso
@@ -101,7 +102,7 @@ export const fhBrand = (b) => BRAND_ALIASES[b] || b;
 /** Variantes do nome para comparar com o catálogo: com e sem a marca no início ou no fim. */
 export function nameVariants(name, brand) {
   const out = new Set([normalize(name)]);
-  for (const b of [brand, fhBrand(brand), 'ysl', 'armani', 'dior', 'tom ford', 'gucci', 'prada', 'versace', 'givenchy', 'hugo boss', 'jimmy choo']) {
+  for (const b of [brand, fhBrand(brand), 'ysl', 'd and g', 'armani', 'dior', 'tom ford', 'gucci', 'prada', 'versace', 'givenchy', 'hugo boss', 'jimmy choo']) {
     const nb = normalize(b);
     const n = normalize(name);
     if (n.startsWith(`${nb} `)) out.add(n.slice(nb.length + 1));
@@ -112,3 +113,12 @@ export function nameVariants(name, brand) {
   return [...out].filter(Boolean);
 }
 export const fhKey = (brand, name) => `${normalize(fhBrand(brand))}|${normalize(name)}`;
+
+/** Apelido sem a marca no início ("Armani My Way" → "My Way"), para a busca; o nome publicado não muda. */
+export function brandlessAlias(name, brand) {
+  for (const b of [brand, fhBrand(brand), 'YSL', 'D & G', 'D&G', 'Armani', 'Dior', 'Gucci', 'Prada', 'Versace', 'Givenchy', 'Tom Ford', 'Hugo Boss', 'Jimmy Choo', 'Lattafa', 'Armaf', 'Afnan', 'Rasasi']) {
+    const re = new RegExp(`^${b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s+`, 'i');
+    if (re.test(name) && name.replace(re, '').trim().length > 1) return name.replace(re, '').trim();
+  }
+  return null;
+}

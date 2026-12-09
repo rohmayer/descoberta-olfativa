@@ -69,6 +69,13 @@ export function createResultView(app) {
     );
   }
 
+  // "no site oficial da marca" ou "pela varejista Nordstrom" (sem o rótulo interno da base).
+  function openSourceLabel(src) {
+    if (src.sourceType === 'site-oficial') return 'no site oficial da marca';
+    const name = String(src.sourceName || '').replace(/\s*\(.*?\)\s*/g, ' ').trim();
+    return name ? `pela varejista ${name}` : 'por uma varejista';
+  }
+
   function sourceLine(r) {
     const curated = r.provenance?.type === 'curadoria-marca';
     const src = curated ? (r.source?.sources || [])[0] : null;
@@ -78,8 +85,8 @@ export function createResultView(app) {
       // Base aberta (ex.: Fragrance Hunter, CC BY 4.0): atribuição da base e da página de onde vieram as notas.
       return h('p', { class: 'rec__source' }, 'Fonte dos dados: ',
         h('a', { href: r.source.datasetUrl, target: '_blank', rel: 'noopener noreferrer' }, r.source.dataset.split(' — ')[0]),
-        ` (${r.source.license})`, r.source.sourceName ? ', notas publicadas por ' : '',
-        r.source.sourceName && r.source.url ? h('a', { href: r.source.url, target: '_blank', rel: 'noopener noreferrer' }, r.source.sourceName) : '',
+        ` (${r.source.license})`, r.source.url ? ', notas publicadas ' : '',
+        r.source.url ? h('a', { href: r.source.url, target: '_blank', rel: 'noopener noreferrer' }, openSourceLabel(r.source)) : '',
         ' — dados parciais.');
     }
     if (src?.type === 'base-aberta-licenciada') {

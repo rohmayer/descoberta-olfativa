@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "catalogVersion": "2026-10-29+2098",
- "generatedAt": "2026-12-09T01:45:08.505Z",
- "recordCount": 2098,
+ "catalogVersion": "2026-10-29+2095",
+ "generatedAt": "2026-12-09T01:53:12.656Z",
+ "recordCount": 2095,
  "index": "catalog/index.json",
  "taxonomy": "olfactory-taxonomy.json",
  "shards": [
@@ -24,7 +24,7 @@
   },
   {
    "file": "catalog/shard-004.json",
-   "count": 98
+   "count": 95
   }
  ],
  "sources": [
@@ -60,12 +60,21 @@
    "attribution": "Source: Fragrance Hunter (fragrancehunter.ai), A Free Dataset of Sourced Note Lists for 1,064 Fragrances (Dec 2026), 2026-12-01",
    "url": "https://fragrancehunter.ai/studies/fragrance-notes-dataset",
    "version": "2026-12-01",
-   "records": 609
+   "records": 606
+  },
+  {
+   "id": "wikidata",
+   "name": "Wikidata",
+   "license": "CC0 1.0",
+   "url": "https://www.wikidata.org",
+   "version": "2026-12-09",
+   "records": 25,
+   "note": "Enriquecimento de campos (ano, perfumista)"
   }
  ],
  "stats": {
   "byCategory": {
-   "designer": 856,
+   "designer": 853,
    "tradicional": 90,
    "nicho": 663,
    "arabe": 469,
@@ -74,12 +83,12 @@
    "outra": 4
   },
   "byAudience": {
-   "desconhecido": 1889,
+   "desconhecido": 1886,
    "masculino": 124,
    "feminino": 85
   },
   "withPopularityBR": 181,
-  "withAuthorizedImage": 1,
-  "withPyramid": 1903
+  "withAuthorizedImage": 14,
+  "withPyramid": 1900
  }
 }

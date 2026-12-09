@@ -26,7 +26,7 @@ import { createFeatureModel } from '../js/engine/features.js';
 import { quantize } from '../js/engine/similarity.js';
 import { validateBrandFile } from './lib/brand-records.mjs';
 import { validateImageEntry, publicImage } from './lib/images.mjs';
-import { cleanTitle, fhBrand, nameVariants, ACCORD_TO_CHARACTER } from './lib/fragrance-hunter.mjs';
+import { cleanTitle, fhBrand, nameVariants, brandlessAlias, ACCORD_TO_CHARACTER } from './lib/fragrance-hunter.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'data', 'source');
@@ -433,7 +433,7 @@ const openReport = [];
       const id = `fh-${slugify(c.brand)}-${slugify(c.name)}${c.concentration ? '-' + slugify(c.concentration) : ''}`;
       const official = c.row.sourceType === 'house-official';
       records.push({
-        id, name: c.name, brand: c.brand, aliases: [], year: null, perfumers: [],
+        id, name: c.name, brand: c.brand, aliases: [brandlessAlias(c.name, c.brand)].filter(Boolean), year: null, perfumers: [],
         concentration: c.concentration, category: cat.category, categorySource: cat.source,
         region: house && MIDDLE_EAST.has(house.country) ? 'oriente-medio' : null,
         origin: house?.country || extra?.origin || null,
@@ -475,6 +475,36 @@ if (existsSync(imDir)) {
     const rows = file.endsWith('.csv') ? parseCsv(text) : readJson(join(imDir, file));
     rows.forEach((r) => records.push(fromImport(r, `imports/${file}`)));
     sources.push({ id: `import:${file}`, name: file, records: rows.length });
+  }
+}
+
+// Enriquecimento pelo Wikidata (CC0): só preenche ano e perfumista ausentes, e só quando o nome
+// corresponde a um único perfume da marca no catálogo (evita dar o ano do original a outra concentração).
+const wikidataReport = { matched: 0, year: 0, perfumers: 0, ambiguous: 0 };
+{
+  const wdPath = join(SRC, 'open', 'wikidata', 'perfumes.json');
+  if (existsSync(wdPath)) {
+    const wd = readJson(wdPath);
+    const byKey = new Map();
+    for (const r of records) {
+      const k = `${normalize(r.brand)}|${normalize(r.name)}`;
+      if (!byKey.has(k)) byKey.set(k, []);
+      byKey.get(k).push(r);
+    }
+    for (const it of wd.items) {
+      const hits = it.brands.flatMap((b) => [`${normalize(b)}|${normalize(it.label)}`, `${normalize(b)}|${normalize(it.label.replace(new RegExp(`^${b}\\s+`, 'i'), ''))}`])
+        .flatMap((k) => byKey.get(k) || []);
+      const uniq = [...new Set(hits)];
+      if (!uniq.length) continue;
+      if (uniq.length > 1) { wikidataReport.ambiguous++; continue; }
+      const r = uniq[0];
+      wikidataReport.matched++;
+      r.fieldSources = r.fieldSources || {};
+      if (!r.year && it.years.length === 1) { r.year = Number(it.years[0]); r.fieldSources.year = `wikidata:${it.qid}`; wikidataReport.year++; }
+      if (!(r.perfumers || []).length && it.perfumers.length) { r.perfumers = it.perfumers; r.fieldSources.perfumers = `wikidata:${it.qid}`; wikidataReport.perfumers++; }
+      if (!Object.keys(r.fieldSources).length) delete r.fieldSources;
+    }
+    sources.push({ id: 'wikidata', name: 'Wikidata', license: 'CC0 1.0', url: 'https://www.wikidata.org', version: wd.retrievedAt, records: wikidataReport.year + wikidataReport.perfumers, note: 'Enriquecimento de campos (ano, perfumista)' });
   }
 }
 
@@ -619,6 +649,7 @@ const report = {
   scentoCsvCheck: csvCheck,
   brands: brandReport,
   openSources: openReport,
+  wikidata: wikidataReport,
   lowCompleteness: final.filter((r) => r.completeness < 0.5).map((r) => r.id),
 };
 writeFileSync(join(CATALOG, 'build-report.json'), JSON.stringify(report, null, 1));

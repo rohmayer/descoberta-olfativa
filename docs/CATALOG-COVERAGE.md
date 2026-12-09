@@ -1,20 +1,20 @@
 # Cobertura do catálogo
 
-> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-09 (catálogo 2026-10-29+2098). Não edite à mão.
+> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-09 (catálogo 2026-10-29+2095). Não edite à mão.
 
 ## Totais (base local em produção)
 
 | Indicador | Quantidade |
 |---|---:|
-| Perfumes | 2098 |
+| Perfumes | 2095 |
 | Marcas | 187 |
 | Nacionais (Brasil) | 5 |
 | Árabes | 469 |
-| Designer | 856 |
+| Designer | 853 |
 | Nicho | 663 |
 | Tradicionais / artesanais | 90 / 11 |
-| Com pirâmide completa (saída, coração e fundo) | 1847 |
-| Com dados parciais (notas incompletas ou só família/acordes) | 251 |
+| Com pirâmide completa (saída, coração e fundo) | 1846 |
+| Com dados parciais (notas incompletas ou só família/acordes) | 249 |
 | Sem nenhuma nota (só família/caráter) | 0 |
 | Pendentes de revisão (fora da produção) | 9 |
 | Duplicados removidos no build | 1 |
@@ -26,7 +26,8 @@
 | Scento Perfume Database | CC BY 4.0 | 1479 | 2026.10.29 |
 | Curadoria — L'Occitane au Brésil | Curadoria permitida | 5 | — |
 | Curadoria — Chanel | Não verificada | 6 | — |
-| Fragrance Hunter — Fragrance Notes Dataset | CC BY 4.0 | 609 | 2026-12-01 |
+| Fragrance Hunter — Fragrance Notes Dataset | CC BY 4.0 | 606 | 2026-12-01 |
+| Wikidata | CC0 1.0 | 25 | 2026-12-09 |
 
 Conferência do `perfumes.csv`: 1479 linhas, 1479 com o mesmo id do JSONL, 0 divergentes, 0 adicionadas.
 Scento Perfume API (ao vivo): consultada sob demanda quando a busca local encontra poucos resultados; respostas não são incorporadas à base. Detalhes em `docs/DATA-SOURCES.md`.
@@ -83,7 +84,7 @@ Nenhuma marca é considerada completamente catalogada sem evidência de cobertur
 | Carolina Herrera | 27 | — |
 | Rabanne | 37 | — |
 | Versace | 28 | — |
-| Dolce&Gabbana | 32 | — |
+| Dolce&Gabbana | 29 | — |
 | Givenchy | 27 | — |
 | Hugo Boss | 17 | — |
 | Valentino | 23 | — |
@@ -210,17 +211,30 @@ Verificação na API ao vivo em 2026-12-08:
 
 ## Imagens de frascos
 
-Perfumes com imagem autorizada: **1** de 2098. Os demais exibem um placeholder neutro. Regras em docs/IMAGES.md.
+Perfumes com imagem autorizada: **14** de 2095. Os demais exibem um placeholder neutro. Regras em docs/IMAGES.md.
 
 | Perfume | Concentração | Licença | Origem |
 |---|---|---|---|
+| Twilly d'Hermès — Hermès | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3346130010364 |
+| Mon Paris — Yves Saint Laurent | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3614270561634 |
+| L'Interdit — Givenchy | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3274872372146 |
+| L'Eau d'Issey Pour Homme — Issey Miyake | eau-de-toilette | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3423470311365 |
+| Le Parfum — Elie Saab | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/7640233340028 |
+| Good Girl Blush — Carolina Herrera | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/8411061056769 |
+| Barénia — Hermès | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3346130421344 |
+| La Petite Robe Noire — Guerlain | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3346470114814 |
+| Narciso Poudrée — Narciso Rodriguez | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3423478840652 |
 | Nº 5 — Chanel | eau-de-parfum | Domínio público | https://commons.wikimedia.org/wiki/File:CHANEL_No5_parfum.jpg |
+| Odyssey Mandarin Sky — Armaf | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/0467188195803 |
+| Armani Code Eau de Toilette — Giorgio Armani | eau-de-toilette | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3614273636513 |
+| Eternity for Men — Calvin Klein | eau-de-toilette | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/0088300605309 |
+| Terre d'Hermès Eau Intense Vétiver — Hermès | eau-de-parfum | CC BY-SA 3.0 | https://world.openbeautyfacts.org/product/3346131430741 |
 
 ## Popularidade no Brasil (curadoria editorial)
 
 | Nível | Perfumes |
 |---|---:|
-| nao-verificada | 1917 |
+| nao-verificada | 1914 |
 | popular | 135 |
 | entusiastas | 29 |
 | muito-popular | 17 |
@@ -233,4 +247,4 @@ Classificação preliminar, sem métricas de vendas, avaliações ou buscas; pen
 - Perfumaria brasileira: 18 marcas sem registros em produção. Situação de cada site oficial na tabela "Perfumaria brasileira" acima e em docs/DATA-SOURCES.md (HTTP 403, domínios inexistentes ou não confirmados, termos não localizados).
 - Chanel: termos do site oficial exigem consentimento prévio por escrito para reprodução de conteúdo; os registros atuais vêm da Wikipédia (CC BY-SA) e ficam como "parcial".
 - ZARA: o site oficial responde com verificação anti-robô; nenhum dado extraído.
-- Público (masculino/feminino) conhecido em 209 de 2098 perfumes.
+- Público (masculino/feminino) conhecido em 209 de 2095 perfumes.

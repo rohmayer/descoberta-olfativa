@@ -20,6 +20,25 @@ const CONCENTRATION_TOKENS = {
 
 const STOPWORDS = new Set(['de', 'du', 'la', 'le', 'the', 'eau', 'by', 'and', 'e', 'pour', 'of']);
 
+/** Abreviações usuais de marcas (o que as pessoas digitam na busca). */
+const BRAND_SEARCH_ALIASES = {
+  'yves saint laurent': ['ysl'], 'calvin klein': ['ck'], 'dolce and gabbana': ['dg'], 'jean paul gaultier': ['jpg'],
+  'maison francis kurkdjian': ['mfk'], 'parfums de marly': ['pdm'], 'giorgio armani': ['armani'], rabanne: ['paco'],
+  'carolina herrera': ['ch'], 'tom ford': ['tf'], 'initio parfums prives': ['initio'], 'kilian paris': ['kilian'],
+};
+
+/** "n 5" → "n5", "9 pm" → "9pm": junta pares de partes curtas/numéricas, como as pessoas costumam digitar. */
+function compactTokens(n) {
+  const parts = n.split(' ').filter(Boolean);
+  const out = [];
+  for (let i = 0; i < parts.length - 1; i++) {
+    const a = parts[i];
+    const b = parts[i + 1];
+    if ((a.length <= 2 || /^\d+$/.test(a)) && (b.length <= 2 || /^\d+$/.test(b))) out.push(a + b);
+  }
+  return out;
+}
+
 export class SearchIndex {
   /** @param {Array<{id,name,brand,aliases?,concentration?,popularity?}>} entries */
   constructor(entries) {
@@ -32,6 +51,9 @@ export class SearchIndex {
         ...tokenize(e.brand),
         ...aliases.flatMap((a) => a.split(' ')),
         ...(CONCENTRATION_TOKENS[e.concentration] || []),
+        ...(BRAND_SEARCH_ALIASES[nBrand] || []),
+        ...compactTokens(nName),
+        ...aliases.flatMap(compactTokens),
       ]);
       return { i, ref: e, nName, nBrand, aliases, full: `${nBrand} ${nName}`, tokens };
     });

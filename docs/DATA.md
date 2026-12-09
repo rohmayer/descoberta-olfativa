@@ -92,6 +92,7 @@ npm run curation:review -- private/curadoria/<lote>/bruto.json --ao-vivo --resum
 
 - **Base aberta** (`provenance.type: "base-aberta"`, sempre `status: "parcial"`): registros do Fragrance Hunter (CC BY 4.0). `source` traz a página de onde veio cada lista de notas (`url`, `sourceName`, `sourceType: site-oficial|varejista`), o título original e a atribuição. Só entram perfumes que ainda não existem com a mesma marca, nome e concentração (ou concentração não informada); a Scento e a curadoria por marca sempre têm prioridade. Os acordes da base são rótulos editoriais do Fragrance Hunter e alimentam apenas o caráter.
 - **Origem por campo** (`fieldSources`): quando o Wikidata (CC0) completa um campo vazio, o registro guarda `fieldSources.year` ou `fieldSources.perfumers` = `wikidata:Q…`. O Wikidata nunca substitui um valor existente e só é usado quando marca e nome correspondem a um único item.
+- **Só identificação** (`searchOnly: true`, `dataLevel: "identificacao"`, v1.4.3): registros com nome, casa e, quando houver, ano, perfumista e concentração, sem notas publicáveis — 121 do Wikidata (CC0, id `wd-…`) e os das lojas sem notas estruturadas ou com notas sob restrição. Aparecem na busca e podem ser avaliados, mas têm vetor zerado e nunca entram nas recomendações; `limitations[]` explica o motivo.
 - **Apelidos** (`aliases`): nomes sem o prefixo da marca ("Code" para "Armani Code") e apelidos de marca na busca (ysl, ck, mfk, pdm, jpg, d&g…) ajudam a encontrar o perfume, sem criar registros novos.
 
 ## Catálogo próprio por marca (`data/source/brands/<região>/<marca>.json`)
@@ -130,6 +131,12 @@ Regras aplicadas pelo validador:
 | Pirâmide parcial é aceita como está | não se completa a pirâmide por suposição |
 
 `accords` são dimensões da taxonomia, na ordem de importância declarada pela fonte. `climates` e `occasions`, quando declarados pela marca, têm prioridade sobre as estimativas do algoritmo.
+
+### Revisão por campo (v1.4.3)
+
+Cada registro de marca pode ter `fieldReview`: um objeto por campo publicado com `status`, `basis` (fundamento), `source` (índice em `sources`), `method` (`leitura-manual-fonte-oficial`, `leitura-manual-fonte-secundaria`, `extracao-automatica-pagina-oficial`…) e, quando houver, `restrictions`, `derivedFrom` e `evidence`. Situações aceitas: `fato-verificado`, `fato-pendente`, `classificacao-editorial`, `estimativa-algoritmica`, `licenca-aberta-verificada`, `autorizacao-expressa-verificada`, `direitos-pendentes`, `uso-restrito`, `uso-nao-aprovado`. Só os aprovados (`fato-verificado`, `classificacao-editorial`, `estimativa-algoritmica`, `licenca-aberta-verificada`, `autorizacao-expressa-verificada`) são publicados; os demais campos ficam vazios. A casa declara em `sourcePolicy.restrictions` o que os termos restringem (`imagens`, `textos`, `coleta-automatizada`, `reproducao-de-material`, `dados-de-produto`, `uso-nao-aprovado`); o validador recusa códigos desconhecidos. Regras completas: `docs/CURATION-POLICY.md`.
+
+Coleta em lojas oficiais: `NODE_USE_ENV_PROXY=1 node tools/collect-store-facts.mjs --loja=<id> [--limite=N] [--depurar] [--aplicar]` ou `--todas`. Sem `--aplicar`, só mostra o resultado; com `--aplicar`, refaz os registros automáticos da mesma página e mantém os revisados à mão. Relatório em `private/coleta/` (fora do Git).
 
 ## Registros editoriais (`data/source/editorial/*.json`)
 

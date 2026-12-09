@@ -2,34 +2,38 @@
 
 Arquivo para retomar o trabalho em outra sessão sem reconstruir o contexto. Atualize-o ao final de cada etapa.
 
-Última atualização: **2026-12-09**. Branch: `claude/sharp-wozniak-o300tb`. PR: rohmayer/descoberta-olfativa#1 (para `main`, ainda não mesclado).
+Última atualização: **2026-12-09 (v1.4.3)**. Branch: `claude/sharp-wozniak-o300tb`. PR: rohmayer/descoberta-olfativa#1 (para `main`, ainda não mesclado).
 
-## Estado atual (v1.4.2, Fase 4 consolidada + deduplicação + curadoria externa)
+## Estado atual (v1.4.3, curadoria por campo + catálogo nacional)
 
 | Item | Situação |
 |---|---|
-| Versão publicada | ✔ Rodapé com versão do app e do catálogo; catálogo com hash de conteúdo; service worker com rede primeiro para o catálogo |
-| Busca | ✔ Relevância igual para todas as fontes; testes negativos (Egeo Bomb Black, Amouage Outlands, Queen of Arabia, Vulcan…) |
-| 10ML Fragrance Index | ✔ Ao vivo (busca e candidatos), com crédito; nada importado para o GitHub. Alto volume: pedir a contact@10ml.com (modelo em `docs/PROVIDERS.md`) |
-| Outros provedores | ⏸ Fraganty, ScentRev, Noteboxd, Fragplace, Fragella: dependem de chave do proprietário e de proxy. Perfume Picks, ScentVerdict, Parfica: só MCP |
-| Marcas brasileiras, ZARA, Chanel, Lattafa, French Avenue | ⏸ Dependem de autorização: `docs/BRAND-AUTHORIZATIONS.md` (tabela e modelos). Nenhuma mensagem enviada |
-| Interface | ✔ Presença da fragrância, sem confiança, sem faixa de público, sem "Externo", cartões objetivos, aviso de afinidade, painel lateral fixo |
-| Catálogo | ✔ 2.078 perfumes, 187 casas. v1.4.1: 5 duplicados entre fontes unificados (Phantom Parfum, Irresistible, Uomo Born in Roma, La Nuit Trésor, Aqua Allegoria Forte Nerolia Vetiver). v1.4.2: Valentino Extradose e Purple Melancholia (Scento) unificados com as versões Donna após conferir as fichas oficiais; Deo Parfum e Deo Colônia como concentrações |
-| Deduplicação | ✔ Regra única de identidade (`js/services/identity.js`) no build e na busca ao vivo. Tony Iommi Deified (Xerjoff) unificado. Nomes ambíguos da Valentino resolvidos com condição (notas e concentração) |
-| Curadoria externa (lote 01, 27 registros) | ⏸ Revisado: 0 incorporados, 27 pendentes (sem licença, revisão de direitos pendente, política das marcas não permite; Nuancielo de fonte secundária). Dados em `private/` (fora do Git); situação em `docs/CATALOG-COVERAGE.md`. Para liberar: autorização da marca → `license` + `review_status: aprovado` → `npm run curation:review -- <lote> --aplicar` |
-| Imagens | ⚠ 14 (nenhuma fonte nova com licença verificável) |
-| Popularidade | ⚠ 180 fragrâncias em curadoria editorial pendente de revisão; sem dados autorizados novos. Desempate aplicado na lista geral e em cada aba |
-| Auditoria | ⚠ Meta de 95% não atingida. Amostra original (100): base local 82%, combinado com Scento e 10ML 86%. Amostra complementar (200, 8 segmentos): local 57%, combinado 72,5%; nacionais 0/25 em todas as fontes (dependem de autorização). `docs/COVERAGE-AUDIT.md` |
-| Testes | ✔ 134 unitários e de integração; e2e 173/173 (Playwright, emulação; não houve teste em aparelho físico) |
-| Publicação | PR atualizado; **não mesclado**. O Pages publica a branch do PR |
+| Política de curadoria | ✔ `docs/CURATION-POLICY.md`: fatos catalogados sem licença quando não há restrição; textos, descrições e fotos nunca copiados; revisão **por campo** (`fieldReview`) com 9 situações; restrições registradas por casa (`sourcePolicy.restrictions`) |
+| Lote de curadoria 01 (27) | ✔ Reavaliado campo a campo: **25 incorporados, 2 parciais, 0 pendentes**. Parciais: Maison Viegas Private Island e French Avenue Vulcan Black Friday (notas e família com `direitos-pendentes`: termos proíbem reprodução sem autorização). Lote bruto continua em `private/` |
+| Catálogo nacional | ✔ 5 → 737 perfumes de casas brasileiras (16 casas): Thera 197, Azza 139, Adel 103, LAB 8 50, Sapientiae 29, Amyi 20, In The Box 168 e Maison Viegas 16 (só identificação). Coletor: `tools/collect-store-facts.mjs` (robots.txt, 1,5 s entre páginas, para em 403/429, cache em `private/`) |
+| Casas internacionais novas | ✔ Paris Corner 255, Rayhaan 46 (só identificação), French Avenue (uso restrito) |
+| Wikidata | ✔ 121 registros **só de identificação** (CC0): aparecem na busca, nunca nas recomendações |
+| Ainda pendentes | ⏸ Natura, O Boticário, Eudora, Granado, Phebo, Avatim, Nuancielo, ZARA (HTTP 403: nada coletado); Mahogany (termos só carregam por script, não lidos); Água de Cheiro (produtos no domínio sem "www", não liberado). Modelos de pedido em `docs/BRAND-AUTHORIZATIONS.md`; nenhuma mensagem enviada |
+| Busca | ✔ Núcleo do nome sem artigo, público e concentração final ("the one for men" → The One for Men primeiro); público pesa mais que concentração |
+| Recomendação | ✔ Afinidade intacta; perfume sem notas (só família) recebe fator 0,9 e nenhuma afinidade chega a 100 |
+| Catálogo | ✔ 2.078 → **3.232 perfumes**, 187 → **264 casas** |
+| Imagens | ✔ 14 → **19** (5 novas do Open Beauty Facts, CC BY-SA 3.0, correspondência exata de concentração); 19/19 exibidas na busca, conferido em navegador |
+| Popularidade | ⚠ 180 → 184 fragrâncias em curadoria editorial (Kaiak, Kaiak Urbe, Egeo Bomb Black, Club 6), pendente de revisão |
+| Auditoria | ⚠ Meta de 95% não atingida. Original (100): local 82% → 83%, combinado 86% → 87%. Complementar (200): local 57% → 60,5%, combinado 72,5% → 75%. Nacionais da amostra são sobretudo Natura e O Boticário (bloqueadas): 3/25 |
+| Testes | ✔ 143 unitários e de integração; e2e 173/173 (Playwright, emulação; não houve teste em aparelho físico) |
+| Publicação | PR atualizado; **não mesclado** |
 
-### Próximos passos (v1.4)
+### Próximos passos (v1.4.3)
 
-1. **Roger:** decidir os pedidos de autorização (`docs/BRAND-AUTHORIZATIONS.md`), começando pelas 19 casas do lote de curadoria 01 (27 registros já pesquisados, prontos para entrar assim que autorizados) e, se quiser, o pedido à 10ML para alto volume ou cópia no repositório.
-2. **Roger:** se quiser ativar um provedor com chave, criar a conta, guardar a chave num proxy próprio (nunca no site) e seguir `docs/PROVIDERS.md`.
-3. **Roger:** revisar `data/source/popularity-br.json` e mudar `reviewStatus` para `revisado`.
-4. Repetir a medição ao vivo de tempos em tempos: `npm run audit:live` e `npm run build:catalog`.
-5. Imagens: fotos próprias sob licença aberta ou autorização das marcas.
+1. **Roger:** pedidos de autorização para Natura, O Boticário, Eudora, Granado, Phebo, Avatim, Nuancielo, ZARA, Maison Viegas e French Avenue (`docs/BRAND-AUTHORIZATIONS.md`).
+2. Liberar o domínio `aguadecheiro.com.br` (sem "www") no ambiente e ler os termos da Mahogany num navegador antes de coletar.
+3. Rodar de novo a coleta de tempos em tempos: `NODE_USE_ENV_PROXY=1 node tools/collect-store-facts.mjs --todas --aplicar` e `npm run build:catalog`.
+4. **Roger:** revisar `data/source/popularity-br.json` (`reviewStatus`).
+5. Imagens: a Openverse limitou a frequência das consultas; repetir com intervalo maior e consultar a Wikimedia Commons diretamente. Fotos próprias sob licença aberta continuam o caminho mais seguro.
+
+## Histórico: v1.4.2 (curadoria externa, lote 01)
+
+Catálogo 2.078 perfumes, 187 casas. Lote 01 revisado sob a política antiga (licença obrigatória): 0 incorporados, 27 pendentes. Imagens 14. Auditoria: original local 82%, combinado 86%; complementar local 57%, combinado 72,5%. 134 testes; e2e 173/173.
 
 ## Histórico: v1.2.0, Fase 3
 

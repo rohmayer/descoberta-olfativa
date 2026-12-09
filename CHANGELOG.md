@@ -1,5 +1,20 @@
 # Registro de alterações
 
+## 1.4.3 — 2026-12-09 (curadoria por campo, catálogo nacional)
+
+- **Nova política de curadoria** (`docs/CURATION-POLICY.md`): informação factual (nome, marca, concentração, notas e família declaradas, perfumista, ano, público) pode ser catalogada sem licença quando nenhuma restrição é encontrada; textos, descrições, fotos e a estrutura ou seleção de bases proprietárias nunca são copiados; nada é coletado contra termos ou bloqueios de acesso. Referências: Lei 9.610/1998, art. 7º XIII e §2º, art. 8º e art. 29 (sem parecer jurídico definitivo).
+- **Revisão por campo** (`fieldReview`): cada campo publicado tem situação (fato verificado, fato pendente, classificação editorial, estimativa algorítmica, licença aberta verificada, autorização expressa verificada, direitos pendentes, uso restrito, uso não aprovado), fundamento e fonte. Restrições de foto ou texto não bloqueiam fatos; restrições de reprodução bloqueiam só os campos cobertos. Licenças nunca são inventadas.
+- **Lote de curadoria 01 reavaliado**: 0 → **25 incorporados**, **2 parciais** (Maison Viegas Private Island e French Avenue Vulcan Black Friday: notas e família com direitos pendentes), 0 pendentes.
+- **Catálogo nacional**: 5 → **737 perfumes** de casas brasileiras — Thera 197, Azza 139, Adel 103, LAB 8 50, Sapientiae 29, Amyi 20; In The Box 168 e Maison Viegas 16 só de identificação. Coletor `tools/collect-store-facts.mjs`: só lojas sem restrição de coleta automatizada ou de uso (com restrição de reprodução, só identificação), robots.txt respeitado, uma página a cada 1,5 s, parada em HTTP 403/429, cache fora do Git; lê só fatos declarados (notas, família, concentração, público, inspiração declarada pela marca); kits, body splash, cabelo e outros produtos ficam de fora.
+- **Casas internacionais**: Paris Corner (255), Rayhaan (46, só identificação), French Avenue (uso restrito).
+- **Wikidata (CC0)**: 121 perfumes só de identificação (nome, casa, ano, perfumista), encontráveis na busca e excluídos das recomendações; fabricantes e licenciados não viram "casa".
+- **Catálogo**: 2.078 → **3.232 perfumes**; 187 → **264 casas**. ~124 sinônimos PT/EN de matérias já existentes (sem fundir materiais diferentes).
+- **Imagens**: 14 → **19** (5 do Open Beauty Facts, CC BY-SA 3.0: Baccarat Rouge 540 EDP, Angel EDP, Aura EDP, J'adore EDP, Fahrenheit EDT), todas conferidas no navegador. Imagens e dados continuam independentes: nenhum perfume deixa de ser recomendado por falta de foto.
+- **Popularidade no Brasil**: 180 → 184 fragrâncias (Kaiak, Kaiak Urbe, Egeo Bomb Black, Club 6), curadoria editorial pendente de revisão; só desempata, a afinidade não muda.
+- **Busca**: o nome é comparado sem artigo inicial, público e concentração final ("the one for men" traz The One for Men primeiro); "for men/for women" pesa mais que a concentração na ordenação.
+- **Recomendação**: perfume sem notas (só família, classificação editorial) recebe fator 0,9; nenhuma afinidade é exibida como 100%.
+- Testes: 143 unitários e de integração; e2e 173/173 em navegador emulado (Playwright), não em aparelhos físicos.
+
 ## 1.4.2 — 2026-12-09 (curadoria externa, lote 01)
 
 - **Lote de curadoria 01** (27 registros, 19 casas) revisado registro a registro: **0 incorporados, 27 pendentes**. Todos chegaram sem licença de reutilização (`license: null`) e com revisão de direitos pendente, e nenhuma das casas tem política que permita reutilização no projeto; Nuancielo vem ainda de fonte secundária. O arquivo bruto e a conversão ficam fora do repositório público (`private/`, no `.gitignore`); só marca, nome, situação e motivo foram publicados (`data/source/curation-status.json`, `docs/CATALOG-COVERAGE.md`).

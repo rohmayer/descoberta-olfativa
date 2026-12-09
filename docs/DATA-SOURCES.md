@@ -1,10 +1,10 @@
 # Controle de fontes de dados
 
 Registro das fontes avaliadas para o catálogo da Descoberta Olfativa, com licença, permissões e situação de cada integração.
-A disponibilidade pública de um site **não** é tratada como autorização para reproduzir seu catálogo, e o `robots.txt` **não** é tratado como licença.
+A disponibilidade pública de um site **não** é tratada como autorização para reproduzir textos, fotos ou a estrutura do seu catálogo, e o `robots.txt` **não** é tratado como licença. Desde a v1.4.3, **fatos** sobre um produto (nome, concentração, notas e família declaradas, perfumista, público) são catalogados em estrutura própria quando nenhuma restrição é encontrada nos termos, no robots.txt ou no acesso; ver `docs/CURATION-POLICY.md`.
 Quando os termos não puderam ser lidos, a fonte fica como **Não verificada** e nenhuma integração dependente dela é habilitada.
 
-Última revisão: **2026-12-09** (Fase 4 consolidada, v1.4).
+Última revisão: **2026-12-09** (v1.4.3, política de curadoria por campo: `docs/CURATION-POLICY.md`).
 
 ## Classificações
 
@@ -13,6 +13,7 @@ Quando os termos não puderam ser lidos, a fonte fica como **Não verificada** e
 | Licença aberta verificada | Licença pública lida e compatível com armazenamento, adaptação e redistribuição, respeitadas as condições. |
 | Consulta autorizada | Termos lidos permitem consultar sob demanda, mas não incorporar ou redistribuir o conteúdo. |
 | Curadoria permitida | Permite registrar manualmente fatos (nome, concentração, notas) com citação da fonte. |
+| Curadoria factual permitida (v1.4.3) | Nenhuma restrição a fatos encontrada (termos lidos ou ausentes, robots.txt permite, sem bloqueio): fatos catalogados em estrutura própria; textos e fotos não. Restrições registradas em `sourcePolicy.restrictions`. |
 | Autorização pendente | É necessária permissão do titular. Há um modelo de solicitação em `docs/AUTHORIZATION-REQUEST-TEMPLATE.md`. |
 | Uso restrito | Os termos lidos proíbem a reutilização pretendida sem consentimento. |
 | Não verificada | Os termos não foram lidos (inacessíveis ou ainda não consultados). |
@@ -25,8 +26,8 @@ Quando os termos não puderam ser lidos, a fonte fica como **Não verificada** e
 | Scento Perfume API | Consulta autorizada | **Ativa**: busca complementar ao vivo, validada em 2026-12-08 |
 | 10ML Fragrance Index | Consulta autorizada (uso comercial e cache permitidos, crédito obrigatório) | **Ativa (v1.4)**: busca e candidatos ao vivo; nada importado para o GitHub |
 | Fragrance Hunter — Fragrance Notes Dataset | Licença aberta verificada (CC BY 4.0) | **Ativa**: +596 perfumes e 25 casas, como "dados parciais" |
-| Wikidata | Licença aberta verificada (CC0) | **Ativa**: só completa ano e perfumistas vazios |
-| Open Beauty Facts | Licença aberta verificada (base ODbL; fotos CC BY-SA 3.0) | **Ativa**: 13 imagens de frascos; dados de produto não usados (só INCI, sem notas) |
+| Wikidata | Licença aberta verificada (CC0) | **Ativa**: completa ano e perfumistas vazios; 121 perfumes só de identificação (v1.4.3) |
+| Open Beauty Facts | Licença aberta verificada (base ODbL; fotos CC BY-SA 3.0) | **Ativa**: 18 imagens de frascos; dados de produto não usados (só INCI, sem notas; 3 produtos Natura, 0 O Boticário e 0 Eudora em 2026-12-09) |
 | Fragrantica | Não verificada | **Desativada**: dados e links |
 | Noteboxd, Fraganty, ScentRev, Fragplace, Fragella | Exigem chave do proprietário | **Desativadas**: ver `docs/PROVIDERS.md` (procedimento e proteção da chave) |
 | Perfume Picks, ScentVerdict, Parfica | Só MCP (assistentes de IA) | **Não utilizáveis pelo app** |
@@ -34,11 +35,29 @@ Quando os termos não puderam ser lidos, a fonte fica como **Não verificada** e
 | Wikipédia em inglês (artigos de perfumes) | Licença aberta verificada (CC BY-SA 4.0) | **Ativa**: 6 perfumes Chanel como "parcial", com atribuição por registro |
 | Wikimedia Commons (imagens) | Licença por arquivo | **Ativa**: 1 imagem em domínio público (ver `docs/IMAGES.md`) |
 | L'Occitane au Brésil (site oficial) | Curadoria permitida | **Ativa**: 5 perfumes verificados, leitura manual com citação |
-| Azza Parfums (site oficial) | Autorização pendente | Nenhuma em produção: 1 registro de amostra retido |
+| Lojas oficiais de casas brasileiras (v1.4.3): Thera, Azza, Adel, LAB 8, Sapientiae, Amyi | Curadoria factual permitida (restrições: imagens, textos) | **Ativa**: fatos das páginas de produto pelo coletor `tools/collect-store-facts.mjs` (ver ficha abaixo) |
+| In The Box, Rayhaan (lojas oficiais) | Curadoria factual permitida | **Ativa, só identificação**: notas só em texto corrido ou ausentes |
+| Maison Viegas, French Avenue | Uso restrito (termos proíbem reprodução/uso sem autorização) | Só nome, marca e concentração; notas e família com direitos pendentes |
+| Paris Corner (loja oficial) | Curadoria factual permitida | **Ativa**: 255 perfumes |
+| Mahogany | Não verificada (termos só carregam por script) | Nenhuma |
+| Água de Cheiro | Não verificada (produtos em domínio não liberado) | Nenhuma |
 | ZARA (zara.com) | Não verificada | Nenhuma: verificação anti-robô |
-| Demais sites das marcas brasileiras | Não verificada / autorização pendente | Nenhuma (ver tabela abaixo e `docs/BRAND-AUTHORIZATIONS.md`) |
+| Natura, O Boticário, Eudora, Granado, Phebo, Avatim, Nuancielo, ZARA | Acesso recusado (HTTP 403); termos não lidos — tratados como restritos (imagens, textos, coleta automatizada) | Nenhuma coleta; só registros pontuais do lote 01 e da curadoria anterior (ver `docs/BRAND-AUTHORIZATIONS.md`) |
 | Popularidade no Brasil (`popularity-br.json`) | Curadoria editorial própria, pendente de revisão | **Ativa**: só desempate entre afinidades próximas |
 | Registro manual do usuário | Dado do próprio usuário | **Ativo**: identificado como "Informado por você" |
+
+## Coleta de fatos em lojas oficiais (v1.4.3)
+
+| Campo | Registro |
+|---|---|
+| Ferramenta | `tools/collect-store-facts.mjs` (lógica em `tools/lib/store-facts.mjs`; testes em `tests/store-facts.test.mjs` com páginas fictícias) |
+| Plataformas | Nuvemshop (páginas de produto do sitemap) e Shopify (`/products.json`, interface pública da loja) |
+| Quando roda | Só para casas com `sourcePolicy.classification` sem restrição de coleta automatizada ou de uso (`coleta-automatizada`, `uso-nao-aprovado` impedem a coleta) |
+| Cuidados | robots.txt respeitado; uma página a cada 1,5 s; para no primeiro HTTP 403 ou 429, sem contornar; cache em `private/coleta/cache` (fora do Git) |
+| O que é lido | Nome do produto, concentração, notas por etapa, família, perfumista e público **declarados** na página; inspiração declarada pela própria marca no título ou endereço; código de barras quando publicado |
+| O que não é usado | Textos de venda, descrições autorais, avaliações, preços e fotos; produtos que não são perfume (kits, body splash, cabelo, miniaturas, sabonete…) |
+| Registro | `verification.method: "extracao-automatica-pagina-oficial"`, link da página, data, e `fieldReview` por campo; família e subfamília são classificação editorial da Descoberta Olfativa a partir da família declarada |
+| Resultado em 2026-12-09 | Thera 197, Azza 139, Adel 103, LAB 8 50, Sapientiae 29, Amyi 20, In The Box 168 (só identificação), Maison Viegas 16 (só identificação, uso restrito), Paris Corner 255, Rayhaan 46 (só identificação) |
 
 ## Fichas
 

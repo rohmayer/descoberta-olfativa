@@ -50,12 +50,19 @@ Para imagens cedidas pela marca, use `"license": "Autorização da marca"` e `au
 | Narciso Rodriguez Narciso Poudrée EDP | CC BY-SA 3.0 | Open Beauty Facts |
 | Hermès Twilly d'Hermès EDP | CC BY-SA 3.0 | Open Beauty Facts |
 | Yves Saint Laurent Mon Paris EDP | CC BY-SA 3.0 | Open Beauty Facts |
+| Maison Francis Kurkdjian Baccarat Rouge 540 EDP | CC BY-SA 3.0 | Open Beauty Facts (v1.4.3) |
+| Mugler Angel EDP | CC BY-SA 3.0 | Open Beauty Facts (v1.4.3) |
+| Mugler Aura EDP | CC BY-SA 3.0 | Open Beauty Facts (v1.4.3) |
+| Dior J'adore EDP | CC BY-SA 3.0 | Open Beauty Facts (v1.4.3) |
+| Dior Fahrenheit EDT | CC BY-SA 3.0 | Open Beauty Facts (v1.4.3) |
 
-**14 de 2.078 perfumes** têm imagem autorizada. As fotos do Open Beauty Facts são de colaboradores, sob CC BY-SA 3.0: o crédito "Foto: colaboradores do Open Beauty Facts, CC BY-SA 3.0" aparece no cartão, com link para a página do produto. Os termos do Open Beauty Facts avisam que desenhos de embalagem e marcas podem ter direitos de terceiros; as fotos são usadas só para identificar o perfume.
+**19 de 3.232 perfumes** têm imagem autorizada (eram 14 de 2.078 na v1.4.2). As fotos do Open Beauty Facts são de colaboradores, sob CC BY-SA 3.0: o crédito "Foto: colaboradores do Open Beauty Facts, CC BY-SA 3.0" aparece no cartão, com link para a página do produto. Os termos do Open Beauty Facts avisam que desenhos de embalagem e marcas podem ter direitos de terceiros; as fotos são usadas só para identificar o perfume.
 
 Como foram escolhidas: dos 464 produtos de perfume do Open Beauty Facts, só entraram os que têm marca, nome e concentração **idênticos** a um registro do catálogo (flankers como "Sport", "Intense" ou "In White" não contam) e cuja foto mostra a concentração legível no rótulo. 13 candidatas foram recusadas (rótulo ilegível, frasco cortado ou foto de caixa); estão listadas em `rejected` em `data/source/images.json`.
 
 Recusadas anteriormente: Chanel Égoïste (Commons, sem descrição da concentração) e Bleu de Chanel (arquivo de uso não livre da Wikipédia).
+
+**Revisão da v1.4.3 (2026-12-09):** 5 imagens novas do Open Beauty Facts, escolhidas com a mesma regra (marca, nome e concentração idênticos, código de barras do produto, concentração conferida no rótulo; sem flankers nem outra concentração). Arquivos copiados para `assets/bottles/` (sem hotlink), sem remoção de marca-d'água e sem imagens geradas por IA. Conferência em navegador (Playwright, Chromium): **19/19 imagens exibidas** nos resultados da busca; seleção e recomendações usam a mesma miniatura ou o placeholder (e2e). A Openverse limitou a frequência das consultas (respostas de limite em vez de resultados) e não rendeu candidatas confirmadas; a Wikimedia Commons não foi consultada diretamente nesta versão. Imagens e dados são independentes: nenhum perfume deixa de ser recomendado por falta de foto.
 
 **Revisão da v1.4 (2026-12-09):** nenhuma fonte nova de imagens com licença verificável foi encontrada. A 10ML Fragrance Index não fornece imagens; Scento e Fragrance Hunter licenciam dados, não fotos (a licença de uma base de dados não cobre as imagens); os sites das marcas não publicam licença de uso das fotos. As imagens dos perfumes vindos das fontes externas ao vivo usam o placeholder neutro. O total continua **14**, e 14 de 2.078 é a contagem real (0,7%).
 

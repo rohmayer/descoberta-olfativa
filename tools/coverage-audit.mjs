@@ -171,7 +171,7 @@ const cat = {
   withFamily: shards.filter((r) => r.family).length,
   withConcentration: shards.filter((r) => r.concentration).length,
   withImage: shards.filter((r) => r.image).length,
-  sufficient: shards.filter((r) => r.completeness?.level && r.completeness.level !== 'insuficiente').length,
+  sufficient: shards.filter((r) => (r.completeness ?? 0) >= 0.6).length, // mesmo limite do algoritmo (olfactory-profile.js)
   recentSince2022: shards.filter((r) => r.year >= 2022).length,
   byProvider: shards.reduce((a, r) => { const k = r.source?.provider?.startsWith('marca:') ? 'catálogo por marca' : (r.source?.provider || r.provenance?.type); a[k] = (a[k] || 0) + 1; return a; }, {}),
   byCategory: shards.reduce((a, r) => { a[r.category] = (a[r.category] || 0) + 1; return a; }, {}),
@@ -200,7 +200,7 @@ for (const r of results) {
 L.push('');
 for (const r of results) sampleSection(L, r.title, r.file, r.sample, r.rows);
 L.push('## Catálogo local publicado', '', '| Métrica | Valor |', '|---|---:|');
-L.push(`| Fragrâncias | ${N} |`, `| Marcas | ${cat.brands} |`, `| Com pirâmide completa (saída, coração e fundo) | ${frac(cat.withFullPyramid, N)} |`, `| Com alguma nota | ${frac(cat.withAnyNotes, N)} |`, `| Com família olfativa conhecida | ${frac(cat.withFamily, N)} |`, `| Com concentração conhecida | ${frac(cat.withConcentration, N)} |`, `| Com dados suficientes para recomendação | ${frac(cat.sufficient, N)} |`, `| Com imagem autorizada | ${cat.withImage} |`, `| Com ano ≥ 2022 conhecido (lançamentos recentes) | ${cat.recentSince2022} |`, '');
+L.push(`| Fragrâncias | ${N} |`, `| Marcas | ${cat.brands} |`, `| Com pirâmide completa (saída, coração e fundo) | ${frac(cat.withFullPyramid, N)} |`, `| Com alguma nota | ${frac(cat.withAnyNotes, N)} |`, `| Com família olfativa conhecida | ${frac(cat.withFamily, N)} |`, `| Com concentração conhecida | ${frac(cat.withConcentration, N)} |`, `| Com dados olfativos suficientes (completude ≥ 0,6, o limite usado pelo algoritmo) | ${frac(cat.sufficient, N)} |`, `| Com imagem autorizada | ${cat.withImage} |`, `| Com ano ≥ 2022 conhecido (lançamentos recentes) | ${cat.recentSince2022} |`, '');
 L.push('| Origem do registro | Perfumes |', '|---|---:|', ...Object.entries(cat.byProvider).sort((a, b) => b[1] - a[1]).map(([k, v]) => `| ${k} | ${v} |`), '');
 L.push('| Categoria | Perfumes |', '|---|---:|', ...Object.entries(cat.byCategory).sort((a, b) => b[1] - a[1]).map(([k, v]) => `| ${k} | ${v} |`), '');
 L.push('## Itens', '');

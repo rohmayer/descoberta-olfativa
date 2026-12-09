@@ -180,7 +180,7 @@ Buscas em que o visitante veria resultados sem o perfume procurado: "essencial o
 | Com alguma nota | 2085/2085 (100.0%) |
 | Com família olfativa conhecida | 1482/2085 (71.1%) |
 | Com concentração conhecida | 1279/2085 (61.3%) |
-| Com dados suficientes para recomendação | 0/2085 (0.0%) |
+| Com dados olfativos suficientes (completude ≥ 0,6, o limite usado pelo algoritmo) | 1481/2085 (71.0%) |
 | Com imagem autorizada | 14 |
 | Com ano ≥ 2022 conhecido (lançamentos recentes) | 18 |
 

@@ -1,20 +1,20 @@
 # Cobertura do catálogo
 
-> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-09 (catálogo 2026-10-29+2095+1419887c2a). Não edite à mão.
+> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-09 (catálogo 2026-10-29+2085+c60fab82f3). Não edite à mão.
 
 ## Totais (base local em produção)
 
 | Indicador | Quantidade |
 |---|---:|
-| Perfumes | 2095 |
+| Perfumes | 2085 |
 | Marcas | 187 |
 | Nacionais (Brasil) | 5 |
 | Árabes | 469 |
-| Designer | 853 |
+| Designer | 843 |
 | Nicho | 663 |
 | Tradicionais / artesanais | 90 / 11 |
-| Com pirâmide completa (saída, coração e fundo) | 1849 |
-| Com dados parciais (notas incompletas ou só família/acordes) | 246 |
+| Com pirâmide completa (saída, coração e fundo) | 1843 |
+| Com dados parciais (notas incompletas ou só família/acordes) | 242 |
 | Sem nenhuma nota (só família/caráter) | 0 |
 | Pendentes de revisão (fora da produção) | 9 |
 | Duplicados removidos no build | 1 |
@@ -26,7 +26,7 @@
 | Scento Perfume Database | CC BY 4.0 | 1479 | 2026.10.29 |
 | Curadoria — L'Occitane au Brésil | Curadoria permitida | 5 | — |
 | Curadoria — Chanel | Não verificada | 6 | — |
-| Fragrance Hunter — Fragrance Notes Dataset | CC BY 4.0 | 606 | 2026-12-01 |
+| Fragrance Hunter — Fragrance Notes Dataset | CC BY 4.0 | 596 | 2026-12-01 |
 | Wikidata | CC0 1.0 | 25 | 2026-12-09 |
 
 Conferência do `perfumes.csv`: 1479 linhas, 1479 com o mesmo id do JSONL, 0 divergentes, 0 adicionadas.
@@ -77,7 +77,7 @@ Nenhuma marca é considerada completamente catalogada sem evidência de cobertur
 |---|---:|---|
 | Chanel | 14 | 0 resultados |
 | ZARA | 0 | não consultada |
-| Dior | 35 | — |
+| Dior | 34 | — |
 | Yves Saint Laurent | 36 | — |
 | Giorgio Armani | 31 | — |
 | Jean Paul Gaultier | 28 | — |
@@ -87,8 +87,8 @@ Nenhuma marca é considerada completamente catalogada sem evidência de cobertur
 | Dolce&Gabbana | 29 | — |
 | Givenchy | 27 | — |
 | Hugo Boss | 17 | — |
-| Valentino | 23 | — |
-| Prada | 32 | — |
+| Valentino | 22 | — |
+| Prada | 30 | — |
 | Hermès | 22 | — |
 | Guerlain | 35 | — |
 | Lancôme | 14 | — |
@@ -211,7 +211,7 @@ Verificação na API ao vivo em 2026-12-08:
 
 ## Imagens de frascos
 
-Perfumes com imagem autorizada: **14** de 2095. Os demais exibem um placeholder neutro. Regras em docs/IMAGES.md.
+Perfumes com imagem autorizada: **14** de 2085. Os demais exibem um placeholder neutro. Regras em docs/IMAGES.md.
 
 | Perfume | Concentração | Licença | Origem |
 |---|---|---|---|
@@ -234,7 +234,7 @@ Perfumes com imagem autorizada: **14** de 2095. Os demais exibem um placeholder 
 
 | Nível | Perfumes |
 |---|---:|
-| nao-verificada | 1914 |
+| nao-verificada | 1904 |
 | popular | 135 |
 | entusiastas | 29 |
 | muito-popular | 17 |
@@ -247,4 +247,4 @@ Classificação preliminar, sem métricas de vendas, avaliações ou buscas; pen
 - Perfumaria brasileira: 18 marcas sem registros em produção. Situação de cada site oficial na tabela "Perfumaria brasileira" acima e em docs/DATA-SOURCES.md (HTTP 403, domínios inexistentes ou não confirmados, termos não localizados).
 - Chanel: termos do site oficial exigem consentimento prévio por escrito para reprodução de conteúdo; os registros atuais vêm da Wikipédia (CC BY-SA) e ficam como "parcial".
 - ZARA: o site oficial responde com verificação anti-robô; nenhum dado extraído.
-- Público (masculino/feminino) conhecido em 209 de 2095 perfumes.
+- Público (masculino/feminino) conhecido em 209 de 2085 perfumes.

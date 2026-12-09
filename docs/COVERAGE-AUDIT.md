@@ -11,7 +11,7 @@ Fontes externas: sem retrato gravado (`npm run audit:live`); apenas a base local
 | Amostra | Itens | Base local |  |
 |---|---:|---:|
 | Amostra original — 100 perfumes populares no Brasil | 100 | 82.0% |  |
-| Amostra complementar — 200 itens equilibrados | 200 | 52.5% |  |
+| Amostra complementar — 200 itens equilibrados | 200 | 53.5% |  |
 
 ## Amostra original — 100 perfumes populares no Brasil
 
@@ -20,7 +20,7 @@ Amostra: `data/source/coverage-sample-br.json` (versão 2026-12-09), 100 itens, 
 | Métrica | Base local |
 |---|---:|
 | Encontrados | 82/100 (82.0%) |
-| Encontrados em 1º lugar | 82/100 (82.0%) |
+| Encontrados em 1º lugar | 81/100 (81.0%) |
 | Existe na fonte | 82/100 (82.0%) |
 | Existe, mas a busca não trouxe | 0 |
 | Sem o perfume, mas mostrou outros (irrelevantes) | 1 |
@@ -84,13 +84,13 @@ Amostra: `data/source/coverage-sample-complementar.json` (versão 2026-12-09), 2
 
 | Métrica | Base local |
 |---|---:|
-| Encontrados | 105/200 (52.5%) |
-| Encontrados em 1º lugar | 103/200 (51.5%) |
-| Existe na fonte | 106/200 (53.0%) |
-| Existe, mas a busca não trouxe | 1 |
+| Encontrados | 107/200 (53.5%) |
+| Encontrados em 1º lugar | 105/200 (52.5%) |
+| Existe na fonte | 107/200 (53.5%) |
+| Existe, mas a busca não trouxe | 0 |
 | Sem o perfume, mas mostrou outros (irrelevantes) | 17 |
 
-Ausências reais (o perfume não existe na base local nem nas respostas das fontes externas): **94/200**.
+Ausências reais (o perfume não existe na base local nem nas respostas das fontes externas): **93/200**.
 
 ### Por segmento
 
@@ -102,14 +102,14 @@ Ausências reais (o perfume não existe na base local nem nas respostas das font
 | nicho | 17/25 (68.0%) |  |
 | recente | 20/25 (80.0%) |  |
 | artesanal | 8/25 (32.0%) |  |
-| popular | 20/25 (80.0%) |  |
+| popular | 22/25 (88.0%) |  |
 | pouco-conhecido | 7/25 (28.0%) |  |
 
 ### Por público
 
 | Público | Base local |  |
 |---|---:|
-| masculino | 41/71 (57.7%) |  |
+| masculino | 43/71 (60.6%) |  |
 | compartilhado | 31/74 (41.9%) |  |
 | feminino | 33/55 (60.0%) |  |
 
@@ -117,11 +117,11 @@ Ausências reais (o perfume não existe na base local nem nas respostas das font
 
 | Dado | Perfumes |
 |---|---:|
-| Com alguma nota | 106/106 (100.0%) |
-| Com pirâmide completa | 91/106 (85.8%) |
-| Com família olfativa | 82/106 (77.4%) |
-| Com concentração | 75/106 (70.8%) |
-| Com imagem autorizada | 3/106 (2.8%) |
+| Com alguma nota | 107/107 (100.0%) |
+| Com pirâmide completa | 92/107 (86.0%) |
+| Com família olfativa | 84/107 (78.5%) |
+| Com concentração | 77/107 (72.0%) |
+| Com imagem autorizada | 3/107 (2.8%) |
 
 ### Por marca (marcas com 2 ou mais itens)
 
@@ -131,7 +131,7 @@ Ausências reais (o perfume não existe na base local nem nas respostas das font
 | Lattafa | 10 | 7 |
 | Natura | 8 | 0 |
 | Chanel | 7 | 3 |
-| Dior | 6 | 4 |
+| Dior | 6 | 5 |
 | French Avenue | 4 | 0 |
 | Versace | 4 | 4 |
 | Zara | 4 | 0 |
@@ -152,7 +152,7 @@ Ausências reais (o perfume não existe na base local nem nas respostas das font
 | Al Haramain | 2 | 1 |
 | Prada | 2 | 2 |
 | Hermès | 2 | 2 |
-| Burberry | 2 | 1 |
+| Burberry | 2 | 2 |
 | Chloé | 2 | 2 |
 | Carolina Herrera | 2 | 2 |
 | Creed | 2 | 2 |
@@ -168,25 +168,25 @@ Ausências reais (o perfume não existe na base local nem nas respostas das font
 
 | Métrica | Valor |
 |---|---:|
-| Fragrâncias | 2095 |
+| Fragrâncias | 2085 |
 | Marcas | 186 |
-| Com pirâmide completa (saída, coração e fundo) | 1849/2095 (88.3%) |
-| Com alguma nota | 2095/2095 (100.0%) |
-| Com família olfativa conhecida | 1482/2095 (70.7%) |
-| Com concentração conhecida | 1280/2095 (61.1%) |
-| Com dados suficientes para recomendação | 0/2095 (0.0%) |
+| Com pirâmide completa (saída, coração e fundo) | 1843/2085 (88.4%) |
+| Com alguma nota | 2085/2085 (100.0%) |
+| Com família olfativa conhecida | 1482/2085 (71.1%) |
+| Com concentração conhecida | 1279/2085 (61.3%) |
+| Com dados suficientes para recomendação | 0/2085 (0.0%) |
 | Com imagem autorizada | 14 |
 | Com ano ≥ 2022 conhecido (lançamentos recentes) | 18 |
 
 | Origem do registro | Perfumes |
 |---|---:|
 | scento-db | 1478 |
-| fragrance-hunter | 606 |
+| fragrance-hunter | 596 |
 | catálogo por marca | 11 |
 
 | Categoria | Perfumes |
 |---|---:|
-| designer | 853 |
+| designer | 843 |
 | nicho | 663 |
 | arabe | 469 |
 | tradicional | 90 |
@@ -213,7 +213,7 @@ Ausências reais (o perfume não existe na base local nem nas respostas das font
 | le male elixir | Le Male Elixir — Jean Paul Gaultier | designer | 1º |  |
 | eros versace | Eros — Versace | designer | 1º |  |
 | light blue pour homme | Light Blue Pour Homme — Dolce&Gabbana | designer | não |  |
-| the one for men | The One for Men — Dolce&Gabbana | designer | 1º |  |
+| the one for men | The One for Men — Dolce&Gabbana | designer | 5º |  |
 | boss bottled | Boss Bottled — Hugo Boss | designer | 1º |  |
 | azzaro chrome | Chrome — Azzaro | designer | 1º |  |
 | the most wanted | The Most Wanted — Azzaro | designer | 1º |  |
@@ -459,11 +459,11 @@ Ausências reais (o perfume não existe na base local nem nas respostas das font
 | english pear freesia | English Pear & Freesia — Jo Malone London | popular | 1º |  |
 | chanel chance | Chance — Chanel | popular | 1º |  |
 | coco noir | Coco Noir — Chanel | popular | não |  |
-| dior homme | Dior Homme — Dior | popular | existe, não exibido |  |
+| dior homme | Dior Homme — Dior | popular | 1º |  |
 | eternity calvin klein | Eternity — Calvin Klein | popular | 1º |  |
 | cool water | Cool Water — Davidoff | popular | 1º |  |
 | acqua di gioia | Acqua di Gioia — Giorgio Armani | popular | 1º |  |
-| burberry touch for men | Touch for Men — Burberry | popular | não |  |
+| burberry touch for men | Touch for Men — Burberry | popular | 1º |  |
 | versace pour homme | Versace Pour Homme — Versace | popular | 1º |  |
 | man in black | Man in Black — Bvlgari | popular | 1º |  |
 | omnia crystalline | Omnia Crystalline — Bvlgari | popular | 1º |  |

@@ -86,3 +86,11 @@ test('pesquisa local: prioridade para o nome exato, depois versões e flankers',
   assert.equal(outl.items.filter((x) => x.name !== 'Outlands').length, 0);
   assert.ok((await local.search('amouage', { limit: 50 })).total >= 30, 'marca sozinha lista a casa');
 });
+
+test('relevância: "for men"/"for women" só reordenam; "for" continua obrigatório nos demais nomes', async () => {
+  assert.ok(relevanceScore('burberry touch for men', { brand: 'Burberry', name: 'Touch' }) > 0);
+  assert.ok(relevanceScore('eternity for men', { brand: 'Calvin Klein', name: 'Eternity for Men' }) > relevanceScore('eternity for men', { brand: 'Calvin Klein', name: 'Eternity' }));
+  assert.equal(relevanceScore('oud for glory', { brand: 'Lattafa', name: 'Badee Al Oud Honor & Glory' }), 0);
+  assert.equal(relevanceScore('reflection man', { brand: 'Amouage', name: 'Reflection Woman' }), 0, '"man" faz parte do nome');
+  assert.equal((await local.search('burberry touch for men', { limit: 3 })).items[0]?.name, 'Touch');
+});

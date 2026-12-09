@@ -59,9 +59,12 @@ async function measure(item) {
   const t = parseTarget(item);
   const row = { query, brand: item[1].split('|')[0], name: item[2].split('|')[0], conc: item[3], segment, audience };
   // Base local
-  const inCatalogRec = local.rows.find((r) => isTarget(r, t));
+  // As linhas do índice têm os apelidos; os resultados da busca, não: o alvo é reconhecido também pelo id.
+  const targetIds = new Set(local.rows.filter((r) => isTarget(r, t)).map((r) => r.id));
+  const hit = (r) => targetIds.has(r.id) || isTarget(r, t);
+  const inCatalogRec = local.rows.find((r) => targetIds.has(r.id));
   const items = (await local.search(query, { offset: 0, limit: 5 })).items;
-  const pos = items.findIndex((r) => isTarget(r, t));
+  const pos = items.findIndex(hit);
   row.local = { inCatalog: Boolean(inCatalogRec), position: pos >= 0 ? pos + 1 : null, top: items[0] ? `${items[0].name} — ${items[0].brand}` : null, shownWhenAbsent: !inCatalogRec && items.length > 0 ? items.length : 0 };
   row.localInfo = inCatalogRec ? recordInfo(await local.getById(inCatalogRec.id)) : null;
   // Fontes externas (retrato datado), com a regra de relevância do app
@@ -77,7 +80,7 @@ async function measure(item) {
   // Combinado: a busca do app, como o visitante vê
   if (live) {
     const res = await service.search(query);
-    const cpos = res.items.findIndex((r) => isTarget(r, t));
+    const cpos = res.items.findIndex(hit);
     const via = cpos >= 0 ? (res.items[cpos].remote ? res.items[cpos].provider : 'local') : null;
     row.combined = { position: cpos >= 0 ? cpos + 1 : null, via, shown: res.items.length, remoteQueried: res.remoteQueried };
   }

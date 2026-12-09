@@ -16,29 +16,29 @@
     "file": "data/source/coverage-sample-complementar.json",
     "version": "2026-12-09",
     "total": 200,
-    "local": 105,
+    "local": 107,
     "combined": null,
-    "anywhere": 106,
+    "anywhere": 107,
     "shownWithoutTarget": null
    }
   ],
   "catalog": {
-   "fragrances": 2095,
+   "fragrances": 2085,
    "brands": 186,
-   "withFullPyramid": 1849,
-   "withAnyNotes": 2095,
+   "withFullPyramid": 1843,
+   "withAnyNotes": 2085,
    "withFamily": 1482,
-   "withConcentration": 1280,
+   "withConcentration": 1279,
    "withImage": 14,
    "sufficient": 0,
    "recentSince2022": 18,
    "byProvider": {
     "scento-db": 1478,
     "catálogo por marca": 11,
-    "fragrance-hunter": 606
+    "fragrance-hunter": 596
    },
    "byCategory": {
-    "designer": 853,
+    "designer": 843,
     "tradicional": 90,
     "nicho": 663,
     "arabe": 469,
@@ -354,8 +354,8 @@
      "audience": "masculino",
      "local": {
       "inCatalog": true,
-      "position": 1,
-      "top": "The One for Men Eau de Parfum — Dolce&Gabbana",
+      "position": 5,
+      "top": "One Million — Rabanne",
       "shownWhenAbsent": 0
      },
      "localInfo": {
@@ -3296,7 +3296,7 @@
      "local": {
       "inCatalog": true,
       "position": 1,
-      "top": "Homme Intense — Dior",
+      "top": "Dior Homme Intense — Dior",
       "shownWhenAbsent": 0
      },
      "localInfo": {
@@ -3434,14 +3434,14 @@
      "local": {
       "inCatalog": true,
       "position": 1,
-      "top": "L'Homme — Prada",
+      "top": "L'Homme Prada — Prada",
       "shownWhenAbsent": 0
      },
      "localInfo": {
       "notes": true,
       "pyramid": false,
-      "family": false,
-      "concentration": null,
+      "family": true,
+      "concentration": "eau-de-parfum",
       "image": false
      },
      "ext": {},
@@ -5362,7 +5362,7 @@
      "audience": "masculino",
      "local": {
       "inCatalog": true,
-      "position": null,
+      "position": 1,
       "top": "Homme — Dior",
       "shownWhenAbsent": 0
      },
@@ -5453,14 +5453,20 @@
      "segment": "popular",
      "audience": "masculino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Touch — Burberry",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": true,
+      "concentration": "eau-de-toilette",
+      "image": false
+     },
      "ext": {},
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "versace pour homme",

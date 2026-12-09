@@ -5,7 +5,8 @@
  * Regras:
  *  - cada termo significativo da consulta precisa corresponder a uma palavra do nome, da marca
  *    ou de um apelido verificado (exato, prefixo, trecho ou pequeno erro de digitação);
- *  - termos de concentração (EDP, EDT, Parfum, Extrait…) não excluem perfumes: só reordenam;
+ *  - termos de concentração (EDP, EDT, Parfum, Extrait…) e de público em inglês ("for men",
+ *    "for women") não excluem perfumes: só reordenam;
  *  - um resultado que corresponde apenas à marca ou a uma palavra genérica, quando a consulta
  *    tem outros termos, é descartado ("Amouage Outlands" não traz "Reflection Man").
  */
@@ -15,6 +16,14 @@ export const STOPWORDS = new Set(['de', 'du', 'la', 'le', 'the', 'eau', 'by', 'a
 
 /** Termos que indicam concentração: nunca eliminam um perfume, só ajudam a ordenar. */
 export const SOFT_CONCENTRATION_TOKENS = new Set(['edp', 'edt', 'edc', 'extrait', 'extrato', 'toilette', 'cologne', 'colonia', 'parfum', 'perfume']);
+
+/**
+ * Público em inglês dos títulos de varejo ("Touch for Men", "Eternity for Women"): o perfume pode estar
+ * cadastrado só como "Touch". Só reordena (o perfume que tem a palavra no nome vem antes). "Man", "Woman",
+ * "Homme" e "Homem" NÃO entram: fazem parte de nomes (Reflection Man, Dior Homme, Natura Homem).
+ */
+export const SOFT_AUDIENCE_TOKENS = new Set(['men', 'women']);
+const isSoft = (t) => SOFT_CONCENTRATION_TOKENS.has(t) || SOFT_AUDIENCE_TOKENS.has(t);
 
 /** Concentração pedida na consulta (ou null). */
 export function queryConcentration(nq) {
@@ -30,10 +39,12 @@ export function queryConcentration(nq) {
 export function parseQuery(query) {
   const nq = normalize(query);
   const all = nq ? nq.split(' ') : [];
-  const meaningful = all.filter((t) => !STOPWORDS.has(t));
+  // "for" só é opcional antes de "men"/"women" ("Oud for Glory" continua exigindo "for").
+  const audienceFor = new Set(all.map((t, i) => (t === 'for' && SOFT_AUDIENCE_TOKENS.has(all[i + 1]) ? i : -1)).filter((i) => i >= 0));
+  const meaningful = all.filter((t, i) => !STOPWORDS.has(t) && !audienceFor.has(i));
   const base = meaningful.length ? meaningful : all;
-  let hard = base.filter((t) => !SOFT_CONCENTRATION_TOKENS.has(t));
-  let soft = base.filter((t) => SOFT_CONCENTRATION_TOKENS.has(t));
+  let hard = base.filter((t) => !isSoft(t));
+  let soft = base.filter(isSoft);
   if (!hard.length) { hard = soft; soft = []; }
   return { nq, hard, soft, concentration: queryConcentration(nq) };
 }

@@ -398,9 +398,12 @@ const openReport = [];
     const houseByName = new Map([...houses.values()].map((h) => [normalize(h.name), h]));
     const existing = new Map(); // marca|nome → concentrações já presentes
     for (const r of records) {
-      const k = `${normalize(r.brand)}|${normalize(r.name)}`;
-      if (!existing.has(k)) existing.set(k, new Set());
-      existing.get(k).add(r.concentration || '');
+      // Variantes dos dois lados: "Dior Homme Intense" (Scento) e "Homme Intense" (Fragrance Hunter) são o mesmo perfume.
+      for (const v of nameVariants(r.name, r.brand)) {
+        const k = `${normalize(r.brand)}|${v}`;
+        if (!existing.has(k)) existing.set(k, new Set());
+        existing.get(k).add(r.concentration || '');
+      }
     }
     const covered = (brand, name, conc) => nameVariants(name, brand).some((v) => {
       const set = existing.get(`${normalize(brand)}|${v}`);

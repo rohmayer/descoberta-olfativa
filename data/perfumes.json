@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "catalogVersion": "2026-10-29+2095+1419887c2a",
- "generatedAt": "2026-12-09T02:57:02.618Z",
- "recordCount": 2095,
+ "catalogVersion": "2026-10-29+2085+c60fab82f3",
+ "generatedAt": "2026-12-09T03:08:04.159Z",
+ "recordCount": 2085,
  "index": "catalog/index.json",
  "taxonomy": "olfactory-taxonomy.json",
  "shards": [
@@ -24,7 +24,7 @@
   },
   {
    "file": "catalog/shard-004.json",
-   "count": 95
+   "count": 85
   }
  ],
  "sources": [
@@ -60,7 +60,7 @@
    "attribution": "Source: Fragrance Hunter (fragrancehunter.ai), A Free Dataset of Sourced Note Lists for 1,064 Fragrances (Dec 2026), 2026-12-01",
    "url": "https://fragrancehunter.ai/studies/fragrance-notes-dataset",
    "version": "2026-12-01",
-   "records": 606
+   "records": 596
   },
   {
    "id": "wikidata",
@@ -74,7 +74,7 @@
  ],
  "stats": {
   "byCategory": {
-   "designer": 853,
+   "designer": 843,
    "tradicional": 90,
    "nicho": 663,
    "arabe": 469,
@@ -83,12 +83,12 @@
    "outra": 4
   },
   "byAudience": {
-   "desconhecido": 1886,
+   "desconhecido": 1876,
    "masculino": 124,
    "feminino": 85
   },
   "withPopularityBR": 181,
   "withAuthorizedImage": 14,
-  "withPyramid": 1900
+  "withPyramid": 1893
  }
 }

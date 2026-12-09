@@ -3,8 +3,22 @@
  * Aceita o nome exato (ou um nome alternativo listado na amostra, ou um alias do registro) e também
  * o nome seguido da concentração por extenso ("Bleu de Chanel Eau de Parfum"), já que algumas fontes
  * gravam a concentração no nome. Quando a amostra exige uma concentração, ela precisa coincidir.
+ * A marca no início ou no fim do nome ("L'Homme Prada", "Dior Homme") é ignorada dos dois lados — a mesma
+ * regra que o build usa para reconhecer o mesmo perfume em fontes diferentes.
  */
 import { normalize } from '../js/utils/text.js';
+import { fhBrand } from './lib/fragrance-hunter.mjs';
+
+/** Nome com e sem a marca no início ou no fim. "for Men"/"for Women" NÃO é removido: há perfumes distintos assim. */
+function nameVariants(name, brand) {
+  const n = normalize(name);
+  const out = new Set([n]);
+  for (const b of new Set([normalize(brand), normalize(fhBrand(brand))])) {
+    if (n.startsWith(`${b} `)) out.add(n.slice(b.length + 1));
+    if (n.endsWith(` ${b}`)) out.add(n.slice(0, -b.length - 1));
+  }
+  return [...out].filter(Boolean);
+}
 
 const CONC_SUFFIX = {
   'eau-de-parfum': ['eau de parfum', 'edp'],
@@ -34,9 +48,10 @@ function concFromSuffix(n, base) {
 
 export function isTarget(r, t) {
   if (!t.anyBrand && !t.brands.includes(normalize(r.brand))) return false;
-  const candidates = [r.name, ...(r.aliases || [])].map(normalize);
+  const candidates = [...new Set([r.name, ...(r.aliases || [])].flatMap((x) => nameVariants(x, r.brand)))];
+  const bases = [...new Set(t.names.flatMap((x) => nameVariants(x, r.brand)))];
   for (const n of candidates) {
-    for (const base of t.names) {
+    for (const base of bases) {
       if (n !== base && !(n.startsWith(`${base} `) && ALL_SUFFIXES.some((s) => n === `${base} ${s}`))) continue;
       const { ok, conc } = concFromSuffix(n, base);
       if (!ok) continue;

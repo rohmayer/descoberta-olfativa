@@ -7,7 +7,7 @@ Levantamento de dezembro de 2026, revisado em 09/12/2026 (Fase 4, v1.4). O contr
 | Fornecedor | Status | Motivo |
 |---|---|---|
 | Scento Perfume Database (dataset aberto) | **Ativo — base local** | CC BY 4.0: armazenamento, análise e redistribuição permitidos com atribuição |
-| Fragrance Hunter (dataset aberto) | **Ativo — base local** | CC BY 4.0; +606 perfumes como "dados parciais" |
+| Fragrance Hunter (dataset aberto) | **Ativo — base local** | CC BY 4.0; +596 perfumes como "dados parciais" |
 | Scento Perfume API | **Ativo: busca complementar, validada ao vivo** | Gratuita, sem chave, CORS `*`; termos lidos (seção 22) |
 | 10ML Fragrance Index | **Ativo: busca e candidatos ao vivo (v1.4)** | Gratuita, sem chave, uso comercial e cache permitidos, crédito visível obrigatório |
 | Catálogo próprio por marca | Ativo (Chanel via Wikipédia, L'Occitane au Brésil) | Só entram perfumes com fonte verificável |

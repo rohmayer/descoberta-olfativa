@@ -24,7 +24,7 @@ Quando os termos não puderam ser lidos, a fonte fica como **Não verificada** e
 | Scento Perfume Database (dataset) | Licença aberta verificada | **Ativa**: base local |
 | Scento Perfume API | Consulta autorizada | **Ativa**: busca complementar ao vivo, validada em 2026-12-08 |
 | 10ML Fragrance Index | Consulta autorizada (uso comercial e cache permitidos, crédito obrigatório) | **Ativa (v1.4)**: busca e candidatos ao vivo; nada importado para o GitHub |
-| Fragrance Hunter — Fragrance Notes Dataset | Licença aberta verificada (CC BY 4.0) | **Ativa**: +606 perfumes e 25 casas, como "dados parciais" |
+| Fragrance Hunter — Fragrance Notes Dataset | Licença aberta verificada (CC BY 4.0) | **Ativa**: +596 perfumes e 25 casas, como "dados parciais" |
 | Wikidata | Licença aberta verificada (CC0) | **Ativa**: só completa ano e perfumistas vazios |
 | Open Beauty Facts | Licença aberta verificada (base ODbL; fotos CC BY-SA 3.0) | **Ativa**: 13 imagens de frascos; dados de produto não usados (só INCI, sem notas) |
 | Fragrantica | Não verificada | **Desativada**: dados e links |
@@ -112,7 +112,7 @@ Cobertura extra da API em relação ao dataset: o OpenAPI informa "1,600+" perfu
 | Licença | **CC BY 4.0** ("licensed CC BY 4.0 and free to reuse with credit"), declarada na página e no próprio arquivo (`licenseName`) |
 | Proveniência | Cada lista de notas aponta a página de onde foi tirada (site oficial da marca ou varejista). A página declara que as 14 famílias de acordes **não** vêm do Fragrantica. Nenhum campo do Fragrantica é usado |
 | Cobertura | Versão 01/12/2026: 1.315 linhas, 1.064 fragrâncias, 100 marcas. Notas em topo/coração/fundo quando a fonte separa; sem ano, perfumista ou imagens |
-| Integração | `tools/lib/fragrance-hunter.mjs` limpa títulos de varejo (tamanho, "spray", "Cologne for Men"…), extrai a concentração, normaliza a marca e descarta não perfumes (sabonete líquido, desodorante) e títulos truncados. Entram só perfumes ausentes do catálogo: 606 adicionados, 406 já existentes, 49 duplicados internos, 3 excluídos |
+| Integração | `tools/lib/fragrance-hunter.mjs` limpa títulos de varejo (tamanho, "spray", "Cologne for Men"…), extrai a concentração, normaliza a marca e descarta não perfumes (sabonete líquido, desodorante) e títulos truncados. Entram só perfumes ausentes do catálogo: 596 adicionados, 417 já existentes, 48 duplicados internos, 3 excluídos. Na v1.4, a comparação passou a ignorar a marca no início ou no fim do nome dos dois lados ("Homme Intense" = "Dior Homme Intense"), o que removeu 10 duplicados de registros da Scento |
 | Exibição | "Fonte dos dados: Fragrance Hunter (CC BY 4.0), notas publicadas no site oficial da marca / pela varejista X — dados parciais", com links. Crédito também em "Sobre" |
 | Atualização | `npm run update:sources` ou `node tools/fetch-fragrance-hunter.mjs` (recusa o arquivo se a licença mudar) |
 

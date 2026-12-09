@@ -89,9 +89,17 @@ test('auditoria de cobertura: amostra fixa e métricas registradas', () => {
   const sample = readJson('data/source/coverage-sample-br.json');
   const items = sample.items || sample;
   assert.equal(items.length, 100);
+  const comp = readJson('data/source/coverage-sample-complementar.json').items;
+  assert.equal(comp.length, 200, 'amostra complementar fixa');
+  for (const seg of ['nacional', 'arabe', 'designer', 'nicho', 'recente', 'artesanal', 'popular', 'pouco-conhecido']) {
+    assert.equal(comp.filter((i) => i[4] === seg).length, 25, `segmento ${seg} equilibrado`);
+  }
   const audit = readJson('data/catalog/coverage-audit.json');
-  assert.equal(audit.summary.total, 100);
-  assert.equal(audit.summary.inButNotFound, 0, 'perfume presente no catálogo e não encontrado pela busca');
+  assert.deepEqual(audit.summary.samples.map((s) => s.total), [100, 200]);
+  for (const { rows } of audit.samples) {
+    const missed = rows.filter((r) => r.local.inCatalog && !r.local.position).map((r) => r.query);
+    assert.deepEqual(missed, [], 'perfume presente no catálogo e não encontrado pela busca');
+  }
 });
 
 test('ferramenta de importação recusa linhas sem licença, url ou data e aceita as completas', () => {

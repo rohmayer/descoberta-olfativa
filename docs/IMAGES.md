@@ -57,6 +57,8 @@ Como foram escolhidas: dos 464 produtos de perfume do Open Beauty Facts, só ent
 
 Recusadas anteriormente: Chanel Égoïste (Commons, sem descrição da concentração) e Bleu de Chanel (arquivo de uso não livre da Wikipédia).
 
+**Revisão da v1.4 (2026-12-09):** nenhuma fonte nova de imagens com licença verificável foi encontrada. A 10ML Fragrance Index não fornece imagens; Scento e Fragrance Hunter licenciam dados, não fotos (a licença de uma base de dados não cobre as imagens); os sites das marcas não publicam licença de uso das fotos. As imagens dos perfumes vindos das fontes externas ao vivo usam o placeholder neutro. O total continua **14**, e 14 de 2.095 é a contagem real (0,7%).
+
 Ampliar a cobertura depende de:
 
 - **autorização das marcas** (o modelo de `docs/AUTHORIZATION-REQUEST-TEMPLATE.md` pode incluir o pedido de imagens de frascos);

@@ -115,6 +115,13 @@ export class TenMlProvider extends DataProvider {
       this.cache.set(url, data);
       return data;
     } catch (err) {
+      // HTTP 400 é a resposta da 10ML para "não coberto pelo índice" (ex.: casa que ela não cataloga):
+      // é uma ausência legítima, não uma falha do serviço, e não deve suspender a fonte.
+      if (err.kind === 'http' && err.status === 400) {
+        const empty = { total: 0, results: [], found: false, notCovered: true };
+        this.cache.set(url, empty);
+        return empty;
+      }
       if (err.kind !== 'aborted') {
         this.failures++;
         this.status = 'degraded';

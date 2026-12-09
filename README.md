@@ -17,14 +17,14 @@ Publicação: `https://rohmayer.github.io/descoberta-olfativa/` (GitHub Pages, b
 |---|---|
 | Página inicial | Assinatura, título, headline, CTA “Descobrir meu perfil olfativo”. |
 | Etapa 1 — perfumes | Busca com autocomplete, debounce, tolerância a erros de digitação, sem acentos, por nome parcial ou marca, paginação. Avaliação Amo / Gosto / Não gosto e relação (uso atualmente, já usei, experimentei, conheço bem). Sem limite de seleções e sem duplicados. Cadastro manual de perfumes não encontrados (identificados como “informado por você”). |
-| Etapa 2 — preferências | Intensidade, características preferidas/evitadas, ocasiões, clima e público — todas opcionais. O projeto não trabalha com preços. |
-| Resultado | Perfil predominante e secundário, descrição personalizada, radar, afinidade por família, acordes, notas, características secundárias e evitadas, intensidade, climas, ocasiões e indicador de confiança. |
-| Recomendações | Até 6 iniciais + “ver mais”, filtros por categoria (árabe, designer, nicho, nacional), índice de afinidade, justificativa, notas, clima, ocasião e fonte. |
+| Etapa 2 — preferências | Presença da fragrância ("Como você prefere que seu perfume seja percebido?"), características preferidas/evitadas, ocasiões, clima e público — todas opcionais. O projeto não trabalha com preços. |
+| Resultado | Perfil predominante e secundário, descrição personalizada, radar, afinidade por família, acordes, notas, características secundárias e evitadas, presença preferida (só se respondida), climas e ocasiões. Sem indicador de confiança desde a v1.4; com poucos dados aparece apenas uma orientação simples. |
+| Recomendações | Até 6 iniciais + “ver mais”, filtros por categoria (árabe, designer, nicho, nacional), índice de afinidade e cartões objetivos: categoria, família e concentração (quando conhecidas), acordes, notas, clima e ocasiões; fonte num detalhe expansível. Aviso fixo sobre afinidade e decants. |
 | Compartilhamento | Imagem 1080 × 1920 gerada localmente, compartilhamento nativo, salvar imagem (com alternativa para o navegador do Instagram), copiar link, refazer análise. |
-| Conversão | Seção “Agora você sabe o que procurar.” com o grupo de ofertas (link em `js/config.js`, oculta sem link válido) e “Seguir Roger Mayer”. O resultado nunca depende de entrar no grupo. |
+| Conversão | Painel lateral fixo (`position: sticky`) no resultado, em telas a partir de 1100 px: card do grupo gratuito de ofertas no WhatsApp ("Entrar no grupo de ofertas") e card do Instagram ("Seguir Roger Mayer"). Em telas menores, os mesmos dois cards aparecem uma única vez, compactos, depois das recomendações. Sem pop-ups. O resultado nunca depende de entrar no grupo e nenhum dado do visitante é enviado. Links em `js/config.js` (`offersGroupUrl`, `instagramUrl`). |
 | Imagens | Miniatura do frasco na busca, na seleção e nas recomendações, só com imagem autorizada para a concentração exata; placeholder neutro nos demais ([`docs/IMAGES.md`](docs/IMAGES.md)). |
 | Persistência | Só o teste em andamento fica salvo; ao gerar o resultado, as respostas são apagadas. |
-| Offline | Service worker mantém o app e o catálogo disponíveis após o primeiro acesso. |
+| Offline e versão | Service worker mantém o app e o catálogo disponíveis após o primeiro acesso; o catálogo é sempre conferido na rede primeiro e cada publicação muda a versão do cache. O rodapé mostra a versão do app e do catálogo (ex.: `v1.4.0 · catálogo … · 2.095 perfumes`). |
 
 ## Fontes de dados
 
@@ -32,17 +32,19 @@ Publicação: `https://rohmayer.github.io/descoberta-olfativa/` (GitHub Pages, b
 |---|---|---|
 | **Scento Perfume Database** (versão 2026.10.29, a mais recente em 08/12/2026) | **Integrada** — licença CC BY 4.0, redistribuição permitida com atribuição | Catálogo local: 1.478 perfumes da Scento (2.095 no total, 187 casas), 420 matérias-primas |
 | **Scento Perfume API** | **Integrada e validada ao vivo** em 08/12/2026. Gratuita, sem chave, CORS aberto, termos lidos | Busca complementar quando a base local traz poucos resultados; respostas não são incorporadas à base |
+| **10ML Fragrance Index** (v1.4) | **Integrada ao vivo**. Gratuita, sem chave, uso comercial e cache permitidos; crédito "Data: 10ML Fragrance Index" obrigatório | Busca complementar e candidatos de recomendação (6.018 perfumes, 249 casas); nada é copiado para o GitHub |
 | Catálogo próprio por marca | Estrutura e validação prontas | L'Occitane au Brésil: 5 perfumes do site oficial. Chanel: 6 perfumes da Wikipédia (CC BY-SA, parciais). 18 marcas brasileiras e ZARA estruturadas; as demais aguardam fonte ou autorização |
 | **Fragrance Hunter — Fragrance Notes Dataset** (versão 01/12/2026) | **Integrada** — CC BY 4.0, notas com a página de origem de cada lista | +606 perfumes e 25 casas, como "dados parciais" (não substitui a Scento) |
 | **Wikidata** | **Integrada** — CC0 | Só completa ano e perfumistas vazios (18 anos, 7 perfumistas), com origem por campo |
 | **Open Beauty Facts** (imagens) | **Integrada** — fotos CC BY-SA 3.0, conferidas uma a uma | 13 imagens de frascos (14 no total) |
 | Popularidade no Brasil | Curadoria editorial preliminar (180 fragrâncias), pendente de revisão | Só desempata afinidades próximas; não altera a afinidade |
-| Noteboxd | Desativada | Exige chave Bearer → precisa de proxy no servidor e revisão dos termos |
+| Noteboxd, Fraganty, ScentRev, Fragplace, Fragella | Desativadas — dependem de chave do proprietário | Procedimento e proteção da chave em [`docs/PROVIDERS.md`](docs/PROVIDERS.md) |
+| Marcas brasileiras, ZARA, Chanel, Lattafa, French Avenue | Dependem de autorização | Tabela e modelos de pedido em [`docs/BRAND-AUTHORIZATIONS.md`](docs/BRAND-AUTHORIZATIONS.md) |
 | Fragrantica | Desativada (dados e links) | Termos não verificados (o site recusou acesso automatizado) |
 
 Licenças e permissões por fonte: [`docs/DATA-SOURCES.md`](docs/DATA-SOURCES.md). Cobertura do catálogo: [`docs/CATALOG-COVERAGE.md`](docs/CATALOG-COVERAGE.md) (gerado automaticamente). Avaliação técnica dos fornecedores: [`docs/PROVIDERS.md`](docs/PROVIDERS.md).
 
-Atribuição: dados olfativos de **Scento — https://www.scento.com/perfume-database** (CC BY 4.0, versão 2026.10.29) e **Fragrance Hunter — https://fragrancehunter.ai/studies/fragrance-notes-dataset** (CC BY 4.0, versão 01/12/2026); ano e perfumistas complementares do **Wikidata** (CC0); fotos de frascos do **Open Beauty Facts** (CC BY-SA 3.0). Alterações: notas traduzidas, famílias mapeadas, concentrações normalizadas, duplicatas removidas, dimensões olfativas, intensidade, clima e ocasião estimados pela Descoberta Olfativa.
+Atribuição: dados olfativos de **Scento — https://www.scento.com/perfume-database** (CC BY 4.0, versão 2026.10.29) e **Fragrance Hunter — https://fragrancehunter.ai/studies/fragrance-notes-dataset** (CC BY 4.0, versão 01/12/2026); ano e perfumistas complementares do **Wikidata** (CC0); fotos de frascos do **Open Beauty Facts** (CC BY-SA 3.0); consultas ao vivo com crédito "Data: 10ML Fragrance Index" (https://10ml.com/perfume-api). Alterações: notas traduzidas, famílias mapeadas, concentrações normalizadas, duplicatas removidas, dimensões olfativas, intensidade, clima e ocasião estimados pela Descoberta Olfativa.
 
 ## Estrutura
 
@@ -95,6 +97,16 @@ npm test
 npm install --no-save playwright@1 && npx playwright install chromium && npm run test:e2e
 ```
 
+Auditoria de cobertura com as fontes externas reais (Scento e 10ML, ritmo lento, cerca de 1 hora), depois regenere o relatório:
+
+```bash
+npm run audit:live
+```
+
+```bash
+npm run build:catalog
+```
+
 Testes ao vivo da Scento API (rede real, cerca de 10 requisições):
 
 ```bash
@@ -138,9 +150,12 @@ Depois de publicar, coloque o endereço no link da bio do Instagram. Se usar um 
 - [Cobertura do catálogo](docs/CATALOG-COVERAGE.md)
 - [Progresso e continuidade](docs/PROGRESS.md)
 - [Modelo de solicitação de autorização](docs/AUTHORIZATION-REQUEST-TEMPLATE.md)
+- [Autorizações por marca (situação e modelos)](docs/BRAND-AUTHORIZATIONS.md)
+- [Auditoria de cobertura](docs/COVERAGE-AUDIT.md)
+- [Imagens de frascos](docs/IMAGES.md)
 - [Fornecedores de dados: avaliação técnica](docs/PROVIDERS.md)
 - [Registro de alterações](CHANGELOG.md)
 
 ## Licenças
 
-Código, design e textos: todos os direitos reservados a Roger Mayer, salvo indicação em contrário. A licença CC BY 4.0 **não** se aplica ao código. Dados da Scento Perfume Database e do Fragrance Hunter: CC BY 4.0 (ver `data/source/scento/LICENSE` e `docs/DATA-SOURCES.md`). Wikidata: CC0. Fotos do Open Beauty Facts: CC BY-SA 3.0, com crédito no cartão. Respostas da Scento API: termos de uso da Scento. Marcas e nomes de perfumes pertencem aos respectivos titulares e são citados apenas para identificação; não há associação, parceria ou endosso de marcas ou plataformas.
+Código, design e textos: todos os direitos reservados a Roger Mayer, salvo indicação em contrário. A licença CC BY 4.0 **não** se aplica ao código. Dados da Scento Perfume Database e do Fragrance Hunter: CC BY 4.0 (ver `data/source/scento/LICENSE` e `docs/DATA-SOURCES.md`). Wikidata: CC0. Fotos do Open Beauty Facts: CC BY-SA 3.0, com crédito no cartão. Respostas da Scento API: termos de uso da Scento. Respostas da 10ML Fragrance Index: termos da 10ML, com crédito visível. Marcas e nomes de perfumes pertencem aos respectivos titulares e são citados apenas para identificação; não há associação, parceria ou endosso de marcas ou plataformas.

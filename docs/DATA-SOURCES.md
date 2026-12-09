@@ -4,7 +4,7 @@ Registro das fontes avaliadas para o catálogo da Descoberta Olfativa, com licen
 A disponibilidade pública de um site **não** é tratada como autorização para reproduzir seu catálogo, e o `robots.txt` **não** é tratado como licença.
 Quando os termos não puderam ser lidos, a fonte fica como **Não verificada** e nenhuma integração dependente dela é habilitada.
 
-Última revisão: **2026-12-09** (Fase 4: expansão do catálogo).
+Última revisão: **2026-12-09** (Fase 4 consolidada, v1.4).
 
 ## Classificações
 
@@ -23,18 +23,20 @@ Quando os termos não puderam ser lidos, a fonte fica como **Não verificada** e
 |---|---|---|
 | Scento Perfume Database (dataset) | Licença aberta verificada | **Ativa**: base local |
 | Scento Perfume API | Consulta autorizada | **Ativa**: busca complementar ao vivo, validada em 2026-12-08 |
+| 10ML Fragrance Index | Consulta autorizada (uso comercial e cache permitidos, crédito obrigatório) | **Ativa (v1.4)**: busca e candidatos ao vivo; nada importado para o GitHub |
 | Fragrance Hunter — Fragrance Notes Dataset | Licença aberta verificada (CC BY 4.0) | **Ativa**: +606 perfumes e 25 casas, como "dados parciais" |
 | Wikidata | Licença aberta verificada (CC0) | **Ativa**: só completa ano e perfumistas vazios |
 | Open Beauty Facts | Licença aberta verificada (base ODbL; fotos CC BY-SA 3.0) | **Ativa**: 13 imagens de frascos; dados de produto não usados (só INCI, sem notas) |
 | Fragrantica | Não verificada | **Desativada**: dados e links |
-| Noteboxd | Uso restrito (exige autenticação e tem limites) | **Desativada** |
+| Noteboxd, Fraganty, ScentRev, Fragplace, Fragella | Exigem chave do proprietário | **Desativadas**: ver `docs/PROVIDERS.md` (procedimento e proteção da chave) |
+| Perfume Picks, ScentVerdict, Parfica | Só MCP (assistentes de IA) | **Não utilizáveis pelo app** |
 | Chanel (chanel.com/br) | Uso restrito, autorização pendente | Nenhuma (site não usado) |
 | Wikipédia em inglês (artigos de perfumes) | Licença aberta verificada (CC BY-SA 4.0) | **Ativa**: 6 perfumes Chanel como "parcial", com atribuição por registro |
 | Wikimedia Commons (imagens) | Licença por arquivo | **Ativa**: 1 imagem em domínio público (ver `docs/IMAGES.md`) |
 | L'Occitane au Brésil (site oficial) | Curadoria permitida | **Ativa**: 5 perfumes verificados, leitura manual com citação |
 | Azza Parfums (site oficial) | Autorização pendente | Nenhuma em produção: 1 registro de amostra retido |
 | ZARA (zara.com) | Não verificada | Nenhuma: verificação anti-robô |
-| Demais sites das marcas brasileiras | Não verificada | Nenhuma (ver tabela abaixo) |
+| Demais sites das marcas brasileiras | Não verificada / autorização pendente | Nenhuma (ver tabela abaixo e `docs/BRAND-AUTHORIZATIONS.md`) |
 | Popularidade no Brasil (`popularity-br.json`) | Curadoria editorial própria, pendente de revisão | **Ativa**: só desempate entre afinidades próximas |
 | Registro manual do usuário | Dado do próprio usuário | **Ativo**: identificado como "Informado por você" |
 
@@ -89,6 +91,17 @@ Testes ao vivo executados (`npm run test:live`, 8/8 aprovados):
 Também foi executado o diagnóstico no navegador (Chromium) a partir de outra origem, e todas as etapas passaram. Após a publicação, abra `https://rohmayer.github.io/descoberta-olfativa/tests/live/diagnostico.html` e clique em **Executar diagnóstico**.
 
 Cobertura extra da API em relação ao dataset: o OpenAPI informa "1,600+" perfumes. Em consulta pontual, Xerjoff (Naxos, Alexandria II) está na API mas não no dataset. Esses perfumes aparecem na busca ao vivo e **não** são copiados para a base local.
+
+### 10ML Fragrance Index (v1.4)
+
+| Campo | Registro |
+|---|---|
+| URL | https://10ml.com/perfume-api · API: https://mcp.10ml.com/api/v1 · Termos: https://mcp.10ml.com/terms |
+| Verificação | 2026-12-09: termos lidos (versão de 07/11/2026); API testada ao vivo (busca, detalhe, filtros, CORS). |
+| Termos | Gratuita, sem chave; uso comercial permitido; cache permitido; crédito visível "Data: 10ML Fragrance Index" com link obrigatório; ritmo educado; avisar contact@10ml.com antes de volume alto. Conteúdo editorial, sem imagens. Redistribuição integral num repositório público não é tratada nos termos. |
+| Classificação | **Consulta autorizada** |
+| Cobertura | 6.018 perfumes, 249 casas, 285 notas (designer, nicho, árabe, indie, celebridade). Sem Chanel, ZARA e marcas brasileiras. |
+| Status | **Ativa** como fonte ao vivo (busca e candidatos), com crédito em cada perfume. Nenhum registro importado para o GitHub. Para alto volume ou cópia no repositório: modelo de pedido em `docs/PROVIDERS.md`. |
 
 ### Fragrance Hunter — Fragrance Notes Dataset
 
@@ -200,9 +213,11 @@ Cobertura extra da API em relação ao dataset: o OpenAPI informa "1,600+" perfu
 | Nuancielo | https://www.nuancielo.com.br | HTTP 403 | Não verificada |
 | Amyi | amyi.com.br → amyi.co | redireciona para domínio não liberado; confirmar se é o oficial | Não verificada |
 | In The Box | www.intheboxperfumes.com.br → intheboxperfumes.com.br | redireciona para o domínio sem "www", não liberado | Não verificada |
-| Adel Perfumes | domínio presumido inexistente (DNS) | confirmar com o proprietário | Não verificada |
+| Adel | https://useadel.com.br (informado pelo proprietário) | 2026-12-09: aviso legal (perfumes "inspirados", "não são cópias") e política de privacidade; sem termos de reutilização | Autorização pendente |
 | Maison Viegas | www.maisonviegas.com.br → maisonviegas.com.br | termos e produtos no domínio sem "www", não liberado | Não verificada |
-| Thera Perfumes | domínio presumido inexistente (DNS) | confirmar com o proprietário | Não verificada |
+| Thera | https://www.theracosmeticos.com.br/perfumaria (informado pelo proprietário) | 2026-12-09: termos de uso lidos, sem cláusula sobre reutilização ou propriedade intelectual | Autorização pendente |
+| French Avenue | uk.shopfrenchavenue.com (informado pelo proprietário) | 2026-12-09: HTTP 403 ao acesso automatizado | Autorização pendente (Vulcan Feu e Baie disponíveis pela 10ML) |
+| Lattafa | lattafa.com · lattafastore.com.br | 2026-12-09: HTTP 403 e HTTP 451 | Autorização pendente (base local + 10ML) |
 | Sapientiae Niche | https://www.sapientiaeniche.com.br | página protegida por senha (loja fechada) | Não verificada |
 | Eudora, Phebo, Avatim | sites oficiais | HTTP 403 | Não verificada |
 | Mahogany, Água de Cheiro | sites oficiais | HTTP 200, sem link para termos de uso | Não verificada |
@@ -222,11 +237,14 @@ O bloqueio 403 não foi contornado. Caminhos possíveis, por marca:
 | FragDB, ParfumDB, conjuntos do Kaggle com dados do Fragrantica, TidyTuesday (Parfumo), fragscrape | Descartadas | Extração não autorizada de Fragrantica ou Parfumo |
 | MainMaxton/scent-shelf-data | Descartada | Mistura linhas copiadas do Parfumo |
 | Fragella API | Descartada por ora | Plano gratuito de 20 requisições por mês; proveniência dos dados não documentada |
-| Fragplace (RapidAPI) | **Autorização pendente** | Exige chave do proprietário (1.000 requisições/mês grátis) e leitura dos termos de armazenamento |
-| Fraganty | **Autorização pendente** | Chave gratuita pedida por e-mail pelo proprietário |
-| ScentRev | **Autorização pendente** | Exige chave |
-| Noteboxd | **Autorização pendente** | Exige chave e um proxy no servidor (a chave não pode ir para o site) |
-| Perfume Picks, ScentVerdict, Parfica (MCP) | Não verificadas | Proveniência dos dados não comprovada |
+| 10ML Fragrance Index | **Integrada (v1.4)** | Ver ficha acima |
+| Fragrance Hunter (nova versão) | Sem novidade | Última versão conferida em 2026-12-09: 2026-12-01, já integrada |
+| Fragplace (RapidAPI) | **Dependente de credencial** | Exige conta RapidAPI e chave do proprietário (1.000 requisições/mês grátis) |
+| Fraganty | **Dependente de credencial** | Chave gratuita pedida por e-mail pelo proprietário; 20 requisições/mês |
+| ScentRev | **Dependente de credencial** | Chave gratuita ou OAuth; 300/dia |
+| Noteboxd | **Dependente de credencial** | Conta e chave; 50/dia; exige proxy no servidor |
+| Perfume Picks, ScentVerdict | Não utilizáveis pelo app | Só oferecem MCP (para assistentes de IA), sem API HTTP para o site |
+| Parfica (MCP) | Não verificada | Só MCP; proveniência dos dados não comprovada |
 | Lista "awesome-perfume-apis" (Scento, CC0) | Consultada | Usada como roteiro de investigação |
 | Azza Parfums | Autorização pendente | A coleta em lote do catálogo foi recusada pelo controle de segurança; 1 registro de amostra retido |
 
@@ -236,7 +254,7 @@ Para as fontes pendentes, o proprietário pode usar o modelo de `docs/AUTHORIZAT
 
 Neste ambiente (Claude Code na nuvem), o proprietário autorizou um ambiente dedicado, `descoberta-olfativa`, com estes domínios liberados: `www.scento.com`, `www.fragrantica.com`, `www.chanel.com`, `www.natura.com.br`, `www.boticario.com.br` e `www.granado.com.br`. Na Fase 3 entraram `www.zara.com`, `en.wikipedia.org`, `pt.wikipedia.org`, `commons.wikimedia.org`, `upload.wikimedia.org` e os sites das marcas brasileiras (`www.lab8.com.br`, `www.azzaparfums.com.br`, `www.nuancielo.com.br`, `www.amyi.com.br`, `www.intheboxperfumes.com.br`, `www.adelperfumes.com.br`, `www.maisonviegas.com.br`, `www.theraperfumes.com.br`, `www.sapientiaeniche.com.br`, `www.eudora.com.br`, `www.phebo.com.br`, `www.mahogany.com.br`, `br.loccitaneaubresil.com`, `www.avatim.com.br`, `www.aguadecheiro.com.br`).
 
-Na Fase 4 entraram `query.wikidata.org`, `www.wikidata.org`, `world.openbeautyfacts.org`, `static.openbeautyfacts.org`, `images.openbeautyfacts.org`, `parfumbible.com` e `fragrancehunter.ai`.
+Na Fase 4 entraram `query.wikidata.org`, `www.wikidata.org`, `world.openbeautyfacts.org`, `static.openbeautyfacts.org`, `images.openbeautyfacts.org`, `parfumbible.com` e `fragrancehunter.ai`. Na v1.4 entraram `mcp.10ml.com` e `10ml.com` (10ML Fragrance Index), `rohmayer.github.io` (conferência da versão publicada) e os domínios informados pelo proprietário (`www.useadel.com.br`, `www.theracosmeticos.com.br`, `uk.shopfrenchavenue.com`, `lattafa.com`, `www.lattafastore.com.br`), usados só para ler termos e avisos legais, e `chat.whatsapp.com` (conferência do link do grupo de ofertas).
 
 Domínios que ainda faltam, **só depois de o proprietário confirmar que são oficiais**: `amyi.co`, `intheboxperfumes.com.br`, `maisonviegas.com.br` e os domínios reais de Adel Perfumes e Thera Perfumes.
 Para incluir outros domínios (por exemplo, os sites oficiais das demais marcas), use o menu do ambiente na barra de título da sessão: **Edit → Network access → Allowed domains**. As instruções estão em https://code.claude.com/docs/en/cloud-environments#network-access.

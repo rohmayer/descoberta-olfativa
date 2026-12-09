@@ -14,7 +14,8 @@
     "report:coverage": "node tools/coverage-report.mjs",
     "update:sources": "NODE_USE_ENV_PROXY=1 node tools/fetch-scento-dataset.mjs && NODE_USE_ENV_PROXY=1 node tools/fetch-fragrance-hunter.mjs && NODE_USE_ENV_PROXY=1 node tools/fetch-wikidata.mjs && npm run build:catalog",
     "import:check": "node tools/import-check.mjs",
-    "audit:coverage": "node tools/coverage-audit.mjs"
+    "audit:coverage": "node tools/coverage-audit.mjs",
+    "audit:live": "NODE_USE_ENV_PROXY=1 node tools/coverage-audit-live.mjs"
   },
   "engines": {
     "node": ">=20"

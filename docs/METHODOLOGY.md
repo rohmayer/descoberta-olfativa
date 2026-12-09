@@ -78,7 +78,7 @@ Características marcadas como preferidas somam 0,25 × a dimensão dominante; a
 - **Características secundárias**: entre 25% e 55%.
 - **Afinidade por família**: cosseno entre o perfil e o protótipo de cada família.
 - **Notas de maior afinidade**: relevância = Σ peso · posição × (0,4 + 0,6 · recorrência); notas presentes em 2+ perfumes positivos aparecem primeiro.
-- **Intensidade**: a informada; senão, média ponderada da intensidade estimada dos perfumes positivos.
+- **Presença da fragrância** (antes chamada "intensidade"): a informada pelo visitante (Discreta, Equilibrada, Marcante, Muito marcante ou Depende da ocasião). Se não for respondida, o resultado não exibe o campo nem a frase correspondente; o cálculo usa a média ponderada da presença estimada dos perfumes positivos.
 - **Climas e ocasiões**: os informados; senão, os que aparecem em ≥ 50% do peso positivo (estações e horários de uso da fonte).
 - **Contradições**: perfume rejeitado com cosseno ≥ 0,88 em relação a um aprovado.
 
@@ -91,7 +91,9 @@ Cada perfil (Elegância Contemporânea, Amadeirado Sofisticado, Gourmand Envolve
 
 O gênero não participa da escolha do nome.
 
-### Confiança (estimativa metodológica)
+### Confiança (uso interno)
+
+Desde a v1.4 a confiança **não é exibida**. Ela só decide se o resultado mostra uma orientação simples quando há poucos dados (nível baixo: "Para um resultado mais preciso, avalie mais perfumes que você conhece, incluindo alguns de que não gosta.").
 
 | Fator | Peso | Cálculo |
 |---|---|---|
@@ -115,7 +117,7 @@ O provedor local ordena **todo o índice** por cosseno entre o perfil e o vetor 
 
 - **perfil**: cosseno (vetor do usuário × vetor do perfume);
 - **notas**: fração da pirâmide do candidato composta por notas relevantes para o usuário (média ponderada da relevância normalizada);
-- **contexto**: média dos itens aplicáveis — intensidade (1 − |Δ|/3), clima, ocasião, público — **somente quando o usuário e o registro têm a informação**. Itens sem dado não são aplicados e a limitação é exibida (ex.: público desconhecido).
+- **contexto**: média dos itens aplicáveis — intensidade (1 − |Δ|/3), clima, ocasião, público — **somente quando o usuário e o registro têm a informação**. Itens sem dado não são aplicados: um perfume sem público conhecido nunca é excluído nem penalizado, e não há aviso sobre isso no resultado.
 
 Penalidades:
 
@@ -150,15 +152,15 @@ Parâmetros em `DEFAULT_RECOMMENDATION_CONFIG.popularity` (`enabled`, `minAffini
 
 Origem geográfica (`origin`), posicionamento de mercado e categoria de recomendação (`category`) são informações separadas. A categoria vem do tipo da casa na Scento, com correções documentadas em `data/source/house-classification.json` (posicionamento de nicho prevalece sobre geografia). Exemplo: Amouage tem origem em Omã, mas é **Nicho**, não Árabe. As abas usam só a categoria.
 
-### Justificativa
+### Cartão de recomendação (v1.4)
 
-Composta apenas com dados compartilhados: características em comum com os acordes do perfil, notas relevantes presentes, perfume avaliado mais próximo, linha (flanker) e alerta quando o candidato tem traços que o usuário tende a evitar.
+Objetivo, sem parágrafos longos: imagem (ou placeholder), nome, marca e afinidade; etiquetas de categoria, família e concentração (só quando o dado existe — nada é inventado); e as características **acordes, notas, clima e ocasiões**, com as estimativas do algoritmo identificadas. A origem dos dados fica num detalhe expansível ("Fonte dos dados"). Abaixo das recomendações, o aviso fixo: "O índice de afinidade mede semelhança olfativa com seu perfil e não é garantia de satisfação. Antes de comprar um frasco completo, experimente um decant/amostra fracionada para entender o comportamento na sua pele."
 
 ## 4. Estimativas do algoritmo
 
 São sempre identificadas como estimativas:
 
-- **Intensidade** (1–4): concentração (Cologne 1,3 · EDT 2,0 · EDP 2,6 · Parfum 3,1 · Extrait 3,2 · Elixir 3,4; desconhecida 2,4) ajustada pelo caráter (dimensões densas sobem, frescas descem).
+- **Presença** (1–4, usada internamente): concentração (Cologne 1,3 · EDT 2,0 · EDP 2,6 · Parfum 3,1 · Extrait 3,2 · Elixir 3,4; desconhecida 2,4) ajustada pelo caráter (dimensões densas sobem, frescas descem).
 - **Acordes predominantes** de cada perfume: dimensões ≥ 30% da dominante do seu vetor.
 - **Clima**: verão → quente · inverno → frio · primavera/outono → ameno (estações da fonte).
 - **Ocasiões**: dia → dia a dia, trabalho · noite (evening) → encontros, eventos · madrugada (night) → uso noturno, festas.
@@ -172,3 +174,16 @@ O build (`tools/build-catalog.mjs`) junta as fontes nesta ordem de prioridade: S
 - **Enriquecimento por campo**: o Wikidata só completa campos vazios (ano, perfumistas), quando há um único item correspondente, e o campo guarda a origem (`fieldSources`).
 - **Contratipos** nunca recebem a pirâmide do perfume original: cada registro usa só as notas publicadas para ele.
 - O relatório do build (`data/catalog/build-report.json`) lista adições, duplicados, exclusões, novas casas e correspondências ambíguas.
+
+## 6. Busca e relevância (v1.4)
+
+A mesma regra vale para a base local, a Scento e a 10ML (`js/services/relevance.js`). A busca serve para **identificar** um perfume; recomendar perfumes parecidos é trabalho do algoritmo, nunca da busca.
+
+1. A busca é dividida em palavras **distintivas** (nome e marca) e **leves** (concentração: edp, edt, parfum, extrait…). Palavras vazias ("de", "the"…) são ignoradas.
+2. **Todas** as palavras distintivas precisam aparecer no resultado (exatas, como prefixo, ou com um erro de digitação pequeno). Uma palavra genérica em comum ("black", "queen") ou só a marca em comum **não** bastam: "egeo bomb black" não traz Black Opium; "amouage outlands" não traz outros Amouage; "queen of arabia" não traz Queen of Silk.
+3. Quando a busca tem marca e nome, o nome precisa coincidir.
+4. Ordem: nome exato › marca + nome exatos › concentração pedida › versão/flanker › apelidos verificados › correspondência parcial › erro de digitação.
+5. Resultados externos que não passam pela regra são descartados (a contagem fica registrada em `remoteStatus`).
+6. Sem resultado relevante, a interface diz que não encontrou e oferece o cadastro manual.
+
+A cobertura real da busca é medida em `docs/COVERAGE-AUDIT.md` (amostras fixas, base local, cada fonte e combinado).

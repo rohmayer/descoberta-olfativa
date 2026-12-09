@@ -74,3 +74,16 @@ test('10ML: pesquisa passa pela mesma regra de relevância (Queen of Arabia ≠ 
   assert.deepEqual(res.items.map((x) => `${x.brand} | ${x.name}`), ['Lattafa | Queen of Arabia']);
   assert.ok(res.items[0].credit, 'resultado carrega o crédito da fonte');
 });
+
+test('10ML: "não coberto pelo índice" (HTTP 400) é ausência, não falha — a fonte não é suspensa', async () => {
+  const body = '{"error":{"code":"invalid_request","message":"That is not covered by the 10ML Fragrance Index."},"total":0}';
+  globalThis.fetch = async () => new Response(body, { status: 400, headers: { 'content-type': 'application/json' } });
+  const p = new TenMlProvider({ ...APP_CONFIG.providers.tenml });
+  p.setContext({ taxonomy: local.taxonomy, model });
+  for (const q of ['bleu de chanel edp', 'chanel no 5', 'coco mademoiselle']) {
+    const res = await p.search(q);
+    assert.equal(res.items.length, 0);
+  }
+  assert.equal(p.failures, 0);
+  assert.ok(p.isAvailable(), 'continua disponível depois de várias buscas não cobertas');
+});

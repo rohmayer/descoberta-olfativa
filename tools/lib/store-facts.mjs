@@ -36,7 +36,7 @@ const FAMILY = /^(?:familia(?: olfativa)?|classificacao olfativa|olfactory famil
 const PERFUMER = /^(?:perfumista|perfumer|nariz)\b/;
 const STOP = /^(?:main accords|acordes principais|principais acordes|accords|size|tamanho|ficha tecnica|compartilh|quando usar|desempenho|fixacao|projecao|composicao|composition|ingredientes|ingredients|volumetria|volume|modo de uso|como usar|aviso|o que nossos|avaliac|descricao|sobre|precaucoes|advertencia|conteudo|validade|frete|pagamento|compartilhe|calcular)/;
 
-const splitNotes = (s) => s
+export const splitNotes = (s) => s
   // "Iso E Super" é um material só: protegido antes de separar por " e ".
   .replace(/\biso\s+e\s+super\b/gi, 'Iso§Super')
   .split(/\s*(?:,|·|•|;|\||\/|\s\+\s|\se\s|\sand\s|\s&\s)\s*/i)

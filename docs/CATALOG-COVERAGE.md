@@ -1,21 +1,21 @@
 # Cobertura do catálogo
 
-> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-09 (catálogo 2026-10-29+3232+ea4f0a83b1). Não edite à mão.
+> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-09 (catálogo 2026-10-29+3807+f32690b318). Não edite à mão.
 
 ## Totais (base local em produção)
 
 | Indicador | Quantidade |
 |---|---:|
-| Perfumes | 3232 |
-| Marcas | 264 |
-| Nacionais (Brasil) | 737 |
+| Perfumes | 3807 |
+| Marcas | 266 |
+| Nacionais (Brasil) | 1232 |
 | Árabes | 771 |
 | Designer | 851 |
 | Nicho | 678 |
 | Tradicionais / artesanais | 94 / 11 |
-| Com pirâmide completa (saída, coração e fundo) | 2510 |
-| Com dados parciais (notas incompletas ou só família/acordes) | 722 |
-| Sem nenhuma nota (só família/caráter) | 399 |
+| Com pirâmide completa (saída, coração e fundo) | 2861 |
+| Com dados parciais (notas incompletas ou só família/acordes) | 946 |
+| Sem nenhuma nota (só família/caráter) | 526 |
 | Pendentes de revisão (fora da produção) | 8 |
 | Duplicados removidos no build | 25 |
 
@@ -28,18 +28,20 @@
 | Curadoria — Amyi | Curadoria factual permitida | 21 | — |
 | Curadoria — Avatim | Curadoria factual permitida | 2 | — |
 | Curadoria — Azza Parfums | Curadoria factual permitida | 139 | — |
-| Curadoria — Eudora | Curadoria factual permitida | 1 | — |
+| Curadoria — Eudora | Curadoria factual permitida | 68 | — |
 | Curadoria — Granado | Curadoria factual permitida | 1 | — |
 | Curadoria — In The Box | Curadoria factual permitida | 169 | — |
+| Curadoria — Jequiti | Não verificada | 111 | — |
 | Curadoria — LAB 8 | Curadoria factual permitida | 50 | — |
 | Curadoria — L'Occitane au Brésil | Curadoria permitida | 5 | — |
 | Curadoria — Maison Viegas | Uso restrito | 16 | — |
-| Curadoria — Natura | Curadoria factual permitida | 2 | — |
+| Curadoria — Natura | Curadoria factual permitida | 175 | — |
 | Curadoria — Nuancielo | Curadoria factual permitida | 1 | — |
-| Curadoria — O Boticário | Curadoria factual permitida | 1 | — |
+| Curadoria — O Boticário | Curadoria factual permitida | 145 | — |
 | Curadoria — Phebo | Curadoria factual permitida | 2 | — |
 | Curadoria — Sapientiae Niche | Curadoria factual permitida | 30 | — |
 | Curadoria — Thera Perfumes | Curadoria factual permitida | 209 | — |
+| Curadoria — Avon | Não verificada | 80 | — |
 | Curadoria — Chanel | Não verificada | 6 | — |
 | Curadoria — French Avenue | Uso restrito | 1 | — |
 | Curadoria — Paris Corner | Curadoria factual permitida | 255 | — |
@@ -56,8 +58,8 @@ Scento Perfume API (ao vivo): consultada sob demanda quando a busca local encont
 
 | Marca | Prioridade | Em produção | Pendentes | Classificação da fonte | Situação |
 |---|---|---:|---:|---|---|
-| Natura | prioritaria | 2 | 2 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
-| O Boticário | prioritaria | 1 | 6 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| Natura | prioritaria | 175 | 2 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| O Boticário | prioritaria | 145 | 6 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | LAB 8 | prioritaria | 50 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | Azza Parfums | prioritaria | 139 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | Nuancielo | prioritaria | 1 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
@@ -68,7 +70,7 @@ Scento Perfume API (ao vivo): consultada sob demanda quando a busca local encont
 | Maison Viegas | prioritaria | 16 | 0 | Uso restrito | catalogação iniciada (cobertura do catálogo não comprovada) |
 | Thera Perfumes | prioritaria | 209 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | Sapientiae Niche | prioritaria | 30 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
-| Eudora | complementar | 1 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| Eudora | complementar | 68 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | Phebo | complementar | 2 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | Mahogany | complementar | 0 | 0 | Não verificada | não catalogada — aguarda fonte verificável/autorização |
 | L'Occitane au Brésil | complementar | 5 | 0 | Curadoria permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
@@ -197,9 +199,9 @@ Enquanto isso, o usuário pode cadastrar manualmente um perfume Chanel com as ca
 | Busca | Primeiro resultado local | Encontrado |
 |---|---|---|
 | Natura Kaiak | Kaiak Masculino — Natura | sim |
-| Natura Essencial | — | não |
-| Malbec | — | não |
-| Egeo Dolce | — | não |
+| Natura Essencial | Essencial — Natura | sim |
+| Malbec | Malbec — O Boticário | sim |
+| Egeo Dolce | Egeo Dolce — O Boticário | sim |
 | LAB 8 Effervescent | Effervescent — LAB 8 | sim |
 | Bleu de Chanel EDP | Bleu de Chanel — Chanel | sim |
 | Bleu de Chanel Parfum | Bleu de Chanel — Chanel | sim |
@@ -230,7 +232,7 @@ Verificação na API ao vivo em 2026-12-08:
 
 ## Imagens de frascos
 
-Perfumes com imagem autorizada: **19** de 3232. Os demais exibem um placeholder neutro. Regras em docs/IMAGES.md.
+Perfumes com imagem autorizada: **19** de 3807. Os demais exibem um placeholder neutro. Regras em docs/IMAGES.md.
 
 | Perfume | Concentração | Licença | Origem |
 |---|---|---|---|
@@ -258,7 +260,7 @@ Perfumes com imagem autorizada: **19** de 3232. Os demais exibem um placeholder 
 
 | Nível | Perfumes |
 |---|---:|
-| nao-verificada | 3048 |
+| nao-verificada | 3623 |
 | popular | 137 |
 | entusiastas | 29 |
 | muito-popular | 18 |
@@ -312,4 +314,4 @@ Registros pesquisados um a um em fontes citadas e revisados **campo a campo** (d
 - Chanel: termos do site oficial exigem consentimento prévio por escrito para reprodução de conteúdo; os registros atuais vêm da Wikipédia (CC BY-SA) e ficam como "parcial".
 - ZARA: o site oficial responde com verificação anti-robô; nenhum dado extraído.
 - Curadoria externa lote-01: 2 registro(s) com campos pendentes e 0 pendente(s) por inteiro (tabela acima).
-- Público (masculino/feminino) conhecido em 505 de 3232 perfumes.
+- Público (masculino/feminino) conhecido em 932 de 3807 perfumes.

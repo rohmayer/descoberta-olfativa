@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "catalogVersion": "2026-10-29+3232+ea4f0a83b1",
- "generatedAt": "2026-12-09T13:59:11.122Z",
- "recordCount": 3232,
+ "catalogVersion": "2026-10-29+3807+f32690b318",
+ "generatedAt": "2026-12-09T19:42:21.714Z",
+ "recordCount": 3807,
  "index": "catalog/index.json",
  "taxonomy": "olfactory-taxonomy.json",
  "shards": [
@@ -32,7 +32,11 @@
   },
   {
    "file": "catalog/shard-006.json",
-   "count": 232
+   "count": 500
+  },
+  {
+   "file": "catalog/shard-007.json",
+   "count": 307
   }
  ],
  "sources": [
@@ -77,7 +81,7 @@
    "id": "marca:eudora",
    "name": "Curadoria — Eudora",
    "license": "Curadoria factual permitida",
-   "records": 1
+   "records": 68
   },
   {
    "id": "marca:granado",
@@ -90,6 +94,12 @@
    "name": "Curadoria — In The Box",
    "license": "Curadoria factual permitida",
    "records": 169
+  },
+  {
+   "id": "marca:jequiti",
+   "name": "Curadoria — Jequiti",
+   "license": "Não verificada",
+   "records": 111
   },
   {
    "id": "marca:lab8",
@@ -113,7 +123,7 @@
    "id": "marca:natura",
    "name": "Curadoria — Natura",
    "license": "Curadoria factual permitida",
-   "records": 2
+   "records": 175
   },
   {
    "id": "marca:nuancielo",
@@ -125,7 +135,7 @@
    "id": "marca:o-boticario",
    "name": "Curadoria — O Boticário",
    "license": "Curadoria factual permitida",
-   "records": 1
+   "records": 145
   },
   {
    "id": "marca:phebo",
@@ -144,6 +154,12 @@
    "name": "Curadoria — Thera Perfumes",
    "license": "Curadoria factual permitida",
    "records": 209
+  },
+  {
+   "id": "marca:avon",
+   "name": "Curadoria — Avon",
+   "license": "Não verificada",
+   "records": 80
   },
   {
    "id": "marca:chanel",
@@ -209,16 +225,17 @@
    "nicho": 678,
    "arabe": 771,
    "artesanal": 11,
-   "nacional": 737,
-   "outra": 90
+   "nacional": 1232,
+   "outra": 170
   },
   "byAudience": {
-   "desconhecido": 2727,
-   "masculino": 317,
-   "feminino": 188
+   "desconhecido": 2875,
+   "masculino": 502,
+   "feminino": 419,
+   "unissex": 11
   },
   "withPopularityBR": 184,
   "withAuthorizedImage": 19,
-  "withPyramid": 2622
+  "withPyramid": 2993
  }
 }

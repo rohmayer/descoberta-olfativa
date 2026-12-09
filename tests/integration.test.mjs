@@ -42,11 +42,18 @@ const PRESENT = [
   ['LAB 8 Effervescent', 'Effervescent', 'LAB 8'],
   ['egeo bomb black', 'Egeo Bomb Black', 'O Boticário'],
   ['club 6', 'Club 6', 'Eudora'],
+  // v1.4.4: planilha de perfumes nacionais do proprietário (revisão por campo).
+  ['Natura Essencial', 'Essencial', 'Natura'],
+  ['Egeo Dolce', 'Egeo Dolce', 'O Boticário'],
+  ['biografia masculino', 'Biografia Masculino', 'Natura'],
+  ['jequiti royalmadeira', 'Royalmadeira', 'Jequiti'],
+  ['avon far away', 'Far Away Original', 'Avon'],
+  ['eudora imensi', 'Imensi', 'Eudora'],
+  ['avon far away original', 'Far Away Original', 'Avon'],
 ];
 // Ausentes da base local (sem fonte aberta/autorizada): a busca não pode inventar nem confundir.
 // Bleu de Chanel EDP/Parfum: a fonte não separa as pirâmides por concentração, então não há registro específico.
 const ABSENT = [
-  ['Natura Essencial', 'essencial'], ['Malbec', 'malbec'], ['Egeo Dolce', 'egeo dolce'],
   ['Bleu de Chanel EDP', 'bleu de chanel'], ['Bleu de Chanel Parfum', 'bleu de chanel'],
 
   ['Oud for Glory', 'oud for glory'],

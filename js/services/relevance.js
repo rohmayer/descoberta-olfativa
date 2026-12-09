@@ -22,7 +22,7 @@ export const SOFT_CONCENTRATION_TOKENS = new Set(['edp', 'edt', 'edc', 'extrait'
  * cadastrado só como "Touch". Só reordena (o perfume que tem a palavra no nome vem antes). "Man", "Woman",
  * "Homme" e "Homem" NÃO entram: fazem parte de nomes (Reflection Man, Dior Homme, Natura Homem).
  */
-export const SOFT_AUDIENCE_TOKENS = new Set(['men', 'women']);
+export const SOFT_AUDIENCE_TOKENS = new Set(['men', 'women', 'masculino', 'feminino', 'masculina', 'feminina']);
 const isSoft = (t) => SOFT_CONCENTRATION_TOKENS.has(t) || SOFT_AUDIENCE_TOKENS.has(t);
 
 /** Concentração pedida na consulta (ou null). */

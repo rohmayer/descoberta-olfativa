@@ -1799,6 +1799,130 @@
     "lírio branco": {
       "id": "lily",
       "note": "\"lírio branco\": Lilium candidum, lírio, v1.4.3"
+    },
+    "lábdano": {
+      "id": "labdanum",
+      "note": "grafia PT de ládano/labdanum"
+    },
+    "labdano": {
+      "id": "labdanum",
+      "note": "grafia PT de ládano/labdanum"
+    },
+    "coumarina": {
+      "id": "coumarin",
+      "note": "grafia PT de cumarina"
+    },
+    "notas aquosas": {
+      "id": "aquatic-accord",
+      "note": "\"aquatic notes\" já é apelido"
+    },
+    "acorde aquoso": {
+      "id": "aquatic-accord",
+      "note": "\"aquatic accord\""
+    },
+    "cereja negra": {
+      "id": "cherry",
+      "note": "\"black cherry\" já é apelido"
+    },
+    "peônia branca": {
+      "id": "peony",
+      "note": "mesma flor (peônia)"
+    },
+    "peônia rosa": {
+      "id": "peony",
+      "note": "mesma flor (peônia)"
+    },
+    "madeira de sândalo": {
+      "id": "sandalwood",
+      "note": "sândalo"
+    },
+    "café arábica": {
+      "id": "coffee",
+      "note": "café"
+    },
+    "flor de lótus": {
+      "id": "lotus",
+      "note": "\"lotus flower\" já é apelido"
+    },
+    "caxemira": {
+      "id": "cashmere-wood",
+      "note": "\"cashmere\" já é apelido"
+    },
+    "pimenta sichuan": {
+      "id": "sichuan-pepper",
+      "note": "pimenta de Sichuan"
+    },
+    "timur pepper": {
+      "id": "sichuan-pepper",
+      "note": "\"timur\" já é apelido"
+    },
+    "laranja doce": {
+      "id": "orange",
+      "note": "\"sweet orange\" já é apelido"
+    },
+    "ameixa negra": {
+      "id": "plum",
+      "note": "ameixa"
+    },
+    "ameixa roxa": {
+      "id": "plum",
+      "note": "ameixa"
+    },
+    "morango silvestre": {
+      "id": "strawberry",
+      "note": "\"fraise des bois\" já é apelido"
+    },
+    "cedro atlas": {
+      "id": "cedarwood",
+      "note": "cedro"
+    },
+    "cedro do alasca": {
+      "id": "cedarwood",
+      "note": "cedro"
+    },
+    "cedro texas": {
+      "id": "cedarwood",
+      "note": "cedro"
+    },
+    "cedro dos estados unidos": {
+      "id": "cedarwood",
+      "note": "cedro (virginiano)"
+    },
+    "fir bálsamo": {
+      "id": "fir-balsam",
+      "note": "bálsamo de abeto"
+    },
+    "fir balsamo": {
+      "id": "fir-balsam",
+      "note": "bálsamo de abeto"
+    },
+    "notas cítricas": {
+      "id": "citrus",
+      "note": "\"citrus notes\" já é apelido"
+    },
+    "notas ambaradas": {
+      "id": "amber",
+      "note": "\"amber notes\" já é apelido"
+    },
+    "nota ambarada": {
+      "id": "amber",
+      "note": "\"amber notes\" já é apelido"
+    },
+    "madeiras ambaradas": {
+      "id": "amberwood",
+      "note": "\"amber wood\" já é apelido"
+    },
+    "notas ozônicas": {
+      "id": "sea-notes",
+      "note": "\"ozonic notes\" já é sinônimo"
+    },
+    "cumaru": {
+      "id": "tonka-bean",
+      "note": "cumaru é a fava tonka (Dipteryx odorata), nome brasileiro"
+    },
+    "petigrain": {
+      "id": "petitgrain",
+      "note": "grafia sem t de petitgrain"
     }
   },
   "extraMaterials": {

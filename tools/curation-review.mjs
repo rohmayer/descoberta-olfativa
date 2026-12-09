@@ -112,14 +112,19 @@ const groupByBrand = (list) => {
   }
   return out;
 };
-const eligible = converted.filter((c) => c.review.decision !== 'pendente');
+// Já existe no catálogo publicado ou numa ficha revisada: não entra de novo nem sobrescreve o registro atual
+// (diferenças viram oportunidades no relatório). Registros pendentes sem dados (v1.0) não contam como existentes.
+const existingRel = (c) => c.relations.find((r) => ['duplicado', 'duplicado-provavel'].includes(r.kind) && r.other.where !== 'este lote' && !/registro pendente/.test(r.other.where));
+for (const c of converted) c.existing = existingRel(c) || null;
+const eligible = converted.filter((c) => c.review.decision !== 'pendente' && !c.existing);
 const pending = converted.filter((c) => c.review.decision !== 'incorporado');
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'convertido.json'), `${JSON.stringify({ lot: lot.title, date: lot.date, private: true, brands: groupByBrand(converted) }, null, 2)}\n`);
 writeFileSync(join(outDir, 'pendentes.json'), `${JSON.stringify({ lot: lot.title, private: true, brands: groupByBrand(pending) }, null, 2)}\n`);
 writeFileSync(join(outDir, 'elegiveis.json'), `${JSON.stringify({ lot: lot.title, brands: groupByBrand(eligible) }, null, 2)}\n`);
 
-const relText = (r) => r.kind === 'duplicado' ? `**duplicado** de "${r.other.name}" (${r.other.brand}) — ${r.other.where}`
+const relText = (r) => r.kind === 'duplicado-provavel' ? `**provável duplicado** (mesma casa, nome com/sem complemento, mesma pirâmide ${Math.round(r.similarity * 100)}%): "${r.other.name}" (${r.other.brand}) — ${r.other.where}`
+  : r.kind === 'duplicado' ? `**duplicado** de "${r.other.name}" (${r.other.brand}) — ${r.other.where}`
   : r.kind === 'flanker' ? `nome contido em outro da mesma casa (flanker, ou nome mais completo do mesmo perfume: revisar; não unificado automaticamente): "${r.other.name}" (${r.other.brand}) — ${r.other.where}`
   : `mesma pirâmide em outra casa (${Math.round(r.similarity * 100)}%), contratipo ou mesma inspiração, não é duplicado: "${r.other.name}" (${r.other.brand}) — ${r.other.where}`;
 const lines = [
@@ -139,6 +144,7 @@ for (const c of converted) {
   const r = c.record;
   lines.push(`## ${r.brand} — ${r.name}`, '');
   lines.push(`- Fonte: ${c.rec.url} (verificada em ${c.rec.verified_at || '—'}; ${c.rec.provider})`);
+  if (c.existing) lines.push(`- **Já existe**: "${c.existing.other.name}" — ${c.existing.other.where}. Não importado; nada sobrescrito.`);
   lines.push(`- Decisão: **${c.review.decision}**${c.review.pendingFields.length ? ` — campos pendentes: ${c.review.pendingFields.join(', ')} (${c.review.reasons.join('; ')})` : ''}`);
   lines.push(`- Revisão por campo: ${Object.entries(c.review.fieldReview).map(([f, v]) => `${f}=${v.status}`).join(', ')}`);
   lines.push(`- Concentração: ${c.rec.concentration ? `"${c.rec.concentration}" → ${r.concentration || 'sem correspondência (não convertida)'}` : 'não informada pela fonte'}`);
@@ -152,10 +158,10 @@ for (const c of converted) {
   lines.push('');
 }
 writeFileSync(join(outDir, 'relatorio.md'), `${lines.join('\n')}\n`);
-writeFileSync(join(outDir, 'relatorio.json'), `${JSON.stringify(converted.map((c) => ({ brand: c.record.brand, name: c.record.name, decision: c.review.decision, pendingFields: c.review.pendingFields, reasons: c.review.reasons, fieldReview: c.review.fieldReview, concentration: c.record.concentration || null, family: c.record.family || null, unmatched: c.unmatched, relations: c.relations.map((r) => ({ kind: r.kind, name: r.other.name, brand: r.other.brand, where: r.other.where })), live: c.live })), null, 2)}\n`);
+writeFileSync(join(outDir, 'relatorio.json'), `${JSON.stringify(converted.map((c) => ({ brand: c.record.brand, name: c.record.name, existing: c.existing ? { name: c.existing.other.name, where: c.existing.other.where, kind: c.existing.kind } : null, decision: c.review.decision, pendingFields: c.review.pendingFields, reasons: c.review.reasons, fieldReview: c.review.fieldReview, concentration: c.record.concentration || null, family: c.record.family || null, unmatched: c.unmatched, relations: c.relations.map((r) => ({ kind: r.kind, name: r.other.name, brand: r.other.brand, where: r.other.where })), live: c.live })), null, 2)}\n`);
 
 const count = (d) => converted.filter((c) => c.review.decision === d).length;
-console.log(`${converted.length} registros · ${count('incorporado')} completos · ${count('parcial')} parciais · ${count('pendente')} pendentes · saída em ${relOut}`);
+console.log(`${converted.length} registros · já existentes ${converted.filter((c) => c.existing).length} · novos: ${eligible.filter((c) => c.review.decision === 'incorporado').length} completos, ${eligible.filter((c) => c.review.decision === 'parcial').length} parciais · ${count('pendente')} pendentes · saída em ${relOut}`);
 
 // Resumo público (relatórios de cobertura): sem notas, famílias, concentrações, endereços ou textos do lote.
 if (PUBLIC_SUMMARY) {

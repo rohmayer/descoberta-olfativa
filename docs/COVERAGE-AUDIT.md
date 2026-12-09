@@ -10,8 +10,8 @@ Fontes externas: retrato de 2026-12-09 gravado por `npm run audit:live` (Scento 
 
 | Amostra | Itens | Base local | Scento Perfume API | 10ML Fragrance Index | Combinado | Meta 95% |
 |---|---:|---:|---:|---:|---:|---|
-| Amostra original — 100 perfumes populares no Brasil | 100 | 83.0% | 57.0% | 79.0% | 87.0% | **não atingida** |
-| Amostra complementar — 200 itens equilibrados | 200 | 60.5% | 34.5% | 66.0% | 75.0% | **não atingida** |
+| Amostra original — 100 perfumes populares no Brasil | 100 | 88.0% | 57.0% | 79.0% | 92.0% | **não atingida** |
+| Amostra complementar — 200 itens equilibrados | 200 | 67.5% | 34.5% | 66.0% | 82.0% | **não atingida** |
 
 ## Amostra original — 100 perfumes populares no Brasil
 
@@ -19,16 +19,16 @@ Amostra: `data/source/coverage-sample-br.json` (versão 2026-12-09), 100 itens, 
 
 | Métrica | Base local | Scento Perfume API | 10ML Fragrance Index | Combinado (o que o visitante vê) |
 |---|---:|---:|---:|---:|
-| Encontrados | 83/100 (83.0%) | 57/100 (57.0%) | 79/100 (79.0%) | 87/100 (87.0%) |
-| Encontrados em 1º lugar | 83/100 (83.0%) | 56/100 (56.0%) | 75/100 (75.0%) | 86/100 (86.0%) |
-| Existe na fonte | 83/100 (83.0%) | 57/100 (57.0%) | 79/100 (79.0%) | 87/100 (87.0%) |
+| Encontrados | 88/100 (88.0%) | 57/100 (57.0%) | 79/100 (79.0%) | 92/100 (92.0%) |
+| Encontrados em 1º lugar | 88/100 (88.0%) | 56/100 (56.0%) | 75/100 (75.0%) | 91/100 (91.0%) |
+| Existe na fonte | 88/100 (88.0%) | 57/100 (57.0%) | 79/100 (79.0%) | 92/100 (92.0%) |
 | Existe, mas a busca não trouxe | 0 | 0 | 0 | 0 |
-| Sem o perfume, mas mostrou outros (irrelevantes) | 2 | 8 | 1 | 1 |
+| Sem o perfume, mas mostrou outros (irrelevantes) | 6 | 8 | 1 | 5 |
 | Resultados externos descartados pela regra de relevância | — | 230 | 417 | — |
 
-Ausências reais (o perfume não existe na base local nem nas respostas das fontes externas): **13/100**.
+Ausências reais (o perfume não existe na base local nem nas respostas das fontes externas): **8/100**.
 
-Buscas em que o visitante veria resultados sem o perfume procurado: "kaiak". (Os resultados mostrados nesses casos contêm todas as palavras distintivas da busca, exatas ou com pequeno erro de digitação — por exemplo outra versão da mesma linha, a mesma fragrância sem concentração conhecida ou outra grafia do nome, como "Kalemat" —; não são substituições só pela marca ou por uma palavra genérica. Grafias diferentes não contam como encontradas.)
+Buscas em que o visitante veria resultados sem o perfume procurado: "kaiak", "luna natura", "humor natura", "quasar", "far away avon". (Os resultados mostrados nesses casos contêm todas as palavras distintivas da busca, exatas ou com pequeno erro de digitação — por exemplo outra versão da mesma linha, a mesma fragrância sem concentração conhecida ou outra grafia do nome, como "Kalemat" —; não são substituições só pela marca ou por uma palavra genérica. Grafias diferentes não contam como encontradas.)
 
 ### Por segmento
 
@@ -37,25 +37,25 @@ Buscas em que o visitante veria resultados sem o perfume procurado: "kaiak". (Os
 | designer | 57/61 (93.4%) | 37/61 (60.7%) | 54/61 (88.5%) | 59/61 (96.7%) |
 | nicho | 16/16 (100.0%) | 13/16 (81.3%) | 16/16 (100.0%) | 16/16 (100.0%) |
 | arabe | 8/10 (80.0%) | 7/10 (70.0%) | 9/10 (90.0%) | 10/10 (100.0%) |
-| nacional | 2/13 (15.4%) | 0/13 (0.0%) | 0/13 (0.0%) | 2/13 (15.4%) |
+| nacional | 7/13 (53.8%) | 0/13 (0.0%) | 0/13 (0.0%) | 7/13 (53.8%) |
 
 ### Por público
 
 | Público | Base local | Scento Perfume API | 10ML Fragrance Index | Combinado |
 |---|---:|---:|---:|---:|
-| masculino | 35/44 (79.5%) | 20/44 (45.5%) | 31/44 (70.5%) | 37/44 (84.1%) |
+| masculino | 38/44 (86.4%) | 20/44 (45.5%) | 31/44 (70.5%) | 40/44 (90.9%) |
 | unissex | 16/18 (88.9%) | 14/18 (77.8%) | 17/18 (94.4%) | 17/18 (94.4%) |
-| feminino | 32/38 (84.2%) | 23/38 (60.5%) | 31/38 (81.6%) | 33/38 (86.8%) |
+| feminino | 34/38 (89.5%) | 23/38 (60.5%) | 31/38 (81.6%) | 35/38 (92.1%) |
 
 ### Completude dos perfumes encontrados
 
 | Dado | Perfumes |
 |---|---:|
-| Com alguma nota | 87/87 (100.0%) |
-| Com pirâmide completa | 67/87 (77.0%) |
-| Com família olfativa | 74/87 (85.1%) |
-| Com concentração | 69/87 (79.3%) |
-| Com imagem autorizada | 6/87 (6.9%) |
+| Com alguma nota | 92/92 (100.0%) |
+| Com pirâmide completa | 72/92 (78.3%) |
+| Com família olfativa | 79/92 (85.9%) |
+| Com concentração | 74/92 (80.4%) |
+| Com imagem autorizada | 6/92 (6.5%) |
 
 ### Por marca (marcas com 2 ou mais itens)
 
@@ -64,11 +64,11 @@ Buscas em que o visitante veria resultados sem o perfume procurado: "kaiak". (Os
 | Dior | 5 | 5 | 5 |
 | Yves Saint Laurent | 5 | 5 | 5 |
 | Lattafa | 5 | 4 | 5 |
-| O Boticário | 5 | 0 | 0 |
+| O Boticário | 5 | 4 | 4 |
 | Rabanne | 4 | 4 | 4 |
 | Carolina Herrera | 4 | 4 | 4 |
 | Giorgio Armani | 4 | 4 | 4 |
-| Natura | 4 | 0 | 0 |
+| Natura | 4 | 1 | 1 |
 | Chanel | 3 | 3 | 3 |
 | Jean Paul Gaultier | 3 | 3 | 3 |
 | Dolce&Gabbana | 3 | 2 | 3 |
@@ -87,55 +87,55 @@ Amostra: `data/source/coverage-sample-complementar.json` (versão 2026-12-09), 2
 
 | Métrica | Base local | Scento Perfume API | 10ML Fragrance Index | Combinado (o que o visitante vê) |
 |---|---:|---:|---:|---:|
-| Encontrados | 121/200 (60.5%) | 69/200 (34.5%) | 132/200 (66.0%) | 150/200 (75.0%) |
-| Encontrados em 1º lugar | 121/200 (60.5%) | 68/200 (34.0%) | 122/200 (61.0%) | 150/200 (75.0%) |
-| Existe na fonte | 121/200 (60.5%) | 69/200 (34.5%) | 132/200 (66.0%) | 151/200 (75.5%) |
+| Encontrados | 135/200 (67.5%) | 69/200 (34.5%) | 132/200 (66.0%) | 164/200 (82.0%) |
+| Encontrados em 1º lugar | 135/200 (67.5%) | 68/200 (34.0%) | 122/200 (61.0%) | 164/200 (82.0%) |
+| Existe na fonte | 135/200 (67.5%) | 69/200 (34.5%) | 132/200 (66.0%) | 165/200 (82.5%) |
 | Existe, mas a busca não trouxe | 0 | 0 | 0 | 1 |
-| Sem o perfume, mas mostrou outros (irrelevantes) | 9 | 7 | 13 | 11 |
+| Sem o perfume, mas mostrou outros (irrelevantes) | 14 | 7 | 13 | 15 |
 | Resultados externos descartados pela regra de relevância | — | 511 | 903 | — |
 
-Ausências reais (o perfume não existe na base local nem nas respostas das fontes externas): **49/200**.
+Ausências reais (o perfume não existe na base local nem nas respostas das fontes externas): **35/200**.
 
-Buscas em que o visitante veria resultados sem o perfume procurado: "essencial oud", "kalimat arabian oud", "bleu de chanel edt", "bleu de chanel edp", "bleu de chanel parfum", "zara tobacco collection", "j'adore l'or", "memoir of a trespasser", "tommy hilfiger tommy", "comme des garcons 2", "dirham ard al zaafaran". (Os resultados mostrados nesses casos contêm todas as palavras distintivas da busca, exatas ou com pequeno erro de digitação — por exemplo outra versão da mesma linha, a mesma fragrância sem concentração conhecida ou outra grafia do nome, como "Kalemat" —; não são substituições só pela marca ou por uma palavra genérica. Grafias diferentes não contam como encontradas.)
+Buscas em que o visitante veria resultados sem o perfume procurado: "coffee man", "coffee woman", "glamour boticario", "biografia natura", "essencial oud", "kalimat arabian oud", "bleu de chanel edt", "bleu de chanel edp", "bleu de chanel parfum", "zara tobacco collection", "j'adore l'or", "memoir of a trespasser", "tommy hilfiger tommy", "comme des garcons 2", "dirham ard al zaafaran". (Os resultados mostrados nesses casos contêm todas as palavras distintivas da busca, exatas ou com pequeno erro de digitação — por exemplo outra versão da mesma linha, a mesma fragrância sem concentração conhecida ou outra grafia do nome, como "Kalemat" —; não são substituições só pela marca ou por uma palavra genérica. Grafias diferentes não contam como encontradas.)
 
 ### Por segmento
 
 | Segmento | Base local | Scento Perfume API | 10ML Fragrance Index | Combinado |
 |---|---:|---:|---:|---:|
-| nacional | 3/25 (12.0%) | 0/25 (0.0%) | 0/25 (0.0%) | 3/25 (12.0%) |
+| nacional | 15/25 (60.0%) | 0/25 (0.0%) | 0/25 (0.0%) | 15/25 (60.0%) |
 | arabe | 17/25 (68.0%) | 8/25 (32.0%) | 19/25 (76.0%) | 22/25 (88.0%) |
 | designer | 19/25 (76.0%) | 9/25 (36.0%) | 16/25 (64.0%) | 20/25 (80.0%) |
 | nicho | 20/25 (80.0%) | 20/25 (80.0%) | 24/25 (96.0%) | 24/25 (96.0%) |
 | recente | 20/25 (80.0%) | 13/25 (52.0%) | 16/25 (64.0%) | 23/25 (92.0%) |
 | artesanal | 11/25 (44.0%) | 5/25 (20.0%) | 17/25 (68.0%) | 17/25 (68.0%) |
 | popular | 22/25 (88.0%) | 10/25 (40.0%) | 22/25 (88.0%) | 23/25 (92.0%) |
-| pouco-conhecido | 9/25 (36.0%) | 4/25 (16.0%) | 18/25 (72.0%) | 18/25 (72.0%) |
+| pouco-conhecido | 11/25 (44.0%) | 4/25 (16.0%) | 18/25 (72.0%) | 20/25 (80.0%) |
 
 ### Por público
 
 | Público | Base local | Scento Perfume API | 10ML Fragrance Index | Combinado |
 |---|---:|---:|---:|---:|
-| masculino | 45/71 (63.4%) | 28/71 (39.4%) | 45/71 (63.4%) | 53/71 (74.6%) |
+| masculino | 52/71 (73.2%) | 28/71 (39.4%) | 45/71 (63.4%) | 60/71 (84.5%) |
 | compartilhado | 40/74 (54.1%) | 22/74 (29.7%) | 55/74 (74.3%) | 59/74 (79.7%) |
-| feminino | 36/55 (65.5%) | 19/55 (34.5%) | 32/55 (58.2%) | 38/55 (69.1%) |
+| feminino | 43/55 (78.2%) | 19/55 (34.5%) | 32/55 (58.2%) | 45/55 (81.8%) |
 
 ### Completude dos perfumes encontrados
 
 | Dado | Perfumes |
 |---|---:|
-| Com alguma nota | 148/151 (98.0%) |
-| Com pirâmide completa | 122/151 (80.8%) |
-| Com família olfativa | 121/151 (80.1%) |
-| Com concentração | 107/151 (70.9%) |
-| Com imagem autorizada | 3/151 (2.0%) |
+| Com alguma nota | 161/165 (97.6%) |
+| Com pirâmide completa | 135/165 (81.8%) |
+| Com família olfativa | 131/165 (79.4%) |
+| Com concentração | 121/165 (73.3%) |
+| Com imagem autorizada | 3/165 (1.8%) |
 
 ### Por marca (marcas com 2 ou mais itens)
 
 | Marca | Itens | Base local | Combinado |
 |---|---:|---:|---:|
-| O Boticário | 14 | 1 | 1 |
+| O Boticário | 14 | 9 | 9 |
 | Lattafa | 10 | 7 | 10 |
-| Natura | 8 | 0 | 0 |
+| Natura | 8 | 5 | 5 |
 | Chanel | 7 | 3 | 3 |
 | Dior | 6 | 5 | 5 |
 | French Avenue | 4 | 1 | 3 |
@@ -183,31 +183,31 @@ Buscas das amostras cobertas por registros de lotes de curadoria externa (revis�
 
 | Métrica | Valor |
 |---|---:|
-| Fragrâncias | 3232 |
-| Marcas | 263 |
-| Com pirâmide completa (saída, coração e fundo) | 2510/3232 (77.7%) |
-| Com alguma nota | 2833/3232 (87.7%) |
-| Com família olfativa conhecida | 1861/3232 (57.6%) |
-| Com concentração conhecida | 1504/3232 (46.5%) |
-| Com dados olfativos suficientes (completude ≥ 0,6, o limite usado pelo algoritmo) | 1600/3232 (49.5%) |
+| Fragrâncias | 3807 |
+| Marcas | 265 |
+| Com pirâmide completa (saída, coração e fundo) | 2861/3807 (75.2%) |
+| Com alguma nota | 3281/3807 (86.2%) |
+| Com família olfativa conhecida | 2327/3807 (61.1%) |
+| Com concentração conhecida | 2055/3807 (54.0%) |
+| Com dados olfativos suficientes (completude ≥ 0,6, o limite usado pelo algoritmo) | 1915/3807 (50.3%) |
 | Com imagem autorizada | 19 |
 | Com ano ≥ 2022 conhecido (lançamentos recentes) | 52 |
 
 | Origem do registro | Perfumes |
 |---|---:|
+| catálogo por marca | 1619 |
 | scento-db | 1477 |
-| catálogo por marca | 1044 |
 | fragrance-hunter | 590 |
 | wikidata | 121 |
 
 | Categoria | Perfumes |
 |---|---:|
+| nacional | 1232 |
 | designer | 851 |
 | arabe | 771 |
-| nacional | 737 |
 | nicho | 678 |
+| outra | 170 |
 | tradicional | 94 |
-| outra | 90 |
 | artesanal | 11 |
 
 ## Itens
@@ -301,16 +301,16 @@ Buscas das amostras cobertas por registros de lotes de curadoria externa (revis�
 | hawas | Hawas — Rasasi | arabe | não | não | 1º | 1º (10ML Fragrance Index) |
 | liquid brun | Liquid Brun — French Avenue | arabe | 1º | 1º | 1º | 1º (local) |
 | oud for glory | Bade'e Al Oud Oud for Glory — Lattafa | arabe | não | não | 1º | 1º (10ML Fragrance Index) |
-| kaiak | Kaiak — Natura | nacional | não | não | não | não (mostrou 2) |
-| essencial natura | Essencial — Natura | nacional | não | não | não | não encontrado |
-| luna natura | Luna — Natura | nacional | não | não | não | não encontrado |
-| humor natura | Humor — Natura | nacional | não | não | não | não encontrado |
-| malbec | Malbec — O Boticário | nacional | não | não | não | não encontrado |
-| egeo dolce | Egeo Dolce — O Boticário | nacional | não | não | não | não encontrado |
-| lily boticario | Lily — O Boticário | nacional | não | não | não | não encontrado |
-| quasar | Quasar — O Boticário | nacional | não | não | não | não encontrado |
-| zaad | Zaad — O Boticário | nacional | não | não | não | não encontrado |
-| far away avon | Far Away — Avon | nacional | não | não | não | não encontrado |
+| kaiak | Kaiak — Natura | nacional | não | não | não | não (mostrou 8) |
+| essencial natura | Essencial — Natura | nacional | 1º | não | não | 1º (local) |
+| luna natura | Luna — Natura | nacional | não | não | não | não (mostrou 8) |
+| humor natura | Humor — Natura | nacional | não | não | não | não (mostrou 8) |
+| malbec | Malbec — O Boticário | nacional | 1º | não | não | 1º (local) |
+| egeo dolce | Egeo Dolce — O Boticário | nacional | 1º | não | não | 1º (local) |
+| lily boticario | Lily — O Boticário | nacional | 1º | não | não | 1º (local) |
+| quasar | Quasar — O Boticário | nacional | não | não | não | não (mostrou 6) |
+| zaad | Zaad — O Boticário | nacional | 1º | não | não | 1º (local) |
+| far away avon | Far Away — Avon | nacional | não | não | não | não (mostrou 8) |
 | club 6 eudora | Club 6 — Eudora | nacional | 1º | não | não | 1º (local) |
 | cumaru instinto | Deo Colônia Cumaru Instinto — L'Occitane au Brésil | nacional | 1º | não | não | 1º (local) |
 | granado pink | Pink — Granado | nacional | não | não | não | não encontrado |
@@ -324,28 +324,28 @@ Buscas das amostras cobertas por registros de lotes de curadoria externa (revis�
 | egeo bomb black | Egeo Bomb Black — O Boticário | nacional | 1º | não | não | 1º (local) |
 | effervescent | Effervescent — LAB 8 | nacional | 1º | não | não | 1º (local) |
 | voux turquoise | Voux Turquoise — marca não identificada | nacional | 1º | não | não | 1º (local) |
-| malbec gold | Malbec Gold — O Boticário | nacional | não | não | não | não encontrado |
-| malbec ultra bleu | Malbec Ultra Bleu — O Boticário | nacional | não | não | não | não encontrado |
-| coffee man | Coffee Man — O Boticário | nacional | não | não | não | não encontrado |
-| coffee woman | Coffee Woman — O Boticário | nacional | não | não | não | não encontrado |
-| floratta red | Floratta Red — O Boticário | nacional | não | não | não | não encontrado |
-| glamour boticario | Glamour — O Boticário | nacional | não | não | não | não encontrado |
-| arbo boticario | Arbo — O Boticário | nacional | não | não | não | não encontrado |
-| natura homem | Homem — Natura | nacional | não | não | não | não encontrado |
-| kaiak aventura | Kaiak Aventura — Natura | nacional | não | não | não | não encontrado |
+| malbec gold | Malbec Gold — O Boticário | nacional | 1º | não | não | 1º (local) |
+| malbec ultra bleu | Malbec Ultra Bleu — O Boticário | nacional | 1º | não | não | 1º (local) |
+| coffee man | Coffee Man — O Boticário | nacional | não | não | não | não (mostrou 5) |
+| coffee woman | Coffee Woman — O Boticário | nacional | não | não | não | não (mostrou 8) |
+| floratta red | Floratta Red — O Boticário | nacional | 1º | não | não | 1º (local) |
+| glamour boticario | Glamour — O Boticário | nacional | não | não | não | não (mostrou 6) |
+| arbo boticario | Arbo — O Boticário | nacional | 1º | não | não | 1º (local) |
+| natura homem | Homem — Natura | nacional | 1º | não | não | 1º (local) |
+| kaiak aventura | Kaiak Aventura — Natura | nacional | 1º | não | não | 1º (local) |
 | ekos castanha | Ekos Castanha — Natura | nacional | não | não | não | não encontrado |
-| una natura | Una — Natura | nacional | não | não | não | não encontrado |
-| biografia natura | Biografia — Natura | nacional | não | não | não | não encontrado |
-| essencial oud | Essencial Oud — Natura | nacional | não | não | não | não (mostrou 1) |
-| imensi eudora | Imensi — Eudora | nacional | não | não | não | não encontrado |
-| egeo vanilla vibe | Egeo Vanilla Vibe — O Boticário | nacional | não | não | não | não encontrado |
+| una natura | Una — Natura | nacional | 1º | não | não | 1º (local) |
+| biografia natura | Biografia — Natura | nacional | não | não | não | não (mostrou 5) |
+| essencial oud | Essencial Oud — Natura | nacional | não | não | não | não (mostrou 5) |
+| imensi eudora | Imensi — Eudora | nacional | 1º | não | não | 1º (local) |
+| egeo vanilla vibe | Egeo Vanilla Vibe — O Boticário | nacional | 1º | não | não | 1º (local) |
 | granado bebe | Bebê — Granado | nacional | não | não | não | não encontrado |
 | phebo lima da persia | Lima da Pérsia — Phebo | nacional | não | não | não | não encontrado |
 | nativa spa | Nativa SPA — O Boticário | nacional | não | não | não | não encontrado |
-| zaad mondo | Zaad Mondo — O Boticário | nacional | não | não | não | não encontrado |
-| lily absolu | Lily Absolu — O Boticário | nacional | não | não | não | não encontrado |
+| zaad mondo | Zaad Mondo — O Boticário | nacional | 1º | não | não | 1º (local) |
+| lily absolu | Lily Absolu — O Boticário | nacional | 1º | não | não | 1º (local) |
 | quasar evolution | Quasar Evolution — O Boticário | nacional | não | não | não | não encontrado |
-| luna absoluta | Luna Absoluta — Natura | nacional | não | não | não | não encontrado |
+| luna absoluta | Luna Absoluta — Natura | nacional | 1º | não | não | 1º (local) |
 | vulcan feu | Vulcan Feu — French Avenue | arabe | não | não | 1º | 1º (10ML Fragrance Index) |
 | vulcan baie | Vulcan Baie — French Avenue | arabe | não | não | 1º | 1º (10ML Fragrance Index) |
 | vulcan sable | Vulcan Sable — French Avenue | arabe | não | não | não | não encontrado |
@@ -518,6 +518,6 @@ Buscas das amostras cobertas por registros de lotes de curadoria externa (revis�
 | ajmal amber wood | Amber Wood — Ajmal | pouco-conhecido | 1º | não | 1º | 1º (local) |
 | nabeel touch me | Touch Me — Nabeel | pouco-conhecido | não | não | não | não encontrado |
 | dirham ard al zaafaran | Dirham — Ard Al Zaafaran | pouco-conhecido | não | não | não | não (mostrou 6) |
-| kriska natura | Kriska — Natura | pouco-conhecido | não | não | não | não encontrado |
-| quasar brave | Quasar Brave — O Boticário | pouco-conhecido | não | não | não | não encontrado |
+| kriska natura | Kriska — Natura | pouco-conhecido | 1º | não | não | 1º (local) |
+| quasar brave | Quasar Brave — O Boticário | pouco-conhecido | 1º | não | não | 1º (local) |
 | molecule 01 | Molecule 01 — Escentric Molecules | pouco-conhecido | não | não | 1º | 1º (10ML Fragrance Index) |

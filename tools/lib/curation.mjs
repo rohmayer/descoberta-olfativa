@@ -25,12 +25,13 @@ export const APPROVED_REVIEW = new Set(['aprovado', 'approved', 'autorizado', 'a
 const FAMILY_WORDS = [
   [/^floral branc/, 'floral-branca'],
   [/^(citric|citrus)/, 'citrica'],
-  [/^(amadeirad|woody|wood)/, 'amadeirada'],
+  // Chipre: família "Mossy Woods" (Michael Edwards), como no adaptador da 10ML. "Madeira"/"Amaderado": grafias de amadeirado.
+  [/^(amadeirad|amaderad|madeira|woody|wood|chypre|chipre)/, 'amadeirada'],
   [/^(ambar|ambarad|amber|oriental|resinos)/, 'ambarada'],
-  [/^(aromatic|fougere|verde|green|herbal)/, 'verde-aromatica'],
+  [/^(aromatic|fougere|verde|green|herbal|ervas)/, 'verde-aromatica'],
   [/^floral/, 'floral'],
   [/^gourmand/, 'gourmand'],
-  [/^(frutad|fruity)/, 'frutada'],
+  [/^(frutad|frutal|fruity)/, 'frutada'],
   [/^(especiad|spicy)/, 'especiada'],
   [/^(almiscarad|musk)/, 'almiscarada'],
   [/^(atalcad|powdery)/, 'atalcada'],
@@ -49,14 +50,35 @@ export function mapFamily(label, subLabel = null) {
   if (!label) return { family: null, subfamily: null };
   const n = normalize(label);
   if (/^floral branc/.test(n)) return { family: 'floral-branca', subfamily: subLabel ? familyOfWord(normalize(subLabel)) : null };
-  const words = n.split(/\s+/).filter(Boolean);
-  const family = familyOfWord(words[0]);
+  // "Floriental" = floral âmbar (Edwards): família floral, subfamília ambarada.
+  if (/^floriental/.test(n)) {
+    const rest = mapFamily(n.replace(/^floriental\s*/, '') || null, subLabel);
+    return { family: 'floral', subfamily: rest.family && rest.family !== 'floral' ? rest.family : 'ambarada' };
+  }
+  // Palavras que não são olfativas ("Característica Vegano") não entram na classificação.
+  const words = n.replace(/\bcaracteristica\b|\bvegan[oa]s?\b/g, ' ').split(/\s+/).filter(Boolean);
+  // A família é a primeira palavra reconhecida ("Lavanda Aromática" → aromática).
+  const family = words.map(familyOfWord).find(Boolean) || null;
   let subfamily = null;
-  for (const w of [...(subLabel ? [normalize(subLabel)] : []), ...words.slice(1)]) {
+  for (const w of [...(subLabel ? normalize(subLabel).split(/\s+/) : []), ...words.slice(1)]) {
     const f = familyOfWord(w);
     if (f && f !== family) { subfamily = f; break; }
   }
-  return { family, subfamily };
+  // Sem família reconhecida ("Adocicado"), também não há subfamília: o rótulo original fica registrado.
+  return { family, subfamily: family ? subfamily : null };
+}
+
+/**
+ * A mesma matéria-prima com forma ou origem declarada ("Pétalas de Jasmim", "Óleo de Patchouli da Indonésia",
+ * "Sândalo Australiano", "Bergamota da Itália"): só é usada quando o nome exato não existe na taxonomia,
+ * e nunca muda a matéria ("Folha de Violeta" continua diferente de violeta: "folha" não é removida).
+ */
+const ORIGIN_ADJ = 'australian[oa]|italian[oa]|frances[ae]?|indian[oa]|eg[ií]pci[oa]|marroquin[oa]|brasileir[oa]|turc[oa]|bulgar[oa]|espanhol[a]?|siciliano|siciliana|amazonic[oa]|indonesi[oa]|haitian[oa]|chines[a]?|tunisian[oa]|africano|africana|de madagascar|da indonesia|da indonésia|da italia|da itália|do haiti|da australia|da austrália|do brasil|da amazonia|da amazônia|da india|da índia|do egito|do marrocos|da tunisia|da tunísia|da turquia|da bulgaria|da bulgária|da franca|da frança|da calabria|da calábria|do sri lanka|de grasse';
+export function withoutQualifiers(raw) {
+  return String(raw)
+    .replace(/^(?:p[eé]talas?|[oó]leo|ess[eê]ncia|absoluto|extrato|notas?|madeira)\s+(?:de|da|do)\s+/i, '')
+    .replace(new RegExp(`\\s+(?:${ORIGIN_ADJ})$`, 'i'), '')
+    .trim();
 }
 
 export const listOf = (v) => (Array.isArray(v) ? v : String(v ?? '').split(';')).map((x) => String(x).trim()).filter(Boolean);
@@ -65,7 +87,7 @@ export const listOf = (v) => (Array.isArray(v) ? v : String(v ?? '').split(';'))
 export function resolveList(model, list) {
   const ids = []; const names = []; const unmatched = [];
   for (const raw of list) {
-    const m = model.resolveNote(raw);
+    const m = model.resolveNote(raw) || model.resolveNote(withoutQualifiers(raw));
     if (!m) { unmatched.push(raw); continue; }
     if (ids.includes(m.id)) continue;
     ids.push(m.id);
@@ -113,7 +135,7 @@ const OLFACTORY_FACTS = ['notes', 'familySourceLabel'];
  * fatos; textos e imagens nunca vêm de lote; restrição registrada bloqueia só os campos que ela cobre.
  * Retorna { fieldReview, decision: 'incorporado'|'parcial'|'pendente', pendingFields, reasons, dataLevel }.
  */
-export function reviewFields(record, brandFile, { secondary = false, conflicts = [], method: forcedMethod = null } = {}) {
+export function reviewFields(record, brandFile, { secondary = false, conflicts = [], method: forcedMethod = null, fieldExtras = {} } = {}) {
   const restrictions = (brandFile?.sourcePolicy?.restrictions || []).filter((r) => RESTRICTIONS.has(r));
   const refused = restrictions.includes('uso-nao-aprovado');
   const olfactoryBlocked = restrictions.some((r) => BLOCKS_OLFACTORY.has(r));
@@ -127,7 +149,7 @@ export function reviewFields(record, brandFile, { secondary = false, conflicts =
   const pendingFields = [];
   const reasons = [];
   const set = (f, status, basis, extra = {}) => {
-    fieldReview[f] = { status, basis, source: 0, method, ...(restrictions.length ? { restrictions } : {}), ...extra };
+    fieldReview[f] = { status, basis, source: 0, method, ...(restrictions.length ? { restrictions } : {}), ...(fieldExtras[f] || {}), ...extra };
   };
   for (const f of IDENT_FIELDS) {
     if (!present(f)) continue;
@@ -217,16 +239,16 @@ export function convertRecord(rec, { model, brandFile, lotDate }) {
       type: secondary ? 'loja-especializada' : 'site-oficial',
       url: rec.url,
       checkedAt: rec.verified_at || lotDate,
-      title: secondary ? 'Fonte secundária (curadoria externa)' : `Página do produto — ${rec.brand}`,
+      title: rec.source_title || (secondary ? 'Fonte secundária (curadoria externa)' : `Página do produto — ${rec.brand}`),
     }],
     verification: {
-      status: secondary ? 'parcial' : 'verificado',
-      method: secondary ? 'leitura-manual-fonte-secundaria' : 'leitura-manual-fonte-oficial',
+      status: rec.verification_status || (secondary ? 'parcial' : 'verificado'),
+      method: rec.verification_method || (secondary ? 'leitura-manual-fonte-secundaria' : 'leitura-manual-fonte-oficial'),
       checkedAt: rec.verified_at || lotDate,
       ...(inspired ? { contratipoNotesFromBrand: true } : {}),
       note: [
-        'Lote de curadoria externa: registro factual individual.',
-        secondary ? 'Fonte secundária (loja especializada); dados factuais conferidos na página citada.' : 'Dados factuais lidos na página oficial do produto.',
+        rec.verification_note || 'Lote de curadoria externa: registro factual individual.',
+        rec.verification_note ? '' : secondary ? 'Fonte secundária (loja especializada); dados factuais conferidos na página citada.' : 'Dados factuais lidos na página oficial do produto.',
         !pyramid && flat.names.length ? 'A fonte lista as notas sem divisão por estágio; nenhuma pirâmide foi inventada.' : '',
         rec.concentration && !concentration ? `Concentração da fonte ("${rec.concentration}") sem correspondência; não convertida.` : '',
       ].filter(Boolean).join(' '),
@@ -241,7 +263,7 @@ export function convertRecord(rec, { model, brandFile, lotDate }) {
       ...(listOf(rec.character).length ? { characterSource: listOf(rec.character) } : {}),
     },
   };
-  const review = reviewFields(out, brandFile, { secondary, conflicts: rec.conflicts || [] });
+  const review = reviewFields(out, brandFile, { secondary, conflicts: rec.conflicts || [], method: rec.verification_method || null, fieldExtras: rec.field_extras || {} });
   return { record: out, review, secondary, noteIds: [...top.ids, ...heart.ids, ...base.ids, ...flat.ids], unmatched, pyramid: Boolean(pyramid) };
 }
 
@@ -258,6 +280,9 @@ const jaccard = (a, b) => {
  *  - "flanker": mesma casa, nome contém o outro com palavras a mais — NÃO é duplicado;
  *  - "mesma-piramide": casa diferente com notas praticamente iguais (contratipo / mesma inspiração) — NÃO é duplicado.
  */
+/** Palavras que não fazem de um nome outro perfume (público, edição, embalagem). */
+export const NON_DISTINGUISHING = new Set(['masculino', 'feminino', 'masculina', 'feminina', 'woman', 'women', 'man', 'men', 'homme', 'femme', 'for', 'classico', 'classica', 'original', 'edicao', 'limitada', 'unidades', 'unidade', 'kit']);
+
 export function relations(conv, others) {
   const me = { name: conv.record.name, brand: conv.record.brand, concentration: conv.record.concentration || null };
   const myNames = [me.name, ...(conv.record.aliases || [])];
@@ -275,7 +300,18 @@ export function relations(conv, others) {
       const b = identityOf(o).key.split('|')[1];
       const wa = a.split(' '); const wb = b.split(' ');
       const contains = (x, y) => x.length < y.length && x.every((w) => y.includes(w));
-      if (contains(wa, wb) || contains(wb, wa)) { out.push({ kind: 'flanker', other: o }); continue; }
+      if (contains(wa, wb) || contains(wb, wa)) {
+        // Nome com ou sem complemento ("Kaiak" × "Kaiak Masculino") e a mesma pirâmide na mesma concentração:
+        // provavelmente o mesmo perfume com outro nome comercial; nunca entra como perfume novo.
+        const sameConc = !me.concentration || !o.concentration || me.concentration === o.concentration;
+        // Só quando as palavras a mais não distinguem perfumes (público, "clássico", edição limitada);
+        // "Extreme", "Intense", "Elixir"… são flankers mesmo com pirâmide parecida.
+        const extra = (wa.length > wb.length ? wa.filter((w) => !wb.includes(w)) : wb.filter((w) => !wa.includes(w)));
+        if (sameConc && extra.every((w) => NON_DISTINGUISHING.has(w)) && o.noteIds?.length >= 4 && conv.noteIds.length >= 4 && jaccard(conv.noteIds, o.noteIds) >= 0.8) {
+          out.push({ kind: 'duplicado-provavel', other: o, similarity: Number(jaccard(conv.noteIds, o.noteIds).toFixed(2)) });
+        } else out.push({ kind: 'flanker', other: o });
+        continue;
+      }
     }
     if (!sameHouse && o.noteIds?.length >= 5 && conv.noteIds.length >= 5 && jaccard(conv.noteIds, o.noteIds) >= 0.85) {
       out.push({ kind: 'mesma-piramide', other: o, similarity: Number(jaccard(conv.noteIds, o.noteIds).toFixed(2)) });

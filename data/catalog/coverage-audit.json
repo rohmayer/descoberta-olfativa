@@ -7,38 +7,38 @@
     "file": "data/source/coverage-sample-br.json",
     "version": "2026-12-09",
     "total": 100,
-    "local": 83,
+    "local": 88,
     "scento-api": 57,
     "10ml": 79,
-    "combined": 87,
-    "anywhere": 87,
-    "shownWithoutTarget": 1
+    "combined": 92,
+    "anywhere": 92,
+    "shownWithoutTarget": 5
    },
    {
     "file": "data/source/coverage-sample-complementar.json",
     "version": "2026-12-09",
     "total": 200,
-    "local": 121,
+    "local": 135,
     "scento-api": 69,
     "10ml": 132,
-    "combined": 150,
-    "anywhere": 151,
-    "shownWithoutTarget": 11
+    "combined": 164,
+    "anywhere": 165,
+    "shownWithoutTarget": 15
    }
   ],
   "catalog": {
-   "fragrances": 3232,
-   "brands": 263,
-   "withFullPyramid": 2510,
-   "withAnyNotes": 2833,
-   "withFamily": 1861,
-   "withConcentration": 1504,
+   "fragrances": 3807,
+   "brands": 265,
+   "withFullPyramid": 2861,
+   "withAnyNotes": 3281,
+   "withFamily": 2327,
+   "withConcentration": 2055,
    "withImage": 19,
-   "sufficient": 1600,
+   "sufficient": 1915,
    "recentSince2022": 52,
    "byProvider": {
     "scento-db": 1477,
-    "catálogo por marca": 1044,
+    "catálogo por marca": 1619,
     "fragrance-hunter": 590,
     "wikidata": 121
    },
@@ -48,8 +48,8 @@
     "nicho": 678,
     "arabe": 771,
     "artesanal": 11,
-    "nacional": 737,
-    "outra": 90
+    "nacional": 1232,
+    "outra": 170
    }
   }
  },
@@ -5068,7 +5068,7 @@
       "inCatalog": false,
       "position": null,
       "top": "Kaiak Masculino — Natura",
-      "shownWhenAbsent": 2
+      "shownWhenAbsent": 5
      },
      "localInfo": null,
      "ext": {
@@ -5096,8 +5096,8 @@
      "combined": {
       "position": null,
       "via": null,
-      "shown": 2,
-      "remoteQueried": true
+      "shown": 8,
+      "remoteQueried": false
      },
      "anywhere": false
     },
@@ -5109,12 +5109,18 @@
      "segment": "nacional",
      "audience": "masculino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Essencial — Natura",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": true,
+      "concentration": "deo-parfum",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -5138,12 +5144,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
-      "remoteQueried": true
+      "position": 1,
+      "via": "local",
+      "shown": 8,
+      "remoteQueried": false
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "luna natura",
@@ -5155,8 +5161,8 @@
      "local": {
       "inCatalog": false,
       "position": null,
-      "top": null,
-      "shownWhenAbsent": 0
+      "top": "Luna Girl — Natura",
+      "shownWhenAbsent": 5
      },
      "localInfo": null,
      "ext": {
@@ -5184,7 +5190,7 @@
      "combined": {
       "position": null,
       "via": null,
-      "shown": 0,
+      "shown": 8,
       "remoteQueried": true
      },
      "anywhere": false
@@ -5199,8 +5205,8 @@
      "local": {
       "inCatalog": false,
       "position": null,
-      "top": null,
-      "shownWhenAbsent": 0
+      "top": "Humor + Ânimo — Natura",
+      "shownWhenAbsent": 5
      },
      "localInfo": null,
      "ext": {
@@ -5228,7 +5234,7 @@
      "combined": {
       "position": null,
       "via": null,
-      "shown": 0,
+      "shown": 8,
       "remoteQueried": true
      },
      "anywhere": false
@@ -5241,12 +5247,18 @@
      "segment": "nacional",
      "audience": "masculino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Malbec — O Boticário",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": true,
+      "concentration": "deo-colonia",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -5270,12 +5282,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
-      "remoteQueried": true
+      "position": 1,
+      "via": "local",
+      "shown": 8,
+      "remoteQueried": false
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "egeo dolce",
@@ -5285,12 +5297,18 @@
      "segment": "nacional",
      "audience": "feminino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Egeo Dolce — O Boticário",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": true,
+      "concentration": "deo-colonia",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -5314,12 +5332,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
+      "position": 1,
+      "via": "local",
+      "shown": 2,
       "remoteQueried": true
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "lily boticario",
@@ -5329,12 +5347,18 @@
      "segment": "nacional",
      "audience": "feminino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Lily — O Boticário",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": true,
+      "concentration": "eau-de-parfum",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -5358,12 +5382,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
-      "remoteQueried": true
+      "position": 1,
+      "via": "local",
+      "shown": 8,
+      "remoteQueried": false
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "quasar",
@@ -5375,8 +5399,8 @@
      "local": {
       "inCatalog": false,
       "position": null,
-      "top": null,
-      "shownWhenAbsent": 0
+      "top": "Quasar Ice — O Boticário",
+      "shownWhenAbsent": 5
      },
      "localInfo": null,
      "ext": {
@@ -5404,7 +5428,7 @@
      "combined": {
       "position": null,
       "via": null,
-      "shown": 0,
+      "shown": 6,
       "remoteQueried": true
      },
      "anywhere": false
@@ -5417,12 +5441,18 @@
      "segment": "nacional",
      "audience": "masculino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Zaad — O Boticário",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": true,
+      "concentration": "eau-de-parfum",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -5446,12 +5476,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
-      "remoteQueried": true
+      "position": 1,
+      "via": "local",
+      "shown": 7,
+      "remoteQueried": false
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "far away avon",
@@ -5463,8 +5493,8 @@
      "local": {
       "inCatalog": false,
       "position": null,
-      "top": null,
-      "shownWhenAbsent": 0
+      "top": "Far Away Original — Avon",
+      "shownWhenAbsent": 5
      },
      "localInfo": null,
      "ext": {
@@ -5492,7 +5522,7 @@
      "combined": {
       "position": null,
       "via": null,
-      "shown": 0,
+      "shown": 8,
       "remoteQueried": true
      },
      "anywhere": false
@@ -5542,8 +5572,8 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 1,
-      "remoteQueried": true
+      "shown": 8,
+      "remoteQueried": false
      },
      "anywhere": true
     },
@@ -5928,12 +5958,18 @@
      "segment": "nacional",
      "audience": "masculino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Malbec Gold — O Boticário",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": true,
+      "concentration": "deo-colonia",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -5957,12 +5993,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
+      "position": 1,
+      "via": "local",
+      "shown": 2,
       "remoteQueried": true
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "malbec ultra bleu",
@@ -5972,12 +6008,18 @@
      "segment": "nacional",
      "audience": "masculino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Malbec Ultra Bleu — O Boticário",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": true,
+      "concentration": "deo-colonia",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -6001,12 +6043,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
+      "position": 1,
+      "via": "local",
+      "shown": 1,
       "remoteQueried": true
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "coffee man",
@@ -6018,8 +6060,8 @@
      "local": {
       "inCatalog": false,
       "position": null,
-      "top": null,
-      "shownWhenAbsent": 0
+      "top": "Coffee Man Oriental Ambarado — O Boticário",
+      "shownWhenAbsent": 5
      },
      "localInfo": null,
      "ext": {
@@ -6047,7 +6089,7 @@
      "combined": {
       "position": null,
       "via": null,
-      "shown": 0,
+      "shown": 5,
       "remoteQueried": true
      },
      "anywhere": false
@@ -6062,8 +6104,8 @@
      "local": {
       "inCatalog": false,
       "position": null,
-      "top": null,
-      "shownWhenAbsent": 0
+      "top": "Coffee Woman Lucky — O Boticário",
+      "shownWhenAbsent": 5
      },
      "localInfo": null,
      "ext": {
@@ -6091,7 +6133,7 @@
      "combined": {
       "position": null,
       "via": null,
-      "shown": 0,
+      "shown": 8,
       "remoteQueried": true
      },
      "anywhere": false
@@ -6104,12 +6146,18 @@
      "segment": "nacional",
      "audience": "feminino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Floratta Red — O Boticário",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": true,
+      "concentration": "deo-colonia",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -6133,12 +6181,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
+      "position": 1,
+      "via": "local",
+      "shown": 3,
       "remoteQueried": true
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "glamour boticario",
@@ -6150,8 +6198,8 @@
      "local": {
       "inCatalog": false,
       "position": null,
-      "top": null,
-      "shownWhenAbsent": 0
+      "top": "Glamour Diva — O Boticário",
+      "shownWhenAbsent": 5
      },
      "localInfo": null,
      "ext": {
@@ -6179,7 +6227,7 @@
      "combined": {
       "position": null,
       "via": null,
-      "shown": 0,
+      "shown": 6,
       "remoteQueried": true
      },
      "anywhere": false
@@ -6192,12 +6240,18 @@
      "segment": "nacional",
      "audience": "masculino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Arbo — O Boticário",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": false,
+      "concentration": "deo-colonia",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -6221,12 +6275,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
-      "remoteQueried": true
+      "position": 1,
+      "via": "local",
+      "shown": 6,
+      "remoteQueried": false
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "natura homem",
@@ -6236,12 +6290,18 @@
      "segment": "nacional",
      "audience": "masculino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Homem — Natura",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": true,
+      "concentration": "deo-colonia",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -6265,12 +6325,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
-      "remoteQueried": true
+      "position": 1,
+      "via": "local",
+      "shown": 8,
+      "remoteQueried": false
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "kaiak aventura",
@@ -6280,12 +6340,18 @@
      "segment": "nacional",
      "audience": "masculino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Kaiak Aventura — Natura",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": true,
+      "concentration": "deo-colonia",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -6309,12 +6375,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
+      "position": 1,
+      "via": "local",
+      "shown": 3,
       "remoteQueried": true
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "ekos castanha",
@@ -6368,12 +6434,18 @@
      "segment": "nacional",
      "audience": "feminino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Una — Natura",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": false,
+      "concentration": "deo-parfum",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -6397,12 +6469,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
-      "remoteQueried": true
+      "position": 1,
+      "via": "local",
+      "shown": 8,
+      "remoteQueried": false
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "biografia natura",
@@ -6414,8 +6486,8 @@
      "local": {
       "inCatalog": false,
       "position": null,
-      "top": null,
-      "shownWhenAbsent": 0
+      "top": "Biografia Feminino — Natura",
+      "shownWhenAbsent": 5
      },
      "localInfo": null,
      "ext": {
@@ -6443,8 +6515,8 @@
      "combined": {
       "position": null,
       "via": null,
-      "shown": 0,
-      "remoteQueried": true
+      "shown": 5,
+      "remoteQueried": false
      },
      "anywhere": false
     },
@@ -6458,8 +6530,8 @@
      "local": {
       "inCatalog": false,
       "position": null,
-      "top": null,
-      "shownWhenAbsent": 0
+      "top": "Essencial Oud Feminino — Natura",
+      "shownWhenAbsent": 5
      },
      "localInfo": null,
      "ext": {
@@ -6487,8 +6559,8 @@
      "combined": {
       "position": null,
       "via": null,
-      "shown": 1,
-      "remoteQueried": true
+      "shown": 5,
+      "remoteQueried": false
      },
      "anywhere": false
     },
@@ -6500,12 +6572,18 @@
      "segment": "nacional",
      "audience": "feminino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Imensi — Eudora",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": true,
+      "concentration": "deo-colonia",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -6529,12 +6607,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
+      "position": 1,
+      "via": "local",
+      "shown": 3,
       "remoteQueried": true
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "egeo vanilla vibe",
@@ -6544,12 +6622,18 @@
      "segment": "nacional",
      "audience": "feminino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Egeo Vanilla Vibe — O Boticário",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": false,
+      "concentration": "deo-colonia",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -6573,12 +6657,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
+      "position": 1,
+      "via": "local",
+      "shown": 1,
       "remoteQueried": true
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "granado bebe",
@@ -6720,12 +6804,18 @@
      "segment": "nacional",
      "audience": "masculino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Zaad Mondo — O Boticário",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": true,
+      "concentration": "eau-de-parfum",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -6749,12 +6839,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
+      "position": 1,
+      "via": "local",
+      "shown": 1,
       "remoteQueried": true
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "lily absolu",
@@ -6764,12 +6854,18 @@
      "segment": "nacional",
      "audience": "feminino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Lily Absolu — O Boticário",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": true,
+      "concentration": "eau-de-parfum",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -6793,12 +6889,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
+      "position": 1,
+      "via": "local",
+      "shown": 1,
       "remoteQueried": true
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "quasar evolution",
@@ -6852,12 +6948,18 @@
      "segment": "nacional",
      "audience": "feminino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Luna Absoluta — Natura",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": true,
+      "concentration": "deo-colonia",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -6881,12 +6983,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
+      "position": 1,
+      "via": "local",
+      "shown": 1,
       "remoteQueried": true
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "vulcan feu",
@@ -16288,12 +16390,18 @@
      "segment": "pouco-conhecido",
      "audience": "feminino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Kriska — Natura",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": false,
+      "concentration": "deo-colonia",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -16317,12 +16425,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
-      "remoteQueried": true
+      "position": 1,
+      "via": "local",
+      "shown": 8,
+      "remoteQueried": false
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "quasar brave",
@@ -16332,12 +16440,18 @@
      "segment": "pouco-conhecido",
      "audience": "masculino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Quasar Brave — O Boticário",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": false,
+      "pyramid": false,
+      "family": true,
+      "concentration": "deo-colonia",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -16361,12 +16475,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
+      "position": 1,
+      "via": "local",
+      "shown": 1,
       "remoteQueried": true
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "molecule 01",

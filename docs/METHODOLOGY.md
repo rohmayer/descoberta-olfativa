@@ -84,7 +84,7 @@ Características marcadas como preferidas somam 0,25 × a dimensão dominante; a
 
 ### Perfis editoriais (`archetypes.js`)
 
-Cada perfil (Elegância Contemporânea, Amadeirado Sofisticado, Gourmand Envolvente, Cítrico Refrescante, Oriental Intenso, Floral Atemporal, Aromático Versátil, Frescor Aquático, Intensidade Especiada, Âmbar Magnético, Minimalismo Olfativo, Exclusividade Resinosa, Frutado Luminoso, Verde Natural, Delicadeza Atalcada, Couro Marcante) tem um protótipo nas dimensões. O perfil predominante é o de maior cosseno; o secundário é o seguinte, se tiver cosseno ≥ 0,5 e diferença ≤ 0,2.
+Cada perfil (Elegância Contemporânea, Amadeirado Sofisticado, Gourmand Envolvente, Cítrico Refrescante, Oriental Intenso, Floral Atemporal, Aromático Versátil, Frescor Aquático, Especiado Vibrante, Âmbar Magnético, Minimalismo Olfativo, Exclusividade Resinosa, Frutado Luminoso, Verde Natural, Delicadeza Atalcada, Couro Marcante) tem um protótipo nas dimensões. O perfil predominante é o de maior cosseno; o secundário é o seguinte, se tiver cosseno ≥ 0,5 e diferença ≤ 0,2.
 
 - **Contrastes Olfativos**: 3+ perfumes positivos com coerência média (cosseno entre pares) < 0,35.
 - **Explorador Olfativo**: entropia normalizada do perfil ≥ 0,86 sem protótipo dominante.

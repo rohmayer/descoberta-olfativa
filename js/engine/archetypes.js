@@ -56,7 +56,7 @@ export const ARCHETYPES = [
   },
   {
     id: 'intensidade-especiada',
-    name: 'Intensidade Especiada',
+    name: 'Especiado Vibrante',
     tagline: 'Especiarias vibrantes sobre fundos quentes.',
     prototype: { especiado: 1, amadeirado: 0.4, ambarado: 0.35 },
   },

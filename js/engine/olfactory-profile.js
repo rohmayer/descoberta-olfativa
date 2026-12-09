@@ -26,7 +26,8 @@ export const DEFAULT_ENGINE_CONFIG = Object.freeze({
 });
 
 export const INTENSITY_LEVELS = ['discreta', 'moderada', 'intensa', 'extrema'];
-export const INTENSITY_LABELS = { discreta: 'Discreta', moderada: 'Moderada', intensa: 'Intensa', extrema: 'Extremamente intensa', depende: 'Depende da ocasião' };
+/** Rótulos da PRESENÇA da fragrância (na interface, a palavra "intensidade" não é usada). */
+export const INTENSITY_LABELS = { discreta: 'Discreta', moderada: 'Equilibrada', intensa: 'Marcante', extrema: 'Muito marcante', depende: 'Depende da ocasião' };
 
 const relativePresence = (vec, i) => {
   const max = Math.max(...vec);

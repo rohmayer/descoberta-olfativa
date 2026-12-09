@@ -92,7 +92,13 @@ async function journey(browser, base, contextOptions, label) {
   check(await page.locator('a[href*="fragrantica"]').count() === 0, `${label}: nenhum link para o Fragrantica`);
 
   await page.click('#to-prefs');
-  await page.locator('#prefs-form button', { hasText: /^Moderada$/ }).click();
+  // v1.4: presença da fragrância (sem a palavra "intensidade")
+  const prefsText = await page.textContent('#prefs-form');
+  check(prefsText.includes('Como você prefere que seu perfume seja percebido?') && prefsText.includes('Escolha a presença que mais combina com você.'), `${label}: nova pergunta sobre presença da fragrância`);
+  const presOpts = await page.$$eval('#prefs-form fieldset:first-of-type button', (b) => b.map((x) => x.textContent.trim()));
+  check(JSON.stringify(presOpts) === JSON.stringify(['Discreta', 'Equilibrada', 'Marcante', 'Muito marcante', 'Depende da ocasião']), `${label}: opções de presença (${presOpts.join(', ')})`);
+  check(!/intensidade/i.test(prefsText), `${label}: preferências sem "intensidade"`);
+  await page.locator('#prefs-form button', { hasText: /^Marcante$/ }).click();
   await page.locator('#prefs-form button', { hasText: /^Gourmand$/ }).click();
   await page.locator('#prefs-form button', { hasText: /^Gourmand$/ }).click(); // evito
   await page.click('#to-result');
@@ -105,6 +111,30 @@ async function journey(browser, base, contextOptions, label) {
   const bodyText = await page.textContent('body');
   check(!/R\$|preço|orçamento/i.test(bodyText), `${label}: nenhuma menção a preço na interface`);
   check(await page.isVisible('.radar'), `${label}: gráfico radar`);
+
+  // v1.4: resultado sem intensidade, sem confiança, sem faixa de público; cards objetivos
+  const resultText = await page.textContent('#result-root');
+  check(!/intensidade/i.test(resultText), `${label}: nenhuma ocorrência de "intensidade" no resultado`);
+  check(/Presença preferida\s*Marcante/.test(resultText), `${label}: campo "Presença preferida: Marcante"`);
+  check(resultText.includes('Você também aprecia fragrâncias de presença marcante, que deixam sua assinatura por onde passa.'), `${label}: frase natural da presença`);
+  check(!/Confiança da análise/i.test(resultText) && await page.locator('.confidence, .ring').count() === 0, `${label}: sem card "Confiança da análise"`);
+  check(!resultText.includes('O público sugerido pela marca não é conhecido'), `${label}: sem a faixa bege sobre público`);
+  check(!/Recomendada porque/.test(resultText) && await page.locator('.rec__why').count() === 0, `${label}: cards sem parágrafos de justificativa`);
+  const cards = await page.$$eval('.rec', (els) => els.map((e) => ({
+    tags: [...e.querySelectorAll('.rec__tags .tag')].map((t) => t.textContent),
+    facts: [...e.querySelectorAll('.rec__fact dt')].map((t) => t.firstChild.textContent),
+    longest: Math.max(0, ...[...e.querySelectorAll('p, dd')].filter((x) => !x.closest('details')).map((x) => x.textContent.length)),
+  })));
+  check(cards.every((c) => c.tags.length >= 1 && c.facts.includes('Acordes') && c.facts.includes('Notas')), `${label}: cards com categoria, acordes e notas`);
+  check(cards.filter((c) => c.tags.length >= 3).length >= 3, `${label}: categoria, família e concentração exibidas quando existem`);
+  check(cards.some((c) => c.facts.includes('Clima')) && cards.some((c) => c.facts.includes('Ocasiões')), `${label}: clima e ocasiões exibidos`);
+  check(cards.every((c) => c.longest < 140), `${label}: sem textos longos nos cards (${Math.max(...cards.map((c) => c.longest))} caracteres)`);
+  check(resultText.includes('O índice de afinidade mede semelhança olfativa com seu perfil e não é garantia de satisfação. Antes de comprar um frasco completo, experimente um decant/amostra fracionada para entender o comportamento na sua pele.'), `${label}: aviso de afinidade com a redação exata`);
+  const groupLinks = await page.$$eval('a[data-cta="offers"]', (a) => a.filter((x) => x.offsetParent !== null).map((x) => x.href));
+  const instaLinks = await page.$$eval('a[data-cta="instagram"]', (a) => a.filter((x) => x.offsetParent !== null).map((x) => x.href));
+  check(groupLinks.length === 1 && groupLinks[0] === 'https://chat.whatsapp.com/C6Pg1bydRKvFms4UUFyoVg', `${label}: um botão visível do grupo, com o link real`);
+  check(instaLinks.length === 1 && instaLinks[0] === 'https://www.instagram.com/rogermayer_/', `${label}: um botão visível do Instagram, com o link real`);
+  check(/^v\d+\.\d+\.\d+ · catálogo /.test(await page.textContent('#footer-version')), `${label}: versão no rodapé`);
 
   // teste concluído: respostas persistidas apagadas; resultado só em memória
   const stored = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('descoberta-olfativa')));
@@ -177,7 +207,7 @@ async function persistence(browser, base) {
   await page.close();
   page = await ctx.newPage();
   await page.goto(base);
-  check(await page.isVisible('#home-resume'), `${label}: teste incompleto oferece "continuar de onde parei"`);
+  check(await page.waitForSelector('#home-resume:not([hidden])', { timeout: 8000 }).then(() => true).catch(() => false), `${label}: teste incompleto oferece "continuar de onde parei"`);
   await page.click('#home-resume button');
   check(await pickCount() === 2, `${label}: progresso incompleto restaurado`);
 
@@ -221,14 +251,15 @@ async function persistence(browser, base) {
 }
 
 // Fase 3: miniaturas de frascos (imagem autorizada, placeholder, falha de carregamento) e CTA do grupo de ofertas.
-async function imagesAndCta(browser, base, { offersUrl = null, breakImages = false, label }) {
+async function imagesAndCta(browser, base, { offersUrl, breakImages = false, label }) {
+  const expected = offersUrl === undefined ? 'https://chat.whatsapp.com/C6Pg1bydRKvFms4UUFyoVg' : offersUrl;
   const ctx = await browser.newContext({ ...devices['Pixel 7'], serviceWorkers: 'block' });
   await ctx.route('https://www.scento.com/**', (route) => route.abort('failed'));
   await ctx.route('https://fonts.googleapis.com/**', (route) => route.abort('failed'));
   await ctx.route('https://fonts.gstatic.com/**', (route) => route.abort('failed'));
   if (breakImages) await ctx.route('**/assets/bottles/**', (route) => route.fulfill({ status: 404, body: '' }));
-  if (offersUrl) {
-    const cfg = fs.readFileSync(path.join(ROOT, 'js', 'config.js'), 'utf8').replace("offersGroupUrl: ''", `offersGroupUrl: '${offersUrl}'`);
+  if (offersUrl !== undefined) {
+    const cfg = fs.readFileSync(path.join(ROOT, 'js', 'config.js'), 'utf8').replace(/offersGroupUrl: '[^']*'/, `offersGroupUrl: '${offersUrl || ''}'`);
     await ctx.route('**/js/config.js', (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: cfg }));
   }
   const page = await ctx.newPage();
@@ -272,19 +303,73 @@ async function imagesAndCta(browser, base, { offersUrl = null, breakImages = fal
   await page.waitForSelector('#view-resultado:not([hidden]) .rec', { timeout: 15000 });
   const recs = await page.locator('.rec').count();
   check(recs > 0 && await page.locator('.rec .bottle').count() === recs, `${label}: recomendações com miniatura ou placeholder (${recs})`);
-  const cta = page.locator('#offers-cta');
-  if (offersUrl) {
-    check(await cta.isVisible() && (await cta.getAttribute('href')) === offersUrl && (await cta.textContent()).trim() === 'Quero entrar no grupo de ofertas', `${label}: CTA do grupo visível com o link configurado`);
-    check((await page.textContent('#offers-title')).trim() === 'Agora você sabe o que procurar.', `${label}: título do CTA`);
-    const after = await page.evaluate(() => { const o = document.querySelector('.offers'); const r = [...document.querySelectorAll('.rec')].pop(); return Boolean(o && r && (r.compareDocumentPosition(o) & Node.DOCUMENT_POSITION_FOLLOWING)); });
-    check(after, `${label}: CTA aparece depois das recomendações`);
-    check(await page.locator('.offers a[href*="instagram.com/rogermayer_"]').count() === 1, `${label}: Instagram @rogermayer_ mantido no CTA`);
+  const cta = page.locator('.cta-inline a[data-cta="offers"]');
+  if (expected) {
+    check(await cta.isVisible() && (await cta.getAttribute('href')) === expected && (await cta.textContent()).trim() === 'Entrar no grupo de ofertas', `${label}: CTA do grupo visível com o link configurado`);
+    check((await page.textContent('.cta-inline .cta-card--offers h3')).trim() === 'Seu próximo perfume pode estar aqui.', `${label}: título do CTA`);
+    const after = await page.evaluate(() => { const o = document.querySelector('.cta-inline'); const r = [...document.querySelectorAll('.rec')].pop(); return Boolean(o && r && (r.compareDocumentPosition(o) & Node.DOCUMENT_POSITION_FOLLOWING)); });
+    check(after, `${label}: no celular, os cards aparecem depois das recomendações, integrados ao conteúdo`);
+    const order = await page.$$eval('.cta-inline .cta-card', (c) => c.map((x) => x.className));
+    check(/offers/.test(order[0]) && /insta/.test(order[1] || ''), `${label}: grupo de ofertas antes do Instagram`);
+    check(await page.locator('.cta-inline a[data-cta="instagram"][href="https://www.instagram.com/rogermayer_/"]').isVisible(), `${label}: Instagram @rogermayer_ no card secundário`);
+    check(await page.locator('.result-aside').isHidden(), `${label}: painel lateral oculto em tela pequena (sem duplicar CTAs)`);
   } else {
-    check(await page.locator('.offers').count() === 0 && await cta.count() === 0, `${label}: sem link válido, a seção do grupo fica oculta`);
+    check(await page.locator('[data-cta="offers"]').count() === 0, `${label}: sem link válido, o card do grupo fica oculto`);
   }
   check(!/R\$|preço/i.test(await page.textContent('body')), `${label}: sem preços`);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   check(!overflow, `${label}: sem rolagem horizontal no celular`);
+  check(errors.length === 0, `${label}: sem erros de JavaScript ${errors.join(' | ')}`);
+  await ctx.close();
+}
+
+/** Painel lateral no desktop: acompanha a rolagem e não cobre conteúdo nem rodapé. */
+async function stickySidebar(browser, base) {
+  const label = 'Painel lateral (desktop)';
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });
+  await ctx.route('https://www.scento.com/**', (route) => route.abort('failed'));
+  await ctx.route('https://fonts.googleapis.com/**', (route) => route.abort('failed'));
+  await ctx.route('https://fonts.gstatic.com/**', (route) => route.abort('failed'));
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(base);
+  await page.click('#cta-start');
+  for (const [q, n] of [['sauvage', 'Sauvage'], ['aventus', 'Aventus'], ['libre', 'Libre']]) {
+    await page.fill('#search-input', q);
+    await page.waitForFunction((x) => [...document.querySelectorAll('.result__name')].some((e) => e.textContent === x), n, { timeout: 5000 });
+    const i = await page.$$eval('.result__name', (els, x) => els.findIndex((e) => e.textContent === x), n);
+    await page.locator('.result__main').nth(i).click();
+    await page.locator('.result.is-open .result__rate button', { hasText: /^Amo$/ }).click();
+  }
+  await page.click('#to-prefs');
+  await page.click('#to-result');
+  await page.waitForSelector('#view-resultado:not([hidden]) .rec', { timeout: 15000 });
+  const aside = page.locator('.result-aside__inner');
+  check(await aside.isVisible(), `${label}: painel visível ao lado do resultado`);
+  check(await page.locator('.cta-inline').isHidden(), `${label}: versão compacta oculta no desktop (sem duplicar)`);
+  const order = await page.$$eval('.result-aside .cta-card', (c) => c.map((x) => x.className));
+  check(/offers/.test(order[0]) && /insta/.test(order[1] || ''), `${label}: grupo de ofertas primeiro, Instagram depois`);
+  const overlapAt = async () => page.evaluate(() => {
+    const a = document.querySelector('.result-aside__inner').getBoundingClientRect();
+    const hits = [...document.querySelectorAll('.result-body .panel, .result-body .rec, .result-body .btn, .radar, .footer')].filter((el) => {
+      const r = el.getBoundingClientRect();
+      return r.width && r.height && !(r.right <= a.left || r.left >= a.right || r.bottom <= a.top || r.top >= a.bottom);
+    });
+    return { top: Math.round(a.top), visible: a.bottom > 0 && a.top < innerHeight, hits: hits.length };
+  });
+  const positions = [];
+  for (const y of [0, 900, 1800, 2700, 99999]) {
+    await page.evaluate((v) => window.scrollTo(0, v), y);
+    await page.waitForTimeout(150);
+    positions.push(await overlapAt());
+  }
+  check(positions.every((p) => p.hits === 0), `${label}: não sobrepõe DNA, gráficos, cards, botões nem rodapé`);
+  check(positions.slice(1, 4).every((p) => p.visible && p.top >= 60 && p.top <= 120), `${label}: acompanha a rolagem (topo em ${positions.map((p) => p.top).join(', ')} px)`);
+  await page.evaluate(() => window.scrollTo(0, 1200));
+  const [popup] = await Promise.all([ctx.waitForEvent('page'), page.locator('.result-aside a[data-cta="offers"]').click()]);
+  check(popup.url().startsWith('https://chat.whatsapp.com/C6Pg1bydRKvFms4UUFyoVg') || popup.url() === 'about:blank', `${label}: botão do grupo abre o link em nova aba`);
+  await popup.close();
   check(errors.length === 0, `${label}: sem erros de JavaScript ${errors.join(' | ')}`);
   await ctx.close();
 }
@@ -298,8 +383,9 @@ async function imagesAndCta(browser, base, { offersUrl = null, breakImages = fal
     await journey(browser, base, { ...devices['Pixel 7'] }, 'Android (Chrome)');
     await journey(browser, base, { viewport: { width: 1280, height: 900 } }, 'Desktop');
     await persistence(browser, base);
-    await imagesAndCta(browser, base, { label: 'Imagens e CTA sem link' });
-    await imagesAndCta(browser, base, { label: 'CTA com link', offersUrl: 'https://example.com/grupo-de-teste' });
+    await imagesAndCta(browser, base, { label: 'Imagens e CTA sem link', offersUrl: '' });
+    await imagesAndCta(browser, base, { label: 'CTA com o link real' });
+    await stickySidebar(browser, base);
     await imagesAndCta(browser, base, { label: 'Imagens indisponíveis', breakImages: true });
   } finally {
     await browser.close();

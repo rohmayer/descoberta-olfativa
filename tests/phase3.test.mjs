@@ -76,7 +76,7 @@ test('CTA do grupo de ofertas: oculto sem link válido; só https', () => {
   assert.equal(offersGroupLink({ offersGroupUrl: 'javascript:alert(1)' }), null);
   assert.equal(offersGroupLink({ offersGroupUrl: 'nao e link' }), null);
   assert.equal(offersGroupLink({ offersGroupUrl: ' https://chat.whatsapp.com/abc ' }), 'https://chat.whatsapp.com/abc');
-  assert.equal(APP_CONFIG.offersGroupUrl, '', 'nenhum link inventado na configuração publicada');
+  assert.equal(APP_CONFIG.offersGroupUrl, 'https://chat.whatsapp.com/C6Pg1bydRKvFms4UUFyoVg', 'link definitivo fornecido pelo proprietário');
   assert.equal(APP_CONFIG.instagramUrl, 'https://www.instagram.com/rogermayer_/');
 });
 

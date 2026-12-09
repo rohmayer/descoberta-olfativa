@@ -115,7 +115,6 @@ export function createSelectionView(app) {
           h('span', { class: 'result__name' }, item.name),
           h('span', { class: 'result__meta' }, metaLine(item)),
           sel ? h('span', { class: 'result__status' }, `Na sua seleção · ${RATING_LABELS[sel.rating]}`) : null),
-        item.remote ? h('span', { class: 'tag tag--muted' }, 'Externo') : null,
         ICON_CHEV()),
         isOpen ? h('div', { class: 'result__rate', role: 'group', 'aria-label': `Avaliar ${item.name}` }, ratingButtons(sel?.rating, (r) => addItem(item, r))) : null);
       resultsEl.append(row);

@@ -22,8 +22,10 @@ export const PROVENANCE_LABELS = {
 
 export const PREFERENCE_GROUPS = [
   {
-    id: 'intensity', type: 'single', title: 'Intensidade preferida',
-    options: [['discreta', 'Discreta'], ['moderada', 'Moderada'], ['intensa', 'Intensa'], ['extrema', 'Extremamente intensa'], ['depende', 'Depende da ocasião']],
+    // Presença da fragrância (id interno "intensity" mantido para não perder testes em andamento).
+    id: 'intensity', type: 'single', title: 'Como você prefere que seu perfume seja percebido?',
+    help: 'Escolha a presença que mais combina com você.',
+    options: [['discreta', 'Discreta'], ['moderada', 'Equilibrada'], ['intensa', 'Marcante'], ['extrema', 'Muito marcante'], ['depende', 'Depende da ocasião']],
   },
   {
     id: 'characteristics', type: 'tri', title: 'Características olfativas',

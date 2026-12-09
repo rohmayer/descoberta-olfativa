@@ -21,7 +21,15 @@ import { createResultView } from './ui/result-view.js';
 const VIEWS = ['inicio', 'perfumes', 'preferencias', 'analise', 'resultado'];
 const emptyState = () => ({ version: 2, status: 'em-andamento', selections: [], prefs: { intensity: null, liked: [], avoided: [], occasions: [], climates: [], audience: [] } });
 // Mantém apenas as preferências conhecidas (descarta campos obsoletos de versões anteriores).
-const pickPrefs = (p = {}) => { const base = emptyState().prefs; for (const k of Object.keys(base)) if (p[k] !== undefined) base[k] = p[k]; return base; };
+const PRESENCE_IDS = ['discreta', 'moderada', 'intensa', 'extrema', 'depende'];
+// Rótulos de versões anteriores ou já convertidos → id interno da presença.
+const PRESENCE_MIGRATION = { equilibrada: 'moderada', marcante: 'intensa', 'muito-marcante': 'extrema', 'extremamente-intensa': 'extrema', 'depende-da-ocasiao': 'depende' };
+const pickPrefs = (p = {}) => {
+  const base = emptyState().prefs;
+  for (const k of Object.keys(base)) if (p[k] !== undefined) base[k] = p[k];
+  if (base.intensity && !PRESENCE_IDS.includes(base.intensity)) base.intensity = PRESENCE_MIGRATION[base.intensity] || null;
+  return base;
+};
 
 export async function startApp() {
   // Respostas de versões anteriores nunca são restauradas.
@@ -235,14 +243,14 @@ function aboutContent(app) {
     h('h2', { id: 'modal-title' }, 'Metodologia, fontes e privacidade'),
     h('h3', {}, 'Como o perfil é calculado'),
     h('p', {}, 'Cada perfume é convertido em um vetor de 17 características olfativas a partir da família, do caráter (acordes) e das notas da pirâmide — família e acordes pesam mais do que notas isoladas. As avaliações têm pesos Amo +3, Gosto +1 e Não gosto −2. Características recorrentes em vários perfumes positivos ganham relevância; características negativas só são penalizadas quando se repetem entre os perfumes rejeitados e não aparecem fortemente entre os aprovados.'),
-    h('p', {}, 'As recomendações combinam similaridade de cosseno com o seu perfil, a presença das notas recorrentes nas suas escolhas e, quando informados, intensidade, clima, ocasião e público. Respostas iguais produzem sempre o mesmo resultado. O resultado descreve preferências olfativas — não é diagnóstico psicológico nem traço de personalidade.'),
+    h('p', {}, 'As recomendações combinam similaridade de cosseno com o seu perfil, a presença das notas recorrentes nas suas escolhas e, quando informados, presença da fragrância, clima, ocasião e público. Respostas iguais produzem sempre o mesmo resultado. O resultado descreve preferências olfativas — não é diagnóstico psicológico nem traço de personalidade.'),
     h('h3', {}, 'Fontes dos dados'),
     h('ul', {},
       h('li', {}, `Catálogo local: ${m.recordCount.toLocaleString('pt-BR')} fragrâncias. Base principal: `,
         h('a', { href: 'https://www.scento.com/perfume-database', target: '_blank', rel: 'noopener' }, 'Scento — https://www.scento.com/perfume-database'),
         `, licença `, h('a', { href: 'https://creativecommons.org/licenses/by/4.0/deed.pt-br', target: '_blank', rel: 'noopener' }, 'CC BY 4.0'),
         `, versão ${scento?.version || '—'}, obtida do `, h('a', { href: 'https://github.com/Scento-com/perfume-dataset', target: '_blank', rel: 'noopener' }, 'repositório oficial'), '.'),
-      h('li', {}, 'Alterações realizadas sobre a base da Scento: notas e matérias-primas traduzidas para o português; famílias mapeadas para a taxonomia própria; concentrações normalizadas; registros duplicados removidos; acordes, intensidade, clima e ocasião estimados pelo algoritmo. Descrições textuais da fonte não são reproduzidas.'),
+      h('li', {}, 'Alterações realizadas sobre a base da Scento: notas e matérias-primas traduzidas para o português; famílias mapeadas para a taxonomia própria; concentrações normalizadas; registros duplicados removidos; acordes, presença, clima e ocasião estimados pelo algoritmo. Descrições textuais da fonte não são reproduzidas.'),
       h('li', {}, 'Pesquisa complementar: ', h('a', { href: 'https://www.scento.com/developers/perfume-api', target: '_blank', rel: 'noopener' }, 'Scento Perfume API'), ' (termos de uso da Scento), consultada apenas quando a base local traz poucos resultados. Somente o termo pesquisado é enviado e as respostas não são incorporadas à base.'),
       h('li', {}, 'Perfumaria brasileira: catálogo próprio por marca em construção. Só entram perfumes com fonte verificável (preferencialmente o site oficial da marca), URL e data da consulta — por exemplo, as notas publicadas pela L\'Occitane au Brésil. Perfumes ainda não catalogados podem ser cadastrados manualmente — nesse caso os dados são os informados por você.'),
       h('li', {}, 'Base aberta complementar: ',
@@ -257,7 +265,7 @@ function aboutContent(app) {
       h('li', {}, 'Popularidade no Brasil: classificação editorial preliminar, sem números de vendas, avaliações ou buscas. Serve apenas para dar preferência a perfumes conhecidos quando a afinidade é muito próxima (a partir de 80% e até 7 pontos de diferença); não altera o perfil nem a afinidade exibida.'),
       h('li', {}, 'Fragrantica e Noteboxd: integrações desativadas. Nenhum dado dessas fontes é utilizado.')),
     h('p', {}, 'A licença CC BY 4.0 aplica-se aos dados da Scento. O código, o design e os textos da Descoberta Olfativa são autorais e não estão sob essa licença.'),
-    h('p', {}, 'Intensidade, acordes predominantes, climas e ocasiões exibidos nos perfumes são derivados pelo algoritmo a partir dos dados da fonte e identificados como estimativas. Público (masculino/feminino) só é indicado quando declarado no próprio nome comercial ou pela marca. O índice de afinidade é uma estimativa de semelhança olfativa, não uma probabilidade de você gostar do perfume.'),
+    h('p', {}, 'Acordes predominantes, climas e ocasiões exibidos nos perfumes são derivados pelo algoritmo a partir dos dados da fonte e identificados como estimativas. Público (masculino/feminino) só é indicado quando declarado no próprio nome comercial ou pela marca; perfumes sem público conhecido nunca são excluídos das recomendações. O índice de afinidade é uma estimativa de semelhança olfativa, não uma probabilidade de você gostar do perfume.'),
     h('h3', {}, 'Privacidade'),
     h('p', {}, 'Não há cadastro, login ou coleta de dados pessoais. Enquanto o teste está em andamento, suas avaliações ficam somente no armazenamento local do seu navegador, para você poder continuar de onde parou; ao gerar o resultado, elas são apagadas. Também podem ser apagadas a qualquer momento em “Apagar meus dados”. As fontes tipográficas são carregadas do Google Fonts.'),
     h('p', { class: 'panel__note' }, 'Marcas e nomes de perfumes pertencem aos seus respectivos titulares e são citados apenas para identificação.'));

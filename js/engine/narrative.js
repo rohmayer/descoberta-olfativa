@@ -3,8 +3,7 @@
  * Cada frase só é incluída quando há evidência correspondente no perfil — evitando
  * descrições genéricas que serviriam para qualquer pessoa.
  */
-import { joinPt, capitalize } from '../utils/text.js';
-import { INTENSITY_LABELS } from './olfactory-profile.js';
+import { joinPt } from '../utils/text.js';
 
 export const OCCASION_LABELS = {
   'dia-a-dia': 'dia a dia', trabalho: 'trabalho', encontros: 'encontros', eventos: 'eventos sofisticados',
@@ -12,13 +11,23 @@ export const OCCASION_LABELS = {
 };
 export const CLIMATE_LABELS = { quente: 'clima quente', frio: 'clima frio', ameno: 'clima ameno', todos: 'todos os climas' };
 
+/** Frases da presença preferida (redação definida pelo proprietário). */
+export const PRESENCE_SENTENCES = {
+  discreta: 'Você prefere fragrâncias sutis, que acompanham sua rotina sem dominar o ambiente.',
+  moderada: 'Você aprecia fragrâncias com presença equilibrada, perceptíveis na medida certa.',
+  intensa: 'Você também aprecia fragrâncias de presença marcante, que deixam sua assinatura por onde passa.',
+  extrema: 'Sua preferência é por fragrâncias de presença intensa e personalidade olfativa expressiva.',
+  depende: 'Você adapta a presença das suas fragrâncias de acordo com cada ocasião.',
+};
+
 export function createLabeler(taxonomy) {
   const dim = Object.fromEntries(taxonomy.dimensions.map((d) => [d.id, d]));
   const materials = new Map(taxonomy.materials.map((m) => [m.id, m]));
   return {
     dim: (id) => (dim[id]?.label || id).toLowerCase(),
     dimTitle: (id) => dim[id]?.label || id,
-    dimPlural: (id) => (dim[id]?.plural || id).toLowerCase(),
+    // "notas de couro", "nuances de oud" (substantivos), "notas amadeiradas" (adjetivos).
+    dimPlural: (id) => (['couro', 'oud'].includes(id) ? `de ${(dim[id]?.label || id).toLowerCase()}` : (dim[id]?.plural || id).toLowerCase()),
     note: (id) => materials.get(id)?.pt || id,
     family: (id) => taxonomy.families[id]?.label || id,
   };
@@ -32,7 +41,7 @@ export function describeProfile(profile, labels) {
   const accords = profile.accords.map(labels.dim);
   const dominance = profile.dimScores[profile.accords[0]] ?? 0;
   const second = profile.dimScores[profile.accords[1]] ?? 0;
-  const strength = second && second / dominance > 0.85 ? 'um equilíbrio entre' : 'uma afinidade marcante por';
+  const strength = second && second / dominance > 0.85 ? 'um equilíbrio entre' : 'uma afinidade clara por';
   const fam = profile.familyAffinity[0];
   p.push(`Seu perfil revela ${strength} fragrâncias de caráter ${joinPt(accords)}${fam ? `, com maior proximidade da família ${labels.family(fam.id).toLowerCase()}` : ''}.`);
 
@@ -49,19 +58,23 @@ export function describeProfile(profile, labels) {
 
   const avoided = [...new Set([...profile.avoidedDims, ...profile.explicitAvoided])];
   if (avoided.length) {
-    p.push(`Por outro lado, características ${joinPt(avoided.slice(0, 3).map(labels.dimPlural))} ${profile.explicitAvoided.length ? 'foram indicadas como menos desejadas ou ' : ''}aparecem com frequência entre as fragrâncias que você não gosta — vale ter cautela com composições em que elas predominam.`);
+    const list = joinPt(avoided.slice(0, 3).map(labels.dimPlural));
+    const said = profile.explicitAvoided.length > 0;
+    const seen = profile.avoidedDims.length > 0;
+    p.push(said && !seen
+      ? `Por outro lado, você indicou que prefere evitar notas ${list}. Vale ter cautela com composições em que elas predominam.`
+      : `Por outro lado, notas ${list} ${said ? 'foram indicadas como menos desejadas e ' : ''}aparecem com frequência entre as fragrâncias de que você não gosta. Vale ter cautela com composições em que elas predominam.`);
   }
 
-  const ctx = [];
-  if (profile.intensity.level && profile.intensity.level !== 'depende') {
-    ctx.push(`intensidade ${INTENSITY_LABELS[profile.intensity.level].toLowerCase()}${profile.intensity.source === 'estimada' ? ' (estimada a partir dos seus perfumes)' : ''}`);
+  // Presença: frase completa por resposta (nada de concatenar rótulos); sem resposta, nada é dito.
+  if (profile.intensity.source === 'informada' && PRESENCE_SENTENCES[profile.intensity.level]) p.push(PRESENCE_SENTENCES[profile.intensity.level]);
+  if (profile.occasions.values.length && !profile.occasions.all) {
+    p.push(`Suas escolhas combinam especialmente com ${joinPt(profile.occasions.values.slice(0, 3).map((o) => OCCASION_LABELS[o] || o))}.`);
   }
-  if (profile.occasions.values.length && !profile.occasions.all) ctx.push(`uso em ${joinPt(profile.occasions.values.slice(0, 3).map((o) => OCCASION_LABELS[o] || o))}`);
-  if (ctx.length) p.push(`${capitalize(joinPt(ctx))} completam o retrato das suas preferências.`);
 
   if (profile.contradictions.length) {
     const c = profile.contradictions[0];
-    p.push(`Curiosamente, ${c.disliked} — que você não gosta — é muito semelhante a ${c.liked}, que você aprecia. Diferenças sutis de dosagem, concentração ou contexto de uso podem explicar essa divergência.`);
+    p.push(`Curiosamente, ${c.disliked}, de que você não gosta, é muito semelhante a ${c.liked}, que você aprecia. Diferenças sutis de dosagem, concentração ou contexto de uso podem explicar essa divergência.`);
   }
   return p;
 }

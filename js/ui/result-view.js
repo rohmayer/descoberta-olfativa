@@ -1,11 +1,11 @@
 /**
  * Etapa 3 — resultado: perfil, DNA olfativo, confiança, recomendações e compartilhamento.
  */
-import { $, h, replace } from '../utils/dom.js';
+import { $, h, svg, replace } from '../utils/dom.js';
 import { joinPt, capitalize } from '../utils/text.js';
-import { describeProfile, describeRecommendation, OCCASION_LABELS, CLIMATE_LABELS } from '../engine/narrative.js';
+import { describeProfile, OCCASION_LABELS, CLIMATE_LABELS } from '../engine/narrative.js';
 import { INTENSITY_LABELS } from '../engine/olfactory-profile.js';
-import { renderRadar, renderBars, renderConfidenceRing, radarValues } from './charts.js';
+import { renderRadar, renderBars, radarValues } from './charts.js';
 import { drawShareCard, canvasToBlob } from './share-card.js';
 import { CATEGORY_LABELS, CONCENTRATION_LABELS, PROVENANCE_LABELS } from './labels.js';
 import { bottle, bottleCredit } from './bottle.js';
@@ -20,12 +20,8 @@ export function offersGroupLink(config) {
   try { const url = new URL(u); return url.protocol === 'https:' ? url.href : null; } catch { return null; }
 }
 
-const INTENSITY_BY_NUM = { 1: 'discreta', 2: 'moderada', 3: 'intensa', 4: 'extrema' };
-const LIMITATION_TEXT = {
-  público: 'O público sugerido pela marca não é conhecido para parte dos perfumes; eles não foram excluídos.',
-  clima: 'Alguns perfumes não informam clima recomendado; para eles, o clima não foi considerado.',
-  ocasião: 'Alguns perfumes não informam horários de uso; para eles, a ocasião não foi considerada.',
-};
+/** Aviso de afinidade (redação definida pelo proprietário: não alterar). */
+export const AFFINITY_NOTICE = 'O índice de afinidade mede semelhança olfativa com seu perfil e não é garantia de satisfação. Antes de comprar um frasco completo, experimente um decant/amostra fracionada para entender o comportamento na sua pele.';
 
 export function createResultView(app) {
   const root = $('#result-root');
@@ -39,33 +35,39 @@ export function createResultView(app) {
   function recCard(item) {
     const r = item.record;
     const L = app.labels;
-    const noteIds = [...new Set([...(item.reasons?.sharedNotes || []), ...(r.notes?.heart || []), ...(r.notes?.top || []), ...(r.notes?.base || []), ...(r.notes?.flat || [])])].slice(0, 6);
+    const noteIds = [...new Set([...(item.reasons?.sharedNotes || []), ...(r.notes?.top || []), ...(r.notes?.heart || []), ...(r.notes?.base || []), ...(r.notes?.flat || [])])].slice(0, 5);
     const links = app.catalog.externalLinks(r);
-    const intensity = r.intensity ? INTENSITY_LABELS[INTENSITY_BY_NUM[r.intensity]] : null;
+    const accords = (r.accords || []).slice(0, 4).map((d) => capitalize(L.dim(d)));
+    const climates = (r.climates || []).map((c) => capitalize((CLIMATE_LABELS[c] || c).replace('clima ', '')));
+    const occasions = (r.occasions || []).slice(0, 3).map((o) => capitalize(OCCASION_LABELS[o] || o));
+    // Acordes, clima e ocasiões dos registros são calculados pelo algoritmo a partir das notas e da fonte.
+    const fact = (label, values, estimate) => (values.length
+      ? h('div', { class: 'rec__fact' }, h('dt', {}, label, estimate ? h('span', { class: 'rec__est' }, 'estimativa') : null), h('dd', {}, values.join(' · ')))
+      : null);
     return h('article', { class: 'rec' },
       h('div', { class: 'rec__head' },
-      bottle(r.image, { size: 'lg', alt: `Frasco de ${r.name}` }),
-      h('div', { class: 'rec__top' },
-        h('div', { class: 'rec__title' },
-          h('h4', { class: 'rec__name' }, r.name),
-          h('p', { class: 'rec__brand' }, r.brand)),
-        h('div', { class: 'rec__score', 'aria-label': `Afinidade estimada de ${item.affinity}%` },
-          h('strong', {}, `${item.affinity}%`), h('span', {}, 'afinidade')))),
+        bottle(r.image, { size: 'lg', alt: `Frasco de ${r.name}` }),
+        h('div', { class: 'rec__top' },
+          h('div', { class: 'rec__title' },
+            h('h4', { class: 'rec__name' }, r.name),
+            h('p', { class: 'rec__brand' }, r.brand)),
+          h('div', { class: 'rec__score', 'aria-label': `Afinidade olfativa estimada de ${item.affinity}%` },
+            h('strong', {}, `${item.affinity}%`), h('span', {}, 'afinidade')))),
       h('div', { class: 'rec__tags' },
         r.category ? h('span', { class: 'tag' }, CATEGORY_LABELS[r.category] || r.category) : null,
         r.family ? h('span', { class: 'tag tag--muted' }, L.family(r.family)) : null,
-        r.concentration ? h('span', { class: 'tag tag--muted' }, CONCENTRATION_LABELS[r.concentration]) : null,
+        r.concentration ? h('span', { class: 'tag tag--muted' }, CONCENTRATION_LABELS[r.concentration] || r.concentration) : null,
         POPULARITY_TAGS[r.popularityBR?.tier] ? h('span', { class: 'tag tag--pop' }, POPULARITY_TAGS[r.popularityBR.tier]) : null),
-      h('p', { class: 'rec__why' }, describeRecommendation(item, L)),
-      h('div', { class: 'rec__facts' },
-        (r.accords || []).length ? h('span', {}, h('b', {}, 'Acordes: '), (r.accords || []).map(L.dim).join(', ')) : null,
-        noteIds.length ? h('span', {}, h('b', {}, 'Notas: '), noteIds.map((n) => L.note(n)).join(', ')) : null,
-        (r.climates || []).length ? h('span', {}, h('b', {}, 'Clima: '), r.climates.map((c) => (CLIMATE_LABELS[c] || c).replace('clima ', '')).join(', ')) : null,
-        (r.occasions || []).length ? h('span', {}, h('b', {}, 'Ocasiões: '), r.occasions.slice(0, 4).map((o) => OCCASION_LABELS[o] || o).join(', ')) : null,
-        intensity ? h('span', {}, h('b', {}, 'Intensidade: '), `${intensity} (estimativa)`) : null),
-      sourceLine(r),
-      bottleCredit(r.image),
-      links.length ? h('div', { class: 'rec__links' }, links.map((l) => h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.label))) : null,
+      h('dl', { class: 'rec__facts' },
+        fact('Acordes', accords, r.provenance?.type !== 'base-aberta'),
+        fact('Notas', noteIds.map((n) => L.note(n)), false),
+        fact('Clima', climates, true),
+        fact('Ocasiões', occasions, true)),
+      h('details', { class: 'rec__more' },
+        h('summary', {}, 'Fonte dos dados'),
+        sourceLine(r),
+        bottleCredit(r.image),
+        links.length ? h('div', { class: 'rec__links' }, links.map((l) => h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.label))) : null),
     );
   }
 
@@ -212,7 +214,8 @@ export function createResultView(app) {
     const radar = radarValues(profile, app.taxonomy, app.model);
     const families = profile.familyAffinity.slice(0, 6);
     const maxFam = families[0]?.value || 1;
-    const intensity = profile.intensity.level ? `${INTENSITY_LABELS[profile.intensity.level]}${profile.intensity.source === 'estimada' ? ' (estimada)' : ''}` : 'Não identificada';
+    // Presença preferida: só a resposta da pessoa (sem resposta, o campo não aparece).
+    const presence = profile.intensity.source === 'informada' ? INTENSITY_LABELS[profile.intensity.level] : null;
     const climates = profile.climates.values.length ? profile.climates.values.map((c) => CLIMATE_LABELS[c] || c) : [];
     const occasions = profile.occasions.values.length ? profile.occasions.values.map((o) => OCCASION_LABELS[o] || o) : [];
     const conf = profile.confidence;
@@ -241,6 +244,7 @@ export function createResultView(app) {
         h('p', { class: 'result-hero__tagline' }, a.primary.tagline),
         a.secondary ? h('p', { class: 'result-hero__secondary' }, 'Perfil secundário: ', h('strong', {}, a.secondary.name)) : null),
 
+      h('div', { class: 'result-layout' },
       h('div', { class: 'result-body' },
         h('section', { class: 'panel prose', 'aria-label': 'Descrição personalizada' }, describeProfile(profile, L).map((t) => h('p', {}, t))),
 
@@ -258,31 +262,24 @@ export function createResultView(app) {
             h('div', {}, h('dt', {}, 'Notas de maior afinidade'), h('dd', {}, chipList(profile.topNotes.slice(0, 6).map((n) => `${L.note(n.id)}${n.count > 1 ? ` · ${n.count}×` : ''}`)))),
             h('div', {}, h('dt', {}, 'Características secundárias'), h('dd', {}, chipList(profile.secondary.map((d) => capitalize(L.dim(d)))))),
             h('div', {}, h('dt', {}, 'Possivelmente evitadas'), h('dd', {}, chipList([...avoidedAll.map((d) => capitalize(L.dim(d))), ...profile.avoidedNotes.slice(0, 3).map((n) => L.note(n.id))]))),
-            h('div', {}, h('dt', {}, 'Intensidade preferida'), h('dd', {}, intensity)),
+            presence ? h('div', {}, h('dt', {}, 'Presença preferida'), h('dd', {}, presence)) : null,
             h('div', {}, h('dt', {}, 'Climas recomendados'), h('dd', {}, climates.length ? capitalize(joinPt(climates)) : 'Sem evidências suficientes')),
             h('div', {}, h('dt', {}, 'Ocasiões compatíveis'), h('dd', {}, occasions.length ? capitalize(joinPt(occasions)) : 'Sem evidências suficientes'))),
           h('p', { class: 'panel__note' }, 'Climas e ocasiões vêm das suas respostas ou, na ausência delas, dos dados de estação e horário dos perfumes avaliados positivamente.')),
 
-        h('section', { class: 'panel', 'aria-labelledby': 'conf-title' },
-          h('div', { class: 'confidence' },
-            renderConfidenceRing(conf.score),
-            h('div', {},
-              h('p', { class: 'panel__kicker', id: 'conf-title' }, 'Confiança da análise'),
-              h('p', { class: 'confidence__level' }, capitalize(conf.level)))),
-          conf.notes.length ? h('ul', { class: 'confidence__list' }, conf.notes.map((n) => h('li', {}, n))) : null,
-          h('p', { class: 'panel__note' }, `Estimativa metodológica, não uma medida de precisão científica validada. Considera ${profile.counts.total} perfume${profile.counts.total > 1 ? 's' : ''} avaliado${profile.counts.total > 1 ? 's' : ''}, a completude dos dados, a consistência e a diversidade das avaliações e as preferências informadas.`)),
+        // Sem pontuação de confiança: quando há pouca informação, só uma orientação simples.
+        conf.level === 'baixa' ? h('p', { class: 'notice' }, 'Para um resultado mais preciso, avalie mais perfumes que você conhece, incluindo alguns de que não gosta.') : null,
 
         h('h3', { class: 'section-title' }, 'Recomendações para você'),
         h('p', { class: 'section-lead' }, `Selecionadas entre ${app.catalog.local.recordCount.toLocaleString('pt-BR')} fragrâncias do catálogo, excluindo os perfumes que você já avaliou.`),
         recs.insufficient
           ? h('p', { class: 'notice' }, 'Não encontramos no catálogo disponível fragrâncias com afinidade suficiente para recomendar com segurança. Em vez de sugestões artificiais, preferimos indicar a limitação: avalie mais perfumes ou ajuste as preferências para ampliar as possibilidades.')
           : null,
-        recs.limitations.length ? h('div', {}, recs.limitations.map((l) => LIMITATION_TEXT[l] ? h('p', { class: 'notice' }, LIMITATION_TEXT[l]) : null)) : null,
         !recs.insufficient && recs.byCategory.length ? tabs : null,
         recsContainer,
-        h('p', { class: 'notice' }, 'O índice de afinidade mede semelhança olfativa com o seu perfil — não é garantia de satisfação. Antes de comprar um frasco completo, experimente: um decant ou uma amostra revelam como a fragrância se comporta na sua pele.'),
+        h('p', { class: 'affinity-note' }, AFFINITY_NOTICE),
 
-        offersSection(),
+        ctaInline(),
 
         h('h3', { class: 'section-title' }, 'Compartilhe seu perfil'),
         h('section', { class: 'panel' },
@@ -300,24 +297,46 @@ export function createResultView(app) {
           h('button', { type: 'button', class: 'btn btn--ghost', onclick: () => app.restart() }, 'Refazer a análise'),
           h('p', { class: 'panel__note' }, h('button', { type: 'button', class: 'link-btn', onclick: () => app.editAnswers() }, 'Editar minhas avaliações')))),
 
-      h('section', { class: 'closing' },
-        h('p', {}, 'Gostou de descobrir seu perfil olfativo? Explore ainda mais o universo da perfumaria comigo.'),
-        h('a', { class: 'btn btn--primary btn--lg', href: app.config.instagramUrl, target: '_blank', rel: 'noopener noreferrer' }, 'Seguir Roger Mayer'),
-        h('p', { class: 'panel__note' }, app.config.instagramHandle)),
+      ctaAside()),
     );
   }
 
-  /** Conversão para o grupo de ofertas: só aparece com link configurado; nunca condiciona o resultado. */
-  function offersSection() {
-    const url = offersGroupLink(app.config);
-    if (!url) return null;
-    return h('section', { class: 'offers', 'aria-labelledby': 'offers-title' },
-      h('p', { class: 'panel__kicker' }, 'Próximo passo'),
-      h('h3', { class: 'offers__title', id: 'offers-title' }, 'Agora você sabe o que procurar.'),
-      h('p', { class: 'offers__text' }, 'Descobriu quais perfumes combinam com seu DNA olfativo? Participe gratuitamente do meu grupo de ofertas e acompanhe oportunidades no universo da perfumaria.'),
-      h('a', { class: 'btn btn--primary btn--lg', id: 'offers-cta', href: url, target: '_blank', rel: 'noopener noreferrer' }, 'Quero entrar no grupo de ofertas'),
-      h('p', { class: 'offers__alt' }, 'Ou acompanhe no Instagram: ',
-        h('a', { href: app.config.instagramUrl, target: '_blank', rel: 'noopener noreferrer' }, app.config.instagramHandle)));
+  // ------------------------------------------------------------------ Conversão
+  // Grupo de ofertas (primeiro) e Instagram. Nunca condicionam o resultado; nenhum dado do
+  // visitante é enviado: são links simples que abrem em nova aba.
+  const ICONS = {
+    whatsapp: 'M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z',
+    instagram: 'M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3zm0 7.8A3.1 3.1 0 1 1 15.1 12 3.1 3.1 0 0 1 12 15.1zm6-8a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18 7.1zM21.9 8.1a5.5 5.5 0 0 0-1.5-3.9 5.5 5.5 0 0 0-3.9-1.5c-1.5-.1-6-.1-7.5 0a5.5 5.5 0 0 0-3.9 1.5 5.5 5.5 0 0 0-1.5 3.9c-.1 1.5-.1 6 0 7.5a5.5 5.5 0 0 0 1.5 3.9 5.5 5.5 0 0 0 3.9 1.5c1.5.1 6 .1 7.5 0a5.5 5.5 0 0 0 3.9-1.5 5.5 5.5 0 0 0 1.5-3.9c.1-1.5.1-6 0-7.5zm-2 9.1a3.1 3.1 0 0 1-1.8 1.8c-1.2.5-4.1.4-5.4.4s-4.2.1-5.4-.4a3.1 3.1 0 0 1-1.8-1.8c-.5-1.2-.4-4.1-.4-5.4s-.1-4.2.4-5.4A3.1 3.1 0 0 1 6.6 4.6c1.2-.5 4.1-.4 5.4-.4s4.2-.1 5.4.4a3.1 3.1 0 0 1 1.8 1.8c.5 1.2.4 4.1.4 5.4s.1 4.2-.4 5.4z',
+  };
+  const icon = (name) => svg('svg', { class: 'cta-card__icon', viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false' }, svg('path', { d: ICONS[name], fill: 'currentColor' }));
+
+  function ctaCards(where) {
+    const group = offersGroupLink(app.config);
+    const insta = offersGroupLink({ offersGroupUrl: app.config.instagramUrl });
+    return [
+      group ? h('section', { class: 'cta-card cta-card--offers', 'aria-labelledby': `offers-title-${where}` },
+        icon('whatsapp'),
+        h('h3', { class: 'cta-card__title', id: `offers-title-${where}` }, 'Seu próximo perfume pode estar aqui.'),
+        h('p', { class: 'cta-card__text' }, 'Agora que você conhece seu DNA olfativo, encontre oportunidades e descubra novas fragrâncias no meu grupo gratuito de ofertas.'),
+        h('a', { class: 'btn btn--primary cta-card__btn', 'data-cta': 'offers', href: group, target: '_blank', rel: 'noopener noreferrer' }, 'Entrar no grupo de ofertas')) : null,
+      insta ? h('section', { class: 'cta-card cta-card--insta', 'aria-labelledby': `insta-title-${where}` },
+        icon('instagram'),
+        h('h3', { class: 'cta-card__title', id: `insta-title-${where}` }, 'Explore a perfumaria comigo.'),
+        h('p', { class: 'cta-card__text' }, 'Descubra novas fragrâncias, recomendações e conteúdos sobre o universo olfativo.'),
+        h('a', { class: 'btn btn--ghost cta-card__btn', 'data-cta': 'instagram', href: insta, target: '_blank', rel: 'noopener noreferrer' }, 'Seguir Roger Mayer')) : null,
+    ];
+  }
+
+  /** Painel lateral fixo durante a rolagem (telas largas). */
+  function ctaAside() {
+    const cards = ctaCards('lateral').filter(Boolean);
+    return cards.length ? h('aside', { class: 'result-aside', 'aria-label': 'Grupo de ofertas e Instagram' }, h('div', { class: 'result-aside__inner' }, cards)) : null;
+  }
+
+  /** Versão compacta dentro do conteúdo, logo após as recomendações (celulares e tablets). */
+  function ctaInline() {
+    const cards = ctaCards('conteudo').filter(Boolean);
+    return cards.length ? h('div', { class: 'cta-inline' }, cards) : null;
   }
 
   /** Remove o resultado da página (usado ao iniciar um novo teste). */

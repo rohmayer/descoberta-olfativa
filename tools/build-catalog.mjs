@@ -269,6 +269,7 @@ function fromBrand(r, file, meta) {
     perfumers: r.perfumers || [],
     concentration: r.concentration || null,
     category: meta.category || 'outra',
+    categorySource: meta.category ? 'curadoria' : 'sem-classificacao',
     region: null,
     origin: meta.country || null,
     audience: r.audience || null,

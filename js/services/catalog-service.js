@@ -11,6 +11,8 @@
  * o motor de recomendação calcula o ranking final.
  */
 import { normalize } from '../utils/text.js';
+import { parseQuery, relevanceScore } from './relevance.js';
+import { BRAND_SEARCH_ALIASES } from './search-index.js';
 
 const dedupeKey = (item) => `${normalize(item.brand)}|${normalize(item.name)}|${item.concentration || ''}`;
 const looseKey = (item) => `${normalize(item.brand)}|${normalize(item.name)}`;
@@ -54,19 +56,26 @@ export class CatalogService {
         if (p.enabled && !providers.includes(p)) remoteStatus.push({ provider: p.id, label: p.label, status: 'unavailable' });
       }
       const settled = await Promise.allSettled(providers.map((p) => p.search(query, { signal })));
+      // Mesma regra de relevância textual da base local: fontes externas costumam devolver
+      // resultados aproximados (mesma marca, palavra genérica em comum), que são descartados.
+      const parsed = parseQuery(query);
+      const relevant = (it) => relevanceScore(parsed, it, BRAND_SEARCH_ALIASES[normalize(it.brand)] || []);
       const seen = new Set(local.items.map(looseKey));
       settled.forEach((res, i) => {
         const p = providers[i];
         if (res.status === 'fulfilled') {
-          const fresh = res.value.items.filter((it) => {
+          const scored = res.value.items.map((it) => ({ it, score: relevant(it) })).filter((x) => x.score > 0);
+          scored.sort((a, b) => b.score - a.score);
+          const fresh = scored.map((x) => x.it).filter((it) => {
             const k = looseKey(it);
             if (seen.has(k)) return false;
             seen.add(k);
             return true;
           });
+          const discarded = res.value.items.length - scored.length;
           items = items.concat(fresh);
           total += fresh.length;
-          remoteStatus.push({ provider: p.id, label: p.label, status: 'ok', count: fresh.length });
+          remoteStatus.push({ provider: p.id, label: p.label, status: 'ok', count: fresh.length, discarded });
         } else if (res.reason?.kind !== 'aborted') {
           remoteStatus.push({ provider: p.id, label: p.label, status: res.reason?.kind === 'timeout' ? 'timeout' : 'error' });
         }

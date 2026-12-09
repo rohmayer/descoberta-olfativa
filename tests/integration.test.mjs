@@ -57,8 +57,12 @@ for (const [q, name, brand] of PRESENT) {
 for (const [q, target] of ABSENT) {
   test(`busca obrigatória ausente da base local não gera falso positivo: ${q}`, async () => {
     const items = await top(q, 8);
+    const wanted = /\bedp\b/i.test(q) ? 'eau-de-parfum' : /\bparfum$/i.test(q) ? 'parfum' : null;
     for (const it of items) {
-      assert.ok(!normalize(`${it.brand} ${it.name}`).includes(target), `${q}: ${it.name} — ${it.brand}`);
+      // Com concentração na consulta, o registro da linha sem concentração pode aparecer,
+      // mas nunca como se fosse a concentração pedida.
+      if (wanted && normalize(`${it.brand} ${it.name}`).includes(target)) assert.notEqual(it.concentration, wanted, `${q}: ${it.name}`);
+      else assert.ok(!normalize(`${it.brand} ${it.name}`).includes(target), `${q}: ${it.name} — ${it.brand}`);
       assert.ok(!['natura', 'o boticario', 'lab 8'].includes(normalize(it.brand)));
     }
   });

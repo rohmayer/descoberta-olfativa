@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "catalogVersion": "2026-10-29+2095",
- "generatedAt": "2026-12-09T01:53:12.656Z",
+ "catalogVersion": "2026-10-29+2095+1a11efbcda",
+ "generatedAt": "2026-12-09T02:36:31.188Z",
  "recordCount": 2095,
  "index": "catalog/index.json",
  "taxonomy": "olfactory-taxonomy.json",

@@ -4,7 +4,7 @@
   "sampleVersion": "2026-12-09",
   "total": 100,
   "found": 80,
-  "at1": 77,
+  "at1": 80,
   "absent": 20,
   "inButNotFound": 0,
   "irrelevant": 3,
@@ -618,9 +618,9 @@
    "segment": "designer",
    "audience": "feminino",
    "inCatalog": true,
-   "position": 2,
-   "top": "Sì Passione — Giorgio Armani",
-   "topIsTarget": false,
+   "position": 1,
+   "top": "Armani Si — Giorgio Armani",
+   "topIsTarget": true,
    "irrelevantTop": false
   },
   {
@@ -722,9 +722,9 @@
    "segment": "designer",
    "audience": "feminino",
    "inCatalog": true,
-   "position": 3,
-   "top": "Daisy Love — Marc Jacobs",
-   "topIsTarget": false,
+   "position": 1,
+   "top": "Daisy — Marc Jacobs",
+   "topIsTarget": true,
    "irrelevantTop": false
   },
   {
@@ -1112,9 +1112,9 @@
    "segment": "arabe",
    "audience": "masculino",
    "inCatalog": true,
-   "position": 2,
-   "top": "9 PM Elixir — Afnan",
-   "topIsTarget": false,
+   "position": 1,
+   "top": "9 PM — Afnan",
+   "topIsTarget": true,
    "irrelevantTop": false
   },
   {

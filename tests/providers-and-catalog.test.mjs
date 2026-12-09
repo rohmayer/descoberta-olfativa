@@ -138,7 +138,8 @@ class EchoProvider extends DataProvider {
   async search() {
     return { items: [
       { id: 'eco:1', name: 'Khamrah', brand: 'Lattafa', provider: 'eco' },
-      { id: 'eco:2', name: 'Perfume Raro', brand: 'Casa Pequena', provider: 'eco' },
+      { id: 'eco:2', name: 'Khamrah Raro', brand: 'Casa Pequena', provider: 'eco' },
+      { id: 'eco:3', name: 'Perfume Sem Relação', brand: 'Lattafa', provider: 'eco' },
     ], total: 2, hasMore: false };
   }
 }
@@ -150,7 +151,8 @@ test('serviço de catálogo: fallback quando uma API falha e deduplicação entr
   const khamrahs = res.items.filter((i) => i.name === 'Khamrah' && i.brand === 'Lattafa');
   assert.equal(khamrahs.length, 1, 'local tem prioridade e não duplica');
   assert.equal(khamrahs[0].provider, 'local');
-  assert.ok(res.items.some((i) => i.name === 'Perfume Raro'));
+  assert.ok(res.items.some((i) => i.name === 'Khamrah Raro'), 'resultado externo relevante entra');
+  assert.ok(!res.items.some((i) => i.name === 'Perfume Sem Relação'), 'resultado externo só da mesma marca é descartado');
   assert.deepEqual(res.remoteStatus.map((s) => s.status).sort(), ['ok', 'timeout']);
 });
 

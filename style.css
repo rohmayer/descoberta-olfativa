@@ -576,6 +576,7 @@ h3 {
 .footer__sign { font-family: var(--serif); font-size: 1rem; color: var(--paper-2); }
 .footer .link-btn { font-size: .8rem; }
 body.is-home .footer { padding-bottom: 2rem; }
+.footer__version { font-size: .7rem; letter-spacing: .04em; opacity: .6; font-variant-numeric: tabular-nums; }
 
 .noscript { padding: 2rem; text-align: center; }
 

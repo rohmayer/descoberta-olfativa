@@ -8,6 +8,7 @@
  *   de perfumes, o que mantém a busca rápida em catálogos grandes.
  */
 import { normalize, tokenize, editDistance, typoBudget } from '../utils/text.js';
+import { parseQuery, compactWords as compactTokens } from './relevance.js';
 
 const CONCENTRATION_TOKENS = {
   'eau-de-parfum': ['eau', 'de', 'parfum', 'edp'],
@@ -18,26 +19,13 @@ const CONCENTRATION_TOKENS = {
   elixir: ['elixir'],
 };
 
-const STOPWORDS = new Set(['de', 'du', 'la', 'le', 'the', 'eau', 'by', 'and', 'e', 'pour', 'of']);
 
 /** Abreviações usuais de marcas (o que as pessoas digitam na busca). */
-const BRAND_SEARCH_ALIASES = {
+export const BRAND_SEARCH_ALIASES = {
   'yves saint laurent': ['ysl'], 'calvin klein': ['ck'], 'dolce and gabbana': ['dg'], 'jean paul gaultier': ['jpg'],
   'maison francis kurkdjian': ['mfk'], 'parfums de marly': ['pdm'], 'giorgio armani': ['armani'], rabanne: ['paco'],
   'carolina herrera': ['ch'], 'tom ford': ['tf'], 'initio parfums prives': ['initio'], 'kilian paris': ['kilian'],
 };
-
-/** "n 5" → "n5", "9 pm" → "9pm": junta pares de partes curtas/numéricas, como as pessoas costumam digitar. */
-function compactTokens(n) {
-  const parts = n.split(' ').filter(Boolean);
-  const out = [];
-  for (let i = 0; i < parts.length - 1; i++) {
-    const a = parts[i];
-    const b = parts[i + 1];
-    if ((a.length <= 2 || /^\d+$/.test(a)) && (b.length <= 2 || /^\d+$/.test(b))) out.push(a + b);
-  }
-  return out;
-}
 
 export class SearchIndex {
   /** @param {Array<{id,name,brand,aliases?,concentration?,popularity?}>} entries */
@@ -55,7 +43,7 @@ export class SearchIndex {
         ...compactTokens(nName),
         ...aliases.flatMap(compactTokens),
       ]);
-      return { i, ref: e, nName, nBrand, aliases, full: `${nBrand} ${nName}`, tokens };
+      return { i, ref: e, nName, nBrand, aliases, full: `${nBrand} ${nName}`, tokens, concTokens: CONCENTRATION_TOKENS[e.concentration] || [] };
     });
     this.tokenMap = new Map();
     for (const e of this.entries) {
@@ -103,16 +91,30 @@ export class SearchIndex {
   }
 
   /**
+   * Se a consulta tem termos que não são da marca, pelo menos um deles precisa estar no nome
+   * (ou num apelido). Consultas só com a marca continuam listando a casa inteira.
+   */
+  nameMatches(e, qTokens) {
+    const brandWords = [...e.nBrand.split(' '), ...(BRAND_SEARCH_ALIASES[e.nBrand] || [])];
+    const isBrandWord = (t) => brandWords.some((b) => b === t || (t.length >= 2 && b.startsWith(t)));
+    const rest = qTokens.filter((t) => !isBrandWord(t));
+    if (!rest.length) return [];
+    if (!e.nameWords) e.nameWords = new Set([...e.nName.split(' '), ...e.aliases.flatMap((a) => a.split(' ')), ...compactTokens(e.nName), ...(e.concTokens || [])]);
+    return rest.every((t) => [...this.matchToken(t).keys()].some((w) => e.nameWords.has(w))) ? rest : null;
+  }
+
+  /**
    * @returns {{items: Array<{ref, score}>, total: number}}
    */
   search(query, { offset = 0, limit = 20 } = {}) {
-    const nq = normalize(query);
-    if (!nq) return { items: [], total: 0 };
-    let qTokens = nq.split(' ');
-    const meaningful = qTokens.filter((t) => !STOPWORDS.has(t));
-    if (meaningful.length) qTokens = meaningful;
+    const q = parseQuery(query);
+    const nq = q.nq;
+    if (!nq || !q.hard.length) return { items: [], total: 0 };
+    const qTokens = q.hard;
 
+    // Termos obrigatórios: todos precisam corresponder (nome, marca ou apelido).
     const scores = new Map();
+    const nameHit = new Map();
     let first = true;
     for (const qt of qTokens) {
       const matches = this.matchToken(qt);
@@ -133,15 +135,30 @@ export class SearchIndex {
       }
       if (!scores.size) break;
     }
+    // Termos de concentração: só reordenam.
+    const softRows = q.soft.map((t) => this.tokenMap.get(t) || []).map((l) => new Set(l));
 
     const results = [];
     for (const [i, s] of scores) {
       const e = this.entries[i];
+      // Consulta de marca + nome: descarta perfumes que só correspondem à marca.
+      const rest = this.nameMatches(e, qTokens);
+      if (!rest) continue;
       let score = s / qTokens.length;
-      if (e.nName === nq || e.full === nq || e.aliases.includes(nq)) score += 1.2;
-      else if (e.nName.startsWith(nq) || e.full.startsWith(nq)) score += 0.6;
-      else if (e.full.includes(nq)) score += 0.3;
-      if (e.nBrand === nq) score += 0.4;
+      const core = qTokens.join(' ');
+      if (e.nName === nq || e.full === nq || e.aliases.includes(nq) || e.nName === core || e.full === core || e.aliases.includes(core)) score += 1.2;
+      else if (e.nName.startsWith(core) || e.full.startsWith(core)) score += 0.6;
+      else if (e.full.includes(core)) score += 0.3;
+      if (e.nBrand === nq || e.nBrand === core) score += 0.4;
+      // Marca + nome exato ("ysl libre", "9pm afnan") e nome com pequeno erro ("savuage").
+      if (rest.length && !(e.nName === core)) {
+        const nameCore = rest.join(' ');
+        const squash = (x) => x.replace(/ /g, '');
+        if (e.nName === nameCore || squash(e.nName) === squash(nameCore) || e.aliases.includes(nameCore)) score += 1.0;
+        else if (nameCore.length >= 4 && editDistance(nameCore, e.nName, typoBudget(nameCore)) <= typoBudget(nameCore)) score += 0.5;
+      }
+      softRows.forEach((set) => { if (set.has(i)) score += 0.05; });
+      if (q.concentration && e.ref.concentration) score += e.ref.concentration === q.concentration ? 0.3 : -0.3;
       // Nomes curtos primeiro (o original antes das versões e flankers).
       score -= Math.min(0.2, e.nName.length / 400);
       if (e.ref.popularity != null) score += 0.02; // desempate: perfume com posição de popularidade conhecida na fonte

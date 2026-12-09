@@ -100,6 +100,13 @@ export async function startApp() {
       h('button', { type: 'button', class: 'btn btn--primary', onclick: () => location.reload() }, 'Tentar novamente')));
     throw err;
   }
+  {
+    // Identificador discreto da versão publicada (app + catálogo efetivamente carregado).
+    const m = local.manifest;
+    const [, count, hash] = String(m.catalogVersion || '').split('+');
+    const fv = $('#footer-version');
+    if (fv) fv.textContent = `v${APP_CONFIG.appVersion} · catálogo ${hash || m.catalogVersion} · ${Number(count || m.recordCount).toLocaleString('pt-BR')} perfumes`;
+  }
   app.taxonomy = local.taxonomy;
   app.model = createFeatureModel(app.taxonomy);
   app.labels = createLabeler(app.taxonomy);

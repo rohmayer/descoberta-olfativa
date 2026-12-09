@@ -9,7 +9,7 @@ Amostra: `data/source/coverage-sample-br.json` (versão 2026-12-09), 100 perfume
 | Métrica | Valor |
 |---|---:|
 | Encontrados (entre os 5 primeiros) | 80/100 (80.0%) |
-| Encontrados em 1º lugar | 77/100 (77.0%) |
+| Encontrados em 1º lugar | 80/100 (80.0%) |
 | Ausentes do catálogo | 20/100 (20.0%) |
 | No catálogo, mas a busca não trouxe entre os 5 primeiros | 0 |
 | Ausentes com resultados de outros perfumes (possível irrelevância) | 3/20 (15.0%) |
@@ -105,7 +105,7 @@ Amostra: `data/source/coverage-sample-br.json` (versão 2026-12-09), 100 perfume
 | libre ysl | Libre — Yves Saint Laurent | designer | sim | 1 | Libre — Yves Saint Laurent |
 | black opium | Black Opium — Yves Saint Laurent | designer | sim | 1 | Black Opium — Yves Saint Laurent |
 | mon paris | Mon Paris — Yves Saint Laurent | designer | sim | 1 | Mon Paris — Yves Saint Laurent |
-| si armani | Sì — Giorgio Armani | designer | sim | 2 | Sì Passione — Giorgio Armani |
+| si armani | Sì — Giorgio Armani | designer | sim | 1 | Armani Si — Giorgio Armani |
 | my way | My Way — Giorgio Armani | designer | sim | 1 | Armani My Way — Giorgio Armani |
 | gucci bloom | Bloom — Gucci | designer | sim | 1 | Bloom — Gucci |
 | alien mugler | Alien — Mugler | designer | sim | 1 | Alien — Mugler |
@@ -113,7 +113,7 @@ Amostra: `data/source/coverage-sample-br.json` (versão 2026-12-09), 100 perfume
 | flowerbomb | Flowerbomb — Viktor&Rolf | designer | sim | 1 | Flowerbomb — Viktor&Rolf |
 | light blue | Light Blue — Dolce&Gabbana | designer | sim | 1 | Light Blue — Dolce&Gabbana |
 | burberry her | Her — Burberry | designer | sim | 1 | Her — Burberry |
-| daisy marc jacobs | Daisy — Marc Jacobs | designer | sim | 3 | Daisy Love — Marc Jacobs |
+| daisy marc jacobs | Daisy — Marc Jacobs | designer | sim | 1 | Daisy — Marc Jacobs |
 | euphoria | Euphoria — Calvin Klein | designer | sim | 1 | Euphoria — Calvin Klein |
 | flower by kenzo | Flower by Kenzo — Kenzo | designer | sim | 1 | Flower by Kenzo — Kenzo |
 | l'interdit | L'Interdit — Givenchy | designer | sim | 1 | L'Interdit — Givenchy |
@@ -143,7 +143,7 @@ Amostra: `data/source/coverage-sample-br.json` (versão 2026-12-09), 100 perfume
 | asad lattafa | Asad — Lattafa | arabe | sim | 1 | Asad — Lattafa |
 | yara | Yara — Lattafa | arabe | sim | 1 | Yara — Lattafa |
 | club de nuit intense man | Club de Nuit Intense Man — Armaf | arabe | sim | 1 | Club de Nuit Intense Man — Armaf |
-| 9pm afnan | 9 PM — Afnan | arabe | sim | 2 | 9 PM Elixir — Afnan |
+| 9pm afnan | 9 PM — Afnan | arabe | sim | 1 | 9 PM — Afnan |
 | amber oud gold | Amber Oud Gold Edition — Al Haramain | arabe | sim | 1 | Amber Oud Gold Edition — Al Haramain |
 | hawas | Hawas — Rasasi | arabe | não | — | Hawas Ice — Rasasi |
 | liquid brun | Liquid Brun — French Avenue | arabe | sim | 1 | Liquid Brun — French Avenue |

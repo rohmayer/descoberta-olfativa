@@ -3,7 +3,7 @@
  * e do catálogo (stale-while-revalidate). Apenas recursos da própria origem são armazenados;
  * respostas de APIs externas nunca passam por este cache.
  */
-const VERSION = 'do-v1.3-2026-12-09';
+const VERSION = 'do-v1.4-2026-12-09';
 const SHELL = [
   './', 'index.html', 'style.css', 'script.js', 'manifest.webmanifest', 'assets/favicon.svg',
   'js/app.js', 'js/config.js',
@@ -30,11 +30,22 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
 
+  if (url.pathname.endsWith('/data/perfumes.json')) {
+    // Manifesto do catálogo: rede primeiro (traz a versão nova logo após a publicação).
+    event.respondWith(fetch(req).then((res) => {
+      if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
+      return res;
+    }).catch(() => caches.match(req, { ignoreSearch: true })));
+    return;
+  }
+
   if (url.pathname.includes('/data/')) {
+    // Índice e shards têm a versão do catálogo na URL (?v=…): o que está no cache nunca fica velho.
     // Catálogo: responde do cache e atualiza em segundo plano.
     event.respondWith(caches.open(VERSION).then(async (cache) => {
       const cached = await cache.match(req);
-      const network = fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()); return res; }).catch(() => cached);
+      const network = fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()); return res; })
+        .catch(async () => cached || (await cache.match(req, { ignoreSearch: true })));
       return cached || network;
     }));
     return;

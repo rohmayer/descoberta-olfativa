@@ -21,6 +21,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { normalize, slugify } from '../js/utils/text.js';
 import { createFeatureModel } from '../js/engine/features.js';
 import { quantize } from '../js/engine/similarity.js';
@@ -607,12 +608,15 @@ for (let s = 0; s * SHARD_SIZE < final.length; s++) {
 }
 
 const generatedAt = new Date().toISOString();
-const catalogVersion = `${SCENTO_SOURCE.snapshot}+${final.length}`;
-writeFileSync(join(CATALOG, 'index.json'), JSON.stringify({ schemaVersion: SCHEMA_VERSION, catalogVersion, fields: INDEX_FIELDS, rows: indexRows }));
 // Categoria por casa (para resultados remotos e marcas fora da base local).
 taxonomy.houseCategories = {};
 for (const h of houses.values()) taxonomy.houseCategories[normalize(h.name)] = houseCategory(h).category;
 for (const [name, h] of Object.entries(houseClass.extraHouses)) taxonomy.houseCategories[normalize(name)] ||= h.category;
+// Versão do catálogo = conteúdo: muda sempre que um registro, o índice ou a taxonomia mudam.
+// O app usa esse valor na URL do índice e dos shards, então cada publicação nova busca arquivos novos.
+const contentHash = createHash('sha256').update(JSON.stringify(final)).update(JSON.stringify(indexRows)).update(JSON.stringify(taxonomy)).digest('hex').slice(0, 10);
+const catalogVersion = `${SCENTO_SOURCE.snapshot}+${final.length}+${contentHash}`;
+writeFileSync(join(CATALOG, 'index.json'), JSON.stringify({ schemaVersion: SCHEMA_VERSION, catalogVersion, fields: INDEX_FIELDS, rows: indexRows }));
 writeFileSync(join(OUT, 'olfactory-taxonomy.json'), JSON.stringify(taxonomy));
 
 const count = (fn) => final.reduce((m, r) => { const k = fn(r) ?? 'desconhecido'; m[k] = (m[k] || 0) + 1; return m; }, {});

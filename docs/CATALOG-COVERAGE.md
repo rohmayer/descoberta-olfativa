@@ -1,6 +1,6 @@
 # Cobertura do catálogo
 
-> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-09 (catálogo 2026-10-29+2095). Não edite à mão.
+> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-09 (catálogo 2026-10-29+2095+1a11efbcda). Não edite à mão.
 
 ## Totais (base local em produção)
 
@@ -182,8 +182,8 @@ Enquanto isso, o usuário pode cadastrar manualmente um perfume Chanel com as ca
 | Malbec | — | não |
 | Egeo Dolce | — | não |
 | LAB 8 Effervescent | — | não |
-| Bleu de Chanel EDP | — | não |
-| Bleu de Chanel Parfum | — | não |
+| Bleu de Chanel EDP | Bleu de Chanel — Chanel | sim |
+| Bleu de Chanel Parfum | Bleu de Chanel — Chanel | sim |
 | Chanel Nº 5 | Nº 5 — Chanel | sim |
 | Coco Mademoiselle | Coco Mademoiselle — Chanel | sim |
 | Dior Sauvage | Sauvage — Dior | sim |

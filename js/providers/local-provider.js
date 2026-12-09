@@ -26,7 +26,11 @@ export class LocalProvider extends DataProvider {
     });
     this.baseUrl = baseUrl;
     this.loader = loader || (async (path) => {
-      const res = await fetch(this.baseUrl + path);
+      // O manifesto é sempre revalidado; índice e shards levam a versão do catálogo na URL,
+      // então uma publicação nova nunca mistura arquivos antigos e novos.
+      const isManifest = path === 'perfumes.json';
+      const v = !isManifest && this.manifest?.catalogVersion ? `?v=${encodeURIComponent(this.manifest.catalogVersion)}` : '';
+      const res = await fetch(this.baseUrl + path + v, isManifest ? { cache: 'no-cache' } : undefined);
       if (!res.ok) throw new Error(`Falha ao carregar ${path} (${res.status})`);
       return res.json();
     });

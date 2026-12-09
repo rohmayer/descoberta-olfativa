@@ -40,7 +40,7 @@ Para adicionar uma fonte: crie `js/providers/nova-fonte-provider.js`, normalize 
 1. Busca local (índice invertido em memória, instantânea).
 2. Se a base local retorna menos de 4 resultados e o termo tem 3+ caracteres, consulta as APIs habilitadas em paralelo (`Promise.allSettled`), com timeout de 7 s, cancelamento da consulta anterior (`AbortController`) e no máximo 2 requisições simultâneas por fornecedor.
 3. Normaliza e valida as respostas (conteúdo externo é dado não confiável: tipos checados, tamanhos limitados, URLs restritas ao domínio da fonte).
-4. Deduplica por marca + nome (+ concentração); a base local tem prioridade.
+4. Deduplica pela identidade do perfume (`js/services/identity.js`: casa normalizada, nome sem marca e sem concentração no fim, nomes alternativos verificados, concentrações compatíveis); a base local tem prioridade e os resultados externos aparecem com o nome canônico. Flankers e concentrações diferentes nunca são unificados.
 5. Ao selecionar um resultado externo, o detalhe é buscado; se existir o mesmo perfume na base local, o registro local é usado.
 6. Cache: só quando permitido (Scento: 1 h em memória/sessão). Após 2 falhas seguidas, o fornecedor é suspenso por 2 minutos (circuit breaker) e o usuário é informado.
 

@@ -13,9 +13,15 @@
 import { normalize } from '../utils/text.js';
 import { parseQuery, relevanceScore, isExactMatch } from './relevance.js';
 import { BRAND_SEARCH_ALIASES } from './search-index.js';
+import { identityOf, samePerfume, dedupeItems, canonicalEntry } from './identity.js';
 
-const dedupeKey = (item) => `${normalize(item.brand)}|${normalize(item.name)}|${item.concentration || ''}`;
-const looseKey = (item) => `${normalize(item.brand)}|${normalize(item.name)}`;
+/** Nome alternativo verificado → nome canônico (o nome da fonte vira apelido); completa a concentração confirmada. */
+function canonicalize(item) {
+  if (!item) return item;
+  const entry = canonicalEntry(item);
+  if (!entry || entry.name === item.name) return item;
+  return { ...item, name: entry.name, aliases: [...new Set([...(item.aliases || []), item.name])], concentration: item.concentration || entry.concentration || null };
+}
 
 export class CatalogService {
   constructor({ providers, config }) {
@@ -64,16 +70,17 @@ export class CatalogService {
       // Mesma regra de relevância textual da base local: fontes externas costumam devolver
       // resultados aproximados (mesma marca, palavra genérica em comum), que são descartados.
       const relevant = (it) => relevanceScore(parsed, it, BRAND_SEARCH_ALIASES[normalize(it.brand)] || []);
-      const seen = new Set(local.items.map(looseKey));
+      // Duplicados entre fontes pela identidade do perfume (identity.js): a base local prevalece, depois a
+      // ordem das fontes. Concentrações conhecidas diferentes e flankers continuam separados.
+      const accepted = [...local.items];
       settled.forEach((res, i) => {
         const p = providers[i];
         if (res.status === 'fulfilled') {
-          const scored = res.value.items.map((it) => ({ it, score: relevant(it) })).filter((x) => x.score > 0);
+          const scored = res.value.items.map((it) => ({ it: canonicalize(it), score: relevant(it) })).filter((x) => x.score > 0);
           scored.sort((a, b) => b.score - a.score);
           const fresh = scored.map((x) => x.it).filter((it) => {
-            const k = looseKey(it);
-            if (seen.has(k)) return false;
-            seen.add(k);
+            if (accepted.some((a) => samePerfume(a, it))) return false;
+            accepted.push(it);
             return true;
           });
           const discarded = res.value.items.length - scored.length;
@@ -89,12 +96,11 @@ export class CatalogService {
     // Nome exato primeiro (de qualquer fonte), depois os demais na ordem de relevância.
     if (wantRemote) items = [...items.filter(exact), ...items.filter((it) => !exact(it))];
 
-    // Deduplicação final (mesma marca, nome e concentração).
-    const unique = new Map();
-    for (const it of items) if (!unique.has(dedupeKey(it))) unique.set(dedupeKey(it), it);
+    // Deduplicação final pela identidade do perfume (a primeira ocorrência prevalece).
+    const unique = dedupeItems(items);
 
     return {
-      items: [...unique.values()],
+      items: unique,
       total,
       hasMore: local.hasMore,
       nextOffset: offset + limit,
@@ -114,12 +120,12 @@ export class CatalogService {
   async resolve(item, { signal } = {}) {
     const p = this.providerFor(item);
     if (!p) return null;
-    const record = await p.getById(item.id, { signal });
+    const record = canonicalize(await p.getById(item.id, { signal }));
     if (!record) return null;
     if (record.provenance?.type === 'api-externa') {
       // Se a fonte externa trouxe um perfume que existe na base local, prioriza o registro local.
-      const local = await this.local.search(`${record.brand} ${record.name}`, { limit: 3 });
-      const match = local.items.find((x) => looseKey(x) === looseKey(record));
+      const local = await this.local.search(`${record.brand} ${record.name}`, { limit: 5 });
+      const match = local.items.find((x) => samePerfume(x, record));
       if (match) return this.local.getById(match.id);
     }
     return record;
@@ -131,27 +137,35 @@ export class CatalogService {
       ...this.remoteProviders().filter((p) => p.useForCandidates).map((p) => p.getCandidates(profile, opts)),
     ]);
     const out = new Map();
-    const byName = new Map();
+    const byIdentity = new Map();
     for (const l of lists) {
       if (l.status !== 'fulfilled') continue;
-      for (const r of l.value) {
-        const k = looseKey(r);
-        const same = byName.get(k) || [];
-        // Mesmo perfume quando a concentração coincide ou uma delas é desconhecida (a base local vem primeiro).
-        if (same.some((x) => !x.concentration || !r.concentration || x.concentration === r.concentration)) continue;
+      for (const raw of l.value) {
+        const r = canonicalize(raw);
+        const k = identityOf(r).key;
+        const same = byIdentity.get(k) || [];
+        // Mesmo perfume (identity.js): a base local vem primeiro e prevalece.
+        if (same.some((x) => samePerfume(x, r))) continue;
         same.push(r);
-        byName.set(k, same);
-        out.set(`${k}|${r.concentration || ''}`, r);
+        byIdentity.set(k, same);
+        out.set(`${k}|${r.concentration || ''}|${same.length}`, r);
       }
     }
     // Candidato externo que já existe na base local: usa o registro local (fonte verificada).
     const localRows = this.local.rows || [];
-    if (!this.localByName) this.localByName = new Map(localRows.map((row) => [looseKey(row), row]));
+    if (!this.localByIdentity) {
+      this.localByIdentity = new Map();
+      for (const row of localRows) {
+        const k = identityOf(row).key;
+        if (!this.localByIdentity.has(k)) this.localByIdentity.set(k, []);
+        this.localByIdentity.get(k).push(row);
+      }
+    }
     const swaps = [];
     for (const [key, r] of out) {
       if (r.provenance?.type !== 'api-externa') continue;
-      const row = this.localByName.get(looseKey(r));
-      if (row && (!row.concentration || !r.concentration || row.concentration === r.concentration)) swaps.push([key, row.id]);
+      const row = (this.localByIdentity.get(identityOf(r).key) || []).find((x) => samePerfume(x, r));
+      if (row) swaps.push([key, row.id]);
     }
     if (swaps.length) {
       const recs = await this.local.getMany(swaps.map(([, id]) => id));

@@ -1,12 +1,48 @@
 {
- "generatedAt": "2026-12-09T03:16:17.179Z",
- "recordCount": 2085,
+ "generatedAt": "2026-12-09T12:24:18.070Z",
+ "recordCount": 2080,
  "errors": [],
  "warnings": [],
  "duplicatesRemoved": [
   {
    "id": "sc-afnan-supremacy-collectors-edition-2",
-   "duplicateOf": "sc-afnan-supremacy-collectors-edition"
+   "duplicateOf": "sc-afnan-supremacy-collectors-edition",
+   "reason": "mesmo nome e concentração"
+  },
+  {
+   "id": "sc-givenchy-irresistible-parfum",
+   "duplicateOf": "sc-givenchy-irresistible-givenchy",
+   "reason": "mesma identidade (identity.js)",
+   "name": "Irresistible",
+   "keptName": "Irresistible Givenchy"
+  },
+  {
+   "id": "fh-guerlain-aqua-allegoria-nerolia-vetiver-forte",
+   "duplicateOf": "sc-guerlain-aqua-allegoria-forte-nerolia-vetiver",
+   "reason": "mesma identidade (identity.js)",
+   "name": "Aqua Allegoria Nerolia Vetiver Forte",
+   "keptName": "Aqua Allegoria Forte Nerolia Vetiver"
+  },
+  {
+   "id": "fh-lancome-tresor-la-nuit",
+   "duplicateOf": "sc-lancome-la-nuit-tresor",
+   "reason": "mesma identidade (identity.js)",
+   "name": "Tresor la Nuit",
+   "keptName": "La Nuit Trésor"
+  },
+  {
+   "id": "fh-rabanne-phantom-parfum",
+   "duplicateOf": "sc-rabanne-phantom-parfum",
+   "reason": "mesma identidade (identity.js)",
+   "name": "Phantom",
+   "keptName": "Phantom Parfum"
+  },
+  {
+   "id": "fh-valentino-uomo-born-in-roma",
+   "duplicateOf": "sc-valentino-born-in-roma-uomo",
+   "reason": "mesma identidade (identity.js)",
+   "name": "Uomo Born in Roma",
+   "keptName": "Uomo Born in Roma"
   }
  ],
  "unmatchedNotes": [],
@@ -702,7 +738,6 @@
   "fh-guerlain-aqua-allegoria-flora-cherrysia",
   "fh-guerlain-aqua-allegoria-flora-salvaggia",
   "fh-guerlain-aqua-allegoria-mandarine-basilic-forte",
-  "fh-guerlain-aqua-allegoria-nerolia-vetiver-forte",
   "fh-guerlain-insolence",
   "fh-guerlain-la-petite-robe-noire-intense",
   "fh-guerlain-lapetite-robe-noire",
@@ -764,7 +799,6 @@
   "fh-lacoste-l-12-12-rose",
   "fh-lacoste-lhomme",
   "fh-lacoste-red",
-  "fh-lancome-tresor-la-nuit",
   "fh-lartisan-parfumeur-mure-et-musc",
   "fh-lattafa-ajwad",
   "fh-lattafa-ajwad-pink-of-pink",
@@ -960,7 +994,6 @@
   "fh-valentino-donna-born-in-roma-extradose",
   "fh-valentino-donna-born-in-roma-purple-melancholia",
   "fh-valentino-donna-born-in-roma-the-gold",
-  "fh-valentino-uomo-born-in-roma",
   "fh-versace-atelier-cedrat-de-diamante",
   "fh-versace-atelier-iris-delite",
   "fh-versace-atelier-jasmine-au-soleil",

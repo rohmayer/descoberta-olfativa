@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "catalogVersion": "2026-10-29+2085+c60fab82f3",
- "generatedAt": "2026-12-09T03:16:17.179Z",
- "recordCount": 2085,
+ "catalogVersion": "2026-10-29+2080+7d9625ea53",
+ "generatedAt": "2026-12-09T12:24:18.070Z",
+ "recordCount": 2080,
  "index": "catalog/index.json",
  "taxonomy": "olfactory-taxonomy.json",
  "shards": [
@@ -24,7 +24,7 @@
   },
   {
    "file": "catalog/shard-004.json",
-   "count": 85
+   "count": 80
   }
  ],
  "sources": [
@@ -74,8 +74,8 @@
  ],
  "stats": {
   "byCategory": {
-   "designer": 843,
-   "tradicional": 90,
+   "designer": 839,
+   "tradicional": 89,
    "nicho": 663,
    "arabe": 469,
    "artesanal": 11,
@@ -83,12 +83,12 @@
    "outra": 4
   },
   "byAudience": {
-   "desconhecido": 1876,
+   "desconhecido": 1871,
    "masculino": 124,
    "feminino": 85
   },
-  "withPopularityBR": 181,
+  "withPopularityBR": 180,
   "withAuthorizedImage": 14,
-  "withPyramid": 1893
+  "withPyramid": 1888
  }
 }

@@ -1,5 +1,13 @@
 # Registro de alterações
 
+## 1.4.1 — 2026-12-09 (deduplicação entre fontes)
+
+- **Tony Iommi Deified (Xerjoff)** aparece uma vez só: "Deified Tony Iommi Parfum" (Scento) e "Tony Iommi Deified" (10ML) são a mesma versão (mesma casa, Parfum, pirâmide idêntica, conferida em 2026-12-09) e viram um perfume canônico; os outros nomes ficam como apelidos de busca. "Tony Iommi Monkey Special" continua separado.
+- **Regra única de identidade** (`js/services/identity.js`) usada no build do catálogo e na busca ao vivo (base local, Scento e 10ML): casa sem "By" e sem sufixos (Paris, London, Parfums Prives…), nome sem a marca e sem a concentração escrita no fim, nomes alternativos verificados com evidência registrada. Na amostra de buscas gravada, 74 pares que a regra antiga (marca e nome exatos) deixava duplicados passam a ser unificados; nenhum duplicado visível restante.
+- **Flankers e concentrações diferentes nunca são unificados**: Sauvage, Sauvage Elixir, Sauvage Parfum e Sauvage EDP; Khamrah e Khamrah Qahwa; Fakhar e Fakhar Extrait; "Wanted" e "Wanted Eau de Parfum" continuam separados (testes incluídos).
+- **Catálogo**: 2.085 → 2.080 perfumes, unificando 5 duplicados entre fontes, todos conferidos: Phantom Parfum (Fragrance Hunter × Scento), Irresistible (Givenchy, dois registros Scento), Uomo Born in Roma, La Nuit Trésor e Aqua Allegoria Forte Nerolia Vetiver (palavras em outra ordem, pirâmides conferidas). Nomes ambíguos da Scento ("Born in Roma Extradose", "Born in Roma Purple Melancholia", sem Donna/Uomo) ficaram separados, para revisão.
+- Testes: 126 unitários e de integração; e2e completo em navegador emulado (Playwright), não em aparelhos físicos.
+
 ## 1.4.0 — 2026-12-09 (Fase 4 consolidada)
 
 - **Busca**: a mesma regra de relevância vale para a base local, a Scento e a 10ML. Todas as palavras distintivas precisam corresponder; só a marca ou uma palavra genérica em comum não bastam ("egeo bomb black" não traz Black Opium; "amouage outlands" só traz Outlands; "queen of arabia" não traz Queen of Silk). Concentração e "for men/for women" só reordenam. Sem resultado relevante, a tela diz "não encontrado" e oferece o cadastro manual. Testes negativos incluídos.

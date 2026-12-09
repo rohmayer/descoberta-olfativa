@@ -27,23 +27,23 @@
    }
   ],
   "catalog": {
-   "fragrances": 2085,
+   "fragrances": 2080,
    "brands": 186,
-   "withFullPyramid": 1843,
-   "withAnyNotes": 2085,
-   "withFamily": 1482,
-   "withConcentration": 1279,
+   "withFullPyramid": 1838,
+   "withAnyNotes": 2080,
+   "withFamily": 1481,
+   "withConcentration": 1278,
    "withImage": 14,
-   "sufficient": 1481,
+   "sufficient": 1480,
    "recentSince2022": 18,
    "byProvider": {
-    "scento-db": 1478,
+    "scento-db": 1477,
     "catálogo por marca": 11,
-    "fragrance-hunter": 596
+    "fragrance-hunter": 592
    },
    "byCategory": {
-    "designer": 843,
-    "tradicional": 90,
+    "designer": 839,
+    "tradicional": 89,
     "nicho": 663,
     "arabe": 469,
     "artesanal": 11,
@@ -1107,7 +1107,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 3,
+      "shown": 2,
       "remoteQueried": true
      },
      "anywhere": true
@@ -1629,7 +1629,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 2,
+      "shown": 1,
       "remoteQueried": true
      },
      "anywhere": true
@@ -1779,7 +1779,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 5,
+      "shown": 4,
       "remoteQueried": true
      },
      "anywhere": true
@@ -2139,7 +2139,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 8,
+      "shown": 7,
       "remoteQueried": true
      },
      "anywhere": true
@@ -3083,7 +3083,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 8,
+      "shown": 7,
       "remoteQueried": true
      },
      "anywhere": true
@@ -3195,7 +3195,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 11,
+      "shown": 10,
       "remoteQueried": true
      },
      "anywhere": true
@@ -4163,7 +4163,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 3,
+      "shown": 2,
       "remoteQueried": true
      },
      "anywhere": true
@@ -4777,7 +4777,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 6,
+      "shown": 5,
       "remoteQueried": true
      },
      "anywhere": true
@@ -5691,7 +5691,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 4,
+      "shown": 2,
       "remoteQueried": true
      },
      "anywhere": true
@@ -5753,7 +5753,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 4,
+      "shown": 3,
       "remoteQueried": true
      },
      "anywhere": true
@@ -7618,7 +7618,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 5,
+      "shown": 4,
       "remoteQueried": true
      },
      "anywhere": true
@@ -8566,7 +8566,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 4,
+      "shown": 3,
       "remoteQueried": true
      },
      "anywhere": true
@@ -8699,14 +8699,14 @@
      "local": {
       "inCatalog": true,
       "position": 1,
-      "top": "Born In Roma Uomo — Valentino",
+      "top": "Uomo Born in Roma — Valentino",
       "shownWhenAbsent": 0
      },
      "localInfo": {
       "notes": true,
       "pyramid": true,
-      "family": false,
-      "concentration": null,
+      "family": true,
+      "concentration": "eau-de-toilette",
       "image": false
      },
      "ext": {
@@ -8740,7 +8740,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 6,
+      "shown": 5,
       "remoteQueried": false
      },
      "anywhere": true
@@ -8858,7 +8858,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 6,
+      "shown": 5,
       "remoteQueried": true
      },
      "anywhere": true
@@ -9076,7 +9076,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 7,
+      "shown": 6,
       "remoteQueried": true
      },
      "anywhere": true
@@ -10270,7 +10270,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 3,
+      "shown": 2,
       "remoteQueried": true
      },
      "anywhere": true
@@ -11236,8 +11236,8 @@
      "audience": "masculino",
      "local": {
       "inCatalog": true,
-      "position": 2,
-      "top": "Phantom — Rabanne",
+      "position": 1,
+      "top": "Phantom Parfum — Rabanne",
       "shownWhenAbsent": 0
      },
      "localInfo": {
@@ -11282,9 +11282,9 @@
       }
      },
      "combined": {
-      "position": 2,
+      "position": 1,
       "via": "local",
-      "shown": 5,
+      "shown": 4,
       "remoteQueried": false
      },
      "anywhere": true
@@ -12548,7 +12548,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 2,
+      "shown": 1,
       "remoteQueried": true
      },
      "anywhere": true
@@ -12604,7 +12604,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 2,
+      "shown": 1,
       "remoteQueried": true
      },
      "anywhere": true
@@ -12660,7 +12660,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 2,
+      "shown": 1,
       "remoteQueried": true
      },
      "anywhere": true
@@ -14076,7 +14076,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 8,
+      "shown": 6,
       "remoteQueried": true
      },
      "anywhere": true
@@ -14244,7 +14244,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 4,
+      "shown": 3,
       "remoteQueried": true
      },
      "anywhere": true
@@ -14306,7 +14306,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 3,
+      "shown": 2,
       "remoteQueried": true
      },
      "anywhere": true
@@ -14481,7 +14481,7 @@
       "position": 1,
       "via": "local",
       "shown": 4,
-      "remoteQueried": false
+      "remoteQueried": true
      },
      "anywhere": true
     },
@@ -14922,7 +14922,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 7,
+      "shown": 6,
       "remoteQueried": true
      },
      "anywhere": true
@@ -15034,7 +15034,7 @@
      "combined": {
       "position": 4,
       "via": "10ml",
-      "shown": 11,
+      "shown": 10,
       "remoteQueried": true
      },
      "anywhere": true
@@ -15258,8 +15258,8 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 4,
-      "remoteQueried": false
+      "shown": 3,
+      "remoteQueried": true
      },
      "anywhere": true
     },
@@ -15358,7 +15358,7 @@
      "combined": {
       "position": 1,
       "via": "10ml",
-      "shown": 3,
+      "shown": 2,
       "remoteQueried": true
      },
      "anywhere": true
@@ -15564,7 +15564,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 3,
+      "shown": 2,
       "remoteQueried": true
      },
      "anywhere": true

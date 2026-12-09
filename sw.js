@@ -3,12 +3,12 @@
  * e do catálogo (stale-while-revalidate). Apenas recursos da própria origem são armazenados;
  * respostas de APIs externas nunca passam por este cache.
  */
-const VERSION = 'do-v1.4-2026-12-09';
+const VERSION = 'do-v1.4.1-2026-12-09';
 const SHELL = [
   './', 'index.html', 'style.css', 'script.js', 'manifest.webmanifest', 'assets/favicon.svg',
   'js/app.js', 'js/config.js',
   'js/engine/features.js', 'js/engine/similarity.js', 'js/engine/olfactory-profile.js', 'js/engine/recommendation.js', 'js/engine/archetypes.js', 'js/engine/narrative.js',
-  'js/providers/base-provider.js', 'js/providers/local-provider.js', 'js/providers/scento-provider.js', 'js/providers/tenml-provider.js', 'js/services/relevance.js', 'js/providers/noteboxd-provider.js', 'js/providers/fragrantica-provider.js', 'js/providers/manual-provider.js',
+  'js/providers/base-provider.js', 'js/providers/local-provider.js', 'js/providers/scento-provider.js', 'js/providers/tenml-provider.js', 'js/services/relevance.js', 'js/services/identity.js', 'js/providers/noteboxd-provider.js', 'js/providers/fragrantica-provider.js', 'js/providers/manual-provider.js',
   'js/services/catalog-service.js', 'js/services/search-index.js',
   'js/ui/selection-view.js', 'js/ui/preferences-view.js', 'js/ui/result-view.js', 'js/ui/charts.js', 'js/ui/share-card.js', 'js/ui/labels.js', 'js/ui/bottle.js',
   'js/utils/text.js', 'js/utils/dom.js', 'js/utils/http.js', 'js/utils/storage.js',

@@ -28,6 +28,7 @@ import { quantize } from '../js/engine/similarity.js';
 import { validateBrandFile } from './lib/brand-records.mjs';
 import { validateImageEntry, publicImage } from './lib/images.mjs';
 import { cleanTitle, fhBrand, nameVariants, brandlessAlias, ACCORD_TO_CHARACTER } from './lib/fragrance-hunter.mjs';
+import { identityOf, samePerfume, canonicalEntry } from '../js/services/identity.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'data', 'source');
@@ -546,6 +547,7 @@ for (const e of popularity.entries) if (!popularity.tiers[e.tier]) throw new Err
 const errors = [...brandErrors, ...imageErrors];
 const seenIds = new Set();
 const seenKeys = new Map();
+const seenIdentities = new Map();
 const duplicates = [];
 const final = [];
 
@@ -554,9 +556,21 @@ for (const r of records) {
   if (r.family && !model.familyById.has(r.family)) { errors.push(`${r.id}: família inválida "${r.family}"`); continue; }
   const key = `${normalize(r.brand)}|${normalize(r.name)}|${r.concentration || ''}`;
   if (seenIds.has(r.id) || seenKeys.has(key)) {
-    duplicates.push({ id: r.id, duplicateOf: seenKeys.get(key) || r.id });
+    duplicates.push({ id: r.id, duplicateOf: seenKeys.get(key) || r.id, reason: 'mesmo nome e concentração' });
     continue;
   }
+  // Mesma identidade entre fontes (js/services/identity.js): marca sem sufixos, nome sem a marca e sem a
+  // concentração escrita no fim, nomes alternativos verificados. O primeiro registro (fonte prioritária)
+  // prevalece; o nome do descartado vira apelido de busca. Flankers e concentrações diferentes não entram.
+  const ident = identityOf(r);
+  const kept = (seenIdentities.get(ident.key) || []).find((x) => samePerfume(x.record, r));
+  if (kept) {
+    duplicates.push({ id: r.id, duplicateOf: kept.record.id, reason: 'mesma identidade (identity.js)', name: r.name, keptName: kept.record.name });
+    if (normalize(r.name) !== normalize(kept.record.name)) kept.record.aliases = [...new Set([...(kept.record.aliases || []), r.name])];
+    continue;
+  }
+  if (!seenIdentities.has(ident.key)) seenIdentities.set(ident.key, []);
+  seenIdentities.get(ident.key).push({ record: r });
   seenIds.add(r.id);
   seenKeys.set(key, r.id);
 
@@ -572,6 +586,15 @@ for (const r of records) {
     imageUsed.add(imgKey);
   }
 
+  // Nome canônico verificado (identity.js): o nome da fonte vira apelido de busca. Feito depois das
+  // buscas de popularidade e imagem, que usam o nome original como chave.
+  const canon = canonicalEntry(r);
+  if (canon && canon.name !== r.name) {
+    r.aliases = [...new Set([...(r.aliases || []), r.name])];
+    r.name = canon.name;
+  }
+  // Concentração registrada na evidência da entrada canônica (declarada por uma fonte, nunca deduzida).
+  if (canon && !r.concentration && canon.concentration) r.concentration = canon.concentration;
   const f = model.vectorize(r);
   if (!f.blocks.length) { errors.push(`${r.id}: sem dados olfativos utilizáveis`); continue; }
   const ctx = deriveContext(r);

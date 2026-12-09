@@ -24,13 +24,13 @@ Publicação: `https://rohmayer.github.io/descoberta-olfativa/` (GitHub Pages). 
 | Conversão | Painel lateral fixo (`position: sticky`) no resultado, em telas a partir de 1100 px: card do grupo gratuito de ofertas no WhatsApp ("Entrar no grupo de ofertas") e card do Instagram ("Seguir Roger Mayer"). Em telas menores, os mesmos dois cards aparecem uma única vez, compactos, depois das recomendações. Sem pop-ups. O resultado nunca depende de entrar no grupo e nenhum dado do visitante é enviado. Links em `js/config.js` (`offersGroupUrl`, `instagramUrl`). |
 | Imagens | Miniatura do frasco na busca, na seleção e nas recomendações, só com imagem autorizada para a concentração exata; placeholder neutro nos demais ([`docs/IMAGES.md`](docs/IMAGES.md)). |
 | Persistência | Só o teste em andamento fica salvo; ao gerar o resultado, as respostas são apagadas. |
-| Offline e versão | Service worker mantém o app e o catálogo disponíveis após o primeiro acesso; o catálogo é sempre conferido na rede primeiro e cada publicação muda a versão do cache. O rodapé mostra a versão do app e do catálogo (ex.: `v1.4.0 · catálogo … · 2.085 perfumes`). |
+| Offline e versão | Service worker mantém o app e o catálogo disponíveis após o primeiro acesso; o catálogo é sempre conferido na rede primeiro e cada publicação muda a versão do cache. O rodapé mostra a versão do app e do catálogo (ex.: `v1.4.1 · catálogo … · 2.080 perfumes`). |
 
 ## Fontes de dados
 
 | Fonte | Situação | Uso |
 |---|---|---|
-| **Scento Perfume Database** (versão 2026.10.29, a mais recente em 08/12/2026) | **Integrada** — licença CC BY 4.0, redistribuição permitida com atribuição | Catálogo local: 1.478 perfumes da Scento (2.085 no total, 187 casas), 420 matérias-primas |
+| **Scento Perfume Database** (versão 2026.10.29, a mais recente em 08/12/2026) | **Integrada** — licença CC BY 4.0, redistribuição permitida com atribuição | Catálogo local: 1.478 perfumes da Scento (2.080 no total, 187 casas), 420 matérias-primas |
 | **Scento Perfume API** | **Integrada e validada ao vivo** em 08/12/2026. Gratuita, sem chave, CORS aberto, termos lidos | Busca complementar quando a base local traz poucos resultados; respostas não são incorporadas à base |
 | **10ML Fragrance Index** (v1.4) | **Integrada ao vivo**. Gratuita, sem chave, uso comercial e cache permitidos; crédito "Data: 10ML Fragrance Index" obrigatório | Busca complementar e candidatos de recomendação (6.018 perfumes, 249 casas); nada é copiado para o GitHub |
 | Catálogo próprio por marca | Estrutura e validação prontas | L'Occitane au Brésil: 5 perfumes do site oficial. Chanel: 6 perfumes da Wikipédia (CC BY-SA, parciais). 18 marcas brasileiras e ZARA estruturadas; as demais aguardam fonte ou autorização |

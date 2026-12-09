@@ -88,7 +88,7 @@ Amostra: `data/source/coverage-sample-complementar.json` (versão 2026-12-09), 2
 | Métrica | Base local | Scento Perfume API | 10ML Fragrance Index | Combinado (o que o visitante vê) |
 |---|---:|---:|---:|---:|
 | Encontrados | 114/200 (57.0%) | 69/200 (34.5%) | 132/200 (66.0%) | 145/200 (72.5%) |
-| Encontrados em 1º lugar | 112/200 (56.0%) | 68/200 (34.0%) | 122/200 (61.0%) | 143/200 (71.5%) |
+| Encontrados em 1º lugar | 113/200 (56.5%) | 68/200 (34.0%) | 122/200 (61.0%) | 144/200 (72.0%) |
 | Existe na fonte | 114/200 (57.0%) | 69/200 (34.5%) | 132/200 (66.0%) | 145/200 (72.5%) |
 | Existe, mas a busca não trouxe | 0 | 0 | 0 | 0 |
 | Sem o perfume, mas mostrou outros (irrelevantes) | 9 | 7 | 13 | 10 |
@@ -125,8 +125,8 @@ Buscas em que o visitante veria resultados sem o perfume procurado: "essencial o
 |---|---:|
 | Com alguma nota | 144/145 (99.3%) |
 | Com pirâmide completa | 120/145 (82.8%) |
-| Com família olfativa | 118/145 (81.4%) |
-| Com concentração | 102/145 (70.3%) |
+| Com família olfativa | 119/145 (82.1%) |
+| Com concentração | 103/145 (71.0%) |
 | Com imagem autorizada | 3/145 (2.1%) |
 
 ### Por marca (marcas com 2 ou mais itens)
@@ -174,28 +174,28 @@ Buscas em que o visitante veria resultados sem o perfume procurado: "essencial o
 
 | Métrica | Valor |
 |---|---:|
-| Fragrâncias | 2085 |
+| Fragrâncias | 2080 |
 | Marcas | 186 |
-| Com pirâmide completa (saída, coração e fundo) | 1843/2085 (88.4%) |
-| Com alguma nota | 2085/2085 (100.0%) |
-| Com família olfativa conhecida | 1482/2085 (71.1%) |
-| Com concentração conhecida | 1279/2085 (61.3%) |
-| Com dados olfativos suficientes (completude ≥ 0,6, o limite usado pelo algoritmo) | 1481/2085 (71.0%) |
+| Com pirâmide completa (saída, coração e fundo) | 1838/2080 (88.4%) |
+| Com alguma nota | 2080/2080 (100.0%) |
+| Com família olfativa conhecida | 1481/2080 (71.2%) |
+| Com concentração conhecida | 1278/2080 (61.4%) |
+| Com dados olfativos suficientes (completude ≥ 0,6, o limite usado pelo algoritmo) | 1480/2080 (71.2%) |
 | Com imagem autorizada | 14 |
 | Com ano ≥ 2022 conhecido (lançamentos recentes) | 18 |
 
 | Origem do registro | Perfumes |
 |---|---:|
-| scento-db | 1478 |
-| fragrance-hunter | 596 |
+| scento-db | 1477 |
+| fragrance-hunter | 592 |
 | catálogo por marca | 11 |
 
 | Categoria | Perfumes |
 |---|---:|
-| designer | 843 |
+| designer | 839 |
 | nicho | 663 |
 | arabe | 469 |
-| tradicional | 90 |
+| tradicional | 89 |
 | artesanal | 11 |
 | nacional | 5 |
 | outra | 4 |
@@ -415,7 +415,7 @@ Buscas em que o visitante veria resultados sem o perfume procurado: "essencial o
 | myslf | MYSLF — Yves Saint Laurent | recente | 2º | 1º | 1º | 1º (local) |
 | libre flowers & flames | Libre Flowers & Flames — Yves Saint Laurent | recente | 1º | não | não | 1º (local) |
 | the most wanted parfum | The Most Wanted Parfum — Azzaro | recente | 1º | 1º | não | 1º (local) |
-| phantom parfum | Phantom Parfum — Rabanne | recente | 2º | 1º | 3º | 2º (local) |
+| phantom parfum | Phantom Parfum — Rabanne | recente | 1º | 1º | 3º | 1º (local) |
 | invictus victory elixir | Invictus Victory Elixir — Rabanne | recente | 1º | 1º | 1º | 1º (local) |
 | 1 million royal | 1 Million Royal — Rabanne | recente | 1º | não | 1º | 1º (local) |
 | fame rabanne | Fame — Rabanne | recente | 1º | 1º | 1º | 1º (local) |

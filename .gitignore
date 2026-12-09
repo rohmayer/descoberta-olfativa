@@ -2,3 +2,7 @@ node_modules/
 .DS_Store
 *.log
 test-results/
+
+# Dados brutos de curadoria externa e registros pendentes de autorização: nunca publicar
+private/
+data/private/

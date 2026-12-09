@@ -51,13 +51,13 @@ Para imagens cedidas pela marca, use `"license": "Autorização da marca"` e `au
 | Hermès Twilly d'Hermès EDP | CC BY-SA 3.0 | Open Beauty Facts |
 | Yves Saint Laurent Mon Paris EDP | CC BY-SA 3.0 | Open Beauty Facts |
 
-**14 de 2.085 perfumes** têm imagem autorizada. As fotos do Open Beauty Facts são de colaboradores, sob CC BY-SA 3.0: o crédito "Foto: colaboradores do Open Beauty Facts, CC BY-SA 3.0" aparece no cartão, com link para a página do produto. Os termos do Open Beauty Facts avisam que desenhos de embalagem e marcas podem ter direitos de terceiros; as fotos são usadas só para identificar o perfume.
+**14 de 2.080 perfumes** têm imagem autorizada. As fotos do Open Beauty Facts são de colaboradores, sob CC BY-SA 3.0: o crédito "Foto: colaboradores do Open Beauty Facts, CC BY-SA 3.0" aparece no cartão, com link para a página do produto. Os termos do Open Beauty Facts avisam que desenhos de embalagem e marcas podem ter direitos de terceiros; as fotos são usadas só para identificar o perfume.
 
 Como foram escolhidas: dos 464 produtos de perfume do Open Beauty Facts, só entraram os que têm marca, nome e concentração **idênticos** a um registro do catálogo (flankers como "Sport", "Intense" ou "In White" não contam) e cuja foto mostra a concentração legível no rótulo. 13 candidatas foram recusadas (rótulo ilegível, frasco cortado ou foto de caixa); estão listadas em `rejected` em `data/source/images.json`.
 
 Recusadas anteriormente: Chanel Égoïste (Commons, sem descrição da concentração) e Bleu de Chanel (arquivo de uso não livre da Wikipédia).
 
-**Revisão da v1.4 (2026-12-09):** nenhuma fonte nova de imagens com licença verificável foi encontrada. A 10ML Fragrance Index não fornece imagens; Scento e Fragrance Hunter licenciam dados, não fotos (a licença de uma base de dados não cobre as imagens); os sites das marcas não publicam licença de uso das fotos. As imagens dos perfumes vindos das fontes externas ao vivo usam o placeholder neutro. O total continua **14**, e 14 de 2.085 é a contagem real (0,7%).
+**Revisão da v1.4 (2026-12-09):** nenhuma fonte nova de imagens com licença verificável foi encontrada. A 10ML Fragrance Index não fornece imagens; Scento e Fragrance Hunter licenciam dados, não fotos (a licença de uma base de dados não cobre as imagens); os sites das marcas não publicam licença de uso das fotos. As imagens dos perfumes vindos das fontes externas ao vivo usam o placeholder neutro. O total continua **14**, e 14 de 2.080 é a contagem real (0,7%).
 
 Ampliar a cobertura depende de:
 

@@ -6,11 +6,26 @@ import { CATEGORY_LABELS, CONCENTRATION_LABELS, RATING_LABELS, RELATION_LABELS, 
 import { sanitizeInput } from '../utils/text.js';
 import { MANUAL_CATEGORIES } from '../providers/manual-provider.js';
 import { bottle } from './bottle.js';
+import { evidenceLevel } from '../engine/recommendation.js';
 
 const ICON_CHEV = () => h('svg', { class: 'result__chev', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('path', { d: 'M9 6l6 6-6 6', __svg: true }));
 const ICON_X = () => h('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', __svg: true }, h('path', { d: 'M6 6l12 12M18 6L6 18', __svg: true }));
 
 export function createSelectionView(app) {
+  /**
+   * Nota discreta para perfumes selecionados com poucos dados olfativos (v1.4.4).
+   * busca: não influencia o DNA. familia: influência reduzida (peso pela evidência no perfil).
+   */
+  const EVIDENCE_NOTES = {
+    busca: 'Sem dados olfativos publicados · não influencia o seu DNA olfativo',
+    familia: 'Só a família olfativa publicada · influência reduzida no seu DNA olfativo',
+  };
+  function evidenceNote(r) {
+    const level = r.searchOnly ? 'busca' : app.model ? evidenceLevel(r, app.model) : null;
+    const text = EVIDENCE_NOTES[level];
+    return text ? h('div', { class: 'pick__flags' }, h('span', { class: 'tag tag--muted', 'data-evidence': level }, text)) : null;
+  }
+
   const input = $('#search-input');
   const resultsEl = $('#search-results');
   const footerEl = $('#search-footer');
@@ -195,7 +210,7 @@ export function createSelectionView(app) {
             type: 'button', class: 'chip chip--sm', 'aria-pressed': String(s.relation === k),
             onclick: () => { s.relation = s.relation === k ? null : k; app.save(); renderSelection(); },
           }, label)))),
-        r.searchOnly ? h('div', { class: 'pick__flags' }, h('span', { class: 'tag tag--muted' }, 'Sem notas olfativas publicadas · não influencia o perfil')) : null,
+        evidenceNote(r),
         r.credit ? h('div', { class: 'pick__flags' }, h('a', { class: 'credit-link', href: r.credit.url, target: '_blank', rel: 'noopener noreferrer' }, r.credit.text))
           : prov && prov !== 'fonte-licenciada' ? h('div', { class: 'pick__flags' }, h('span', { class: 'tag tag--muted' }, r.source?.sourceType === 'base-aberta-licenciada' || prov === 'base-aberta' ? 'Fonte aberta · dados parciais' : prov === 'api-externa' ? (r.source?.cite || PROVENANCE_LABELS[prov]) : (PROVENANCE_LABELS[prov] || prov))) : null,
       ));

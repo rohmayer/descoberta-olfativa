@@ -153,3 +153,40 @@ test('categorias de recomendação incluem árabe, designer e nicho quando compa
   const ids = recs.byCategory.map((g) => g.id);
   for (const g of ['arabe', 'designer', 'nicho']) assert.ok(ids.includes(g), g);
 });
+
+test('elegibilidade (v1.4.4): só família não é recomendado; parcial tem afinidade limitada; busca fica fora', async () => {
+  const { evidenceLevel, isRecommendable, DEFAULT_RECOMMENDATION_CONFIG: CFG } = await import('../js/engine/recommendation.js');
+  const sauvage = find('Sauvage', 'Dior');
+  assert.equal(evidenceLevel(sauvage, model), 'completo');
+  const familyOnly = { ...sauvage, id: 'fam-only', name: 'Só Família', notes: {}, character: [], dims: {} };
+  const partial = { ...sauvage, id: 'partial', name: 'Parcial', notes: { flat: ['bergamot', 'pepper'] }, character: [], dims: {} };
+  const nameOnly = { id: 'name-only', name: 'Só Nome', brand: 'X', notes: {}, searchOnly: true };
+  assert.equal(evidenceLevel(familyOnly, model), 'familia');
+  assert.equal(evidenceLevel(partial, model), 'parcial');
+  assert.equal(evidenceLevel(nameOnly, model), 'busca');
+  assert.ok(!isRecommendable('familia') && !isRecommendable('busca') && isRecommendable('parcial'));
+
+  const entries = [entry('Sauvage', 'Dior', 'amo'), entry('Bleu de Chanel', 'Chanel', 'amo'), entry('Acqua di Giò', 'Giorgio Armani', 'gosto')].filter((e) => e.record);
+  const profile = computeProfile(entries, {}, model);
+  const cands = [familyOnly, partial, nameOnly, ...allRecords().filter((r) => !entries.some((e) => e.record.id === r.id)).slice(0, 300)];
+  const recs = rankRecommendations(profile, cands, {}, model, entries.map((e) => e.record));
+  const ids = recs.items.map((c) => c.record.id);
+  assert.ok(!ids.includes('fam-only'), 'só família nunca aparece como recomendação');
+  assert.ok(!ids.includes('name-only'), 'só busca nunca aparece como recomendação');
+  assert.ok(recs.notRecommendable.familia >= 1 && recs.notRecommendable.busca >= 1);
+  for (const c of recs.items) {
+    assert.ok(['parcial', 'completo'].includes(c.evidence));
+    if (c.evidence === 'parcial') assert.ok(c.affinity <= Math.round(CFG.eligibility.partialMaxScore * 100), `${c.record.name}: afinidade alta sem evidência suficiente`);
+    assert.ok(c.affinity < 100);
+  }
+});
+
+test('elegibilidade: perfume só com família ainda entra no DNA, com peso menor que um completo', () => {
+  const sauvage = find('Sauvage', 'Dior');
+  const familyOnly = { ...sauvage, id: 'fam-only-2', notes: {}, character: [], dims: {} };
+  const full = model.vectorize(sauvage);
+  const fam = model.vectorize(familyOnly);
+  assert.ok(fam.blocks.length === 1 && fam.evidence < full.evidence);
+  const profile = computeProfile([{ record: familyOnly, rating: 'amo', relation: null }], {}, model);
+  assert.ok(profile.hasSignal);
+});

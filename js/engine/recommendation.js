@@ -26,10 +26,15 @@ export const DEFAULT_RECOMMENDATION_CONFIG = Object.freeze({
   nearDuplicatePenalty: 0.04,
   initialCount: 6,
   /**
-   * Perfume sem notas publicadas (só a família, classificação editorial): a semelhança vem apenas
-   * da família, então a pontuação é reduzida por este fator. Afinidade nunca chega a 100 (certeza).
+   * Elegibilidade por evidência olfativa (v1.4.4; substitui o fator de 0,9 para "só família" da v1.4.3):
+   *  - busca:    sem dados olfativos → localizável; não influencia o DNA; nunca recomendado.
+   *  - familia:  só a família (sem notas nem caráter) → entra no DNA com peso reduzido; NÃO é recomendado.
+   *  - parcial:  1–2 notas, ou caráter sem notas → recomendável, mas a afinidade fica limitada a
+   *              partialMaxScore (abaixo da faixa de popularidade), porque a evidência é pequena.
+   *  - completo: minNotes notas ou mais → recomendável sem limite adicional.
+   * Afinidade nunca chega a 100 (certeza): maxScore.
    */
-  familyOnlyFactor: 0.9,
+  eligibility: { minNotes: 3, partialMaxScore: 0.79 },
   maxScore: 0.99,
   /**
    * Etapa C — priorização por popularidade no Brasil (só ORDENAÇÃO; a afinidade exibida não muda).
@@ -68,6 +73,23 @@ export const CATEGORY_GROUPS = [
   { id: 'nicho', label: 'Perfumaria de nicho', match: (r) => r.category === 'nicho' || r.category === 'artesanal' },
   { id: 'nacional', label: 'Perfumaria nacional', match: (r) => r.category === 'nacional' },
 ];
+
+/**
+ * Nível de evidência olfativa de um registro: 'busca' | 'familia' | 'parcial' | 'completo'.
+ * Aceita o resultado de model.vectorize (features) para não vetorizar duas vezes.
+ */
+export function evidenceLevel(record, model, features = null, minNotes = DEFAULT_RECOMMENDATION_CONFIG.eligibility.minNotes) {
+  if (!record || record.searchOnly) return 'busca';
+  const f = features || model.vectorize(record);
+  if (!f.blocks.length) return 'busca';
+  const notes = Object.keys(f.noteWeights).length;
+  if (notes >= minNotes) return 'completo';
+  if (notes > 0 || f.blocks.includes('character')) return 'parcial';
+  return 'familia';
+}
+
+/** Pode aparecer como recomendação? (registros só de busca ou só com a família, não) */
+export const isRecommendable = (level) => level === 'parcial' || level === 'completo';
 
 const INTENSITY_VALUE = { discreta: 1, moderada: 2, intensa: 3, extrema: 4 };
 
@@ -139,13 +161,16 @@ export function rankRecommendations(profile, candidates, prefs, model, excluded 
   const avoidStrength = profile.avoidVector.some((v) => v > 0) ? 1 : 0;
   const avoidedNoteIds = new Set(profile.avoidedNotes.map((n) => n.id));
   const limitations = new Set();
+  const elig = { ...DEFAULT_RECOMMENDATION_CONFIG.eligibility, ...(config.eligibility || {}) };
+  const notRecommendable = { busca: 0, familia: 0 };
 
   const scored = [];
   for (const record of candidates) {
     if (!record || excludedIds.has(record.id) || excludedBase.has(baseKey(record)) || seen.has(record.id)) continue;
     seen.add(record.id);
     const f = model.vectorize(record);
-    if (!f.blocks.length) continue;
+    const level = evidenceLevel(record, model, f, elig.minNotes);
+    if (!isRecommendable(level)) { notRecommendable[level]++; continue; }
 
     const simProfile = Math.max(0, cosine(profile.vector, f.vector));
     const notes = noteAffinity(f.noteWeights, profile.noteVector);
@@ -179,9 +204,8 @@ export function rankRecommendations(profile, candidates, prefs, model, excluded 
     if (avoidedNotesHere.length) penalties.notes = 0.015 * avoidedNotesHere.length;
     if (ctx.audienceMismatch) penalties.audience = 0.15;
     const totalPenalty = Object.values(penalties).reduce((s, v) => s + v, 0);
-    const hasNotes = Object.keys(f.noteWeights).length > 0;
-    const completeness = hasNotes ? 1 : config.familyOnlyFactor ?? 1;
-    const finalScore = round(Math.min(config.maxScore ?? 1, clamp(score * completeness - totalPenalty)), 6);
+    const cap = level === 'parcial' ? Math.min(elig.partialMaxScore, config.maxScore ?? 1) : config.maxScore ?? 1;
+    const finalScore = round(Math.min(cap, clamp(score - totalPenalty)), 6);
 
     // Perfume avaliado mais próximo (âncora da justificativa).
     let anchor = null;
@@ -193,6 +217,7 @@ export function rankRecommendations(profile, candidates, prefs, model, excluded 
     scored.push({
       record,
       vector: f.vector,
+      evidence: level,
       score: finalScore,
       affinity: Math.round(finalScore * 100),
       components: { profile: round(simProfile, 4), notes: notes === null ? null : round(notes, 4), context: ctx.value === null ? null : round(ctx.value, 4) },
@@ -242,6 +267,7 @@ export function rankRecommendations(profile, candidates, prefs, model, excluded 
     byCategory,
     limitations: [...limitations],
     evaluated: scored.length,
+    notRecommendable,
     insufficient: relevant.length === 0,
   };
 }

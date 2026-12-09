@@ -1,163 +1,1321 @@
 {
   "_comment": "Fonte editorial da taxonomia olfativa da Descoberta Olfativa. É lida por tools/build-catalog.mjs para gerar data/olfactory-taxonomy.json. Pesos das dimensões são classificações editoriais (0 a 1).",
   "dimensions": [
-    { "id": "fresco", "label": "Fresco", "plural": "Frescas" },
-    { "id": "citrico", "label": "Cítrico", "plural": "Cítricas" },
-    { "id": "amadeirado", "label": "Amadeirado", "plural": "Amadeiradas" },
-    { "id": "adocicado", "label": "Adocicado", "plural": "Adocicadas" },
-    { "id": "gourmand", "label": "Gourmand", "plural": "Gourmand" },
-    { "id": "floral", "label": "Floral", "plural": "Florais" },
-    { "id": "especiado", "label": "Especiado", "plural": "Especiadas" },
-    { "id": "ambarado", "label": "Ambarado", "plural": "Ambaradas" },
-    { "id": "aromatico", "label": "Aromático", "plural": "Aromáticas" },
-    { "id": "aquatico", "label": "Aquático", "plural": "Aquáticas" },
-    { "id": "frutado", "label": "Frutado", "plural": "Frutadas" },
-    { "id": "atalcado", "label": "Atalcado", "plural": "Atalcadas" },
-    { "id": "couro", "label": "Couro", "plural": "Couro" },
-    { "id": "oud", "label": "Oud", "plural": "Oud" },
-    { "id": "incensado", "label": "Incensado", "plural": "Incensadas" },
-    { "id": "verde", "label": "Verde", "plural": "Verdes" },
-    { "id": "almiscarado", "label": "Almiscarado", "plural": "Almiscaradas" }
+    {
+      "id": "fresco",
+      "label": "Fresco",
+      "plural": "Frescas"
+    },
+    {
+      "id": "citrico",
+      "label": "Cítrico",
+      "plural": "Cítricas"
+    },
+    {
+      "id": "amadeirado",
+      "label": "Amadeirado",
+      "plural": "Amadeiradas"
+    },
+    {
+      "id": "adocicado",
+      "label": "Adocicado",
+      "plural": "Adocicadas"
+    },
+    {
+      "id": "gourmand",
+      "label": "Gourmand",
+      "plural": "Gourmand"
+    },
+    {
+      "id": "floral",
+      "label": "Floral",
+      "plural": "Florais"
+    },
+    {
+      "id": "especiado",
+      "label": "Especiado",
+      "plural": "Especiadas"
+    },
+    {
+      "id": "ambarado",
+      "label": "Ambarado",
+      "plural": "Ambaradas"
+    },
+    {
+      "id": "aromatico",
+      "label": "Aromático",
+      "plural": "Aromáticas"
+    },
+    {
+      "id": "aquatico",
+      "label": "Aquático",
+      "plural": "Aquáticas"
+    },
+    {
+      "id": "frutado",
+      "label": "Frutado",
+      "plural": "Frutadas"
+    },
+    {
+      "id": "atalcado",
+      "label": "Atalcado",
+      "plural": "Atalcadas"
+    },
+    {
+      "id": "couro",
+      "label": "Couro",
+      "plural": "Couro"
+    },
+    {
+      "id": "oud",
+      "label": "Oud",
+      "plural": "Oud"
+    },
+    {
+      "id": "incensado",
+      "label": "Incensado",
+      "plural": "Incensadas"
+    },
+    {
+      "id": "verde",
+      "label": "Verde",
+      "plural": "Verdes"
+    },
+    {
+      "id": "almiscarado",
+      "label": "Almiscarado",
+      "plural": "Almiscaradas"
+    }
   ],
   "radarAxes": [
-    { "id": "frescor", "label": "Frescor", "dims": { "fresco": 1, "citrico": 1, "aquatico": 1 } },
-    { "id": "aromatico", "label": "Aromático e verde", "dims": { "aromatico": 1, "verde": 1 } },
-    { "id": "floral", "label": "Floral", "dims": { "floral": 1, "atalcado": 0.6 } },
-    { "id": "frutado", "label": "Frutado", "dims": { "frutado": 1 } },
-    { "id": "doce", "label": "Doce e gourmand", "dims": { "adocicado": 1, "gourmand": 1 } },
-    { "id": "especiado", "label": "Especiado", "dims": { "especiado": 1 } },
-    { "id": "amadeirado", "label": "Amadeirado", "dims": { "amadeirado": 1, "almiscarado": 0.5 } },
-    { "id": "ambar", "label": "Âmbar e resinas", "dims": { "ambarado": 1, "incensado": 1, "oud": 1, "couro": 1 } }
+    {
+      "id": "frescor",
+      "label": "Frescor",
+      "dims": {
+        "fresco": 1,
+        "citrico": 1,
+        "aquatico": 1
+      }
+    },
+    {
+      "id": "aromatico",
+      "label": "Aromático e verde",
+      "dims": {
+        "aromatico": 1,
+        "verde": 1
+      }
+    },
+    {
+      "id": "floral",
+      "label": "Floral",
+      "dims": {
+        "floral": 1,
+        "atalcado": 0.6
+      }
+    },
+    {
+      "id": "frutado",
+      "label": "Frutado",
+      "dims": {
+        "frutado": 1
+      }
+    },
+    {
+      "id": "doce",
+      "label": "Doce e gourmand",
+      "dims": {
+        "adocicado": 1,
+        "gourmand": 1
+      }
+    },
+    {
+      "id": "especiado",
+      "label": "Especiado",
+      "dims": {
+        "especiado": 1
+      }
+    },
+    {
+      "id": "amadeirado",
+      "label": "Amadeirado",
+      "dims": {
+        "amadeirado": 1,
+        "almiscarado": 0.5
+      }
+    },
+    {
+      "id": "ambar",
+      "label": "Âmbar e resinas",
+      "dims": {
+        "ambarado": 1,
+        "incensado": 1,
+        "oud": 1,
+        "couro": 1
+      }
+    }
   ],
   "families": {
-    "Wood & Root": { "id": "amadeirada", "label": "Amadeirada", "dims": { "amadeirado": 1 } },
-    "White Bloom": { "id": "floral-branca", "label": "Floral branca", "dims": { "floral": 1, "adocicado": 0.2 } },
-    "Petal Garden": { "id": "floral", "label": "Floral", "dims": { "floral": 1 } },
-    "Green Leaf": { "id": "verde-aromatica", "label": "Verde aromática", "dims": { "aromatico": 0.7, "verde": 0.6, "fresco": 0.4 } },
-    "Velvet Sweet": { "id": "gourmand", "label": "Gourmand adocicada", "dims": { "adocicado": 1, "gourmand": 0.8 } },
-    "Sunlit Citrus": { "id": "citrica", "label": "Cítrica", "dims": { "citrico": 1, "fresco": 0.6 } },
-    "Spice Route": { "id": "especiada", "label": "Especiada", "dims": { "especiado": 1, "ambarado": 0.3 } },
-    "Orchard Fruit": { "id": "frutada", "label": "Frutada", "dims": { "frutado": 1, "adocicado": 0.3 } },
-    "Amber & Resin": { "id": "ambarada", "label": "Ambarada resinosa", "dims": { "ambarado": 1, "incensado": 0.5 } },
-    "Powder Veil": { "id": "atalcada", "label": "Atalcada", "dims": { "atalcado": 1, "floral": 0.3 } },
-    "Skin Musk": { "id": "almiscarada", "label": "Almiscarada", "dims": { "almiscarado": 1, "fresco": 0.2 } },
-    "Smoke & Leather": { "id": "couro-fumaca", "label": "Couro e fumaça", "dims": { "couro": 1, "incensado": 0.4 } },
-    "Salt & Mineral": { "id": "aquatica-mineral", "label": "Aquática mineral", "dims": { "aquatico": 1, "fresco": 0.5 } },
-    "Oud Court": { "id": "oud", "label": "Oud", "dims": { "oud": 1, "amadeirado": 0.4 } }
+    "Wood & Root": {
+      "id": "amadeirada",
+      "label": "Amadeirada",
+      "dims": {
+        "amadeirado": 1
+      }
+    },
+    "White Bloom": {
+      "id": "floral-branca",
+      "label": "Floral branca",
+      "dims": {
+        "floral": 1,
+        "adocicado": 0.2
+      }
+    },
+    "Petal Garden": {
+      "id": "floral",
+      "label": "Floral",
+      "dims": {
+        "floral": 1
+      }
+    },
+    "Green Leaf": {
+      "id": "verde-aromatica",
+      "label": "Verde aromática",
+      "dims": {
+        "aromatico": 0.7,
+        "verde": 0.6,
+        "fresco": 0.4
+      }
+    },
+    "Velvet Sweet": {
+      "id": "gourmand",
+      "label": "Gourmand adocicada",
+      "dims": {
+        "adocicado": 1,
+        "gourmand": 0.8
+      }
+    },
+    "Sunlit Citrus": {
+      "id": "citrica",
+      "label": "Cítrica",
+      "dims": {
+        "citrico": 1,
+        "fresco": 0.6
+      }
+    },
+    "Spice Route": {
+      "id": "especiada",
+      "label": "Especiada",
+      "dims": {
+        "especiado": 1,
+        "ambarado": 0.3
+      }
+    },
+    "Orchard Fruit": {
+      "id": "frutada",
+      "label": "Frutada",
+      "dims": {
+        "frutado": 1,
+        "adocicado": 0.3
+      }
+    },
+    "Amber & Resin": {
+      "id": "ambarada",
+      "label": "Ambarada resinosa",
+      "dims": {
+        "ambarado": 1,
+        "incensado": 0.5
+      }
+    },
+    "Powder Veil": {
+      "id": "atalcada",
+      "label": "Atalcada",
+      "dims": {
+        "atalcado": 1,
+        "floral": 0.3
+      }
+    },
+    "Skin Musk": {
+      "id": "almiscarada",
+      "label": "Almiscarada",
+      "dims": {
+        "almiscarado": 1,
+        "fresco": 0.2
+      }
+    },
+    "Smoke & Leather": {
+      "id": "couro-fumaca",
+      "label": "Couro e fumaça",
+      "dims": {
+        "couro": 1,
+        "incensado": 0.4
+      }
+    },
+    "Salt & Mineral": {
+      "id": "aquatica-mineral",
+      "label": "Aquática mineral",
+      "dims": {
+        "aquatico": 1,
+        "fresco": 0.5
+      }
+    },
+    "Oud Court": {
+      "id": "oud",
+      "label": "Oud",
+      "dims": {
+        "oud": 1,
+        "amadeirado": 0.4
+      }
+    }
   },
   "characterWords": {
-    "floral": { "label": "floral", "dims": { "floral": 1 } },
-    "warm": { "label": "quente", "dims": { "ambarado": 0.5, "especiado": 0.2 } },
-    "citrusy": { "label": "cítrico", "dims": { "citrico": 1 } },
-    "fresh": { "label": "fresco", "dims": { "fresco": 1 } },
-    "sweet": { "label": "doce", "dims": { "adocicado": 1 } },
-    "spicy": { "label": "especiado", "dims": { "especiado": 1 } },
-    "woody": { "label": "amadeirado", "dims": { "amadeirado": 1 } },
-    "fruity": { "label": "frutado", "dims": { "frutado": 1 } },
-    "earthy": { "label": "terroso", "dims": { "amadeirado": 0.5, "verde": 0.3 } },
-    "creamy": { "label": "cremoso", "dims": { "adocicado": 0.4, "almiscarado": 0.2, "gourmand": 0.2 } },
-    "herbal": { "label": "herbal", "dims": { "aromatico": 1 } },
-    "powdery": { "label": "atalcado", "dims": { "atalcado": 1 } },
-    "resinous": { "label": "resinoso", "dims": { "incensado": 0.6, "ambarado": 0.5 } },
-    "musky": { "label": "almiscarado", "dims": { "almiscarado": 1 } },
-    "green": { "label": "verde", "dims": { "verde": 1 } },
-    "amber": { "label": "ambarado", "dims": { "ambarado": 1 } },
-    "smoky": { "label": "esfumaçado", "dims": { "incensado": 0.6, "couro": 0.4 } },
-    "clean": { "label": "limpo", "dims": { "fresco": 0.5, "almiscarado": 0.5 } },
-    "salty": { "label": "salino", "dims": { "aquatico": 1 } },
-    "leathery": { "label": "couro", "dims": { "couro": 1 } },
-    "rich": { "label": "denso", "dims": { "ambarado": 0.3, "gourmand": 0.2 } }
+    "floral": {
+      "label": "floral",
+      "dims": {
+        "floral": 1
+      }
+    },
+    "warm": {
+      "label": "quente",
+      "dims": {
+        "ambarado": 0.5,
+        "especiado": 0.2
+      }
+    },
+    "citrusy": {
+      "label": "cítrico",
+      "dims": {
+        "citrico": 1
+      }
+    },
+    "fresh": {
+      "label": "fresco",
+      "dims": {
+        "fresco": 1
+      }
+    },
+    "sweet": {
+      "label": "doce",
+      "dims": {
+        "adocicado": 1
+      }
+    },
+    "spicy": {
+      "label": "especiado",
+      "dims": {
+        "especiado": 1
+      }
+    },
+    "woody": {
+      "label": "amadeirado",
+      "dims": {
+        "amadeirado": 1
+      }
+    },
+    "fruity": {
+      "label": "frutado",
+      "dims": {
+        "frutado": 1
+      }
+    },
+    "earthy": {
+      "label": "terroso",
+      "dims": {
+        "amadeirado": 0.5,
+        "verde": 0.3
+      }
+    },
+    "creamy": {
+      "label": "cremoso",
+      "dims": {
+        "adocicado": 0.4,
+        "almiscarado": 0.2,
+        "gourmand": 0.2
+      }
+    },
+    "herbal": {
+      "label": "herbal",
+      "dims": {
+        "aromatico": 1
+      }
+    },
+    "powdery": {
+      "label": "atalcado",
+      "dims": {
+        "atalcado": 1
+      }
+    },
+    "resinous": {
+      "label": "resinoso",
+      "dims": {
+        "incensado": 0.6,
+        "ambarado": 0.5
+      }
+    },
+    "musky": {
+      "label": "almiscarado",
+      "dims": {
+        "almiscarado": 1
+      }
+    },
+    "green": {
+      "label": "verde",
+      "dims": {
+        "verde": 1
+      }
+    },
+    "amber": {
+      "label": "ambarado",
+      "dims": {
+        "ambarado": 1
+      }
+    },
+    "smoky": {
+      "label": "esfumaçado",
+      "dims": {
+        "incensado": 0.6,
+        "couro": 0.4
+      }
+    },
+    "clean": {
+      "label": "limpo",
+      "dims": {
+        "fresco": 0.5,
+        "almiscarado": 0.5
+      }
+    },
+    "salty": {
+      "label": "salino",
+      "dims": {
+        "aquatico": 1
+      }
+    },
+    "leathery": {
+      "label": "couro",
+      "dims": {
+        "couro": 1
+      }
+    },
+    "rich": {
+      "label": "denso",
+      "dims": {
+        "ambarado": 0.3,
+        "gourmand": 0.2
+      }
+    }
   },
   "materialFamilies": {
-    "Aromatic herb": { "label": "Ervas aromáticas", "dims": { "aromatico": 1, "fresco": 0.3 } },
-    "Floral": { "label": "Florais", "dims": { "floral": 1 } },
-    "Wood": { "label": "Madeiras", "dims": { "amadeirado": 1 } },
-    "Powdery": { "label": "Atalcados", "dims": { "atalcado": 1, "floral": 0.3 } },
-    "Marine & mineral": { "label": "Marinhos e minerais", "dims": { "aquatico": 1, "fresco": 0.6 } },
-    "Gourmand": { "label": "Gourmand", "dims": { "gourmand": 1, "adocicado": 0.6 } },
-    "Amber": { "label": "Âmbar", "dims": { "ambarado": 0.8, "amadeirado": 0.2, "almiscarado": 0.2 } },
-    "White floral": { "label": "Florais brancos", "dims": { "floral": 1, "adocicado": 0.15 } },
-    "Musk": { "label": "Almíscares", "dims": { "almiscarado": 1 } },
-    "Green": { "label": "Verdes", "dims": { "verde": 1, "fresco": 0.4 } },
-    "Spice": { "label": "Especiarias", "dims": { "especiado": 1 } },
-    "Fruit": { "label": "Frutas", "dims": { "frutado": 1, "adocicado": 0.2 } },
-    "Resin & incense": { "label": "Resinas e incenso", "dims": { "ambarado": 0.7, "incensado": 0.6 } },
-    "Citrus": { "label": "Cítricos", "dims": { "citrico": 1, "fresco": 0.6 } },
-    "Smoke & leather": { "label": "Fumaça e couro", "dims": { "couro": 0.8, "incensado": 0.5 } },
-    "Earth & moss": { "label": "Terrosos e musgos", "dims": { "amadeirado": 0.6, "verde": 0.4 } },
-    "Oud": { "label": "Oud", "dims": { "oud": 1, "amadeirado": 0.4 } }
+    "Aromatic herb": {
+      "label": "Ervas aromáticas",
+      "dims": {
+        "aromatico": 1,
+        "fresco": 0.3
+      }
+    },
+    "Floral": {
+      "label": "Florais",
+      "dims": {
+        "floral": 1
+      }
+    },
+    "Wood": {
+      "label": "Madeiras",
+      "dims": {
+        "amadeirado": 1
+      }
+    },
+    "Powdery": {
+      "label": "Atalcados",
+      "dims": {
+        "atalcado": 1,
+        "floral": 0.3
+      }
+    },
+    "Marine & mineral": {
+      "label": "Marinhos e minerais",
+      "dims": {
+        "aquatico": 1,
+        "fresco": 0.6
+      }
+    },
+    "Gourmand": {
+      "label": "Gourmand",
+      "dims": {
+        "gourmand": 1,
+        "adocicado": 0.6
+      }
+    },
+    "Amber": {
+      "label": "Âmbar",
+      "dims": {
+        "ambarado": 0.8,
+        "amadeirado": 0.2,
+        "almiscarado": 0.2
+      }
+    },
+    "White floral": {
+      "label": "Florais brancos",
+      "dims": {
+        "floral": 1,
+        "adocicado": 0.15
+      }
+    },
+    "Musk": {
+      "label": "Almíscares",
+      "dims": {
+        "almiscarado": 1
+      }
+    },
+    "Green": {
+      "label": "Verdes",
+      "dims": {
+        "verde": 1,
+        "fresco": 0.4
+      }
+    },
+    "Spice": {
+      "label": "Especiarias",
+      "dims": {
+        "especiado": 1
+      }
+    },
+    "Fruit": {
+      "label": "Frutas",
+      "dims": {
+        "frutado": 1,
+        "adocicado": 0.2
+      }
+    },
+    "Resin & incense": {
+      "label": "Resinas e incenso",
+      "dims": {
+        "ambarado": 0.7,
+        "incensado": 0.6
+      }
+    },
+    "Citrus": {
+      "label": "Cítricos",
+      "dims": {
+        "citrico": 1,
+        "fresco": 0.6
+      }
+    },
+    "Smoke & leather": {
+      "label": "Fumaça e couro",
+      "dims": {
+        "couro": 0.8,
+        "incensado": 0.5
+      }
+    },
+    "Earth & moss": {
+      "label": "Terrosos e musgos",
+      "dims": {
+        "amadeirado": 0.6,
+        "verde": 0.4
+      }
+    },
+    "Oud": {
+      "label": "Oud",
+      "dims": {
+        "oud": 1,
+        "amadeirado": 0.4
+      }
+    }
   },
   "materialDimOverrides": {
-    "Vanilla": { "adocicado": 0.8, "gourmand": 0.6, "ambarado": 0.3 },
-    "Tonka Bean": { "adocicado": 0.7, "gourmand": 0.6, "ambarado": 0.3 },
-    "Coumarin": { "adocicado": 0.5, "gourmand": 0.4, "aromatico": 0.3 },
-    "Honey": { "adocicado": 1, "gourmand": 0.5 },
-    "Ambergris": { "ambarado": 0.5, "almiscarado": 0.4, "aquatico": 0.2 },
-    "Ambroxan": { "ambarado": 0.5, "amadeirado": 0.4, "almiscarado": 0.4 },
-    "Cetalox": { "ambarado": 0.5, "amadeirado": 0.4, "almiscarado": 0.4 },
-    "Ambrofix": { "ambarado": 0.5, "amadeirado": 0.4, "almiscarado": 0.4 },
-    "Amberwood": { "amadeirado": 0.6, "ambarado": 0.5 },
-    "Amber": { "ambarado": 1, "adocicado": 0.3 },
-    "Tobacco": { "adocicado": 0.3, "amadeirado": 0.3, "couro": 0.3, "incensado": 0.3 },
-    "Leather": { "couro": 1 },
-    "Suede": { "couro": 0.9, "atalcado": 0.2 },
-    "Castoreum": { "couro": 0.9 },
-    "Marine Leather": { "couro": 0.7, "aquatico": 0.4 },
-    "Smoke": { "incensado": 0.7, "couro": 0.4 },
-    "Incense": { "incensado": 1 },
-    "Frankincense": { "incensado": 1, "fresco": 0.1 },
-    "Myrrh": { "incensado": 0.9, "ambarado": 0.3 },
-    "Elemi": { "incensado": 0.6, "citrico": 0.3 },
-    "Benzoin": { "ambarado": 0.8, "adocicado": 0.4, "incensado": 0.2 },
-    "Labdanum": { "ambarado": 1, "couro": 0.2 },
-    "Patchouli": { "amadeirado": 0.8, "verde": 0.2 },
-    "Vetiver": { "amadeirado": 0.8, "verde": 0.3 },
-    "Oakmoss": { "verde": 0.6, "amadeirado": 0.5 },
-    "Treemoss": { "verde": 0.6, "amadeirado": 0.5 },
-    "Iris": { "atalcado": 1, "floral": 0.5 },
-    "Violet": { "atalcado": 0.7, "floral": 0.7 },
-    "Heliotrope": { "atalcado": 0.8, "adocicado": 0.4 },
-    "Aldehydes": { "atalcado": 0.6, "fresco": 0.5 },
-    "Soap bubbles": { "fresco": 0.7, "almiscarado": 0.4 },
-    "Neroli": { "floral": 0.6, "citrico": 0.5, "fresco": 0.3 },
-    "Orange Blossom": { "floral": 1, "adocicado": 0.2 },
-    "Petitgrain": { "citrico": 0.8, "verde": 0.3 },
-    "Lavender": { "aromatico": 1, "fresco": 0.3, "atalcado": 0.2 },
-    "Fresh Cotton": { "almiscarado": 0.6, "fresco": 0.6 },
-    "Linen": { "almiscarado": 0.6, "fresco": 0.6 },
-    "White Linen": { "almiscarado": 0.6, "fresco": 0.6 },
-    "Mint": { "fresco": 1, "aromatico": 0.6 },
-    "Ginger": { "especiado": 0.8, "fresco": 0.3 },
-    "Pink Pepper": { "especiado": 0.8, "fresco": 0.3 },
-    "Saffron": { "especiado": 0.8, "couro": 0.2 },
-    "Dates": { "gourmand": 0.6, "frutado": 0.5, "adocicado": 0.5 },
-    "Almond": { "gourmand": 1, "adocicado": 0.4, "atalcado": 0.2 },
-    "Rum": { "gourmand": 0.6, "adocicado": 0.4 },
-    "Whisky": { "gourmand": 0.6, "amadeirado": 0.2 },
-    "Cognac": { "gourmand": 0.6, "frutado": 0.2 },
-    "Oud": { "oud": 1, "amadeirado": 0.4 },
-    "Fig": { "frutado": 0.7, "verde": 0.4 },
-    "Fig Wood": { "amadeirado": 0.6, "verde": 0.3, "frutado": 0.2 },
-    "Tea": { "verde": 0.6, "aromatico": 0.3, "fresco": 0.3 },
-    "Smoked tea": { "incensado": 0.6, "verde": 0.3 }
+    "Vanilla": {
+      "adocicado": 0.8,
+      "gourmand": 0.6,
+      "ambarado": 0.3
+    },
+    "Tonka Bean": {
+      "adocicado": 0.7,
+      "gourmand": 0.6,
+      "ambarado": 0.3
+    },
+    "Coumarin": {
+      "adocicado": 0.5,
+      "gourmand": 0.4,
+      "aromatico": 0.3
+    },
+    "Honey": {
+      "adocicado": 1,
+      "gourmand": 0.5
+    },
+    "Ambergris": {
+      "ambarado": 0.5,
+      "almiscarado": 0.4,
+      "aquatico": 0.2
+    },
+    "Ambroxan": {
+      "ambarado": 0.5,
+      "amadeirado": 0.4,
+      "almiscarado": 0.4
+    },
+    "Cetalox": {
+      "ambarado": 0.5,
+      "amadeirado": 0.4,
+      "almiscarado": 0.4
+    },
+    "Ambrofix": {
+      "ambarado": 0.5,
+      "amadeirado": 0.4,
+      "almiscarado": 0.4
+    },
+    "Amberwood": {
+      "amadeirado": 0.6,
+      "ambarado": 0.5
+    },
+    "Amber": {
+      "ambarado": 1,
+      "adocicado": 0.3
+    },
+    "Tobacco": {
+      "adocicado": 0.3,
+      "amadeirado": 0.3,
+      "couro": 0.3,
+      "incensado": 0.3
+    },
+    "Leather": {
+      "couro": 1
+    },
+    "Suede": {
+      "couro": 0.9,
+      "atalcado": 0.2
+    },
+    "Castoreum": {
+      "couro": 0.9
+    },
+    "Marine Leather": {
+      "couro": 0.7,
+      "aquatico": 0.4
+    },
+    "Smoke": {
+      "incensado": 0.7,
+      "couro": 0.4
+    },
+    "Incense": {
+      "incensado": 1
+    },
+    "Frankincense": {
+      "incensado": 1,
+      "fresco": 0.1
+    },
+    "Myrrh": {
+      "incensado": 0.9,
+      "ambarado": 0.3
+    },
+    "Elemi": {
+      "incensado": 0.6,
+      "citrico": 0.3
+    },
+    "Benzoin": {
+      "ambarado": 0.8,
+      "adocicado": 0.4,
+      "incensado": 0.2
+    },
+    "Labdanum": {
+      "ambarado": 1,
+      "couro": 0.2
+    },
+    "Patchouli": {
+      "amadeirado": 0.8,
+      "verde": 0.2
+    },
+    "Vetiver": {
+      "amadeirado": 0.8,
+      "verde": 0.3
+    },
+    "Oakmoss": {
+      "verde": 0.6,
+      "amadeirado": 0.5
+    },
+    "Treemoss": {
+      "verde": 0.6,
+      "amadeirado": 0.5
+    },
+    "Iris": {
+      "atalcado": 1,
+      "floral": 0.5
+    },
+    "Violet": {
+      "atalcado": 0.7,
+      "floral": 0.7
+    },
+    "Heliotrope": {
+      "atalcado": 0.8,
+      "adocicado": 0.4
+    },
+    "Aldehydes": {
+      "atalcado": 0.6,
+      "fresco": 0.5
+    },
+    "Soap bubbles": {
+      "fresco": 0.7,
+      "almiscarado": 0.4
+    },
+    "Neroli": {
+      "floral": 0.6,
+      "citrico": 0.5,
+      "fresco": 0.3
+    },
+    "Orange Blossom": {
+      "floral": 1,
+      "adocicado": 0.2
+    },
+    "Petitgrain": {
+      "citrico": 0.8,
+      "verde": 0.3
+    },
+    "Lavender": {
+      "aromatico": 1,
+      "fresco": 0.3,
+      "atalcado": 0.2
+    },
+    "Fresh Cotton": {
+      "almiscarado": 0.6,
+      "fresco": 0.6
+    },
+    "Linen": {
+      "almiscarado": 0.6,
+      "fresco": 0.6
+    },
+    "White Linen": {
+      "almiscarado": 0.6,
+      "fresco": 0.6
+    },
+    "Mint": {
+      "fresco": 1,
+      "aromatico": 0.6
+    },
+    "Ginger": {
+      "especiado": 0.8,
+      "fresco": 0.3
+    },
+    "Pink Pepper": {
+      "especiado": 0.8,
+      "fresco": 0.3
+    },
+    "Saffron": {
+      "especiado": 0.8,
+      "couro": 0.2
+    },
+    "Dates": {
+      "gourmand": 0.6,
+      "frutado": 0.5,
+      "adocicado": 0.5
+    },
+    "Almond": {
+      "gourmand": 1,
+      "adocicado": 0.4,
+      "atalcado": 0.2
+    },
+    "Rum": {
+      "gourmand": 0.6,
+      "adocicado": 0.4
+    },
+    "Whisky": {
+      "gourmand": 0.6,
+      "amadeirado": 0.2
+    },
+    "Cognac": {
+      "gourmand": 0.6,
+      "frutado": 0.2
+    },
+    "Oud": {
+      "oud": 1,
+      "amadeirado": 0.4
+    },
+    "Fig": {
+      "frutado": 0.7,
+      "verde": 0.4
+    },
+    "Fig Wood": {
+      "amadeirado": 0.6,
+      "verde": 0.3,
+      "frutado": 0.2
+    },
+    "Tea": {
+      "verde": 0.6,
+      "aromatico": 0.3,
+      "fresco": 0.3
+    },
+    "Smoked tea": {
+      "incensado": 0.6,
+      "verde": 0.3
+    }
   },
   "materialPt": {
-    "Absinthe": "Absinto", "Almdudler": "Almdudler", "Aromatic Notes": "Notas aromáticas", "Artemisia": "Artemísia", "Basil": "Manjericão", "Basil Verbena": "Manjericão e verbena", "Bay": "Louro-de-baía", "Bouquet garni": "Bouquet garni", "Buchu": "Buchu", "Camphor": "Cânfora", "Chamomile": "Camomila", "Clary Sage": "Sálvia esclareia", "Davana": "Davana", "Dill": "Endro", "Fennel": "Erva-doce", "Immortelle": "Imortal (helicriso)", "Juniper": "Zimbro", "Laurel Leaf": "Folha de louro", "Lavandin": "Lavandim", "Lavender": "Lavanda", "Lovage": "Levístico", "Mint": "Menta", "Myrtle": "Murta", "Oregano": "Orégano", "Rosemary": "Alecrim", "Sage": "Sálvia", "Santolina": "Santolina", "Shiso": "Shissô", "Tarragon": "Estragão", "Thyme": "Tomilho", "Verbena": "Verbena", "Wintergreen": "Gaultéria",
-    "Aerial flower": "Flor aérea", "African Marigold": "Cravo-de-defunto africano", "Amaryllis": "Amarílis", "Apple Blossom": "Flor de macieira", "Apricot blossom": "Flor de damasco", "Black Elder": "Sabugueiro-negro", "Blue Wisteria": "Glicínia azul", "Bluebell": "Jacinto-dos-campos", "Boronia": "Boronia", "Broom": "Giesta", "Campanula": "Campânula", "Carnation": "Cravo", "Cherry Blossom": "Flor de cerejeira", "Crocus": "Açafrão-da-primavera", "Cyclamen": "Cíclame", "Daffodil": "Narciso", "Daisy": "Margarida", "Flax flower": "Flor de linho", "Floral notes": "Notas florais", "Freesia": "Frésia", "Geraniol": "Geraniol", "Geranium": "Gerânio", "Hawthorn": "Espinheiro-alvar", "Hibiscus": "Hibisco", "Hyacinth": "Jacinto", "Hydrangea": "Hortênsia", "Lilac": "Lilás", "Lily of the Valley": "Lírio-do-vale", "Linden Blossom": "Flor de tília", "Lotus": "Lótus", "Mahonia": "Mahonia", "Marigold": "Calêndula", "Mignonette": "Resedá", "Orchid": "Orquídea", "Osmanthus": "Osmanthus", "Palmarosa": "Palmarosa", "Papaya Blossom": "Flor de mamão", "Passion Flower": "Flor de maracujá", "Peach Blossom": "Flor de pêssego", "Pear blossom": "Flor de pera", "Peony": "Peônia", "Petalia": "Petalia", "Poppy": "Papoula", "Raspberry Blossom": "Flor de framboesa", "Rose": "Rosa", "Rosyfolia": "Rosyfolia", "Silk plant blossom": "Flor de paineira", "Silk tree flower": "Flor de albízia", "Solar Salicylate": "Salicilatos solares", "Sweet Pea": "Ervilha-de-cheiro", "Tea rose": "Rosa-chá", "Tobacco flower": "Flor de tabaco", "Tulip": "Tulipa", "Turkish Rose": "Rosa turca", "Water Lily": "Ninfeia", "Wisteria": "Glicínia",
-    "Akigalawood": "Akigalawood", "Alaskan wood": "Madeira do Alasca", "Amyris": "Amyris", "Beech": "Faia", "Birch Woods": "Madeira de bétula", "Blonde Woods": "Madeiras claras", "Cashmeran": "Cashmeran", "Cashmere Wood": "Madeira cashmere", "Cedarwood": "Cedro", "Clearwood": "Clearwood", "Driftwood": "Madeira flutuante", "Dry timberwood": "Madeira seca", "Dry Wood": "Madeira seca", "Ebony Wood": "Ébano", "Fig Wood": "Madeira de figueira", "Georgywood": "Georgywood", "Guaiac Wood": "Guaiaco", "Infinium": "Infinium", "Ironwood": "Pau-ferro", "Kingwood": "Kingwood", "Lemon Wood": "Madeira de limoeiro", "Lorenox": "Lorenox", "Mahogany": "Mogno", "Mahonial": "Mahonial", "Oakwood": "Carvalho", "Orcanox": "Orcanox", "Palo Santo": "Palo santo", "Papyrus": "Papiro", "Rhubarb wood": "Madeira de ruibarbo", "Rosewood": "Pau-rosa", "Sandalwood": "Sândalo", "Satinwood": "Pau-cetim", "Sycamore wood": "Sicômoro", "Tanaka wood": "Madeira de tanaka", "Teak Wood": "Teca", "Transparent Wood": "Madeira transparente", "White Woods": "Madeiras brancas", "Wolfwood": "Wolfwood", "Wood": "Madeira", "Woody notes": "Notas amadeiradas",
-    "Aldehydes": "Aldeídos", "Heliotrope": "Heliotrópio", "Heliotropin": "Heliotropina", "Iris": "Íris", "Mimosa": "Mimosa", "Powdery notes": "Notas atalcadas", "Rice Powder": "Pó de arroz", "Soap bubbles": "Bolhas de sabão", "Violet": "Violeta",
-    "Algae": "Algas", "Aquatic Accord": "Acorde aquático", "Aquatic flowers": "Flores aquáticas", "Calone": "Calone", "Calypsone": "Calypsone", "Caviar": "Caviar", "Fresh wind": "Brisa fresca", "Green Watery Accord": "Acorde verde aquoso", "Mineral Accord": "Acorde mineral", "Red seaweed": "Alga vermelha", "Salt": "Sal", "Sea Notes": "Notas marinhas", "Water fruits and flowers": "Frutas e flores aquáticas",
-    "Almond": "Amêndoa", "Almond milk": "Leite de amêndoa", "Amaretto": "Amaretto", "Basmati Rice": "Arroz basmati", "Beeswax": "Cera de abelha", "Brown Sugar": "Açúcar mascavo", "Bubble gum": "Chiclete", "Candied Orange": "Laranja cristalizada", "Caramel": "Caramelo", "Chantilly": "Chantili", "Chestnut": "Castanha", "Chocolate": "Chocolate", "Coco de Mer": "Coco-do-mar", "Coconut": "Coco", "Coffee": "Café", "Cognac": "Conhaque", "Cotton Candy": "Algodão-doce", "Coumarin": "Cumarina", "Crème Brûlée": "Crème brûlée", "Dates": "Tâmaras", "Dried Fruits": "Frutas secas", "Gingerbread": "Pão de gengibre", "Gourmand accord": "Acorde gourmand", "Hazelnut": "Avelã", "Honey": "Mel", "Ice Cream": "Sorvete", "Kulfi": "Kulfi", "Lactones": "Lactonas", "Liqueur": "Licor", "Liquor": "Destilado", "Liquorice": "Alcaçuz", "Macadamia": "Macadâmia", "Maple": "Bordo (maple)", "Marshmallow": "Marshmallow", "Meringue": "Merengue", "Milk": "Leite", "Milk mousse": "Mousse de leite", "Palm Date": "Tâmara", "Panna cotta": "Panna cotta", "Pistachio": "Pistache", "Popcorn": "Pipoca", "Praline": "Praliné", "Pumpkin": "Abóbora", "Rum": "Rum", "Salty vanilla": "Baunilha salgada", "Sesame": "Gergelim", "Speculoos": "Speculoos", "Sugar": "Açúcar", "Toffee": "Toffee", "Tonka Bean": "Fava tonka", "Turkish Delight": "Delícia turca (lokum)", "Ultravanil": "Ultravanil", "Vanilla": "Baunilha", "Vodka": "Vodca", "Whisky": "Uísque",
-    "Amber": "Âmbar", "Ambergris": "Âmbar cinza", "Amberketal": "Amberketal", "Ambermax": "Ambermax", "Amberwood": "Madeira ambarada", "Ambrocenide": "Ambrocenide", "Ambrofix": "Ambrofix", "Ambroxan": "Ambroxan", "Cetalox": "Cetalox",
-    "Amber lily": "Lírio ambarado", "Champaca": "Champaca", "Datura flower": "Flor de datura", "Frangipani": "Jasmim-manga (frangipani)", "Gardenia": "Gardênia", "Ginger lily": "Lírio-do-brejo", "Hedione": "Hedione", "Honeysuckle": "Madressilva", "Indole": "Indol", "Jasmine": "Jasmim", "Jasmine Sambac": "Jasmim sambac", "Lily": "Lírio", "Magnolia": "Magnólia", "Monoi": "Monoi", "Neroli": "Neroli", "Night Blooming Jasmine": "Dama-da-noite", "Orange Blossom": "Flor de laranjeira", "Pittosporum": "Pitósporo", "Queen of the night flower": "Flor rainha-da-noite", "Rangoon creeper": "Jasmim-da-índia", "Sego Lily": "Lírio sego", "Tiaré": "Tiaré", "Tuberose": "Tuberosa", "White Flowers": "Flores brancas", "Ylang-Ylang": "Ylang-ylang",
-    "Ambrette": "Semente de ambreta", "Ambrettolide": "Ambrettolide", "Animalic Notes": "Notas animálicas", "Civet": "Civeta", "Civettone": "Civetona", "Fresh Cotton": "Algodão fresco", "Linen": "Linho", "Muscenone": "Muscenone", "Muscone": "Muscona", "Musk": "Almíscar", "Sylkolide": "Sylkolide", "Thibetone": "Thibetone", "Transluzone": "Transluzone", "White Fur": "Pelúcia branca", "White Linen": "Linho branco",
-    "Angelica": "Angélica", "Bamboo": "Bambu", "Black Hemlock": "Cicuta-negra", "Blackcurrant leaf": "Folha de cassis", "Cactus": "Cacto", "Cannabis": "Cannabis", "Clover": "Trevo", "Cucumber": "Pepino", "Cut Grass": "Grama cortada", "Cypress": "Cipreste", "Fern": "Samambaia", "Fir Balsam": "Bálsamo de abeto", "Flouve": "Flouve", "Galbanum": "Gálbano", "Green leaves": "Folhas verdes", "Hay": "Feno", "Ivy": "Hera", "Mandarin leaf": "Folha de tangerina", "Maté": "Erva-mate", "Olive tree": "Oliveira", "Oolong tea": "Chá oolong", "Pine": "Pinho", "Pine Needle": "Agulhas de pinheiro", "Rhubarb": "Ruibarbo", "Tea": "Chá", "Tiger Liana": "Liana tigre", "Tomato Leaf": "Folha de tomate", "Vegetal accord": "Acorde vegetal", "Violet Leaf": "Folha de violeta",
-    "Anise": "Anis", "Blue ginger": "Gengibre azul", "Caraway": "Alcaravia", "Cardamom": "Cardamomo", "Celery seeds": "Sementes de aipo", "Cinnamon": "Canela", "Clove": "Cravo-da-índia", "Cold spices": "Especiarias frias", "Coriander": "Coentro", "Cumin": "Cominho", "Curry": "Curry", "Fenugreek": "Feno-grego", "Ginger": "Gengibre", "Nutmeg": "Noz-moscada", "Pepper": "Pimenta", "Pepperwood": "Pepperwood", "Pimento": "Pimenta-da-jamaica", "Pink Pepper": "Pimenta-rosa", "Red Pepper": "Pimenta vermelha", "Saffron": "Açafrão", "Safraleine": "Safraleine", "Schinus molle": "Aroeira", "Sichuan Pepper": "Pimenta de Sichuan", "Spice": "Especiarias", "Spicy notes": "Notas especiadas", "Turmeric": "Cúrcuma",
-    "Apple": "Maçã", "Apricot": "Damasco", "Banana": "Banana", "Black grape": "Uva preta", "Blackberry": "Amora", "Blackcurrant": "Cassis", "Blackcurrant liquor": "Licor de cassis", "Blueberry": "Mirtilo", "Candied fruits": "Frutas cristalizadas", "Carambola": "Carambola", "Champagne": "Champanhe", "Cherry": "Cereja", "Cloudberry": "Amora-branca-silvestre", "Dragon fruit": "Pitaya", "Fig": "Figo", "Fruit": "Frutas", "Goji berry": "Goji", "Green pear": "Pera verde", "Griotte Syrup": "Xarope de ginja", "Guava": "Goiaba", "Lingonberry": "Mirtilo-vermelho", "Lychee": "Lichia", "Mango": "Manga", "Maninka Fruit": "Fruta maninka", "Melon": "Melão", "Miracle Berry": "Fruta-milagrosa", "Naseberry": "Sapoti", "Nectarine": "Nectarina", "Papaya": "Mamão", "Passion fruit": "Maracujá", "Peach": "Pêssego", "Pear": "Pera", "Persimmon": "Caqui", "Pineapple": "Abacaxi", "Pink Guava": "Goiaba rosa", "Plum": "Ameixa", "Pomarose": "Pomarose", "Pomegranate": "Romã", "Prickly Pear": "Figo-da-índia", "Quince": "Marmelo", "Raspberry": "Framboesa", "Red berries": "Frutas vermelhas", "Red currant": "Groselha", "Red fruits": "Frutas vermelhas", "Rosehip": "Rosa mosqueta", "Strawberry": "Morango", "Tropical fruits": "Frutas tropicais", "White currant": "Groselha branca", "Wild berries": "Frutas silvestres",
-    "Balsam of Peru": "Bálsamo-do-peru", "Benzoin": "Benjoim", "Calophyllum": "Calophyllum", "Cistus Ambrein": "Cistus ambreína", "Copaiba Balm": "Bálsamo de copaíba", "Elemi": "Elemi", "Frankincense": "Olíbano", "Gurjum Balsam": "Bálsamo de gurjum", "Incense": "Incenso", "Labdanum": "Láudano", "Mastic": "Almécega", "Myrrh": "Mirra", "Opoponax": "Opoponax", "Pine Resin": "Resina de pinho", "Resins": "Resinas", "Styrax": "Estoraque",
-    "Bergamot": "Bergamota", "Bitter orange": "Laranja amarga", "Blood Orange": "Laranja sanguínea", "Candied citrus": "Cítricos cristalizados", "Cedrat": "Cidra", "Citrus": "Cítricos", "Grapefruit": "Toranja", "Kumquat": "Kumquat", "Lemon": "Limão-siciliano", "Lemon sorbet": "Sorbet de limão", "Lemongrass": "Capim-limão", "Lime": "Limão", "Litsea": "Litsea cubeba", "Mandarin": "Tangerina", "Mandora": "Mandora", "Orange": "Laranja", "Petitgrain": "Petitgrain", "Yuzu": "Yuzu",
-    "Birch": "Bétula", "Black Ink": "Tinta nanquim", "Cade": "Cade", "Castoreum": "Castóreo", "Coal": "Carvão", "Embers": "Brasas", "Gunpowder": "Pólvora", "Leather": "Couro", "Marine Leather": "Couro marinho", "Smoke": "Fumaça", "Smoked tea": "Chá defumado", "Suede": "Camurça", "Tobacco": "Tabaco",
-    "Carrot": "Cenoura", "Carrot seed": "Semente de cenoura", "Crystal Moss": "Musgo cristal", "Cypriol": "Cypriol (nagarmotha)", "Gentian": "Genciana", "Lichen": "Líquen", "Mossy Stones": "Pedras com musgo", "Mushroom": "Cogumelo", "Oakmoss": "Musgo de carvalho", "Patchouli": "Patchouli", "Sand": "Areia", "Soil": "Terra", "Treemoss": "Musgo de árvore", "Vetiver": "Vetiver",
+    "Absinthe": "Absinto",
+    "Almdudler": "Almdudler",
+    "Aromatic Notes": "Notas aromáticas",
+    "Artemisia": "Artemísia",
+    "Basil": "Manjericão",
+    "Basil Verbena": "Manjericão e verbena",
+    "Bay": "Louro-de-baía",
+    "Bouquet garni": "Bouquet garni",
+    "Buchu": "Buchu",
+    "Camphor": "Cânfora",
+    "Chamomile": "Camomila",
+    "Clary Sage": "Sálvia esclareia",
+    "Davana": "Davana",
+    "Dill": "Endro",
+    "Fennel": "Erva-doce",
+    "Immortelle": "Imortal (helicriso)",
+    "Juniper": "Zimbro",
+    "Laurel Leaf": "Folha de louro",
+    "Lavandin": "Lavandim",
+    "Lavender": "Lavanda",
+    "Lovage": "Levístico",
+    "Mint": "Menta",
+    "Myrtle": "Murta",
+    "Oregano": "Orégano",
+    "Rosemary": "Alecrim",
+    "Sage": "Sálvia",
+    "Santolina": "Santolina",
+    "Shiso": "Shissô",
+    "Tarragon": "Estragão",
+    "Thyme": "Tomilho",
+    "Verbena": "Verbena",
+    "Wintergreen": "Gaultéria",
+    "Aerial flower": "Flor aérea",
+    "African Marigold": "Cravo-de-defunto africano",
+    "Amaryllis": "Amarílis",
+    "Apple Blossom": "Flor de macieira",
+    "Apricot blossom": "Flor de damasco",
+    "Black Elder": "Sabugueiro-negro",
+    "Blue Wisteria": "Glicínia azul",
+    "Bluebell": "Jacinto-dos-campos",
+    "Boronia": "Boronia",
+    "Broom": "Giesta",
+    "Campanula": "Campânula",
+    "Carnation": "Cravo",
+    "Cherry Blossom": "Flor de cerejeira",
+    "Crocus": "Açafrão-da-primavera",
+    "Cyclamen": "Cíclame",
+    "Daffodil": "Narciso",
+    "Daisy": "Margarida",
+    "Flax flower": "Flor de linho",
+    "Floral notes": "Notas florais",
+    "Freesia": "Frésia",
+    "Geraniol": "Geraniol",
+    "Geranium": "Gerânio",
+    "Hawthorn": "Espinheiro-alvar",
+    "Hibiscus": "Hibisco",
+    "Hyacinth": "Jacinto",
+    "Hydrangea": "Hortênsia",
+    "Lilac": "Lilás",
+    "Lily of the Valley": "Lírio-do-vale",
+    "Linden Blossom": "Flor de tília",
+    "Lotus": "Lótus",
+    "Mahonia": "Mahonia",
+    "Marigold": "Calêndula",
+    "Mignonette": "Resedá",
+    "Orchid": "Orquídea",
+    "Osmanthus": "Osmanthus",
+    "Palmarosa": "Palmarosa",
+    "Papaya Blossom": "Flor de mamão",
+    "Passion Flower": "Flor de maracujá",
+    "Peach Blossom": "Flor de pêssego",
+    "Pear blossom": "Flor de pera",
+    "Peony": "Peônia",
+    "Petalia": "Petalia",
+    "Poppy": "Papoula",
+    "Raspberry Blossom": "Flor de framboesa",
+    "Rose": "Rosa",
+    "Rosyfolia": "Rosyfolia",
+    "Silk plant blossom": "Flor de paineira",
+    "Silk tree flower": "Flor de albízia",
+    "Solar Salicylate": "Salicilatos solares",
+    "Sweet Pea": "Ervilha-de-cheiro",
+    "Tea rose": "Rosa-chá",
+    "Tobacco flower": "Flor de tabaco",
+    "Tulip": "Tulipa",
+    "Turkish Rose": "Rosa turca",
+    "Water Lily": "Ninfeia",
+    "Wisteria": "Glicínia",
+    "Akigalawood": "Akigalawood",
+    "Alaskan wood": "Madeira do Alasca",
+    "Amyris": "Amyris",
+    "Beech": "Faia",
+    "Birch Woods": "Madeira de bétula",
+    "Blonde Woods": "Madeiras claras",
+    "Cashmeran": "Cashmeran",
+    "Cashmere Wood": "Madeira cashmere",
+    "Cedarwood": "Cedro",
+    "Clearwood": "Clearwood",
+    "Driftwood": "Madeira flutuante",
+    "Dry timberwood": "Madeira seca",
+    "Dry Wood": "Madeira seca",
+    "Ebony Wood": "Ébano",
+    "Fig Wood": "Madeira de figueira",
+    "Georgywood": "Georgywood",
+    "Guaiac Wood": "Guaiaco",
+    "Infinium": "Infinium",
+    "Ironwood": "Pau-ferro",
+    "Kingwood": "Kingwood",
+    "Lemon Wood": "Madeira de limoeiro",
+    "Lorenox": "Lorenox",
+    "Mahogany": "Mogno",
+    "Mahonial": "Mahonial",
+    "Oakwood": "Carvalho",
+    "Orcanox": "Orcanox",
+    "Palo Santo": "Palo santo",
+    "Papyrus": "Papiro",
+    "Rhubarb wood": "Madeira de ruibarbo",
+    "Rosewood": "Pau-rosa",
+    "Sandalwood": "Sândalo",
+    "Satinwood": "Pau-cetim",
+    "Sycamore wood": "Sicômoro",
+    "Tanaka wood": "Madeira de tanaka",
+    "Teak Wood": "Teca",
+    "Transparent Wood": "Madeira transparente",
+    "White Woods": "Madeiras brancas",
+    "Wolfwood": "Wolfwood",
+    "Wood": "Madeira",
+    "Woody notes": "Notas amadeiradas",
+    "Aldehydes": "Aldeídos",
+    "Heliotrope": "Heliotrópio",
+    "Heliotropin": "Heliotropina",
+    "Iris": "Íris",
+    "Mimosa": "Mimosa",
+    "Powdery notes": "Notas atalcadas",
+    "Rice Powder": "Pó de arroz",
+    "Soap bubbles": "Bolhas de sabão",
+    "Violet": "Violeta",
+    "Algae": "Algas",
+    "Aquatic Accord": "Acorde aquático",
+    "Aquatic flowers": "Flores aquáticas",
+    "Calone": "Calone",
+    "Calypsone": "Calypsone",
+    "Caviar": "Caviar",
+    "Fresh wind": "Brisa fresca",
+    "Green Watery Accord": "Acorde verde aquoso",
+    "Mineral Accord": "Acorde mineral",
+    "Red seaweed": "Alga vermelha",
+    "Salt": "Sal",
+    "Sea Notes": "Notas marinhas",
+    "Water fruits and flowers": "Frutas e flores aquáticas",
+    "Almond": "Amêndoa",
+    "Almond milk": "Leite de amêndoa",
+    "Amaretto": "Amaretto",
+    "Basmati Rice": "Arroz basmati",
+    "Beeswax": "Cera de abelha",
+    "Brown Sugar": "Açúcar mascavo",
+    "Bubble gum": "Chiclete",
+    "Candied Orange": "Laranja cristalizada",
+    "Caramel": "Caramelo",
+    "Chantilly": "Chantili",
+    "Chestnut": "Castanha",
+    "Chocolate": "Chocolate",
+    "Coco de Mer": "Coco-do-mar",
+    "Coconut": "Coco",
+    "Coffee": "Café",
+    "Cognac": "Conhaque",
+    "Cotton Candy": "Algodão-doce",
+    "Coumarin": "Cumarina",
+    "Crème Brûlée": "Crème brûlée",
+    "Dates": "Tâmaras",
+    "Dried Fruits": "Frutas secas",
+    "Gingerbread": "Pão de gengibre",
+    "Gourmand accord": "Acorde gourmand",
+    "Hazelnut": "Avelã",
+    "Honey": "Mel",
+    "Ice Cream": "Sorvete",
+    "Kulfi": "Kulfi",
+    "Lactones": "Lactonas",
+    "Liqueur": "Licor",
+    "Liquor": "Destilado",
+    "Liquorice": "Alcaçuz",
+    "Macadamia": "Macadâmia",
+    "Maple": "Bordo (maple)",
+    "Marshmallow": "Marshmallow",
+    "Meringue": "Merengue",
+    "Milk": "Leite",
+    "Milk mousse": "Mousse de leite",
+    "Palm Date": "Tâmara",
+    "Panna cotta": "Panna cotta",
+    "Pistachio": "Pistache",
+    "Popcorn": "Pipoca",
+    "Praline": "Praliné",
+    "Pumpkin": "Abóbora",
+    "Rum": "Rum",
+    "Salty vanilla": "Baunilha salgada",
+    "Sesame": "Gergelim",
+    "Speculoos": "Speculoos",
+    "Sugar": "Açúcar",
+    "Toffee": "Toffee",
+    "Tonka Bean": "Fava tonka",
+    "Turkish Delight": "Delícia turca (lokum)",
+    "Ultravanil": "Ultravanil",
+    "Vanilla": "Baunilha",
+    "Vodka": "Vodca",
+    "Whisky": "Uísque",
+    "Amber": "Âmbar",
+    "Ambergris": "Âmbar cinza",
+    "Amberketal": "Amberketal",
+    "Ambermax": "Ambermax",
+    "Amberwood": "Madeira ambarada",
+    "Ambrocenide": "Ambrocenide",
+    "Ambrofix": "Ambrofix",
+    "Ambroxan": "Ambroxan",
+    "Cetalox": "Cetalox",
+    "Amber lily": "Lírio ambarado",
+    "Champaca": "Champaca",
+    "Datura flower": "Flor de datura",
+    "Frangipani": "Jasmim-manga (frangipani)",
+    "Gardenia": "Gardênia",
+    "Ginger lily": "Lírio-do-brejo",
+    "Hedione": "Hedione",
+    "Honeysuckle": "Madressilva",
+    "Indole": "Indol",
+    "Jasmine": "Jasmim",
+    "Jasmine Sambac": "Jasmim sambac",
+    "Lily": "Lírio",
+    "Magnolia": "Magnólia",
+    "Monoi": "Monoi",
+    "Neroli": "Neroli",
+    "Night Blooming Jasmine": "Dama-da-noite",
+    "Orange Blossom": "Flor de laranjeira",
+    "Pittosporum": "Pitósporo",
+    "Queen of the night flower": "Flor rainha-da-noite",
+    "Rangoon creeper": "Jasmim-da-índia",
+    "Sego Lily": "Lírio sego",
+    "Tiaré": "Tiaré",
+    "Tuberose": "Tuberosa",
+    "White Flowers": "Flores brancas",
+    "Ylang-Ylang": "Ylang-ylang",
+    "Ambrette": "Semente de ambreta",
+    "Ambrettolide": "Ambrettolide",
+    "Animalic Notes": "Notas animálicas",
+    "Civet": "Civeta",
+    "Civettone": "Civetona",
+    "Fresh Cotton": "Algodão fresco",
+    "Linen": "Linho",
+    "Muscenone": "Muscenone",
+    "Muscone": "Muscona",
+    "Musk": "Almíscar",
+    "Sylkolide": "Sylkolide",
+    "Thibetone": "Thibetone",
+    "Transluzone": "Transluzone",
+    "White Fur": "Pelúcia branca",
+    "White Linen": "Linho branco",
+    "Angelica": "Angélica",
+    "Bamboo": "Bambu",
+    "Black Hemlock": "Cicuta-negra",
+    "Blackcurrant leaf": "Folha de cassis",
+    "Cactus": "Cacto",
+    "Cannabis": "Cannabis",
+    "Clover": "Trevo",
+    "Cucumber": "Pepino",
+    "Cut Grass": "Grama cortada",
+    "Cypress": "Cipreste",
+    "Fern": "Samambaia",
+    "Fir Balsam": "Bálsamo de abeto",
+    "Flouve": "Flouve",
+    "Galbanum": "Gálbano",
+    "Green leaves": "Folhas verdes",
+    "Hay": "Feno",
+    "Ivy": "Hera",
+    "Mandarin leaf": "Folha de tangerina",
+    "Maté": "Erva-mate",
+    "Olive tree": "Oliveira",
+    "Oolong tea": "Chá oolong",
+    "Pine": "Pinho",
+    "Pine Needle": "Agulhas de pinheiro",
+    "Rhubarb": "Ruibarbo",
+    "Tea": "Chá",
+    "Tiger Liana": "Liana tigre",
+    "Tomato Leaf": "Folha de tomate",
+    "Vegetal accord": "Acorde vegetal",
+    "Violet Leaf": "Folha de violeta",
+    "Anise": "Anis",
+    "Blue ginger": "Gengibre azul",
+    "Caraway": "Alcaravia",
+    "Cardamom": "Cardamomo",
+    "Celery seeds": "Sementes de aipo",
+    "Cinnamon": "Canela",
+    "Clove": "Cravo-da-índia",
+    "Cold spices": "Especiarias frias",
+    "Coriander": "Coentro",
+    "Cumin": "Cominho",
+    "Curry": "Curry",
+    "Fenugreek": "Feno-grego",
+    "Ginger": "Gengibre",
+    "Nutmeg": "Noz-moscada",
+    "Pepper": "Pimenta",
+    "Pepperwood": "Pepperwood",
+    "Pimento": "Pimenta-da-jamaica",
+    "Pink Pepper": "Pimenta-rosa",
+    "Red Pepper": "Pimenta vermelha",
+    "Saffron": "Açafrão",
+    "Safraleine": "Safraleine",
+    "Schinus molle": "Aroeira",
+    "Sichuan Pepper": "Pimenta de Sichuan",
+    "Spice": "Especiarias",
+    "Spicy notes": "Notas especiadas",
+    "Turmeric": "Cúrcuma",
+    "Apple": "Maçã",
+    "Apricot": "Damasco",
+    "Banana": "Banana",
+    "Black grape": "Uva preta",
+    "Blackberry": "Amora",
+    "Blackcurrant": "Cassis",
+    "Blackcurrant liquor": "Licor de cassis",
+    "Blueberry": "Mirtilo",
+    "Candied fruits": "Frutas cristalizadas",
+    "Carambola": "Carambola",
+    "Champagne": "Champanhe",
+    "Cherry": "Cereja",
+    "Cloudberry": "Amora-branca-silvestre",
+    "Dragon fruit": "Pitaya",
+    "Fig": "Figo",
+    "Fruit": "Frutas",
+    "Goji berry": "Goji",
+    "Green pear": "Pera verde",
+    "Griotte Syrup": "Xarope de ginja",
+    "Guava": "Goiaba",
+    "Lingonberry": "Mirtilo-vermelho",
+    "Lychee": "Lichia",
+    "Mango": "Manga",
+    "Maninka Fruit": "Fruta maninka",
+    "Melon": "Melão",
+    "Miracle Berry": "Fruta-milagrosa",
+    "Naseberry": "Sapoti",
+    "Nectarine": "Nectarina",
+    "Papaya": "Mamão",
+    "Passion fruit": "Maracujá",
+    "Peach": "Pêssego",
+    "Pear": "Pera",
+    "Persimmon": "Caqui",
+    "Pineapple": "Abacaxi",
+    "Pink Guava": "Goiaba rosa",
+    "Plum": "Ameixa",
+    "Pomarose": "Pomarose",
+    "Pomegranate": "Romã",
+    "Prickly Pear": "Figo-da-índia",
+    "Quince": "Marmelo",
+    "Raspberry": "Framboesa",
+    "Red berries": "Frutas vermelhas",
+    "Red currant": "Groselha",
+    "Red fruits": "Frutas vermelhas",
+    "Rosehip": "Rosa mosqueta",
+    "Strawberry": "Morango",
+    "Tropical fruits": "Frutas tropicais",
+    "White currant": "Groselha branca",
+    "Wild berries": "Frutas silvestres",
+    "Balsam of Peru": "Bálsamo-do-peru",
+    "Benzoin": "Benjoim",
+    "Calophyllum": "Calophyllum",
+    "Cistus Ambrein": "Cistus ambreína",
+    "Copaiba Balm": "Bálsamo de copaíba",
+    "Elemi": "Elemi",
+    "Frankincense": "Olíbano",
+    "Gurjum Balsam": "Bálsamo de gurjum",
+    "Incense": "Incenso",
+    "Labdanum": "Láudano",
+    "Mastic": "Almécega",
+    "Myrrh": "Mirra",
+    "Opoponax": "Opoponax",
+    "Pine Resin": "Resina de pinho",
+    "Resins": "Resinas",
+    "Styrax": "Estoraque",
+    "Bergamot": "Bergamota",
+    "Bitter orange": "Laranja amarga",
+    "Blood Orange": "Laranja sanguínea",
+    "Candied citrus": "Cítricos cristalizados",
+    "Cedrat": "Cidra",
+    "Citrus": "Cítricos",
+    "Grapefruit": "Toranja",
+    "Kumquat": "Kumquat",
+    "Lemon": "Limão-siciliano",
+    "Lemon sorbet": "Sorbet de limão",
+    "Lemongrass": "Capim-limão",
+    "Lime": "Limão",
+    "Litsea": "Litsea cubeba",
+    "Mandarin": "Tangerina",
+    "Mandora": "Mandora",
+    "Orange": "Laranja",
+    "Petitgrain": "Petitgrain",
+    "Yuzu": "Yuzu",
+    "Birch": "Bétula",
+    "Black Ink": "Tinta nanquim",
+    "Cade": "Cade",
+    "Castoreum": "Castóreo",
+    "Coal": "Carvão",
+    "Embers": "Brasas",
+    "Gunpowder": "Pólvora",
+    "Leather": "Couro",
+    "Marine Leather": "Couro marinho",
+    "Smoke": "Fumaça",
+    "Smoked tea": "Chá defumado",
+    "Suede": "Camurça",
+    "Tobacco": "Tabaco",
+    "Carrot": "Cenoura",
+    "Carrot seed": "Semente de cenoura",
+    "Crystal Moss": "Musgo cristal",
+    "Cypriol": "Cypriol (nagarmotha)",
+    "Gentian": "Genciana",
+    "Lichen": "Líquen",
+    "Mossy Stones": "Pedras com musgo",
+    "Mushroom": "Cogumelo",
+    "Oakmoss": "Musgo de carvalho",
+    "Patchouli": "Patchouli",
+    "Sand": "Areia",
+    "Soil": "Terra",
+    "Treemoss": "Musgo de árvore",
+    "Vetiver": "Vetiver",
     "Oud": "Oud"
+  },
+  "materialSynonyms": {
+    "_comment": "Notas de outras fontes que são a MESMA matéria-prima de um item existente (id). Não use para matérias apenas parecidas.",
+    "ozonic notes": {
+      "id": "sea-notes",
+      "note": "'ozone'/'ozonic' já são sinônimos de notas marinhas na Scento"
+    },
+    "timur": {
+      "id": "sichuan-pepper",
+      "note": "timur = timut pepper (Zanthoxylum), já agrupado em pimenta de Sichuan pela Scento"
+    },
+    "gourmand notes": {
+      "id": "gourmand-accord",
+      "note": "mesmo rótulo genérico (acorde gourmand)"
+    },
+    "solar notes": {
+      "id": "solar-salicylate",
+      "note": "notas solares = salicilatos solares"
+    },
+    "ginger flower": {
+      "id": "ginger-lily",
+      "note": "flor de gengibre = lírio-do-brejo (Hedychium)"
+    }
+  },
+  "extraMaterials": {
+    "_comment": "Matérias-primas ausentes da Scento e citadas por outras fontes (Fragrance Hunter, 10ML). Dimensões herdadas da família da matéria-prima (classificação editorial).",
+    "items": [
+      {
+        "id": "balsamic-notes",
+        "en": "Balsamic Notes",
+        "pt": "Notas balsâmicas",
+        "family": "Resin & incense",
+        "aliases": [
+          "balsamic notes",
+          "balsamic"
+        ]
+      },
+      {
+        "id": "berry",
+        "en": "Berries",
+        "pt": "Frutas vermelhas",
+        "family": "Fruit",
+        "aliases": [
+          "berry",
+          "berries",
+          "red berries",
+          "mixed berries"
+        ]
+      },
+      {
+        "id": "candy",
+        "en": "Candy",
+        "pt": "Bala (doce)",
+        "family": "Gourmand",
+        "aliases": [
+          "candy",
+          "candies",
+          "sweets"
+        ]
+      },
+      {
+        "id": "chili-pepper",
+        "en": "Chili Pepper",
+        "pt": "Pimenta-malagueta",
+        "family": "Spice",
+        "aliases": [
+          "chili pepper",
+          "chili",
+          "chilli"
+        ]
+      },
+      {
+        "id": "costus",
+        "en": "Costus",
+        "pt": "Costus",
+        "family": "Earth & moss",
+        "aliases": [
+          "costus root"
+        ]
+      },
+      {
+        "id": "cranberry",
+        "en": "Cranberry",
+        "pt": "Cranberry (oxicoco)",
+        "family": "Fruit",
+        "aliases": [
+          "cranberries"
+        ]
+      },
+      {
+        "id": "hinoki",
+        "en": "Hinoki",
+        "pt": "Hinoki (cipreste japonês)",
+        "family": "Wood",
+        "aliases": [
+          "hinoki wood",
+          "japanese cypress"
+        ]
+      },
+      {
+        "id": "hyssop",
+        "en": "Hyssop",
+        "pt": "Hissopo",
+        "family": "Aromatic herb",
+        "aliases": []
+      },
+      {
+        "id": "kalamansi",
+        "en": "Kalamansi",
+        "pt": "Calamansi",
+        "family": "Citrus",
+        "aliases": [
+          "calamansi"
+        ]
+      },
+      {
+        "id": "pastry",
+        "en": "Pastry",
+        "pt": "Confeitaria",
+        "family": "Gourmand",
+        "aliases": [
+          "pastries",
+          "pastry notes"
+        ]
+      },
+      {
+        "id": "sea-fennel",
+        "en": "Sea Fennel",
+        "pt": "Funcho-marinho",
+        "family": "Marine & mineral",
+        "aliases": [
+          "crithmum",
+          "samphire"
+        ]
+      },
+      {
+        "id": "stephanotis",
+        "en": "Stephanotis",
+        "pt": "Estefanótis",
+        "family": "White floral",
+        "aliases": []
+      },
+      {
+        "id": "walnut",
+        "en": "Walnut",
+        "pt": "Noz",
+        "family": "Gourmand",
+        "aliases": [
+          "walnuts"
+        ]
+      }
+    ]
   }
 }

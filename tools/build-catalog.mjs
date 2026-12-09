@@ -83,9 +83,21 @@ const materials = scentoMaterials.map((m) => {
     aliases: listSplit(m.aliases).filter((a) => a.toLowerCase() !== m.name.toLowerCase()),
     dims,
   };
-}).sort((a, b) => a.id.localeCompare(b.id));
+});
+// Matérias-primas citadas por outras fontes e ausentes da Scento (classificação editorial pela família).
+for (const x of taxSrc.extraMaterials?.items || []) {
+  if (materials.some((m) => m.id === x.id)) continue;
+  materials.push({ id: x.id, en: x.en, pt: x.pt, family: x.family, origin: null, aliases: x.aliases || [], dims: taxSrc.materialFamilies[x.family]?.dims || {}, editorial: true });
+}
+// Sinônimos verificados: o mesmo material com outro nome (ex.: "ozonic notes" = notas marinhas).
+for (const [name, syn] of Object.entries(taxSrc.materialSynonyms || {})) {
+  if (name.startsWith('_')) continue;
+  const m = materials.find((x) => x.id === syn.id);
+  if (m && !m.aliases.includes(name)) m.aliases.push(name);
+}
+materials.sort((a, b) => a.id.localeCompare(b.id));
 
-const untranslated = materials.filter((m) => !taxSrc.materialPt[m.en]).map((m) => m.en);
+const untranslated = materials.filter((m) => !m.editorial && !taxSrc.materialPt[m.en]).map((m) => m.en);
 
 const taxonomy = {
   schemaVersion: SCHEMA_VERSION,

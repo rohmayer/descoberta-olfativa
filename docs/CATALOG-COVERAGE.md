@@ -1,6 +1,6 @@
 # Cobertura do catálogo
 
-> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-09 (catálogo 2026-10-29+2095+1a11efbcda). Não edite à mão.
+> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-09 (catálogo 2026-10-29+2095+85de85fca3). Não edite à mão.
 
 ## Totais (base local em produção)
 
@@ -13,8 +13,8 @@
 | Designer | 853 |
 | Nicho | 663 |
 | Tradicionais / artesanais | 90 / 11 |
-| Com pirâmide completa (saída, coração e fundo) | 1846 |
-| Com dados parciais (notas incompletas ou só família/acordes) | 249 |
+| Com pirâmide completa (saída, coração e fundo) | 1849 |
+| Com dados parciais (notas incompletas ou só família/acordes) | 246 |
 | Sem nenhuma nota (só família/caráter) | 0 |
 | Pendentes de revisão (fora da produção) | 9 |
 | Duplicados removidos no build | 1 |

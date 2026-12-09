@@ -38,7 +38,7 @@ Amostra: `data/source/coverage-sample-br.json` (versão 2026-12-09), 100 perfume
 |---|---:|
 | Fragrâncias | 2095 |
 | Marcas | 186 |
-| Com pirâmide completa (saída, coração e fundo) | 1846 (88.1%) |
+| Com pirâmide completa (saída, coração e fundo) | 1849 (88.3%) |
 | Com alguma nota | 2095 (100.0%) |
 | Com imagem autorizada | 14 |
 | Com ano ≥ 2022 conhecido (lançamentos recentes) | 18 |

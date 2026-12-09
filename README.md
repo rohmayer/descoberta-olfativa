@@ -22,24 +22,24 @@ Publicação: `https://rohmayer.github.io/descoberta-olfativa/` (GitHub Pages). 
 | Recomendações | Até 6 iniciais + “ver mais”, filtros por categoria (árabe, designer, nicho, nacional), índice de afinidade e cartões objetivos: categoria, família e concentração (quando conhecidas), acordes, notas, clima e ocasiões; fonte num detalhe expansível. Aviso fixo sobre afinidade e decants. |
 | Compartilhamento | Imagem 1080 × 1920 gerada localmente, compartilhamento nativo, salvar imagem (com alternativa para o navegador do Instagram), copiar link, refazer análise. |
 | Conversão | Painel lateral fixo (`position: sticky`) no resultado, em telas a partir de 1100 px: card do grupo gratuito de ofertas no WhatsApp ("Entrar no grupo de ofertas") e card do Instagram ("Seguir Roger Mayer"). Em telas menores, os mesmos dois cards aparecem uma única vez, compactos, depois das recomendações. Sem pop-ups. O resultado nunca depende de entrar no grupo e nenhum dado do visitante é enviado. Links em `js/config.js` (`offersGroupUrl`, `instagramUrl`). |
-| Imagens | Miniatura do frasco na busca, na seleção e nas recomendações, só com imagem autorizada para a concentração exata; placeholder neutro nos demais ([`docs/IMAGES.md`](docs/IMAGES.md)). |
+| Imagens | Fotos de frascos **desligadas** desde a v1.4.4 (`APP_CONFIG.features.bottleImages`): cards tipográficos, sem placeholder. O registro de imagens autorizadas continua no projeto ([`docs/IMAGES.md`](docs/IMAGES.md)). |
 | Persistência | Só o teste em andamento fica salvo; ao gerar o resultado, as respostas são apagadas. |
-| Offline e versão | Service worker mantém o app e o catálogo disponíveis após o primeiro acesso; o catálogo é sempre conferido na rede primeiro e cada publicação muda a versão do cache. O rodapé mostra a versão do app e do catálogo (ex.: `v1.4.3 · catálogo … · 3.232 perfumes`). |
+| Offline e versão | Service worker mantém o app e o catálogo disponíveis após o primeiro acesso; o catálogo é sempre conferido na rede primeiro e cada publicação muda a versão do cache. O rodapé mostra a versão do app e do catálogo (ex.: `v1.4.4 · catálogo … · 3.846 perfumes`). |
 
 ## Fontes de dados
 
 | Fonte | Situação | Uso |
 |---|---|---|
-| **Scento Perfume Database** (versão 2026.10.29, a mais recente em 08/12/2026) | **Integrada** — licença CC BY 4.0, redistribuição permitida com atribuição | Catálogo local: 1.478 perfumes da Scento (3.232 no total, 264 casas), 420 matérias-primas |
+| **Scento Perfume Database** (versão 2026.10.29, a mais recente em 08/12/2026) | **Integrada** — licença CC BY 4.0, redistribuição permitida com atribuição | Catálogo local: 1.478 perfumes da Scento (3.846 no total, 267 casas), 420 matérias-primas |
 | **Scento Perfume API** | **Integrada e validada ao vivo** em 08/12/2026. Gratuita, sem chave, CORS aberto, termos lidos | Busca complementar quando a base local traz poucos resultados; respostas não são incorporadas à base |
 | **10ML Fragrance Index** (v1.4) | **Integrada ao vivo**. Gratuita, sem chave, uso comercial e cache permitidos; crédito "Data: 10ML Fragrance Index" obrigatório | Busca complementar e candidatos de recomendação (6.018 perfumes, 249 casas); nada é copiado para o GitHub |
-| Catálogo próprio por marca (v1.4.3) | **Ativo** — fatos de páginas oficiais, revisão por campo (`docs/CURATION-POLICY.md`) | 737 perfumes de 16 casas brasileiras (Thera, Azza, Adel, LAB 8, Sapientiae, Amyi, In The Box, Maison Viegas, L'Occitane au Brésil…), Paris Corner, Rayhaan; lote de curadoria 01 (25 incorporados, 2 parciais). Textos e fotos das lojas não são usados |
+| Catálogo próprio por marca (v1.4.3) | **Ativo** — fatos de páginas oficiais, revisão por campo (`docs/CURATION-POLICY.md`) | 1.271 perfumes de casas brasileiras (Natura, O Boticário, Jequiti, Eudora, Thera, Azza, Adel, LAB 8, Água de Cheiro, Sapientiae, Amyi, In The Box, Maison Viegas, L'Occitane au Brésil…), Avon, Paris Corner, Rayhaan; lote 01 (25 incorporados, 2 parciais); planilha nacional do proprietário (v1.4.4: 557 completos, 12 parciais, páginas oficiais não conferidas). Textos e fotos das lojas não são usados |
 | **Fragrance Hunter — Fragrance Notes Dataset** (versão 01/12/2026) | **Integrada** — CC BY 4.0, notas com a página de origem de cada lista | +596 perfumes e 25 casas, como "dados parciais" (não substitui a Scento) |
 | **Wikidata** | **Integrada** — CC0 | Completa ano e perfumistas vazios (18 anos, 7 perfumistas) e acrescenta 121 perfumes só de identificação (busca, nunca recomendação) |
 | **Open Beauty Facts** (imagens) | **Integrada** — fotos CC BY-SA 3.0, conferidas uma a uma | 18 imagens de frascos (19 no total) |
-| Popularidade no Brasil | Curadoria editorial preliminar (184 fragrâncias), pendente de revisão | Só desempata afinidades próximas; não altera a afinidade |
+| Popularidade no Brasil | Curadoria editorial preliminar (217 fragrâncias), pendente de revisão | Só desempata afinidades próximas; não altera a afinidade |
 | Noteboxd, Fraganty, ScentRev, Fragplace, Fragella | Desativadas — dependem de chave do proprietário | Procedimento e proteção da chave em [`docs/PROVIDERS.md`](docs/PROVIDERS.md) |
-| Natura, O Boticário, Eudora, Granado, Phebo, Avatim, Nuancielo, ZARA, Chanel, Lattafa, French Avenue, Maison Viegas | Dependem de autorização (sites bloqueados ou termos restritivos) | Tabela e modelos de pedido em [`docs/BRAND-AUTHORIZATIONS.md`](docs/BRAND-AUTHORIZATIONS.md) |
+| Granado, Phebo, Avatim, Nuancielo, ZARA, Chanel, Lattafa, French Avenue, Maison Viegas (e verificação das páginas de Natura, O Boticário, Eudora, Jequiti, Avon) | Dependem de autorização (sites bloqueados ou termos restritivos) | Tabela e modelos de pedido em [`docs/BRAND-AUTHORIZATIONS.md`](docs/BRAND-AUTHORIZATIONS.md) |
 | Fragrantica | Desativada (dados e links) | Termos não verificados (o site recusou acesso automatizado) |
 
 Licenças e permissões por fonte: [`docs/DATA-SOURCES.md`](docs/DATA-SOURCES.md). Cobertura do catálogo: [`docs/CATALOG-COVERAGE.md`](docs/CATALOG-COVERAGE.md) (gerado automaticamente). Avaliação técnica dos fornecedores: [`docs/PROVIDERS.md`](docs/PROVIDERS.md).
@@ -138,6 +138,8 @@ Lotes de curadoria externa (registros pesquisados um a um, ainda sem autorizaç�
 ```bash
 npm run curation:review -- private/curadoria/<lote>/bruto.json --ao-vivo --resumo-publico
 ```
+
+Uma planilha do proprietário (CSV) vira lote privado com `node tools/csv-to-lot.mjs private/importacao/<planilha>.csv private/curadoria/<lote>/bruto.json` (preço descartado, volume só identifica, descrições nunca publicadas; regras em [`docs/CURATION-POLICY.md`](docs/CURATION-POLICY.md)).
 
 A ferramenta converte, normaliza e procura duplicidades; só incorpora (com `--aplicar`) registros com base de reutilização **e** revisão aprovada. Detalhes em [`docs/DATA.md`](docs/DATA.md).
 

@@ -2,9 +2,31 @@
 
 Arquivo para retomar o trabalho em outra sessão sem reconstruir o contexto. Atualize-o ao final de cada etapa.
 
-Última atualização: **2026-12-09 (v1.4.3)**. Branch: `claude/sharp-wozniak-o300tb`. PR: rohmayer/descoberta-olfativa#1 (para `main`, ainda não mesclado).
+Última atualização: **2026-12-09 (v1.4.4)**. Branch: `claude/sharp-wozniak-o300tb`. PR: rohmayer/descoberta-olfativa#1 (para `main`, ainda não mesclado).
 
-## Estado atual (v1.4.3, curadoria por campo + catálogo nacional)
+## Estado atual (v1.4.4, planilha nacional do proprietário + cards sem fotos)
+
+| Item | Situação |
+|---|---|
+| Planilha nacional (598 linhas) | ✔ 557 novos completos, 12 parciais, 4 já existentes (não reaplicados), 21 do mesmo perfume, 4 rejeitadas; 0 pendentes. Bruto em `private/importacao/`, lote e relatórios em `private/curadoria/lote-02-nacionais/` (fora do Git). Páginas oficiais **não conferidas** |
+| Por marca (perfumes no catálogo) | Natura 169, O Boticário 145, Jequiti 111, Avon 80, Eudora 68 |
+| Água de Cheiro | ✔ 45 perfumes (34 com notas) do domínio raiz, liberado nesta versão |
+| Fotos | ✔ Desligadas na interface (`features.bottleImages = false`); cards tipográficos; nenhum arquivo de frasco baixado; registro e licenças mantidos |
+| Elegibilidade | ✔ busca 414 · só família 121 · parcial 137 (afinidade ≤ 79%) · completo 3.174. Analisáveis (entram no DNA): 3.432; recomendáveis: 3.311 |
+| Popularidade | ⚠ 217 fragrâncias (218 registros) em curadoria editorial pendente de revisão (+33 nacionais) |
+| Catálogo | ✔ 3.232 → **3.846 perfumes**, 264 → **267 casas**, casas brasileiras 737 → **1.271** perfumes |
+| Busca nacional | ✔ 568/570 perfumes da planilha (novos e parciais) aparecem em 1º lugar buscando "marca + nome"; 570/570 entre os 3 primeiros. Kaiak e Kaiak Urbe (já existentes) aparecem como "Kaiak Masculino" e "Kaiak Urbe Masculino" |
+| Auditoria | ⚠ Original (100): local 83 → 88, combinado 87 → 92. Complementar (200): local 121 → 136, combinado 150 → 165. Amostras não alteradas |
+| Checagem ao vivo | ✔ Amostra de 20 registros (4 por marca) na Scento e na 10ML: 40/40 consultas respondidas, nenhuma duplicata (a rodada com os 574 registros foi interrompida: lenta e pesada para os limites das fontes; a busca do app já unifica resultados externos com `identity.js`) |
+| Auditoria de qualidade (amostra) | ✔ Anomalias corrigidas: embalagem de presente ("com Lata") e perfumes capilares viravam perfumes; Essencial Oud separado por público com as mesmas notas; pirâmides copiadas (Kaiak Extremo × Kaiak Urbe, Humor a Dois × Humor Liberta) → notas pendentes; um registro verificado do lote 01 (Club 6) chegou a ser sobrescrito numa reaplicação e foi restaurado, com teste. Não é uma auditoria completa dos 598 |
+
+### Próximos passos (v1.4.4)
+
+1. **Roger:** revisar a popularidade editorial e conferir no navegador os 12 parciais (concentração, público ou notas pendentes) e os pares de pirâmide repetida.
+2. Autorização ou acesso às páginas de Natura, O Boticário, Eudora, Jequiti e Avon para passar os registros de `parcial` a `verificado`.
+3. Religar fotos só se o proprietário pedir (`features.bottleImages: true`).
+
+## Histórico: v1.4.3 (curadoria por campo + catálogo nacional)
 
 | Item | Situação |
 |---|---|
@@ -23,7 +45,7 @@ Arquivo para retomar o trabalho em outra sessão sem reconstruir o contexto. Atu
 | Testes | ✔ 143 unitários e de integração; e2e 173/173 (Playwright, emulação; não houve teste em aparelho físico) |
 | Publicação | PR atualizado; **não mesclado** |
 
-### Próximos passos (v1.4.3)
+### Próximos passos (registrados na v1.4.3)
 
 1. **Roger:** pedidos de autorização para Natura, O Boticário, Eudora, Granado, Phebo, Avatim, Nuancielo, ZARA, Maison Viegas e French Avenue (`docs/BRAND-AUTHORIZATIONS.md`).
 2. Liberar o domínio `aguadecheiro.com.br` (sem "www") no ambiente e ler os termos da Mahogany num navegador antes de coletar.

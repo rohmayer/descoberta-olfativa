@@ -88,6 +88,22 @@ npm run curation:review -- private/curadoria/<lote>/bruto.json --ao-vivo --resum
 - Duplicidades com a regra de identidade do app (`js/services/identity.js`) contra o catálogo, as fichas por marca, o próprio lote e, com `--ao-vivo`, a Scento e a 10ML. Flankers e "mesma pirâmide em outra casa" (contratipos) são apontados, nunca unificados.
 - Saída em `private/…/`: `convertido.json`, `pendentes.json`, `elegiveis.json`, `relatorio.md`. Com `--resumo-publico`, grava `data/source/curation-status.json` só com marca, nome, situação e motivo (usado em `docs/CATALOG-COVERAGE.md` e `docs/COVERAGE-AUDIT.md`). Com `--aplicar`, acrescenta às fichas por marca **somente** os registros permitidos e valida as fichas.
 
+### Planilha do proprietário → lote (v1.4.4)
+
+```bash
+node tools/csv-to-lot.mjs private/importacao/<planilha>.csv private/curadoria/<lote>/bruto.json
+```
+
+Colunas esperadas: Marca, Perfume, Nome no site, Gênero, Concentração, Volume (ml), Família olfativa,
+Subfamília, Notas de topo/coração/fundo, Descrição olfativa oficial, Ocasião, Estação, Intensidade,
+Inspirado em, Preço (R$), Disponível no site, Fonte (site oficial), Observações. **Usadas**: marca, nome,
+gênero, concentração, família, subfamília, notas por etapa, fonte. **Só para identificação**: volume, nome no
+site (conflito de concentração), disponibilidade (indisponível ≠ inexistente). **Nunca usadas**: preço,
+descrição (só matérias-primas citadas explicitamente, com `derivedFrom: descricao-oficial`, quando não há
+notas), ocasião, estação, intensidade e "Inspirado em" (estimativas editoriais). Kits e perfumes capilares
+são rejeitados; miniatura, outro volume, embalagem de presente, edição limitada e "2 unidades" contam como o
+mesmo perfume. O lote vai para `npm run curation:review`, como qualquer lote de curadoria.
+
 ## Bases abertas e enriquecimento por campo
 
 - **Base aberta** (`provenance.type: "base-aberta"`, sempre `status: "parcial"`): registros do Fragrance Hunter (CC BY 4.0). `source` traz a página de onde veio cada lista de notas (`url`, `sourceName`, `sourceType: site-oficial|varejista`), o título original e a atribuição. Só entram perfumes que ainda não existem com a mesma marca, nome e concentração (ou concentração não informada); a Scento e a curadoria por marca sempre têm prioridade. Os acordes da base são rótulos editoriais do Fragrance Hunter e alimentam apenas o caráter.

@@ -1,5 +1,21 @@
 # Registro de alterações
 
+## 1.4.4 — 2026-12-09 (catálogo nacional da planilha do proprietário, cards sem fotos)
+
+- **Planilha de perfumes nacionais do proprietário** (598 linhas: Natura 192, O Boticário 146, Jequiti 111, Avon 81, Eudora 68), mantida fora do repositório (`private/`). Nova ferramenta `tools/csv-to-lot.mjs` (planilha → lote privado) e revisão por campo com `npm run curation:review`. Resultado das 598 linhas: **557 novos completos, 12 parciais, 4 já existentes** (Club 6, Egeo Bomb Black, Kaiak, Kaiak Urbe: não reaplicados, nada sobrescrito; diferenças num relatório privado de oportunidades), **21 do mesmo perfume** (outro volume, miniatura, edição limitada, "2 unidades", embalagem de presente, outro nome) e **4 rejeitadas** (1 kit com vários perfumes, 3 perfumes capilares).
+  - Preço descartado; volume só identifica; descrições nunca publicadas (em 85 linhas sem notas, só matérias-primas citadas explicitamente foram aproveitadas, sem pirâmide inventada); estação, intensidade, ocasião e "Inspirado em" não usados.
+  - Concentração comercial preservada (Deo Parfum ≠ EDP; "Perfume" e "Colônia" sem concentração). Conflito entre a coluna e o título do produto deixa a concentração pendente (Biografia Masculino, Luna Nuit, Aura Alba Dourada, Homem Cor.agio Elixir, Floratta Red Passion, Imari Queen, Imari Rouge, Minnie Disney).
+  - Biografia Feminino e Masculino separados (notas diferentes); Malbec Deo Colônia e Malbec EDP separados. Mesmo nome, mesmas notas e públicos diferentes = o mesmo perfume, com o público pendente (Essencial Oud). Pirâmide idêntica em perfumes de nomes diferentes = provável cópia entre linhas: notas pendentes (Kaiak Extremo, Humor a Dois, Humor Liberta).
+  - Páginas oficiais **não conferidas** (Natura, O Boticário e Eudora recusam acesso automatizado; Jequiti e Avon não liberados): registros `parcial`, método `planilha-do-proprietario-fonte-oficial`.
+  - Novas fichas: Jequiti (nacional) e Avon (casa norte-americana, categoria "outra", recomendável normalmente).
+  - 31 sinônimos de matérias-primas em português (sem fundir materiais diferentes); acordes de fantasia e matérias brasileiras sem correspondência ficam como texto, sem peso.
+- **Água de Cheiro**: domínio raiz `aguadecheiro.com.br` liberado; loja sem termos de uso e sem restrição a fatos encontrada. **45 perfumes (34 com notas)** pelo coletor; loções, kits e miniaturas fora; linha Momentos (30 ml) = o mesmo perfume. O coletor passa a separar rótulos de etapa escritos na mesma linha e nunca guarda trechos de texto como nota.
+- **Fotos de frascos desligadas na interface** (`APP_CONFIG.features.bottleImages = false`): nenhuma foto, placeholder ou ícone na busca, na seleção e nas recomendações, e nenhum arquivo de `assets/bottles/` é baixado. Cards tipográficos (marca, nome em serifa, afinidade, categoria, família, concentração, acordes, notas, clima, ocasiões). Registro de imagens e licenças mantidos; gráfico radar e imagem para Stories inalterados.
+- **Elegibilidade por evidência olfativa**: só de busca (sem dados) e só com família nunca são recomendados; 1–2 notas (ou só caráter) têm afinidade limitada a 79%; 3+ notas, cálculo normal. Substitui o fator 0,9 da v1.4.3. Perfume selecionado com poucos dados mostra uma nota discreta.
+- **Popularidade no Brasil**: 184 → 217 fragrâncias específicas (218 registros: Malbec vale para Deo Colônia e EDP) (Malbec, Lily, Egeo Dolce, Floratta Blue, Quasar Classic, Essencial, Far Away Original e outras), curadoria editorial pendente de revisão; só desempata afinidades próximas.
+- **Catálogo**: 3.232 → **3.846 perfumes**; 264 → **267 casas**; perfumes de casas brasileiras 737 → **1.271**.
+- Testes: 151 unitários e de integração; e2e em navegador emulado (Playwright), não em aparelhos físicos.
+
 ## 1.4.3 — 2026-12-09 (curadoria por campo, catálogo nacional)
 
 - **Nova política de curadoria** (`docs/CURATION-POLICY.md`): informação factual (nome, marca, concentração, notas e família declaradas, perfumista, ano, público) pode ser catalogada sem licença quando nenhuma restrição é encontrada; textos, descrições, fotos e a estrutura ou seleção de bases proprietárias nunca são copiados; nada é coletado contra termos ou bloqueios de acesso. Referências: Lei 9.610/1998, art. 7º XIII e §2º, art. 8º e art. 29 (sem parecer jurídico definitivo).

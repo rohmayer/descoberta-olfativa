@@ -40,7 +40,7 @@ Quando os termos não puderam ser lidos, a fonte fica como **Não verificada** e
 | Maison Viegas, French Avenue | Uso restrito (termos proíbem reprodução/uso sem autorização) | Só nome, marca e concentração; notas e família com direitos pendentes |
 | Paris Corner (loja oficial) | Curadoria factual permitida | **Ativa**: 255 perfumes |
 | Mahogany | Não verificada (termos só carregam por script) | Nenhuma |
-| Água de Cheiro (aguadecheiro.com.br, v1.4.4) | Curadoria factual permitida (restrições: imagens, textos) | **Ativa**: fatos das páginas de produto pelo coletor (domínio raiz liberado na v1.4.4) |
+| Água de Cheiro (aguadecheiro.com.br, v1.4.4) | Curadoria factual permitida (restrições: imagens, textos) | **Ativa**: 45 perfumes (34 com notas) das páginas de produto pelo coletor (domínio raiz liberado na v1.4.4) |
 | Planilha de perfumes nacionais do proprietário (v1.4.4): Natura, O Boticário, Jequiti, Avon, Eudora | Dado do proprietário compilado das páginas oficiais; não é autorização automática | **Ativa**: revisão por campo, `verification.status: parcial`; páginas oficiais **não conferidas** (HTTP 403 ou domínio não liberado). Preço, descrições, estimativas e "Inspirado em" não usados |
 | ZARA (zara.com) | Não verificada | Nenhuma: verificação anti-robô |
 | Natura, O Boticário, Eudora, Granado, Phebo, Avatim, Nuancielo, ZARA | Acesso recusado (HTTP 403); termos não lidos — tratados como restritos (imagens, textos, coleta automatizada) | Nenhuma coleta; registros do lote 01 e, para Natura, O Boticário e Eudora, da planilha do proprietário (v1.4.4) |
@@ -276,10 +276,11 @@ O bloqueio 403 não foi contornado. Caminhos possíveis, por marca:
 
 **Lote 02 — planilha nacional do proprietário (v1.4.4)**: 598 linhas (Natura 192, O Boticário 146, Jequiti 111,
 Avon 81, Eudora 68). Convertida por `tools/csv-to-lot.mjs` para um lote privado (`private/`, fora do Git) e
-revisada por campo: 562 novos completos, 8 parciais (concentração em conflito com o título do produto), 4 já
-existentes (não reaplicados: Club 6, Egeo Bomb Black, Kaiak, Kaiak Urbe), 20 linhas do mesmo perfume (outro
-volume, miniatura, edição limitada, embalagem de presente, outro nome) e 4 rejeitadas (1 kit com vários
-perfumes, 3 perfumes capilares). Resumo público em `data/source/curation-status.json`. Checagem ao vivo na
+revisada por campo: 557 novos completos, 12 parciais (8 com a concentração em conflito com o título do
+produto; Essencial Oud com públicos contraditórios; Kaiak Extremo, Humor a Dois e Humor Liberta com a mesma
+pirâmide de outro perfume, notas pendentes), 4 já existentes (não reaplicados: Club 6, Egeo Bomb Black, Kaiak,
+Kaiak Urbe), 21 linhas do mesmo perfume (outro volume, miniatura, edição limitada, embalagem de presente,
+outro nome) e 4 rejeitadas (1 kit com vários perfumes, 3 perfumes capilares). Resumo público em `data/source/curation-status.json`. Checagem ao vivo na
 Scento/10ML: ver `docs/PROGRESS.md`.
 
 Lotes de registros pesquisados um a um, com a fonte de cada um, entregues ao proprietário para revisão de direitos. Procedimento e formato em `docs/DATA.md` ("Lote de curadoria externa"); situação de cada registro em `docs/CATALOG-COVERAGE.md`.

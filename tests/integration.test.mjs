@@ -227,3 +227,24 @@ test('classificação: casas reconhecidas de nicho aparecem na aba Nicho; árabe
   assert.equal(t.chanel, 'designer');
   assert.equal(t.zara, 'designer');
 });
+
+test('v1.4.4: planilha nacional não sobrescreve registros verificados nem duplica perfumes', async () => {
+  const { readFileSync } = await import('node:fs');
+  const read = (p) => JSON.parse(readFileSync(new URL(`../data/source/brands/${p}.json`, import.meta.url)));
+  const eudora = read('br/eudora');
+  const club6 = eudora.records.filter((r) => r.name === 'Club 6');
+  assert.equal(club6.length, 1, 'Club 6 aparece uma vez');
+  assert.equal(club6[0].verification.method, 'leitura-manual-fonte-oficial', 'Club 6 (lote 01) mantém a verificação original');
+  const natura = read('br/natura');
+  const names = natura.records.map((r) => r.name);
+  assert.ok(!names.some((n) => /com lata|para cabelos/i.test(n)), 'embalagem de presente e perfume capilar não viram perfumes');
+  assert.ok(names.includes('Biografia Feminino') && names.includes('Biografia Masculino'), 'Biografia Feminino e Masculino separados');
+  const boti = read('br/o-boticario');
+  const malbec = boti.records.filter((r) => r.name === 'Malbec' && r.verification?.status !== 'pendente').map((r) => r.concentration).sort();
+  assert.deepEqual(malbec, ['deo-colonia', 'eau-de-parfum'], 'Malbec Deo Colônia e Malbec EDP mantidos');
+  for (const f of ['br/natura', 'br/o-boticario', 'br/eudora', 'br/jequiti', 'intl/avon']) {
+    const s = JSON.stringify(read(f));
+    // Nenhum valor em reais nem campo de preço (a nota de verificação só diz que o preço não foi usado).
+    assert.ok(!/R\$\s*\d|"(?:price|preco|preço)[^"]*"\s*:/i.test(s), `${f}: sem preço`);
+  }
+});

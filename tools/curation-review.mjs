@@ -59,8 +59,18 @@ const brandFileOf = (brand) => brandFiles.find((b) => houseKey(b.data.brand) ===
 // Catálogo publicado + registros pendentes das fichas por marca.
 const manifest = readJson(join(ROOT, 'data/perfumes.json'));
 const catalog = manifest.shards.flatMap((s) => readJson(join(ROOT, 'data', s.file)).records);
+// Registros que vieram deste mesmo lote numa aplicação anterior (mesma URL de origem) não contam como
+// "já existentes": assim o lote pode ser reavaliado sem se considerar duplicado de si mesmo.
+// Só registros gravados pelo método deste lote contam (um registro verificado de outro lote com a mesma URL
+// continua sendo "já existente" e nunca é sobrescrito).
+const lotUrls = new Set(lot.records.map((r) => r.url).filter(Boolean));
+const lotMethods = new Set(lot.records.map((r) => r.verification_method).filter(Boolean));
+const appliedFromLot = new Set(brandFiles.flatMap((b) => (b.data.records || [])
+  .filter((r) => lotMethods.has(r.verification?.method) && (r.sources || []).some((x) => lotUrls.has(x.url)))
+  .map((r) => `${normalize(r.brand || b.data.brand)}|${normalize(r.name)}|${r.concentration || ''}`)));
+const fromThisLot = (r) => appliedFromLot.has(`${normalize(r.brand)}|${normalize(r.name)}|${r.concentration || ''}`);
 const known = [
-  ...catalog.map((r) => ({ name: r.name, brand: r.brand, concentration: r.concentration || null, aliases: r.aliases || [], noteIds: Object.values(r.notes || {}).flat(), where: `catálogo (${r.id})` })),
+  ...catalog.map((r) => ({ name: r.name, brand: r.brand, concentration: r.concentration || null, aliases: r.aliases || [], noteIds: Object.values(r.notes || {}).flat(), where: fromThisLot(r) ? `este lote (já aplicado, ${r.id})` : `catálogo (${r.id})` })),
   ...brandFiles.flatMap((b) => (b.data.records || []).filter((r) => !['verificado', 'parcial'].includes(r.verification?.status))
     .map((r) => ({ name: r.name, brand: r.brand || b.data.brand, concentration: r.concentration || null, aliases: r.aliases || [], noteIds: [], where: `ficha da marca, registro ${r.verification?.status} (data/source/brands/${b.region}/${basename(b.path)})` }))),
 ];
@@ -114,7 +124,7 @@ const groupByBrand = (list) => {
 };
 // Já existe no catálogo publicado ou numa ficha revisada: não entra de novo nem sobrescreve o registro atual
 // (diferenças viram oportunidades no relatório). Registros pendentes sem dados (v1.0) não contam como existentes.
-const existingRel = (c) => c.relations.find((r) => ['duplicado', 'duplicado-provavel'].includes(r.kind) && r.other.where !== 'este lote' && !/registro pendente/.test(r.other.where));
+const existingRel = (c) => c.relations.find((r) => ['duplicado', 'duplicado-provavel'].includes(r.kind) && !r.other.where.startsWith('este lote') && !/registro pendente/.test(r.other.where));
 for (const c of converted) c.existing = existingRel(c) || null;
 const eligible = converted.filter((c) => c.review.decision !== 'pendente' && !c.existing);
 const pending = converted.filter((c) => c.review.decision !== 'incorporado');
@@ -161,6 +171,7 @@ writeFileSync(join(outDir, 'relatorio.md'), `${lines.join('\n')}\n`);
 writeFileSync(join(outDir, 'relatorio.json'), `${JSON.stringify(converted.map((c) => ({ brand: c.record.brand, name: c.record.name, existing: c.existing ? { name: c.existing.other.name, where: c.existing.other.where, kind: c.existing.kind } : null, decision: c.review.decision, pendingFields: c.review.pendingFields, reasons: c.review.reasons, fieldReview: c.review.fieldReview, concentration: c.record.concentration || null, family: c.record.family || null, unmatched: c.unmatched, relations: c.relations.map((r) => ({ kind: r.kind, name: r.other.name, brand: r.other.brand, where: r.other.where })), live: c.live })), null, 2)}\n`);
 
 const count = (d) => converted.filter((c) => c.review.decision === d).length;
+const countNew = (d) => converted.filter((c) => !c.existing && c.review.decision === d).length;
 console.log(`${converted.length} registros · já existentes ${converted.filter((c) => c.existing).length} · novos: ${eligible.filter((c) => c.review.decision === 'incorporado').length} completos, ${eligible.filter((c) => c.review.decision === 'parcial').length} parciais · ${count('pendente')} pendentes · saída em ${relOut}`);
 
 // Resumo público (relatórios de cobertura): sem notas, famílias, concentrações, endereços ou textos do lote.
@@ -173,12 +184,14 @@ if (PUBLIC_SUMMARY) {
   const id = basename(dirname(resolve(input)));
   const entry = {
     id, date: lot.date, records: converted.length, houses: new Set(converted.map((c) => houseKey(c.record.brand))).size,
-    policy: 'revisao-por-campo-v1.4.3',
-    incorporated: APPLY ? count('incorporado') : 0, partial: APPLY ? count('parcial') : 0, pending: count('pendente') + (APPLY ? 0 : count('incorporado') + count('parcial')),
+    policy: id === 'lote-01' ? 'revisao-por-campo-v1.4.3' : 'revisao-por-campo-v1.4.4',
+    // Já existentes no catálogo: não são reaplicados nem sobrescrevem dados verificados (v1.4.4).
+    existing: converted.filter((c) => c.existing).length,
+    incorporated: APPLY ? countNew('incorporado') : 0, partial: APPLY ? countNew('parcial') : 0, pending: countNew('pendente') + (APPLY ? 0 : countNew('incorporado') + countNew('parcial')),
     localDuplicates: converted.filter((c) => c.relations.some((r) => r.kind === 'duplicado')).length,
     liveChecked: LIVE, liveDuplicates: LIVE ? converted.filter((c) => c.live.some((l) => l.relations?.some((r) => r.kind === 'duplicado'))).length : null,
     auditSearchesCovered: Object.fromEntries(auditHits.map((a) => [a.file, a.hits])),
-    items: converted.map((c) => ({ brand: c.record.brand, name: c.record.name, status: APPLY || c.review.decision === 'pendente' ? c.review.decision : `elegivel-${c.review.decision}`, ...(c.review.pendingFields.length ? { pendingFields: c.review.pendingFields } : {}), reasons: [...new Set(c.review.reasons.map(reasonCode))] })),
+    items: converted.map((c) => ({ brand: c.record.brand, name: c.record.name, status: c.existing ? 'ja-existente' : APPLY || c.review.decision === 'pendente' ? c.review.decision : `elegivel-${c.review.decision}`, ...(c.review.pendingFields.length ? { pendingFields: c.review.pendingFields } : {}), reasons: [...new Set(c.review.reasons.map(reasonCode))] })),
   };
   status.lots = [...status.lots.filter((l) => l.id !== id), entry];
   writeFileSync(statusPath, `${JSON.stringify(status, null, 2)}\n`);

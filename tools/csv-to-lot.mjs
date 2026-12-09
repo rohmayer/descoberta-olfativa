@@ -204,6 +204,10 @@ for (let i = records.length - 1; i >= 0; i--) {
   if (/^(?:trio|kit|duo|conjunto)\b/i.test(records[i].name)) {
     excluded.push({ row: records[i]._row, brand: records[i].brand, name: records[i].name, reason: 'rejeitado-kit-com-varios-produtos' });
     records.splice(i, 1);
+  } else if (/\bpara cabelos?\b/i.test(records[i].name)) {
+    // Perfume capilar: outro tipo de produto (aplicação no cabelo), não uma fragrância para a pele comparável.
+    excluded.push({ row: records[i]._row, brand: records[i].brand, name: records[i].name, reason: 'rejeitado-perfume-capilar' });
+    records.splice(i, 1);
   }
 }
 const noteSet = (x) => new Set([x.top_notes, x.heart_notes, x.base_notes, x.notes].join(';').split(';').map(normalize).filter(Boolean));
@@ -211,7 +215,9 @@ const keep = [];
 for (const rec of records) {
   // Nome sem palavras que não distinguem perfumes ("Edição Limitada", "2 unidades", "Woman"); concentração e
   // público iguais ou não informados num dos dois.
-  const core = (x) => normalize(x.name).split(' ').filter((w) => !NON_DISTINGUISHING.has(w) && !/^\d+$/.test(w)).join(' ');
+  // "com Lata" é embalagem de presente (o mesmo perfume); "Maculino" é erro de digitação de "Masculino" na planilha.
+  const core = (x) => normalize(x.name).replace(/\bcom lata\b/g, ' ').replace(/\bmaculino\b/g, 'masculino').split(' ')
+    .filter((w) => w && !NON_DISTINGUISHING.has(w) && !/^\d+$/.test(w)).join(' ');
   const compat = (a, b) => !a || !b || a === b;
   const twin = keep.find((k) => normalize(k.brand) === normalize(rec.brand) && core(k) === core(rec)
     && compat(concentrationFromLabel(k.concentration), concentrationFromLabel(rec.concentration)) && compat(k.audience, rec.audience));
@@ -220,7 +226,7 @@ for (const rec of records) {
     const inter = [...a].filter((x) => b.has(x)).length;
     const same = !a.size || !b.size || inter / Math.min(a.size, b.size) >= 0.8;
     if (same) {
-      const reason = /unidade|kit/i.test(rec.name) ? 'kit-do-mesmo-perfume' : /edi[cç][aã]o/i.test(rec.name) ? 'edicao-limitada-do-mesmo-perfume' : normalize(rec.name) === normalize(twin.name) ? 'mesmo-perfume-outro-volume' : 'mesmo-perfume-outro-nome';
+      const reason = /\bcom lata\b/i.test(rec.name) ? 'mesmo-perfume-embalagem-presente' : /unidade|kit/i.test(rec.name) ? 'kit-do-mesmo-perfume' : /edi[cç][aã]o/i.test(rec.name) ? 'edicao-limitada-do-mesmo-perfume' : normalize(rec.name) === normalize(twin.name) ? 'mesmo-perfume-outro-volume' : 'mesmo-perfume-outro-nome';
       excluded.push({ row: rec._row, brand: rec.brand, name: rec.name, reason, keptRow: twin._row });
       if (reason === 'mesmo-perfume-outro-nome') twin.aliases = [...new Set([...(twin.aliases ? String(twin.aliases).split(';') : []), rec.name])].join(';');
       // As notas mais completas ficam no registro mantido.

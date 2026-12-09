@@ -203,6 +203,3534 @@
           "reasons": []
         }
       ]
+    },
+    {
+      "id": "lote-02-nacionais",
+      "date": "2026-12-09",
+      "records": 574,
+      "houses": 5,
+      "policy": "revisao-por-campo-v1.4.4",
+      "existing": 4,
+      "incorporated": 562,
+      "partial": 8,
+      "pending": 0,
+      "localDuplicates": 9,
+      "liveChecked": false,
+      "liveDuplicates": null,
+      "auditSearchesCovered": {
+        "coverage-sample-br.json": [
+          "kaiak",
+          "essencial natura",
+          "malbec",
+          "egeo dolce",
+          "lily boticario",
+          "zaad",
+          "club 6 eudora"
+        ],
+        "coverage-sample-complementar.json": [
+          "egeo bomb black",
+          "malbec gold",
+          "malbec ultra bleu",
+          "floratta red",
+          "arbo boticario",
+          "natura homem",
+          "kaiak aventura",
+          "una natura",
+          "imensi eudora",
+          "egeo vanilla vibe",
+          "zaad mondo",
+          "lily absolu",
+          "luna absoluta",
+          "kriska natura",
+          "quasar brave"
+        ]
+      },
+      "items": [
+        {
+          "brand": "Avon",
+          "name": "300Km H Boost",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "300Km H Electric",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "300Km H Max Turbo",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "300Km H Nitro",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "300Km H Power",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "300Km H Pulse",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "300Km h Quantum",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "300km H Surfer",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "300Km H Virtual Adrenaline",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Attraction Awaken Para Ela",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Attraction Awaken Para Ele",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Attraction Closer Para Ela",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Attraction Closer Para Ele",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Attraction Desire Para Ela",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Attraction Desire Para Ele",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Attraction Sensation Para Ela",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Attraction Sensation Para Ele",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Avengers Marvel",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Black Essential Charm",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Black Essential Dark",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Black Essential Hot",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Black Essential Intense",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Black Essential Leather",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Black Essential Original",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Black Essential Real",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Black Essential Real Intense",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Black Essential Secret",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Carros",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Charisma Magnetic",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Exclusive Absolute by Exclusive",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Exclusive In Black",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Exclusive Quest",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Exclusive Reserve",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Far Away Beyond",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Far Away Beyond The Secret",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Far Away Glamour",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Far Away Infinity",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Far Away Moon",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Far Away Original",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Far Away Shine",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Far Away Splendoria",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Far Away Sun",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Homem Aranha Marvel",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Imari Corset",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Imari Eclipse",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Imari Naturelle",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Imari Queen",
+          "status": "parcial",
+          "pendingFields": [
+            "concentration"
+          ],
+          "reasons": [
+            "outro"
+          ]
+        },
+        {
+          "brand": "Avon",
+          "name": "Imari Rouge",
+          "status": "parcial",
+          "pendingFields": [
+            "concentration"
+          ],
+          "reasons": [
+            "outro"
+          ]
+        },
+        {
+          "brand": "Avon",
+          "name": "Lov",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Mickey Disney",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Minnie Disney",
+          "status": "parcial",
+          "pendingFields": [
+            "concentration"
+          ],
+          "reasons": [
+            "outro"
+          ]
+        },
+        {
+          "brand": "Avon",
+          "name": "Musk+ Freeze",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Musk+ Instinct",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Musk+ Intense",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Musk+ Metropolitano",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Musk+ Mineralis",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Musk+ Rain",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Paris Trés Chic Blush Bouquet",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Paris Trés Chic Café Gourmand",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Paris Trés Chic Caramel Rouge",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Paris Trés Chic Coco Lumière",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Paris Trés Chic Macaron Amour",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Paris Trés Chic Paris En Rose",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Power Stay",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Princesa Ariel Disney",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Pur Blanca Charm",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Pur Blanca Gardenia",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Pur Blanca Hope",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Pur Blanca My Essence",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Pur Blanca Noite",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Pur Blanca Original",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Pur Blanca Serenity",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Segno Impact",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Segno Original",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Segno True",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Segno Visionary",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Sweet Honesty Fun",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Topaze Elegant",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Toque de Amor Lovely",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Avon",
+          "name": "Vingadores Marvel",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Absolu",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Bad Intention",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Bold Intention",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Chic Chérie",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Chic Retrô",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Close Intention",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Club 6",
+          "status": "ja-existente",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Club 6 Cassino",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Club 6 Exclusive",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Club 6 Fever",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Club 6 Intenso",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Club 6 Prestige",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Club 6 Spotlight",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Club 6 Voyage",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Diva",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Diva Absoluta",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Diva Esplêndida",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Diva Fabulosa",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Diva Mirage",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Diva Nuit",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Diva Suprema",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Eudora",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Golden",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "H",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "H Acqua",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "H Energy",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "H Marine",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "H Ready",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "H Refresh",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Imensi",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Imensi Alive",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Imensi Infinite",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Impression",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Impression In Black",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Impression Legend",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Kiss Me Again",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Kiss Me Cabernet",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Kiss Me Delicious",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Kiss Me Now",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Kiss Me Please",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Kiss Me Rosa Marcante",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "La Victorie",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "La Victorie Intense",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Lyra",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Lyra Happy",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Magnific Audaz",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Magnific Pink Peônia",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Magnific Rouge Camélia",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Magnific Violet Dahlia",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Niina Secrets",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Niina Secrets Bloom",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Niina Secrets Celebrate",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Noir",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Pulse",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Pulse Action",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Pulse Boost",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Pulse Power",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Rosé",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Rouge",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Royal",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Strong Intention",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Velvet Confident",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Velvet Sensual",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Velvet Sensual Intense",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Velvet Soul",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Volpe Master",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Volpe Next",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Eudora",
+          "name": "Volpe Triumph",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Adriane Galisteu",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Adriane Galisteu Ella",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Agnes Côlonia Minions",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Aire",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Aire Altitude",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Aire Azure",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Aire Azure Intense",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Aire Crush",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Amore",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Amore Bloom",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Ana Castela Vai Te Viciar Splash",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Bem Me Quer ao Luar",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Bem-Me-Quer Magia",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Bem-Me-Quer Paradise",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Bem-Me-Quer Primeiro Amor",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Bem-Me-Quer Raio De Sol",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Bem-Me-Quero Magia",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Betty Toy Story Disney",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Buzz Toy Story Disney",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Candy Land Bala De Morango",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Candy Land Maçã Do Amor",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Candy Land Marshmellow",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Carlinhos Maia",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Carros Relâmpago Mcqueen Disney",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Carros Sally Disney",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Cascão",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Cebolinha",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Champs",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Champs Glory Pato",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Chico Bento",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Claudia Leitte",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Collection Lavanda Em Paris",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Collection Patchou",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Collection Rosas No Japão Jequ",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Deluxe",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Deluxe Men Eclipse",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Deluxe Moonlight",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Desirée Scarlet",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Fabio Jr Legacy",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "FLACONETE INDIVIDUAL DÉSIRÉE GOLD",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Fléur Jasmin",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Fléur Orchidée",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Fléur Rosé",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Florasense",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Her",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Hypnotic",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Jolie",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Larissa Manoela Laços",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Magali",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Malte Black",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Malte Club",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Malte Reserva",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Marvel Comics Avante",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Marvel Comics Poderes",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Minions",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Minions Eureka",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Mônica",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Os Aventureiros Luccas Neto",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Patricia Abravanel Essence",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Patricia Abravanel Intenso",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Patricia Abravanel Original",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Portiolli",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Portiolli Carbon Fiber",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Portiolli Gold",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Portiolli Gold Intenso",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Portiolli Titanium Essence",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Privé Exclusive",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Privé Golden",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Privé Special",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Privé Vip",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Radiance",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Radiance Passion",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Rebeca Abravanel",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Rebeca Abravanel Reale",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Refresca Calma Splash",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Refresca Conforto Splash",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Refresca Equilíbrio Splash",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Refresca Leveza Splash",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Refrescante Caminho das Águas Baunilha",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Refrescante Caminho das Águas Flor de Laranjeira",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Refrescante Caminho Das Águas Flor De Lotus",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Refrescante Caminho das Águas Lavanda",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Refrescante Caminho das Águas Madeiras",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Royalmadeira",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Royalmadeira Original",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Royalmadeira Shadid",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Royalmadeira Signature",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Sabrina Sato",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Splash Deluxe",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Splash Deluxe Marsala",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Splash Eu Amo Chocolate Caramelo",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Splash Eu Conquisto Vanilla",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Splash Eu Desejo Frutas Vermelhas",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Splash Eu Minhas Escolhas Confiança",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Splash Eu Minhas Escolhas Liberdade",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Splash Eu Minhas Escolhas Verdade",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Splash Eu Provoco Morangos Com Champagne",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Splash Larissa Manoela",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Splash Vida + Alegre Flor De Pitaya",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Splash Vida + Amor Flor De Amora",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Splash Vida + Leve Frésia E Flor De Maçã",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Splash Vida + Leveza Flor De Maracujá",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Splash Vida + Relax Lavanda",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Splash Vida Lavanda e Baunilha",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Star Wars Disney Luke Skywalker",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Sublime",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Unique Elegance",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Unique Gold",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Uzon Extreme",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Uzon Original",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Jequiti",
+          "name": "Woody Toy Story Disney",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "505 Íris Priprioca Alta Perfumaria",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "679 Ambrette Copaíba Alta Perfumaria",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "740 Sândalo Breu Branco Alta Perfumaria",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "875 Vetiver Capitiú",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Águas Carambola para Boas Energias",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Águas Cítricos",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Aura Alba Dourada",
+          "status": "parcial",
+          "pendingFields": [
+            "concentration"
+          ],
+          "reasons": [
+            "outro"
+          ]
+        },
+        {
+          "brand": "Natura",
+          "name": "Biografia Feminino",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Biografia Masculino",
+          "status": "parcial",
+          "pendingFields": [
+            "concentration"
+          ],
+          "reasons": [
+            "outro"
+          ]
+        },
+        {
+          "brand": "Natura",
+          "name": "Biografia Assinatura",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Biografia Caminhos",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Biografia Inspire",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Ekos Alma",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Ekos Fava",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Ekos Floresta",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Ekos Frescor Pitanga Preta",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Ekos Pedra",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Ekos Ryo Chuva",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Ekos Ryo Vivo",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Essencial",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Essencial Ato",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Essencial Desejos",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Essencial Elixir",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Essencial Exclusivo Feminino",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Essencial Exclusivo Floral",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Essencial Intenso",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Essencial Mirra",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Essencial Oud Feminino",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Essencial Oud Pimenta Feminino",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Essencial Oud Pimenta Masculino",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Essencial Oud Vanilla",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Essencial Palo Santo",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Essencial Safran",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Essencial Sentir",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Essencial Sentir Intenso",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Essencial Supreme",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Essencial Único",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Flor de Laranjeira Águas de",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Frescor Açaí Ekos",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Frescor Andiroba Ekos",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Frescor Banho de Cheiro Flor de Vindicá Ekos",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Frescor Banho de Cheiro Hortelã Pimenta Ekos",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Frescor Baunilha Amazônica",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Frescor Cupuaçu Ekos",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Frescor Ekos Buriti",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Frescor Madeira em Flor Ekos",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Frescor Maracujá Ekos Natureza dos Sonhos",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Frescor Pitanga Ekos",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Hoje",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Homem",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Homem Absoluto",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Homem Cor.agio",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Homem Cor.agio Elixir",
+          "status": "parcial",
+          "pendingFields": [
+            "concentration"
+          ],
+          "reasons": [
+            "outro"
+          ]
+        },
+        {
+          "brand": "Natura",
+          "name": "Homem Dom",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Homem Elo",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Homem Essence",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Homem Evolut.io",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Homem Identidad",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Homem Neo",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Homem Nós",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Homem Sagaz",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Homem Tato",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Homem Verum",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Humor + Ânimo",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Humor a Dois",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Humor a Rigor",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Humor Alquimia",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Humor Beija Eu",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Humor Conexão",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Humor da Minha Vida",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Humor e Paz",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Humor Elevado",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Humor Envolve",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Humor Festival",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Humor Liberta",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Humor Me Beija",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Humor On-line",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Humor Primeiro",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Humor Próprio",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Humor Química",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Ilía Feminino",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Ilía Completa",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Ilía Dual",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Ilía Flor de Laranjeira",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Ilía Jardim Secreto",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Ilía Laços",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Ilía Plena",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Ilía Secreto",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Ilía Ser",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Jabuticaba Águas de",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kaiak",
+          "status": "ja-existente",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kaiak 21K",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kaiak Aero",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kaiak Aventura",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kaiak Aventura Intensa",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kaiak Clássico",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kaiak Extremo",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kaiak K",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kaiak K Max",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kaiak O2",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kaiak Oceano Masculino",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kaiak Pulso",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kaiak Sonar",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kaiak Ultra",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kaiak Urbe",
+          "status": "ja-existente",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kaiak Vital",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kriska",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kriska Delírio",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kriska Drama",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kriska Flores",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kriska Jeans",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kriska Romance",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kriska Shock",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kriska Sonhos",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Lavanda Águas de",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Lírio Águas de",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Luna Absoluta",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Luna Clássico",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Luna Confiante",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Luna Coragem",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Luna Divina",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Luna Elixir",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Luna Fascinante",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Luna Ilumina",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Luna Intensa",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Luna Nuit",
+          "status": "parcial",
+          "pendingFields": [
+            "concentration"
+          ],
+          "reasons": [
+            "outro"
+          ]
+        },
+        {
+          "brand": "Natura",
+          "name": "Luna Ousadia",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Luna Radiante",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Luna Rosé",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Luna Rubi",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Luna Viva",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Essencial Exclusivo Masculino",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Essencial Oud Masculino",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Humor na Medida",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Kaiak Oceano Feminino",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Luna Girl",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Moodbooster Humor + Confiança",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Moodbooster Humor + Vibrações",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Naturé Corre Corre",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Shiraz",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Sintonia Clássico",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Sintonia Impacto",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Sr. N",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Una",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Una Artisan",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Una Blush",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Una Brilho",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Una Infinito",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Una Nude",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Una Senses",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Una Solèr",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Una Somos",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Urbano",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Violeta Águas de",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Arbo",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Arbo Atlântica",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Arbo Botanic",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Arbo Forest",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Arbo Intenso",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Arbo Puro",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Botica 214 African Sunrise Floral Frutal",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Botica 214 African Sunrise Fougére Amadeirado",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Botica 214 Arabian Oasis Floral Frutal",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Botica 214 Arabian Oasis Fougère Ambarado",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Botica 214 Dark Mint",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Botica 214 Fiji Paradise Floral Especiado",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Botica 214 Fiji Paradise Fougére Especiado",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Botica 214 Golden Gardênia",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Botica 214 Sevilla Dorada Floral Frutal",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Botica 214 Sevilla Dorada Fougére Aromático",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Botica 214 Verano en Firenze Floral Frutal",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Botica 214 Verano en Firenze Fougère Aromático",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Boticollection Acqua Fresca",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Boticollection Anni",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Boticollection Cecita",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Boticollection Portinari",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Boticollection Portinari Absoluto",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Boticollection Thaty",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Celebre Agora",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Celebre Sua Força",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Clash",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Clash Extreme",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Coffee Addictive Oriental Aromático",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Coffee Addictive Oriental Frutal",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Coffee Man Duo Fougère Ambarado",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Coffee Man Oriental Ambarado",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Coffee Man Seduction Oriental Amadeirado",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Coffee Man Spicy Oriental Especiado",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Coffee Man Unique Fougère Oriental",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Coffee Woman Duo Oriental Amadeirado",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Coffee Woman Floriental Ambarado",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Coffee Woman Lucky",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Coffee Woman Seduction Floriental Frutal",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Coffee Woman Sense",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Coffee Woman Spicy Floriental Especiado",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Coffee Woman Unique Floriental Gourmand",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Egeo Blue",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Egeo Bomb Black",
+          "status": "ja-existente",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Egeo Choc",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Egeo Choc High",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Egeo Cogu",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Egeo Dolce",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Egeo Dolce Illusion",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Egeo Melancia",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Egeo Original",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Egeo Red",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Egeo Spicy Vibe",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Egeo Ube Session",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Egeo Vanilla Vibe",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Elysée",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Elysée Blanc",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Elysée Nuit",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Elysée Succès",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Floratta Blue",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Floratta Blue Crystal",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Floratta Fleur d' Éclipse",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Floratta Flores Secretas",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Floratta Gold",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Floratta My Blue",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Floratta Red",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Floratta Red Blossom",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Floratta Red Passion",
+          "status": "parcial",
+          "pendingFields": [
+            "concentration"
+          ],
+          "reasons": [
+            "outro"
+          ]
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Floratta Romance de Verão",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Floratta Rose",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Floratta Rose Bouquet",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Floratta Rose Sucrée",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Free Boticollection",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Glamour Diva",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Glamour Fever",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Glamour Intense",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Glamour Midnight",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Glamour Secrets Black",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Glamour Secrets Black Intense",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Hadiya",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Her Code",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Her Code Clímax",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Her Code Touch",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Insensatez",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "L'eau de Lily",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "L'eau de Lily Soleil",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "L’eau de Lily Blanche",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Lily",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Lily Absolu",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Lily Gardénia",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Lily Le",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Lily L’Or Elixir",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Lily Lumière",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Linda",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Linda Felicidade",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Linda Irresistível",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Liz",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Liz D’essence",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Liz Intenso",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Liz Sublime",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Love Lily",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Malbec",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Malbec",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Malbec 20 Anos",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Malbec Black",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Malbec Black Legend",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Malbec Bleu",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Malbec Flame",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Malbec Gold",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Malbec Icon",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Malbec Magnetic",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Malbec Noir",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Malbec Pure Gold",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Malbec Signature",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Malbec Ultra Bleu",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Malbec X",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Men Galbe",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Men NBA",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Men Only",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Muito Desobediente Quem Disse",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Next",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Novo Liz",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Privée Collection Sugardose Honey Craving",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Privée Lovely Portrait",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Quasar Brave",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Quasar Classic",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Quasar Deep Blue",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Quasar Ice",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Quasar Rush",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Quasar Vision",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Splash Lily",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "The Blend Amber Saffron",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "The Blend Bourbon",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "The Blend Cardamom",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Uomini",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Uomini Black",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Uomini Infinite",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Uomini Spirit",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Zaad",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Zaad Arctic",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Zaad Expedition",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Zaad Infinity",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Zaad Intense",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Zaad Mondo",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "O Boticário",
+          "name": "Zaad Venture",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Água de Naturé Subindo na Árvore",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Águas Frutas Tropicais",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Amostra 505 Íris Priprioca",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Ekos Flor de Vindicá",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Ekos Hortelã Pimenta",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Ekos Raiz",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Frescor Cacau Ekos",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Frescor Pitanga Preta Ekos",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Homem Especiarias",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Homem Madeiras",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Homem Meninos",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Luna Força",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Revelar",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Sintonia Instinto",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "Una Instinct",
+          "status": "incorporado",
+          "reasons": []
+        },
+        {
+          "brand": "Natura",
+          "name": "VôVó",
+          "status": "incorporado",
+          "reasons": []
+        }
+      ]
     }
   ]
 }

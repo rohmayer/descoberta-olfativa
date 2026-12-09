@@ -178,31 +178,33 @@ Buscas das amostras cobertas por registros de lotes de curadoria externa (revis�
 |---|---|---|
 | lote-01 | `coverage-sample-br.json` | 1 (club 6 eudora) |
 | lote-01 | `coverage-sample-complementar.json` | 6 (egeo bomb black, effervescent, voux turquoise, vulcan black friday, rayhaan terra, zara red temptation) |
+| lote-02-nacionais | `coverage-sample-br.json` | 7 (kaiak, essencial natura, malbec, egeo dolce, lily boticario, zaad, club 6 eudora) |
+| lote-02-nacionais | `coverage-sample-complementar.json` | 15 (egeo bomb black, malbec gold, malbec ultra bleu, floratta red, arbo boticario, natura homem, kaiak aventura, una natura, imensi eudora, egeo vanilla vibe, zaad mondo, lily absolu, luna absoluta, kriska natura, quasar brave) |
 
 ## Catálogo local publicado
 
 | Métrica | Valor |
 |---|---:|
-| Fragrâncias | 3807 |
+| Fragrâncias | 3802 |
 | Marcas | 265 |
-| Com pirâmide completa (saída, coração e fundo) | 2861/3807 (75.2%) |
-| Com alguma nota | 3281/3807 (86.2%) |
-| Com família olfativa conhecida | 2327/3807 (61.1%) |
-| Com concentração conhecida | 2055/3807 (54.0%) |
-| Com dados olfativos suficientes (completude ≥ 0,6, o limite usado pelo algoritmo) | 1915/3807 (50.3%) |
+| Com pirâmide completa (saída, coração e fundo) | 2861/3802 (75.2%) |
+| Com alguma nota | 3281/3802 (86.3%) |
+| Com família olfativa conhecida | 2326/3802 (61.2%) |
+| Com concentração conhecida | 2055/3802 (54.1%) |
+| Com dados olfativos suficientes (completude ≥ 0,6, o limite usado pelo algoritmo) | 1915/3802 (50.4%) |
 | Com imagem autorizada | 19 |
 | Com ano ≥ 2022 conhecido (lançamentos recentes) | 52 |
 
 | Origem do registro | Perfumes |
 |---|---:|
-| catálogo por marca | 1619 |
+| catálogo por marca | 1614 |
 | scento-db | 1477 |
 | fragrance-hunter | 590 |
 | wikidata | 121 |
 
 | Categoria | Perfumes |
 |---|---:|
-| nacional | 1232 |
+| nacional | 1227 |
 | designer | 851 |
 | arabe | 771 |
 | nicho | 678 |

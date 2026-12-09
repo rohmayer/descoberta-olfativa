@@ -663,3 +663,14 @@ body.is-home .footer { padding-bottom: 2rem; }
 
 .rec__credit { margin: 0; font-size: .72rem; }
 .rec__credit a, .credit-link { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold-line); font-size: .72rem; }
+
+/* ---------- v1.4.4: cards tipográficos (fotos de frascos desligadas) ---------- */
+.rec__head { padding-bottom: .85rem; border-bottom: 1px solid var(--gold-line); }
+.rec__brand { order: -1; font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin: 0 0 .35rem; }
+.rec__name { font-size: 1.6rem; }
+.rec__score strong { font-size: 2rem; }
+.rec__tags .tag { font-size: .7rem; }
+.result__main { padding: .9rem 1.1rem; }
+.result__name { font-family: var(--serif); font-size: 1.12rem; line-height: 1.2; }
+.result__meta { letter-spacing: .02em; }
+.rec__name { font-weight: 500; }

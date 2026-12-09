@@ -265,7 +265,7 @@ function aboutContent(app) {
         h('a', { href: 'https://en.wikipedia.org/', target: '_blank', rel: 'noopener' }, 'Wikipédia em inglês'),
         ' (colaboradores da Wikipédia, licença ', h('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br', target: '_blank', rel: 'noopener' }, 'CC BY-SA 4.0'),
         '), identificados como dados parciais. O link de cada artigo aparece no cartão do perfume.'),
-      h('li', {}, 'Imagens de frascos: só quando a licença ou a autorização permite e a foto corresponde ao perfume e à concentração exatos; caso contrário, um desenho neutro é exibido. O crédito de cada imagem aparece junto a ela.'),
+      h('li', {}, 'Fotos de frascos: desativadas nesta versão. Os cards mostram só informações olfativas e editoriais (família, concentração, acordes, notas, clima e ocasiões); nenhuma foto é carregada.'),
       h('li', {}, 'Popularidade no Brasil: classificação editorial preliminar, sem números de vendas, avaliações ou buscas. Serve apenas para dar preferência a perfumes conhecidos quando a afinidade é muito próxima (a partir de 80% e até 7 pontos de diferença); não altera o perfil nem a afinidade exibida.'),
       h('li', {}, 'Fragrantica e Noteboxd: integrações desativadas. Nenhum dado dessas fontes é utilizado.')),
     h('p', {}, 'A licença CC BY 4.0 aplica-se aos dados da Scento. O código, o design e os textos da Descoberta Olfativa são autorais e não estão sob essa licença.'),

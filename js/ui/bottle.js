@@ -5,6 +5,10 @@
  * A imagem nunca é cortada nem distorcida (object-fit: contain em caixa fixa).
  */
 import { h, svg } from '../utils/dom.js';
+import { APP_CONFIG } from '../config.js';
+
+/** Fotos de frascos ligadas? (APP_CONFIG.features.bottleImages) */
+export const imagesEnabled = () => Boolean(APP_CONFIG.features?.bottleImages);
 
 const placeholder = () => svg('svg', { viewBox: '0 0 24 32', 'aria-hidden': 'true', focusable: 'false' },
   svg('path', { d: 'M9 2h6v3H9z M10 5h4v3h-4z', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.2', 'stroke-linejoin': 'round' }),
@@ -22,6 +26,8 @@ export function imageSrc(image) {
  * @param {{ size?: 'sm'|'md'|'lg', alt?: string }} opts
  */
 export function bottle(image, { size = 'md', alt = '' } = {}) {
+  // Fotos desligadas: nada é renderizado (nem placeholder) e nenhuma imagem é baixada.
+  if (!imagesEnabled()) return null;
   const src = imageSrc(image);
   const cls = `bottle bottle--${size}${src ? ' bottle--img' : ''}`;
   if (!src) return h('span', { class: cls, 'data-placeholder': 'true' }, placeholder());
@@ -38,6 +44,7 @@ export function bottle(image, { size = 'md', alt = '' } = {}) {
 
 /** Crédito curto quando a licença pede atribuição (ou como cortesia para domínio público). */
 export function bottleCredit(image) {
+  if (!imagesEnabled()) return null;
   if (!image || typeof image !== 'object' || !imageSrc(image) || !image.attribution) return null;
   return h('p', { class: 'bottle-credit' },
     image.sourceUrl ? h('a', { href: image.sourceUrl, target: '_blank', rel: 'noopener noreferrer' }, image.attribution) : image.attribution);

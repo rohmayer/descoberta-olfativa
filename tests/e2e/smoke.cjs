@@ -252,7 +252,7 @@ async function persistence(browser, base) {
   await ctx.close();
 }
 
-// Fase 3: miniaturas de frascos (imagem autorizada, placeholder, falha de carregamento) e CTA do grupo de ofertas.
+// Cards tipográficos sem fotos de frascos (v1.4.4) e CTA do grupo de ofertas.
 async function imagesAndCta(browser, base, { offersUrl, breakImages = false, label }) {
   const expected = offersUrl === undefined ? 'https://chat.whatsapp.com/C6Pg1bydRKvFms4UUFyoVg' : offersUrl;
   const ctx = await browser.newContext({ ...devices['Pixel 7'], serviceWorkers: 'block' });
@@ -267,7 +267,9 @@ async function imagesAndCta(browser, base, { offersUrl, breakImages = false, lab
   }
   const page = await ctx.newPage();
   const errors = [];
+  const bottleRequests = [];
   page.on('pageerror', (e) => errors.push(e.message));
+  page.on('request', (r) => { if (/\/assets\/bottles\//.test(r.url())) bottleRequests.push(r.url()); });
   await page.goto(base);
   await page.click('#cta-start');
   const search = async (q, name) => {
@@ -282,30 +284,33 @@ async function imagesAndCta(browser, base, { offersUrl, breakImages = false, lab
     await page.waitForFunction((n) => [...document.querySelectorAll('.pick__name')].some((e) => e.textContent === n), name);
   };
 
-  let idx = await search('chanel no 5', 'Nº 5');
-  const row = page.locator('.result').nth(idx);
-  if (!breakImages) {
-    await page.waitForFunction((i) => { const img = document.querySelectorAll('.result')[i]?.querySelector('.bottle img'); return img && img.complete && img.naturalWidth > 0; }, idx, { timeout: 5000 });
-    const info = await row.locator('.bottle img').evaluate((img) => ({ lazy: img.loading, fit: getComputedStyle(img).objectFit, alt: img.alt, w: img.naturalWidth, h: img.naturalHeight, src: img.getAttribute('src') }));
-    check(info.lazy === 'lazy' && info.fit === 'contain' && info.alt.includes('Nº 5') && info.src.startsWith('assets/bottles/'), `${label}: sugestão de busca com imagem autorizada, lazy, sem corte nem distorção`);
-  } else {
-    await page.waitForFunction((i) => document.querySelectorAll('.result')[i]?.querySelector('.bottle[data-placeholder] svg'), idx, { timeout: 5000 });
-    check(await row.locator('.bottle img').count() === 0, `${label}: imagem indisponível vira placeholder neutro`);
-  }
-  idx = await search('sauvage', 'Sauvage');
-  check(await page.locator('.result').nth(idx).locator('.bottle[data-placeholder] svg').count() === 1, `${label}: perfume sem imagem autorizada exibe placeholder`);
+  // v1.4.4: fotos de frascos desligadas (APP_CONFIG.features.bottleImages = false). Nenhuma foto,
+  // placeholder ou ícone ocupa o espaço do frasco, e nenhum arquivo de assets/bottles é baixado.
+  const noBottle = async (scope) => page.locator(`${scope} .bottle, ${scope} img`).count();
+  await search('chanel no 5', 'Nº 5');
+  check(await noBottle('.result') === 0, `${label}: busca sem foto, placeholder ou ícone de frasco`);
+  await search('sauvage', 'Sauvage');
+  check(await noBottle('.result') === 0, `${label}: perfume sem imagem também sem placeholder`);
+  const nameStyle = await page.locator('.result__name').first().evaluate((e) => getComputedStyle(e).fontFamily);
+  check(/serif/i.test(nameStyle), `${label}: nome do perfume em tipografia serifada no resultado da busca`);
 
   await rate('chanel no 5', 'Nº 5', 'Amo');
   await rate('coco mademoiselle', 'Coco Mademoiselle', 'Gosto');
   await rate('la vie est belle', 'La Vie Est Belle', 'Gosto');
-  check(await page.locator('.pick .bottle').count() === 3, `${label}: lista de selecionados com miniatura ou placeholder`);
-  if (!breakImages) check(await page.locator('.pick .bottle img').count() === 1, `${label}: só o Nº 5 EDP usa foto na seleção`);
+  check(await noBottle('.pick') === 0, `${label}: selecionados sem foto nem placeholder`);
 
   await page.click('#to-prefs');
   await page.click('#to-result');
   await page.waitForSelector('#view-resultado:not([hidden]) .rec', { timeout: 15000 });
   const recs = await page.locator('.rec').count();
-  check(recs > 0 && await page.locator('.rec .bottle').count() === recs, `${label}: recomendações com miniatura ou placeholder (${recs})`);
+  check(recs > 0 && await noBottle('.rec') === 0, `${label}: recomendações tipográficas, sem foto nem placeholder (${recs})`);
+  const recInfo = await page.locator('.rec').first().evaluate((el) => ({
+    brand: el.querySelector('.rec__brand')?.textContent, name: el.querySelector('.rec__name')?.textContent,
+    score: el.querySelector('.rec__score strong')?.textContent, tags: el.querySelectorAll('.rec__tags .tag').length,
+    facts: [...el.querySelectorAll('.rec__fact dt, .rec__facts dt')].map((d) => d.textContent),
+  }));
+  check(recInfo.brand && recInfo.name && /%$/.test(recInfo.score || '') && recInfo.tags > 0, `${label}: card com marca, nome, afinidade e etiquetas`);
+  check(bottleRequests.length === 0, `${label}: nenhuma foto de frasco baixada (${bottleRequests.length})`);
   const cta = page.locator('.cta-inline a[data-cta="offers"]');
   if (expected) {
     check(await cta.isVisible() && (await cta.getAttribute('href')) === expected && (await cta.textContent()).trim() === 'Entrar no grupo de ofertas', `${label}: CTA do grupo visível com o link configurado`);
@@ -420,11 +425,11 @@ async function externalSource(browser, base) {
     await journey(browser, base, { ...devices['Pixel 7'] }, 'Android (Chrome)');
     await journey(browser, base, { viewport: { width: 1280, height: 900 } }, 'Desktop');
     await persistence(browser, base);
-    await imagesAndCta(browser, base, { label: 'Imagens e CTA sem link', offersUrl: '' });
+    await imagesAndCta(browser, base, { label: 'Cards e CTA sem link', offersUrl: '' });
     await imagesAndCta(browser, base, { label: 'CTA com o link real' });
     await stickySidebar(browser, base);
     await externalSource(browser, base);
-    await imagesAndCta(browser, base, { label: 'Imagens indisponíveis', breakImages: true });
+    await imagesAndCta(browser, base, { label: 'Arquivos de frascos indisponíveis', breakImages: true });
   } finally {
     await browser.close();
     server.close();

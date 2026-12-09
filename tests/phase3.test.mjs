@@ -69,6 +69,15 @@ test('imagens: índice de busca leva só o caminho da miniatura; sem imagem = pl
   assert.equal(imageSrc({ src: 'javascript:alert(1)' }), null);
 });
 
+test('imagens: fotos de frascos desligadas na v1.4.4 (nada é renderizado, nem placeholder)', async () => {
+  const { APP_CONFIG } = await import('../js/config.js');
+  assert.equal(APP_CONFIG.features.bottleImages, false);
+  const { bottle, bottleCredit } = await import('../js/ui/bottle.js');
+  assert.equal(bottle({ src: 'assets/bottles/x.jpg' }), null);
+  assert.equal(bottle(null), null);
+  assert.equal(bottleCredit({ src: 'assets/bottles/x.jpg', credit: 'x' }), null);
+});
+
 test('imagens: CSP só permite imagens do próprio site', () => {
   const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
   assert.match(html, /img-src 'self' data: blob:;/);

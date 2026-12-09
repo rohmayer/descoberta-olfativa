@@ -5,7 +5,7 @@
 export const APP_CONFIG = Object.freeze({
   appName: 'Descoberta Olfativa',
   /** Versão exibida no rodapé (atualize a cada publicação, junto com VERSION em sw.js). */
-  appVersion: '1.4.3',
+  appVersion: '1.4.4',
   author: 'Roger Mayer',
   instagramHandle: '@rogermayer_',
   instagramUrl: 'https://www.instagram.com/rogermayer_/',
@@ -14,6 +14,14 @@ export const APP_CONFIG = Object.freeze({
    * Vazio ou inválido = card do grupo OCULTO. Só aceita https.
    */
   offersGroupUrl: 'https://chat.whatsapp.com/C6Pg1bydRKvFms4UUFyoVg',
+  /**
+   * Recursos que podem ser ligados/desligados sem apagar dados.
+   * bottleImages: fotos de frascos na busca, na seleção e nas recomendações. Desligado na v1.4.4 por decisão do
+   * proprietário (fotos deixaram de ser requisito do lançamento). Com false, nenhuma foto é carregada e nenhum
+   * espaço ou placeholder é reservado; o registro de imagens e as licenças (data/source/images.json,
+   * docs/IMAGES.md) continuam no projeto para uso futuro.
+   */
+  features: Object.freeze({ bottleImages: false }),
   /** Endereço público exibido na imagem de compartilhamento. */
   siteUrl: 'https://rohmayer.github.io/descoberta-olfativa/',
   siteLabel: 'rohmayer.github.io/descoberta-olfativa',

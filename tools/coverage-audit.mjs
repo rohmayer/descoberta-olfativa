@@ -200,9 +200,9 @@ for (const r of results) {
 L.push('');
 for (const r of results) sampleSection(L, r.title, r.file, r.sample, r.rows);
 const curationLots = existsSync(join(ROOT, 'data/source/curation-status.json')) ? JSON.parse(readFileSync(join(ROOT, 'data/source/curation-status.json'), 'utf8')).lots : [];
-if (curationLots.some((l) => l.pending)) {
-  L.push('## Curadoria externa pendente', '', 'Buscas das amostras que lotes de curadoria externa cobririam **se** a reutilização for autorizada. Não entram na medição acima: os registros ainda estão fora do catálogo (docs/CATALOG-COVERAGE.md, "Curadoria externa").', '', '| Lote | Amostra | Buscas cobertas se autorizado |', '|---|---|---|');
-  for (const l of curationLots) for (const [f, hits] of Object.entries(l.auditSearchesIfAuthorized || {})) L.push(`| ${l.id} | \`${f}\` | ${hits.length}${hits.length ? ` (${hits.join(', ')})` : ''} |`);
+if (curationLots.length) {
+  L.push('## Curadoria externa', '', 'Buscas das amostras cobertas por registros de lotes de curadoria externa (revisão por campo, docs/CURATION-POLICY.md). Os registros incorporados já entram na medição acima.', '', '| Lote | Amostra | Buscas cobertas |', '|---|---|---|');
+  for (const l of curationLots) for (const [f, hits] of Object.entries(l.auditSearchesCovered || l.auditSearchesIfAuthorized || {})) L.push(`| ${l.id} | \`${f}\` | ${hits.length}${hits.length ? ` (${hits.join(', ')})` : ''} |`);
   L.push('');
 }
 L.push('## Catálogo local publicado', '', '| Métrica | Valor |', '|---|---:|');

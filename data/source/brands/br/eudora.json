@@ -7,9 +7,124 @@
   "tier": "complementar",
   "officialSite": "https://www.eudora.com.br",
   "sourcePolicy": {
-    "classification": "Não verificada",
-    "checkedAt": "2026-12-08",
-    "note": "Site oficial recusa acesso automatizado (HTTP 403) neste ambiente; termos não lidos."
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+      "imagens",
+      "textos",
+      "coleta-automatizada"
+    ],
+    "note": "Site oficial responde ao acesso automatizado com HTTP 403 (proteção anti-robô, que não é contornada); termos de uso não puderam ser lidos e busca pública não encontrou cláusula sobre informações de produto. Nenhuma restrição a fatos encontrada: dados factuais lidos manualmente pela curadoria externa na página oficial do produto. Pendência: conferir os termos quando legíveis. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
   },
-  "records": []
+  "records": [
+    {
+      "name": "Club 6",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Desodorante colônia",
+      "audience": "masculino",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Bergamot",
+          "Mint",
+          "Grapefruit"
+        ],
+        "heart": [
+          "Orange Blossom",
+          "Nutmeg"
+        ],
+        "base": [
+          "Oakmoss",
+          "Vanilla",
+          "Sandalwood"
+        ]
+      },
+      "unmatchedNotes": [
+        "Segredo de Eudora"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.eudora.com.br/produto/club-6-desodorante-colonia-95ml-v4/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Eudora"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "leitura-manual-fonte-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Lote de curadoria externa: registro factual individual. Dados factuais lidos na página oficial do produto."
+      },
+      "audienceStatedBy": "marca",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "audience": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        }
+      }
+    }
+  ]
 }

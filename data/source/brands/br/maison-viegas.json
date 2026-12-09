@@ -7,9 +7,114 @@
   "tier": "prioritaria",
   "officialSite": null,
   "sourcePolicy": {
-    "classification": "Não verificada",
-    "checkedAt": "2026-12-08",
-    "note": "www.maisonviegas.com.br responde, mas termos e produtos redirecionam para maisonviegas.com.br (sem \"www\"), não liberado no ambiente."
+    "classification": "Uso restrito",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+      "imagens",
+      "textos",
+      "reproducao-de-material"
+    ],
+    "termsUrl": "https://maisonviegas.com.br/termos-e-condicoes-de-uso/",
+    "note": "Termos lidos em 2026-12-09: \"Todo o conteúdo da Loja — incluindo marca, logotipo, textos, imagens, layout e demais elementos — ... É vedada a reprodução, cópia ou utilização sem autorização prévia e por escrito.\" Caso juridicamente incerto para listas de notas e família: ficam \"direitos-pendentes\" até autorização. Nome, marca e concentração (identificação nominativa) publicados. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
   },
-  "records": []
+  "records": [
+    {
+      "name": "Private Island",
+      "origin": "Brazil",
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://maisonviegas.com.br/produtos/private-island-13yrr/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Maison Viegas"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "leitura-manual-fonte-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Lote de curadoria externa: registro factual individual. Dados factuais lidos na página oficial do produto."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "notes": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "family": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "subfamily": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        }
+      }
+    }
+  ]
 }

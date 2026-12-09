@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-09T12:51:40.884Z",
- "recordCount": 2078,
+ "generatedAt": "2026-12-09T13:24:33.028Z",
+ "recordCount": 2105,
  "errors": [],
  "warnings": [],
  "duplicatesRemoved": [
@@ -83,11 +83,16 @@
    "category": "nacional",
    "officialSite": null,
    "sourcePolicy": {
-    "classification": "Não verificada",
-    "checkedAt": "2026-12-08",
-    "note": "Domínio presumido (adelperfumes.com.br) não existe (falha de DNS); domínio oficial a confirmar pelo proprietário."
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+     "imagens",
+     "textos"
+    ],
+    "termsUrl": "https://www.useadel.com.br/",
+    "note": "Loja Nuvemshop: aviso legal sem cláusula sobre reutilização de informações de produto; robots.txt permite /produtos. Nenhuma restrição a fatos encontrada. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
    },
-   "production": 0,
+   "production": 1,
    "held": []
   },
   {
@@ -115,11 +120,16 @@
    "category": "nacional",
    "officialSite": null,
    "sourcePolicy": {
-    "classification": "Não verificada",
-    "checkedAt": "2026-12-08",
-    "note": "amyi.com.br redireciona para amyi.co (fora da lista de hosts liberados); confirmar com o proprietário se é o domínio oficial antes de liberar."
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+     "imagens",
+     "textos"
+    ],
+    "termsUrl": "https://amyi.co/policies/terms-of-service",
+    "note": "Termos lidos em 2026-12-09 (modelo padrão Shopify): proíbem reproduzir ou revender \"qualquer parte do Serviço\" sem permissão. A cláusula trata do serviço da loja, não de fatos sobre produtos; interpretação registrada para revisão do proprietário. Nenhuma proibição de coleta automatizada. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
    },
-   "production": 0,
+   "production": 1,
    "held": []
   },
   {
@@ -131,11 +141,16 @@
    "category": "nacional",
    "officialSite": "https://www.avatim.com.br",
    "sourcePolicy": {
-    "classification": "Não verificada",
-    "checkedAt": "2026-12-08",
-    "note": "Site oficial recusa acesso automatizado (HTTP 403) neste ambiente; termos não lidos."
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+     "imagens",
+     "textos",
+     "coleta-automatizada"
+    ],
+    "note": "Site oficial responde ao acesso automatizado com HTTP 403 (proteção anti-robô, que não é contornada); termos de uso não puderam ser lidos e busca pública não encontrou cláusula sobre informações de produto. Nenhuma restrição a fatos encontrada: dados factuais lidos manualmente pela curadoria externa na página oficial do produto. Pendência: conferir os termos quando legíveis. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
    },
-   "production": 0,
+   "production": 2,
    "held": []
   },
   {
@@ -147,11 +162,16 @@
    "category": "nacional",
    "officialSite": "https://www.azzaparfums.com.br",
    "sourcePolicy": {
-    "classification": "Autorização pendente",
-    "checkedAt": "2026-12-08",
-    "note": "Casa de \"inspirações olfativas\" (contratipos). As páginas de produto publicam notas, família e concentração próprias da Azza, mas não foram localizados termos de uso (apenas políticas de privacidade, frete e trocas). A coleta em lote do catálogo foi recusada pelo controle de segurança do ambiente e não foi feita. Registros ficam fora da produção até autorização da marca (ver docs/AUTHORIZATION-REQUEST-TEMPLATE.md)."
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+     "imagens",
+     "textos"
+    ],
+    "termsUrl": "https://www.azzaparfums.com.br/",
+    "note": "Loja Nuvemshop: sem termos de uso (apenas políticas de privacidade, frete e trocas), verificado em 2026-12-08/09; robots.txt permite /produtos. Nenhuma restrição a fatos encontrada. Notas e família de contratipos são as declaradas pela própria Azza. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
    },
-   "production": 0,
+   "production": 3,
    "held": [
     {
      "name": "Laide Selle",
@@ -169,11 +189,16 @@
    "category": "nacional",
    "officialSite": "https://www.eudora.com.br",
    "sourcePolicy": {
-    "classification": "Não verificada",
-    "checkedAt": "2026-12-08",
-    "note": "Site oficial recusa acesso automatizado (HTTP 403) neste ambiente; termos não lidos."
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+     "imagens",
+     "textos",
+     "coleta-automatizada"
+    ],
+    "note": "Site oficial responde ao acesso automatizado com HTTP 403 (proteção anti-robô, que não é contornada); termos de uso não puderam ser lidos e busca pública não encontrou cláusula sobre informações de produto. Nenhuma restrição a fatos encontrada: dados factuais lidos manualmente pela curadoria externa na página oficial do produto. Pendência: conferir os termos quando legíveis. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
    },
-   "production": 0,
+   "production": 1,
    "held": []
   },
   {
@@ -185,11 +210,16 @@
    "category": "nacional",
    "officialSite": "https://www.granado.com.br",
    "sourcePolicy": {
-    "classification": "Não verificada",
-    "checkedAt": "2026-12-08",
-    "note": "Site oficial recusa acesso automatizado (HTTP 403) neste ambiente; termos de uso não lidos."
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+     "imagens",
+     "textos",
+     "coleta-automatizada"
+    ],
+    "note": "Site oficial responde ao acesso automatizado com HTTP 403 (proteção anti-robô, que não é contornada); termos de uso não puderam ser lidos e busca pública não encontrou cláusula sobre informações de produto. Nenhuma restrição a fatos encontrada: dados factuais lidos manualmente pela curadoria externa na página oficial do produto. Pendência: conferir os termos quando legíveis. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
    },
-   "production": 0,
+   "production": 1,
    "held": []
   },
   {
@@ -201,11 +231,16 @@
    "category": "nacional",
    "officialSite": null,
    "sourcePolicy": {
-    "classification": "Não verificada",
-    "checkedAt": "2026-12-08",
-    "note": "www.intheboxperfumes.com.br redireciona para o domínio sem \"www\" (intheboxperfumes.com.br), não liberado no ambiente; confirmar o domínio e liberar o host exato."
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+     "imagens",
+     "textos"
+    ],
+    "termsUrl": "https://intheboxperfumes.com.br/",
+    "note": "Loja Shopify lida em 2026-12-09: rodapé tem políticas de privacidade, trocas, garantia e frete; termos de uso não publicados (/policies/terms-of-service vazio). robots.txt permite páginas de produto. Nenhuma restrição a fatos encontrada. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
    },
-   "production": 0,
+   "production": 2,
    "held": []
   },
   {
@@ -217,11 +252,16 @@
    "category": "nacional",
    "officialSite": "https://www.lab8.com.br",
    "sourcePolicy": {
-    "classification": "Não verificada",
-    "checkedAt": "2026-12-08",
-    "note": "Site responde HTTP 200 com corpo vazio (conteúdo carregado por script); termos não lidos."
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+     "imagens",
+     "textos"
+    ],
+    "termsUrl": "https://lab8oficial.com.br/",
+    "note": "Loja Nuvemshop lida em 2026-12-09: sem termos de uso publicados; robots.txt permite páginas de produto. Nenhuma restrição a fatos encontrada. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
    },
-   "production": 0,
+   "production": 2,
    "held": []
   },
   {
@@ -266,11 +306,17 @@
    "category": "nacional",
    "officialSite": null,
    "sourcePolicy": {
-    "classification": "Não verificada",
-    "checkedAt": "2026-12-08",
-    "note": "www.maisonviegas.com.br responde, mas termos e produtos redirecionam para maisonviegas.com.br (sem \"www\"), não liberado no ambiente."
+    "classification": "Uso restrito",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+     "imagens",
+     "textos",
+     "reproducao-de-material"
+    ],
+    "termsUrl": "https://maisonviegas.com.br/termos-e-condicoes-de-uso/",
+    "note": "Termos lidos em 2026-12-09: \"Todo o conteúdo da Loja — incluindo marca, logotipo, textos, imagens, layout e demais elementos — ... É vedada a reprodução, cópia ou utilização sem autorização prévia e por escrito.\" Caso juridicamente incerto para listas de notas e família: ficam \"direitos-pendentes\" até autorização. Nome, marca e concentração (identificação nominativa) publicados. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
    },
-   "production": 0,
+   "production": 1,
    "held": []
   },
   {
@@ -282,11 +328,16 @@
    "category": "nacional",
    "officialSite": "https://www.natura.com.br",
    "sourcePolicy": {
-    "classification": "Não verificada",
-    "checkedAt": "2026-12-08",
-    "note": "Site oficial recusa acesso automatizado (HTTP 403) neste ambiente; termos de uso não lidos."
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+     "imagens",
+     "textos",
+     "coleta-automatizada"
+    ],
+    "note": "Site oficial responde ao acesso automatizado com HTTP 403 (proteção anti-robô, que não é contornada); termos de uso não puderam ser lidos e busca pública não encontrou cláusula sobre informações de produto. Nenhuma restrição a fatos encontrada: dados factuais lidos manualmente pela curadoria externa na página oficial do produto. Pendência: conferir os termos quando legíveis. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
    },
-   "production": 0,
+   "production": 2,
    "held": [
     {
      "name": "Kaiak",
@@ -309,11 +360,16 @@
    "category": "nacional",
    "officialSite": "https://www.nuancielo.com.br",
    "sourcePolicy": {
-    "classification": "Não verificada",
-    "checkedAt": "2026-12-08",
-    "note": "Site oficial recusa acesso automatizado (HTTP 403) neste ambiente; termos não lidos."
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+     "imagens",
+     "textos",
+     "coleta-automatizada"
+    ],
+    "note": "Site oficial responde ao acesso automatizado com HTTP 403. Registro do lote 01 vem de fonte secundária (Guido Decants, loja especializada, sem termos de uso publicados em 2026-12-09); status \"parcial\" até conferência com a marca. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
    },
-   "production": 0,
+   "production": 1,
    "held": []
   },
   {
@@ -325,11 +381,16 @@
    "category": "nacional",
    "officialSite": "https://www.boticario.com.br",
    "sourcePolicy": {
-    "classification": "Não verificada",
-    "checkedAt": "2026-12-08",
-    "note": "Site oficial recusa acesso automatizado (HTTP 403) neste ambiente; termos de uso não lidos."
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+     "imagens",
+     "textos",
+     "coleta-automatizada"
+    ],
+    "note": "Site oficial responde ao acesso automatizado com HTTP 403 (proteção anti-robô, que não é contornada); termos de uso não puderam ser lidos e busca pública não encontrou cláusula sobre informações de produto. Nenhuma restrição a fatos encontrada: dados factuais lidos manualmente pela curadoria externa na página oficial do produto. Pendência: conferir os termos quando legíveis. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
    },
-   "production": 0,
+   "production": 1,
    "held": [
     {
      "name": "Malbec",
@@ -372,11 +433,16 @@
    "category": "nacional",
    "officialSite": "https://www.phebo.com.br",
    "sourcePolicy": {
-    "classification": "Não verificada",
-    "checkedAt": "2026-12-08",
-    "note": "Site oficial recusa acesso automatizado (HTTP 403) neste ambiente; termos não lidos."
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+     "imagens",
+     "textos",
+     "coleta-automatizada"
+    ],
+    "note": "Site oficial responde ao acesso automatizado com HTTP 403 (proteção anti-robô, que não é contornada); termos de uso não puderam ser lidos e busca pública não encontrou cláusula sobre informações de produto. Nenhuma restrição a fatos encontrada: dados factuais lidos manualmente pela curadoria externa na página oficial do produto. Pendência: conferir os termos quando legíveis. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
    },
-   "production": 0,
+   "production": 2,
    "held": []
   },
   {
@@ -388,11 +454,16 @@
    "category": "nacional",
    "officialSite": "https://www.sapientiaeniche.com.br",
    "sourcePolicy": {
-    "classification": "Não verificada",
-    "checkedAt": "2026-12-08",
-    "note": "Domínio responde com página protegida por senha (loja fechada ao público); nada consultado."
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+     "imagens",
+     "textos"
+    ],
+    "termsUrl": "https://www.sapientiaeniche.com.br/",
+    "note": "Loja Nuvemshop lida em 2026-12-09: sem termos de uso (rodapé só tem Sobre, Loja, Prazos, Contato); apenas aviso \"Todos os direitos reservados\", que protege textos e imagens, não fatos. Nenhuma restrição a fatos encontrada. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
    },
-   "production": 0,
+   "production": 1,
    "held": []
   },
   {
@@ -404,11 +475,16 @@
    "category": "nacional",
    "officialSite": null,
    "sourcePolicy": {
-    "classification": "Não verificada",
-    "checkedAt": "2026-12-08",
-    "note": "Domínio presumido (theraperfumes.com.br) não existe (falha de DNS); domínio oficial a confirmar pelo proprietário."
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+     "imagens",
+     "textos"
+    ],
+    "termsUrl": "https://www.theracosmeticos.com.br/",
+    "note": "Loja Nuvemshop: termos lidos sem cláusula sobre reutilização de informações de produto; robots.txt permite /produtos. Nenhuma restrição a fatos encontrada. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
    },
-   "production": 0,
+   "production": 2,
    "held": []
   },
   {
@@ -428,6 +504,71 @@
    "held": []
   },
   {
+   "file": "brands/intl/french-avenue.json",
+   "brand": "French Avenue",
+   "slug": "french-avenue",
+   "region": "intl",
+   "tier": "complementar",
+   "category": "arabe",
+   "officialSite": "https://uk.shopfrenchavenue.com",
+   "sourcePolicy": {
+    "classification": "Uso restrito",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+     "imagens",
+     "textos",
+     "reproducao-de-material",
+     "coleta-automatizada"
+    ],
+    "termsUrl": "https://uk.shopfrenchavenue.com/policies/terms-of-service",
+    "note": "Termos lidos em 2026-12-09 (seção 6): textos, imagens e \"the design, selection, and arrangement thereof\" pertencem à marca; \"You must not reproduce, distribute, ... download, store, or transmit any of the material on the Services without our prior written consent\"; proíbe \"spider, crawl, or scrape\". Notas e família ficam \"direitos-pendentes\" até autorização; nome, marca e concentração (identificação nominativa) publicados. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
+   },
+   "production": 1,
+   "held": []
+  },
+  {
+   "file": "brands/intl/paris-corner.json",
+   "brand": "Paris Corner",
+   "slug": "paris-corner",
+   "region": "intl",
+   "tier": "complementar",
+   "category": "arabe",
+   "officialSite": "https://www.pariscornerperfumes.com",
+   "sourcePolicy": {
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+     "imagens",
+     "textos"
+    ],
+    "termsUrl": "https://www.pariscornerperfumes.com/",
+    "note": "Loja Shopify lida em 2026-12-09: /policies/terms-of-service responde 404 e o rodapé não tem termos de uso. Nenhuma restrição a fatos encontrada. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
+   },
+   "production": 1,
+   "held": []
+  },
+  {
+   "file": "brands/intl/rayhaan.json",
+   "brand": "Rayhaan",
+   "slug": "rayhaan",
+   "region": "intl",
+   "tier": "complementar",
+   "category": "arabe",
+   "officialSite": "https://rayhaanperfumes.me",
+   "sourcePolicy": {
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+     "imagens",
+     "textos"
+    ],
+    "termsUrl": "https://rayhaanperfumes.me/policies/terms-of-service",
+    "note": "Termos lidos em 2026-12-09 (modelo padrão Shopify): proíbem reproduzir ou revender \"any portion of the Service\" sem permissão; a cláusula trata do serviço da loja, não de fatos sobre produtos (interpretação registrada para revisão do proprietário). Sem proibição de coleta automatizada. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
+   },
+   "production": 1,
+   "held": []
+  },
+  {
    "file": "brands/intl/zara.json",
    "brand": "ZARA",
    "slug": "zara",
@@ -436,11 +577,16 @@
    "category": "designer",
    "officialSite": "https://www.zara.com",
    "sourcePolicy": {
-    "classification": "Não verificada",
-    "checkedAt": "2026-12-08",
-    "note": "www.zara.com responde ao acesso automatizado com página de verificação anti-robô (~2 KB), sem conteúdo nem termos legíveis. Posicionamento: moda acessível (categoria de recomendação designer). Nenhum dado extraído; aguardando fonte oficial ou autorização."
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+     "imagens",
+     "textos",
+     "coleta-automatizada"
+    ],
+    "note": "Site oficial responde ao acesso automatizado com HTTP 403 (proteção anti-robô, que não é contornada); termos de uso não puderam ser lidos e busca pública não encontrou cláusula sobre informações de produto. Nenhuma restrição a fatos encontrada: dados factuais lidos manualmente pela curadoria externa na página oficial do produto. Pendência: conferir os termos quando legíveis. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
    },
-   "production": 0,
+   "production": 1,
    "held": []
   }
  ],
@@ -496,11 +642,17 @@
   "ambiguous": 2
  },
  "lowCompleteness": [
+  "br-adel-perfumes-maison-5",
+  "br-eudora-club-6-deo-colonia",
   "br-loccitane-au-bresil-caju-eau-de-parfum",
   "br-loccitane-au-bresil-deo-colonia-bresil-deo-colonia",
   "br-loccitane-au-bresil-deo-colonia-capim-limao-deo-colonia",
   "br-loccitane-au-bresil-deo-colonia-cumaru-instinto-deo-colonia",
   "br-loccitane-au-bresil-luz-de-amburana-eau-de-parfum",
+  "br-maison-viegas-private-island",
+  "br-nuancielo-try-me",
+  "br-sapientiae-niche-etereo-extrait",
+  "br-thera-perfumes-bella",
   "fh-acqua-di-parma-blu-mediterraneo-fico-di-amalfi",
   "fh-afnan-supremacy-in-oud",
   "fh-afnan-supremacy-noir",
@@ -1060,6 +1212,10 @@
   "fh-yves-saint-laurent-libre-leau-nue",
   "fh-yves-saint-laurent-y",
   "intl-chanel-antaeus",
-  "intl-chanel-egoiste"
+  "intl-chanel-egoiste",
+  "intl-french-avenue-vulcan-black-friday-eau-de-parfum",
+  "intl-paris-corner-voux-turquoise",
+  "intl-rayhaan-terra-eau-de-parfum",
+  "intl-zara-red-temptation-eau-de-parfum"
  ]
 }

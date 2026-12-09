@@ -128,8 +128,8 @@ export class LocalProvider extends DataProvider {
   async getCandidates(profile, { limit = 200, perGroup = 15 } = {}) {
     await this.init();
     const avoid = profile.avoidVector?.some((v) => v > 0) ? profile.avoidVector : null;
-    const scored = this.rows.map((r) => {
-      const v = dequantize(r.vector);
+    // Perfumes só de identificação (sem dados olfativos) aparecem na busca, mas nunca como recomendação.
+    const scored = this.rows.map((r) => ({ r, v: dequantize(r.vector) })).filter((x) => x.v.some((n) => n)).map(({ r, v }) => {
       let s = cosine(profile.vector, v);
       if (avoid) s -= 0.3 * Math.max(0, cosine(avoid, v));
       return { r, s };

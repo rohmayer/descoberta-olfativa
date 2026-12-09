@@ -290,7 +290,15 @@ function fromBrand(r, file, meta) {
     occasionsDeclared: r.occasions || [],
     popularity: null,
     source: { provider: `marca:${meta.slug}`, sourceId: id, url: src.url, verifiedAt: src.checkedAt, sourceType: src.type, file, sources: r.sources },
-    provenance: { type: 'curadoria-marca', status: r.verification.status, note: r.verification.note || null },
+    provenance: {
+      type: 'curadoria-marca', status: r.verification.status, note: r.verification.note || null,
+      ...(r.fieldReview ? { fieldReview: r.fieldReview } : {}),
+    },
+    ...(r.concentrationLabel ? { concentrationLabel: r.concentrationLabel } : {}),
+    ...(r.familySourceLabel ? { familySourceLabel: r.familySourceLabel } : {}),
+    ...(r.collection ? { collection: r.collection } : {}),
+    ...(r.unmatchedNotes?.length ? { sourceNotesWithoutMatch: r.unmatchedNotes } : {}),
+    searchOnly: r.dataLevel === 'identificacao',
   };
 }
 
@@ -607,7 +615,9 @@ for (const r of records) {
   // Concentração registrada na evidência da entrada canônica (declarada por uma fonte, nunca deduzida).
   if (canon && !r.concentration && canon.concentration) r.concentration = canon.concentration;
   const f = model.vectorize(r);
-  if (!f.blocks.length) { errors.push(`${r.id}: sem dados olfativos utilizáveis`); continue; }
+  // Registro só de identificação (dataLevel "identificacao"): entra na busca, sem vetor olfativo, e não é recomendado.
+  if (!f.blocks.length && !r.searchOnly) { errors.push(`${r.id}: sem dados olfativos utilizáveis`); continue; }
+  if (!f.blocks.length) r.searchOnly = true;
   const ctx = deriveContext(r);
   // Clima e ocasião declarados pela marca têm prioridade sobre os derivados.
   r.climates = r.climatesDeclared?.length ? r.climatesDeclared : ctx.climates;
@@ -618,6 +628,19 @@ for (const r of records) {
   r.intensity = model.estimateIntensity(r, f.vector);
   r.completeness = model.completeness(r);
   r.vector = quantize(f.vector);
+  if (r.searchOnly) {
+    // Sem dados olfativos: nada de acordes, presença, clima ou ocasião estimados (seriam precisão artificial).
+    r.accords = []; r.climates = []; r.occasions = []; r.intensity = null; r.completeness = 0;
+  } else delete r.searchOnly;
+  // Limitações internas do registro (dados e imagem são independentes).
+  const n = r.notes || {};
+  const lim = [];
+  if (r.searchOnly) lim.push('sem-dados-olfativos');
+  else if (!['top', 'heart', 'base'].every((t) => (n[t] || []).length)) lim.push('sem-piramide-completa');
+  if (!r.family) lim.push('sem-familia');
+  if (!r.concentration) lim.push('sem-concentracao');
+  if (!r.image) lim.push('sem-imagem');
+  if (lim.length) r.limitations = lim;
   if (!r.unmatchedNotes.length) delete r.unmatchedNotes;
   for (const k of ['aliases', 'perfumers', 'character', 'seasons', 'times']) if (Array.isArray(r[k]) && !r[k].length) delete r[k];
   for (const k of ['year', 'region', 'audienceSource', 'subfamily', 'categorySource']) if (r[k] == null) delete r[k];

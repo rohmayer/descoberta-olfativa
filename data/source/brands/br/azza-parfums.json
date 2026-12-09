@@ -7,9 +7,14 @@
   "tier": "prioritaria",
   "officialSite": "https://www.azzaparfums.com.br",
   "sourcePolicy": {
-    "classification": "Autorização pendente",
-    "checkedAt": "2026-12-08",
-    "note": "Casa de \"inspirações olfativas\" (contratipos). As páginas de produto publicam notas, família e concentração próprias da Azza, mas não foram localizados termos de uso (apenas políticas de privacidade, frete e trocas). A coleta em lote do catálogo foi recusada pelo controle de segurança do ambiente e não foi feita. Registros ficam fora da produção até autorização da marca (ver docs/AUTHORIZATION-REQUEST-TEMPLATE.md)."
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+      "imagens",
+      "textos"
+    ],
+    "termsUrl": "https://www.azzaparfums.com.br/",
+    "note": "Loja Nuvemshop: sem termos de uso (apenas políticas de privacidade, frete e trocas), verificado em 2026-12-08/09; robots.txt permite /produtos. Nenhuma restrição a fatos encontrada. Notas e família de contratipos são as declaradas pela própria Azza. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
   },
   "records": [
     {
@@ -52,6 +57,430 @@
         "checkedAt": "2026-12-08",
         "contratipoNotesFromBrand": true,
         "note": "Notas e família \"Floral Frutado\" declaradas pela própria Azza (não herdadas do original). Aguardando autorização da marca para entrar em produção."
+      }
+    },
+    {
+      "name": "Azza Titanium",
+      "concentration": "eau-de-parfum",
+      "concentrationLabel": "eau-de-parfum",
+      "family": "amadeirada",
+      "subfamily": "verde-aromatica",
+      "familySourceLabel": "Amadeirado aromático",
+      "audience": "masculino",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Artemisia",
+          "Cardamom",
+          "Pink Pepper",
+          "Sage"
+        ],
+        "heart": [
+          "Cinnamon",
+          "Cedarwood",
+          "Leather",
+          "Lavender",
+          "Sandalwood"
+        ],
+        "base": [
+          "Fir Balsam",
+          "Vanilla",
+          "Tonka Bean",
+          "Iris",
+          "Patchouli"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.azzaparfums.com.br/produtos/azza-titanium/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Azza Parfums"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "leitura-manual-fonte-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Lote de curadoria externa: registro factual individual. Dados factuais lidos na página oficial do produto."
+      },
+      "audienceStatedBy": "marca",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "audience": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Vibrattion",
+      "concentration": "eau-de-parfum",
+      "concentrationLabel": "eau-de-parfum",
+      "family": "verde-aromatica",
+      "familySourceLabel": "Aromático fougère",
+      "origin": "Brazil",
+      "inspiredBy": {
+        "brand": null,
+        "name": "vibrato sospiro",
+        "evidence": "endereço da página da própria marca"
+      },
+      "notes": {
+        "top": [
+          "Bergamot",
+          "Jasmine",
+          "Magnolia",
+          "Grapefruit"
+        ],
+        "heart": [
+          "Ginger",
+          "Powdery notes"
+        ],
+        "base": [
+          "Musk",
+          "Amber",
+          "Cedarwood",
+          "Iris",
+          "Patchouli"
+        ]
+      },
+      "unmatchedNotes": [
+        "Notas herbais"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.azzaparfums.com.br/produtos/vibrattion-inspiracao-olfativa-vibrato-sospiro/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Azza Parfums"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "leitura-manual-fonte-oficial",
+        "checkedAt": "2026-12-09",
+        "contratipoNotesFromBrand": true,
+        "note": "Lote de curadoria externa: registro factual individual. Dados factuais lidos na página oficial do produto."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "inspiredBy": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Seduction Elixir",
+      "concentration": "eau-de-parfum",
+      "concentrationLabel": "eau-de-parfum",
+      "family": "ambarada",
+      "subfamily": "verde-aromatica",
+      "familySourceLabel": "Âmbar aromático amadeirado",
+      "audience": "masculino",
+      "origin": "Brazil",
+      "inspiredBy": {
+        "brand": null,
+        "name": "le male elixir",
+        "evidence": "endereço da página da própria marca"
+      },
+      "notes": {
+        "top": [
+          "Mint",
+          "Lavender"
+        ],
+        "heart": [
+          "Vanilla",
+          "Benzoin"
+        ],
+        "base": [
+          "Tonka Bean",
+          "Honey",
+          "Tobacco"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.azzaparfums.com.br/produtos/seduction-elixir-inspiracao-olfativa-le-male-elixir/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Azza Parfums"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "leitura-manual-fonte-oficial",
+        "checkedAt": "2026-12-09",
+        "contratipoNotesFromBrand": true,
+        "note": "Lote de curadoria externa: registro factual individual. Dados factuais lidos na página oficial do produto."
+      },
+      "audienceStatedBy": "marca",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "inspiredBy": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "audience": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
       }
     }
   ]

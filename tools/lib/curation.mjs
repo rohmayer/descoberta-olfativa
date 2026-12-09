@@ -5,17 +5,17 @@
  *  - converte cada registro para o formato nativo do catálogo por marca (docs/DATA.md);
  *  - normaliza notas (taxonomia), família (rótulo da fonte → famílias do app) e concentração
  *    (Deo Parfum e Deo Colônia preservados, nunca convertidos para EDP/EDC);
- *  - decide se o uso está permitido (dupla trava: política da marca/licença E revisão do proprietário);
+ *  - revisa CADA CAMPO (docs/CURATION-POLICY.md): fatos são publicáveis sem licença quando a fonte não
+ *    registra restrição; restrições bloqueiam só os campos que cobrem; textos e imagens nunca vêm de lote;
  *  - aponta duplicidades (mesma identidade, flanker, mesma pirâmide em outra casa).
  * Nada é inventado: campo ausente na fonte fica ausente.
  */
 import { normalize } from '../../js/utils/text.js';
 import { concentrationFromLabel } from '../../js/utils/concentration.js';
 import { identityOf, samePerfume, houseKey } from '../../js/services/identity.js';
+import { SOURCE_RESTRICTIONS } from './brand-records.mjs';
 
-/** Políticas de fonte (sourcePolicy.classification) que permitem usar os fatos olfativos com citação. */
-export const PERMITTED_POLICIES = new Set(['Licença aberta verificada', 'Consulta autorizada', 'Curadoria permitida']);
-/** Situações de revisão que o PROPRIETÁRIO marca depois de conferir os direitos de reutilização. */
+/** Situações de revisão que o PROPRIETÁRIO pode marcar (registradas, mas não são mais exigidas para fatos). */
 export const APPROVED_REVIEW = new Set(['aprovado', 'approved', 'autorizado', 'authorized']);
 
 /**
@@ -81,25 +81,109 @@ export function inspirationFromUrl(url) {
 }
 
 /**
- * Decisão de uso. Só é permitido quando:
- *  (1) há base de reutilização: licença informada no registro OU política da marca que permite curadoria; e
- *  (2) o proprietário marcou a revisão como aprovada; e
- *  (3) a fonte é da própria marca (fonte secundária exige confirmação da marca).
+ * Restrições de uso registradas na política de fonte da marca (sourcePolicy.restrictions), cada uma com o
+ * efeito sobre os campos. Uma restrição só bloqueia o que ela cobre (docs/CURATION-POLICY.md):
+ *  - imagens / textos: fotos e textos autorais nunca são usados sem licença; não bloqueiam fatos;
+ *  - coleta-automatizada: proíbe robôs/raspagem; a leitura manual de uma página continua possível;
+ *  - reproducao-de-material: os termos proíbem reproduzir o material do site sem consentimento escrito.
+ *    Caso juridicamente incerto para as listas de notas e rótulos de família: ficam "direitos-pendentes";
+ *    nome, marca e concentração (identificação nominativa do produto) continuam publicáveis;
+ *  - dados-de-produto: os termos proíbem expressamente reutilizar dados/informações de produto: só a
+ *    identificação nominativa é publicada;
+ *  - uso-nao-aprovado: a marca recusou o uso: nada é publicado.
  */
-export function decidePermission(rec, brandFile) {
+export const RESTRICTIONS = SOURCE_RESTRICTIONS;
+const BLOCKS_OLFACTORY = new Set(['reproducao-de-material', 'dados-de-produto']);
+
+/** Bases de reutilização (texto curto, citado em cada campo). */
+export const BASES = {
+  identificacao: 'identificação nominativa do produto (nome, marca, concentração)',
+  fato: 'informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)',
+  editorial: 'classificação editorial do projeto a partir do rótulo declarado pela fonte',
+  restricao: 'restrição de uso registrada na política da fonte: campo fora da publicação até autorização',
+  conflito: 'fontes conflitantes: campo fora da publicação até confirmação',
+};
+
+const IDENT_FIELDS = ['name', 'brand', 'aliases', 'concentration'];
+const FACT_FIELDS = ['perfumers', 'origin', 'year', 'collection', 'inspiredBy', 'audience'];
+const OLFACTORY_FACTS = ['notes', 'familySourceLabel'];
+
+/**
+ * Revisão POR CAMPO de um registro convertido (política v1.4.3). A falta de licença, sozinha, não impede
+ * fatos; textos e imagens nunca vêm de lote; restrição registrada bloqueia só os campos que ela cobre.
+ * Retorna { fieldReview, decision: 'incorporado'|'parcial'|'pendente', pendingFields, reasons, dataLevel }.
+ */
+export function reviewFields(record, brandFile, { secondary = false, conflicts = [] } = {}) {
+  const restrictions = (brandFile?.sourcePolicy?.restrictions || []).filter((r) => RESTRICTIONS.has(r));
+  const refused = restrictions.includes('uso-nao-aprovado');
+  const olfactoryBlocked = restrictions.some((r) => BLOCKS_OLFACTORY.has(r));
+  const method = secondary ? 'leitura-manual-fonte-secundaria' : 'leitura-manual-fonte-oficial';
+  const present = (f) => {
+    const v = record[f];
+    if (f === 'notes') return ['top', 'heart', 'base', 'flat'].some((t) => (v?.[t] || []).length);
+    return Array.isArray(v) ? v.length > 0 : v != null && v !== '';
+  };
+  const fieldReview = {};
+  const pendingFields = [];
   const reasons = [];
-  const policy = brandFile?.sourcePolicy?.classification || null;
-  const hasBasis = Boolean(rec.license) || PERMITTED_POLICIES.has(policy);
-  if (!hasBasis) {
-    reasons.push(rec.license ? '' : 'licença de reutilização não informada no registro (license: null)');
-    reasons.push(brandFile
-      ? `política da marca no projeto: "${policy}" (não permite reutilização)`
-      : 'marca sem ficha de política de fonte no projeto (data/source/brands)');
+  const set = (f, status, basis, extra = {}) => {
+    fieldReview[f] = { status, basis, source: 0, method, ...(restrictions.length ? { restrictions } : {}), ...extra };
+  };
+  for (const f of IDENT_FIELDS) {
+    if (!present(f)) continue;
+    if (refused) set(f, 'uso-nao-aprovado', BASES.restricao); else set(f, 'fato-verificado', BASES.identificacao);
   }
-  if (!APPROVED_REVIEW.has(normalize(rec.review_status || ''))) reasons.push(`revisão de direitos pendente (review_status: ${rec.review_status || 'ausente'})`);
-  const secondary = /secundaria/.test(normalize(rec.provider || '')) || normalize(rec.provenance || '') === 'editorial';
-  if (secondary) reasons.push('fonte secundária (revendedor de decants): confirmar com a marca antes de publicar');
-  return { permitted: reasons.filter(Boolean).length === 0, reasons: reasons.filter(Boolean), policy };
+  for (const f of FACT_FIELDS) {
+    if (!present(f)) continue;
+    if (refused) set(f, 'uso-nao-aprovado', BASES.restricao);
+    else if (f === 'audience' && secondary) set(f, 'fato-pendente', 'público só é publicado quando declarado pela própria marca');
+    else set(f, 'fato-verificado', BASES.fato);
+  }
+  for (const f of OLFACTORY_FACTS) {
+    if (!present(f)) continue;
+    if (refused) set(f, 'uso-nao-aprovado', BASES.restricao);
+    else if (olfactoryBlocked) set(f, 'direitos-pendentes', BASES.restricao);
+    else set(f, 'fato-verificado', BASES.fato);
+  }
+  for (const f of ['family', 'subfamily']) {
+    if (!present(f)) continue;
+    const label = fieldReview.familySourceLabel?.status;
+    if (label && label !== 'fato-verificado') set(f, label, BASES.restricao);
+    else set(f, 'classificacao-editorial', BASES.editorial, { derivedFrom: 'familySourceLabel' });
+  }
+  for (const { field, note } of conflicts) {
+    if (fieldReview[field]) fieldReview[field] = { ...fieldReview[field], status: 'fato-pendente', basis: BASES.conflito, evidence: note };
+  }
+  for (const [f, rev] of Object.entries(fieldReview)) {
+    if (['fato-pendente', 'direitos-pendentes', 'uso-restrito', 'uso-nao-aprovado'].includes(rev.status)) pendingFields.push(f);
+  }
+  if (refused) reasons.push('marca recusou o uso (uso-nao-aprovado)');
+  if (olfactoryBlocked && pendingFields.some((f) => ['notes', 'familySourceLabel', 'family', 'subfamily'].includes(f))) {
+    const held = pendingFields.filter((f) => ['notes', 'familySourceLabel', 'family', 'subfamily'].includes(f)).map((f) => (f === 'notes' ? 'notas' : f === 'familySourceLabel' ? 'rótulo de família' : f === 'family' ? 'família' : 'subfamília'));
+    reasons.push(`termos da fonte proíbem reproduzir o material sem consentimento escrito: ${held.join(', ')} aguardam autorização (identificação nominativa publicada)`);
+  }
+  for (const { field, note } of conflicts) if (pendingFields.includes(field)) reasons.push(`${field}: ${note}`);
+  const identOk = fieldReview.name?.status === 'fato-verificado';
+  const decision = !identOk ? 'pendente' : pendingFields.length ? 'parcial' : 'incorporado';
+  const approvedNotes = fieldReview.notes?.status === 'fato-verificado';
+  const approvedFamily = fieldReview.family && fieldReview.family.status === 'classificacao-editorial';
+  const dataLevel = approvedNotes || approvedFamily ? 'completo' : 'identificacao';
+  return { fieldReview, decision, pendingFields, reasons, dataLevel };
+}
+
+/** Registro pronto para a ficha da marca: campos pendentes são retirados (não levam valor ao catálogo). */
+export function publishableRecord(record, review) {
+  const out = {};
+  for (const [k, v] of Object.entries(record)) {
+    if (k === 'brand' || k === 'curation') continue;
+    if (review.pendingFields.includes(k)) continue;
+    if (k === 'unmatchedNotes' && review.pendingFields.includes('notes')) continue;
+    out[k] = v;
+  }
+  if (out.audience) out.audienceStatedBy = 'marca';
+  if (review.dataLevel === 'identificacao') out.dataLevel = 'identificacao';
+  out.fieldReview = review.fieldReview;
+  return out;
 }
 
 /** Converte um registro do lote para o formato nativo do catálogo por marca (docs/DATA.md). */
@@ -112,9 +196,8 @@ export function convertRecord(rec, { model, brandFile, lotDate }) {
   const unmatched = [...top.unmatched, ...heart.unmatched, ...base.unmatched, ...flat.unmatched];
   const concentration = concentrationFromLabel(rec.concentration);
   const { family, subfamily } = mapFamily(rec.family_source_label, rec.subfamily_source_label);
-  const permission = decidePermission(rec, brandFile);
+  const secondary = /secundaria/.test(normalize(rec.provider || '')) || normalize(rec.provenance || '') === 'editorial';
   const inspired = inspirationFromUrl(rec.url);
-  const secondary = permission.reasons.some((r) => r.startsWith('fonte secundária'));
   const out = {
     name: rec.name,
     brand: rec.brand,
@@ -137,16 +220,15 @@ export function convertRecord(rec, { model, brandFile, lotDate }) {
       title: secondary ? 'Fonte secundária (curadoria externa)' : `Página do produto — ${rec.brand}`,
     }],
     verification: {
-      status: 'pendente',
-      method: 'curadoria-externa',
+      status: secondary ? 'parcial' : 'verificado',
+      method: secondary ? 'leitura-manual-fonte-secundaria' : 'leitura-manual-fonte-oficial',
       checkedAt: rec.verified_at || lotDate,
       ...(inspired ? { contratipoNotesFromBrand: true } : {}),
       note: [
         'Lote de curadoria externa: registro factual individual.',
-        permission.permitted ? 'Uso permitido.' : `Fora da produção: ${permission.reasons.join('; ')}.`,
+        secondary ? 'Fonte secundária (loja especializada); dados factuais conferidos na página citada.' : 'Dados factuais lidos na página oficial do produto.',
         !pyramid && flat.names.length ? 'A fonte lista as notas sem divisão por estágio; nenhuma pirâmide foi inventada.' : '',
         rec.concentration && !concentration ? `Concentração da fonte ("${rec.concentration}") sem correspondência; não convertida.` : '',
-        rec.provenance_note ? `Nota da curadoria: ${rec.provenance_note.trim()}` : '',
       ].filter(Boolean).join(' '),
     },
     curation: {
@@ -154,11 +236,13 @@ export function convertRecord(rec, { model, brandFile, lotDate }) {
       provenance: rec.provenance || null,
       license: rec.license ?? null,
       reviewStatus: rec.review_status || null,
+      ...(rec.provenance_note ? { note: rec.provenance_note.trim() } : {}),
       category: rec.category || null,
       ...(listOf(rec.character).length ? { characterSource: listOf(rec.character) } : {}),
     },
   };
-  return { record: out, permission, noteIds: [...top.ids, ...heart.ids, ...base.ids, ...flat.ids], unmatched, pyramid: Boolean(pyramid) };
+  const review = reviewFields(out, brandFile, { secondary, conflicts: rec.conflicts || [] });
+  return { record: out, review, secondary, noteIds: [...top.ids, ...heart.ids, ...base.ids, ...flat.ids], unmatched, pyramid: Boolean(pyramid) };
 }
 
 const jaccard = (a, b) => {

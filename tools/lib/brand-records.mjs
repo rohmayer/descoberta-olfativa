@@ -18,8 +18,31 @@ export const ALL_STATUSES = new Set(['verificado', 'parcial', 'pendente', 'nao-v
 export const PRIMARY_SOURCE_TYPES = new Set(['site-oficial', 'catalogo-oficial', 'documentacao-oficial', 'autorizacao-da-marca']);
 export const SOURCE_TYPES = new Set([...PRIMARY_SOURCE_TYPES, 'revendedor-autorizado', 'loja-especializada', 'portal-permitido', 'base-aberta-licenciada']);
 export const SOURCE_POLICY_CLASSES = new Set([
-  'Licença aberta verificada', 'Consulta autorizada', 'Curadoria permitida', 'Autorização pendente', 'Uso restrito', 'Não verificada',
+  'Licença aberta verificada', 'Consulta autorizada', 'Curadoria permitida', 'Curadoria factual permitida', 'Autorização pendente', 'Uso restrito', 'Não verificada',
 ]);
+
+/** Restrições de uso registradas na política da fonte (sourcePolicy.restrictions); efeito em tools/lib/curation.mjs. */
+export const SOURCE_RESTRICTIONS = new Set(['imagens', 'textos', 'coleta-automatizada', 'reproducao-de-material', 'dados-de-produto', 'uso-nao-aprovado']);
+
+/**
+ * Revisão por campo (política de curadoria v1.4.3, docs/CURATION-POLICY.md). Cada campo do registro pode ter
+ * situação própria: só os APROVADOS são publicados; um campo pendente não leva valor ao catálogo.
+ */
+export const FIELD_STATUSES = new Set([
+  'fato-verificado', 'fato-pendente', 'classificacao-editorial', 'estimativa-algoritmica', 'licenca-aberta-verificada',
+  'autorizacao-expressa-verificada', 'direitos-pendentes', 'uso-restrito', 'uso-nao-aprovado',
+]);
+export const APPROVED_FIELD_STATUSES = new Set(['fato-verificado', 'classificacao-editorial', 'estimativa-algoritmica', 'licenca-aberta-verificada', 'autorizacao-expressa-verificada']);
+export const REVIEWABLE_FIELDS = new Set([
+  'name', 'brand', 'aliases', 'concentration', 'year', 'perfumers', 'origin', 'collection', 'flankerOf', 'audience', 'notes',
+  'family', 'subfamily', 'familySourceLabel', 'inspiredBy', 'image', 'description',
+]);
+/** Valor presente no registro para o campo (para impedir publicar um campo pendente). */
+const hasValue = (r, f) => {
+  const v = r?.[f];
+  if (f === 'notes') return ['top', 'heart', 'base', 'flat'].some((t) => arr(v?.[t]).length);
+  return Array.isArray(v) ? v.length > 0 : v != null && v !== '';
+};
 const AUDIENCES = new Set(['masculino', 'feminino', 'unissex']);
 const CLIMATES = new Set(['quente', 'frio', 'ameno']);
 const OCCASIONS = new Set(['dia-a-dia', 'trabalho', 'encontros', 'eventos', 'noite', 'festas']);
@@ -48,6 +71,8 @@ export function validateBrandFile(file, ctx, fileName = '') {
   if (!file.brand || !file.slug) errors.push(where('brand e slug são obrigatórios'));
   if (!SOURCE_POLICY_CLASSES.has(file.sourcePolicy?.classification)) errors.push(where(`sourcePolicy.classification inválida: ${file.sourcePolicy?.classification}`));
 
+  for (const x of arr(file.sourcePolicy?.restrictions)) if (!SOURCE_RESTRICTIONS.has(x)) errors.push(where(`sourcePolicy.restrictions: restrição desconhecida "${x}"`));
+
   const seen = new Set();
   for (const [i, r] of arr(file.records).entries()) {
     const id = `${file.slug}#${i + 1} ${r?.name || '?'}`;
@@ -71,8 +96,10 @@ export function validateBrandFile(file, ctx, fileName = '') {
 
     const notes = r?.notes || {};
     const allNotes = ['top', 'heart', 'base', 'flat'].flatMap((t) => arr(notes[t]));
+    // Uma lista INCI tem vários desses termos; um só (ex.: "Coumarin" numa pirâmide) é nota declarada pela marca.
+    const inciTerms = allNotes.filter((n) => INCI.test(String(n).trim()));
     for (const n of allNotes) {
-      if (INCI.test(String(n).trim())) recErrors.push(`"${n}" é ingrediente da composição (INCI), não nota olfativa`);
+      if (inciTerms.length >= 2 && inciTerms.includes(n)) recErrors.push(`"${n}" é ingrediente da composição (INCI), não nota olfativa`);
       else if (!ctx.resolveNote(n)) recErrors.push(`nota sem correspondência na taxonomia: ${n}`);
     }
     if (r?.inspiredBy && allNotes.length && !r?.verification?.contratipoNotesFromBrand) {
@@ -83,10 +110,20 @@ export function validateBrandFile(file, ctx, fileName = '') {
     const validSources = sources.filter((s) => isHttps(s.url) && isDate(s.checkedAt) && SOURCE_TYPES.has(s.type));
     if (sources.length !== validSources.length) recErrors.push('fonte inválida (exige url https, checkedAt AAAA-MM-DD e type conhecido)');
 
+    for (const [f, rev] of Object.entries(r?.fieldReview || {})) {
+      if (!REVIEWABLE_FIELDS.has(f)) recErrors.push(`fieldReview: campo desconhecido "${f}"`);
+      if (!FIELD_STATUSES.has(rev?.status)) recErrors.push(`fieldReview.${f}: situação inválida "${rev?.status}"`);
+      else if (!APPROVED_FIELD_STATUSES.has(rev.status) && hasValue(r, f)) recErrors.push(`fieldReview.${f}: campo "${rev.status}" não pode levar valor ao catálogo`);
+      if (rev?.status === 'licenca-aberta-verificada' && !rev.license) recErrors.push(`fieldReview.${f}: licença aberta exige o nome da licença`);
+      if (rev?.status === 'autorizacao-expressa-verificada' && !rev.evidence) recErrors.push(`fieldReview.${f}: autorização expressa exige evidência`);
+    }
+
     const hasOlfactory = allNotes.length > 0 || Boolean(r?.family) || arr(r?.accords).length > 0;
+    // Registro só de identificação (nome, marca, concentração…): aparece na busca, não entra nas recomendações.
+    const identificationOnly = r?.dataLevel === 'identificacao';
     if (PRODUCTION_STATUSES.has(status)) {
       if (!validSources.length) recErrors.push('verificado/parcial exige ao menos uma fonte com URL e data');
-      if (!hasOlfactory) recErrors.push('verificado/parcial exige dados olfativos (notas, família ou acordes)');
+      if (!hasOlfactory && !identificationOnly) recErrors.push('verificado/parcial exige dados olfativos (notas, família ou acordes) ou dataLevel "identificacao"');
       if (status === 'verificado' && !validSources.some((s) => PRIMARY_SOURCE_TYPES.has(s.type))) recErrors.push('"verificado" exige fonte oficial da marca');
     }
 

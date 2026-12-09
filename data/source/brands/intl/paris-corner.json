@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "brand": "Paris Corner",
+  "slug": "paris-corner",
+  "country": "United Arab Emirates",
+  "category": "arabe",
+  "tier": "complementar",
+  "officialSite": "https://www.pariscornerperfumes.com",
+  "sourcePolicy": {
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+      "imagens",
+      "textos"
+    ],
+    "termsUrl": "https://www.pariscornerperfumes.com/",
+    "note": "Loja Shopify lida em 2026-12-09: /policies/terms-of-service responde 404 e o rodapé não tem termos de uso. Nenhuma restrição a fatos encontrada. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
+  },
+  "records": [
+    {
+      "name": "Voux Turquoise",
+      "aliases": [
+        "Voux Turquoise Emir",
+        "Emir Voux Turquoise"
+      ],
+      "family": "ambarada",
+      "familySourceLabel": "Âmbar",
+      "notes": {
+        "flat": [
+          "Orange",
+          "Lime",
+          "Bergamot",
+          "Fruit",
+          "Vanilla",
+          "Musk",
+          "Amber"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.pariscornerperfumes.com/products/voux-turquoise-emir",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Paris Corner"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "leitura-manual-fonte-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Lote de curadoria externa: registro factual individual. Dados factuais lidos na página oficial do produto. A fonte lista as notas sem divisão por estágio; nenhuma pirâmide foi inventada."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    }
+  ]
+}

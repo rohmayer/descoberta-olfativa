@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "catalogVersion": "2026-10-29+2078+9015345237",
- "generatedAt": "2026-12-09T12:51:40.884Z",
- "recordCount": 2078,
+ "catalogVersion": "2026-10-29+2105+d137dd15e9",
+ "generatedAt": "2026-12-09T13:24:33.028Z",
+ "recordCount": 2105,
  "index": "catalog/index.json",
  "taxonomy": "olfactory-taxonomy.json",
  "shards": [
@@ -24,7 +24,7 @@
   },
   {
    "file": "catalog/shard-004.json",
-   "count": 78
+   "count": 105
   }
  ],
  "sources": [
@@ -42,16 +42,130 @@
    "records": 1479
   },
   {
+   "id": "marca:adel-perfumes",
+   "name": "Curadoria — Adel Perfumes",
+   "license": "Curadoria factual permitida",
+   "records": 1
+  },
+  {
+   "id": "marca:amyi",
+   "name": "Curadoria — Amyi",
+   "license": "Curadoria factual permitida",
+   "records": 1
+  },
+  {
+   "id": "marca:avatim",
+   "name": "Curadoria — Avatim",
+   "license": "Curadoria factual permitida",
+   "records": 2
+  },
+  {
+   "id": "marca:azza-parfums",
+   "name": "Curadoria — Azza Parfums",
+   "license": "Curadoria factual permitida",
+   "records": 3
+  },
+  {
+   "id": "marca:eudora",
+   "name": "Curadoria — Eudora",
+   "license": "Curadoria factual permitida",
+   "records": 1
+  },
+  {
+   "id": "marca:granado",
+   "name": "Curadoria — Granado",
+   "license": "Curadoria factual permitida",
+   "records": 1
+  },
+  {
+   "id": "marca:in-the-box",
+   "name": "Curadoria — In The Box",
+   "license": "Curadoria factual permitida",
+   "records": 2
+  },
+  {
+   "id": "marca:lab8",
+   "name": "Curadoria — LAB 8",
+   "license": "Curadoria factual permitida",
+   "records": 2
+  },
+  {
    "id": "marca:loccitane-au-bresil",
    "name": "Curadoria — L'Occitane au Brésil",
    "license": "Curadoria permitida",
    "records": 5
   },
   {
+   "id": "marca:maison-viegas",
+   "name": "Curadoria — Maison Viegas",
+   "license": "Uso restrito",
+   "records": 1
+  },
+  {
+   "id": "marca:natura",
+   "name": "Curadoria — Natura",
+   "license": "Curadoria factual permitida",
+   "records": 2
+  },
+  {
+   "id": "marca:nuancielo",
+   "name": "Curadoria — Nuancielo",
+   "license": "Curadoria factual permitida",
+   "records": 1
+  },
+  {
+   "id": "marca:o-boticario",
+   "name": "Curadoria — O Boticário",
+   "license": "Curadoria factual permitida",
+   "records": 1
+  },
+  {
+   "id": "marca:phebo",
+   "name": "Curadoria — Phebo",
+   "license": "Curadoria factual permitida",
+   "records": 2
+  },
+  {
+   "id": "marca:sapientiae-niche",
+   "name": "Curadoria — Sapientiae Niche",
+   "license": "Curadoria factual permitida",
+   "records": 1
+  },
+  {
+   "id": "marca:thera-perfumes",
+   "name": "Curadoria — Thera Perfumes",
+   "license": "Curadoria factual permitida",
+   "records": 2
+  },
+  {
    "id": "marca:chanel",
    "name": "Curadoria — Chanel",
    "license": "Não verificada",
    "records": 6
+  },
+  {
+   "id": "marca:french-avenue",
+   "name": "Curadoria — French Avenue",
+   "license": "Uso restrito",
+   "records": 1
+  },
+  {
+   "id": "marca:paris-corner",
+   "name": "Curadoria — Paris Corner",
+   "license": "Curadoria factual permitida",
+   "records": 1
+  },
+  {
+   "id": "marca:rayhaan",
+   "name": "Curadoria — Rayhaan",
+   "license": "Curadoria factual permitida",
+   "records": 1
+  },
+  {
+   "id": "marca:zara",
+   "name": "Curadoria — ZARA",
+   "license": "Curadoria factual permitida",
+   "records": 1
   },
   {
    "id": "fragrance-hunter",
@@ -74,21 +188,21 @@
  ],
  "stats": {
   "byCategory": {
-   "designer": 837,
+   "designer": 838,
    "tradicional": 89,
    "nicho": 663,
-   "arabe": 469,
+   "arabe": 472,
    "artesanal": 11,
-   "nacional": 5,
+   "nacional": 28,
    "outra": 4
   },
   "byAudience": {
-   "desconhecido": 1869,
-   "masculino": 124,
-   "feminino": 85
+   "desconhecido": 1886,
+   "masculino": 131,
+   "feminino": 88
   },
   "withPopularityBR": 180,
   "withAuthorizedImage": 14,
-  "withPyramid": 1886
+  "withPyramid": 1908
  }
 }

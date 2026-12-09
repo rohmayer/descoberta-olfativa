@@ -95,20 +95,22 @@ test("catálogo: Chanel (Wikipédia, parcial, designer) e L'Occitane au Brésil 
   for (const r of loc) { assert.equal(r.provenance.status, 'verificado'); assert.equal(r.category, 'nacional'); }
 });
 
-test('catálogo: Azza fica fora da produção até autorização; contratipo com notas da própria marca', () => {
-  assert.ok(!records.some((r) => r.brand === 'Azza Parfums'));
+test('catálogo: Azza entra por revisão de fatos; contratipo com notas da própria marca', () => {
   const file = readJson('data/source/brands/br/azza-parfums.json');
-  assert.equal(file.sourcePolicy.classification, 'Autorização pendente');
-  for (const r of file.records) {
-    assert.ok(r.inspiredBy);
-    assert.equal(r.verification.contratipoNotesFromBrand, true);
-    assert.notEqual(r.verification.status, 'verificado');
+  assert.equal(file.sourcePolicy.classification, 'Curadoria factual permitida');
+  assert.ok(file.sourcePolicy.restrictions.includes('imagens'), 'fotos da marca não são usadas sem licença');
+  for (const r of file.records.filter((x) => x.inspiredBy && x.notes)) assert.equal(r.verification.contratipoNotesFromBrand, true, r.name);
+  const prod = records.filter((r) => r.brand === 'Azza Parfums');
+  assert.ok(prod.length >= 3);
+  for (const r of prod) {
+    assert.equal(r.provenance.fieldReview?.name?.status, 'fato-verificado', r.name);
+    assert.ok(!r.image, 'sem foto sem licença');
   }
 });
 
-test('catálogo: ZARA registrada como prioridade, categoria designer, sem dados inventados', () => {
+test('catálogo: ZARA como prioridade designer; só fatos revisados, sem textos nem fotos', () => {
   const zara = readJson('data/source/brands/intl/zara.json');
   assert.equal(zara.category, 'designer');
-  assert.equal(zara.records.length, 0);
+  for (const r of zara.records) { assert.ok(r.fieldReview); assert.ok(!r.description && !r.image); }
   assert.ok(readJson('data/source/catalog-priorities.json').international.designer.includes('ZARA'));
 });

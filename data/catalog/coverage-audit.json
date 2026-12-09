@@ -7,47 +7,47 @@
     "file": "data/source/coverage-sample-br.json",
     "version": "2026-12-09",
     "total": 100,
-    "local": 82,
+    "local": 83,
     "scento-api": 57,
     "10ml": 79,
-    "combined": 86,
-    "anywhere": 86,
-    "shownWithoutTarget": 0
+    "combined": 87,
+    "anywhere": 87,
+    "shownWithoutTarget": 1
    },
    {
     "file": "data/source/coverage-sample-complementar.json",
     "version": "2026-12-09",
     "total": 200,
-    "local": 114,
+    "local": 120,
     "scento-api": 69,
     "10ml": 132,
-    "combined": 145,
-    "anywhere": 145,
+    "combined": 151,
+    "anywhere": 151,
     "shownWithoutTarget": 10
    }
   ],
   "catalog": {
-   "fragrances": 2078,
-   "brands": 186,
-   "withFullPyramid": 1837,
-   "withAnyNotes": 2078,
-   "withFamily": 1481,
-   "withConcentration": 1281,
+   "fragrances": 2105,
+   "brands": 203,
+   "withFullPyramid": 1859,
+   "withAnyNotes": 2103,
+   "withFamily": 1499,
+   "withConcentration": 1296,
    "withImage": 14,
-   "sufficient": 1480,
+   "sufficient": 1489,
    "recentSince2022": 18,
    "byProvider": {
     "scento-db": 1477,
-    "catálogo por marca": 11,
+    "catálogo por marca": 38,
     "fragrance-hunter": 590
    },
    "byCategory": {
-    "designer": 837,
+    "designer": 838,
     "tradicional": 89,
     "nicho": 663,
-    "arabe": 469,
+    "arabe": 472,
     "artesanal": 11,
-    "nacional": 5,
+    "nacional": 28,
     "outra": 4
    }
   }
@@ -5066,8 +5066,8 @@
      "local": {
       "inCatalog": false,
       "position": null,
-      "top": null,
-      "shownWhenAbsent": 0
+      "top": "Kaiak Masculino — Natura",
+      "shownWhenAbsent": 2
      },
      "localInfo": null,
      "ext": {
@@ -5095,7 +5095,7 @@
      "combined": {
       "position": null,
       "via": null,
-      "shown": 0,
+      "shown": 2,
       "remoteQueried": true
      },
      "anywhere": false
@@ -5504,12 +5504,18 @@
      "segment": "nacional",
      "audience": "masculino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Club 6 — Eudora",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": false,
+      "concentration": "deo-colonia",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -5533,12 +5539,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
+      "position": 1,
+      "via": "local",
+      "shown": 1,
       "remoteQueried": true
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "cumaru instinto",
@@ -5771,12 +5777,18 @@
      "segment": "nacional",
      "audience": "masculino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Egeo Bomb Black — O Boticário",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": true,
+      "concentration": "deo-colonia",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -5800,12 +5812,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
+      "position": 1,
+      "via": "local",
+      "shown": 1,
       "remoteQueried": true
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "effervescent",
@@ -5815,12 +5827,18 @@
      "segment": "nacional",
      "audience": "compartilhado",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Effervescent — LAB 8",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": true,
+      "concentration": "deo-parfum",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -5844,12 +5862,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
+      "position": 1,
+      "via": "local",
+      "shown": 2,
       "remoteQueried": true
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "voux turquoise",
@@ -5859,12 +5877,18 @@
      "segment": "nacional",
      "audience": "compartilhado",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Voux Turquoise — Paris Corner",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": false,
+      "family": true,
+      "concentration": null,
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -5888,12 +5912,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
+      "position": 1,
+      "via": "local",
+      "shown": 1,
       "remoteQueried": true
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "malbec gold",
@@ -7015,12 +7039,18 @@
      "segment": "arabe",
      "audience": "compartilhado",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Vulcan Black Friday — French Avenue",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": false,
+      "pyramid": false,
+      "family": false,
+      "concentration": "eau-de-parfum",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -7044,12 +7074,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
+      "position": 1,
+      "via": "local",
+      "shown": 1,
       "remoteQueried": true
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "rayhaan terra",
@@ -7059,12 +7089,18 @@
      "segment": "arabe",
      "audience": "compartilhado",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Terra — Rayhaan",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": false,
+      "concentration": "eau-de-parfum",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -7088,12 +7124,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
+      "position": 1,
+      "via": "local",
+      "shown": 1,
       "remoteQueried": true
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "queen of arabia",
@@ -9387,12 +9423,18 @@
      "segment": "designer",
      "audience": "feminino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": null,
+      "inCatalog": true,
+      "position": 1,
+      "top": "Red Temptation — ZARA",
       "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": false,
+      "family": false,
+      "concentration": "eau-de-parfum",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -9416,12 +9458,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 0,
+      "position": 1,
+      "via": "local",
+      "shown": 1,
       "remoteQueried": true
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "zara vibrant leather",

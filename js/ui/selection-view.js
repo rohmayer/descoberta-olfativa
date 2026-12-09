@@ -82,7 +82,8 @@ export function createSelectionView(app) {
   });
 
   function metaLine(item) {
-    return [item.brand, CATEGORY_LABELS[item.category], CONCENTRATION_LABELS[item.concentration]].filter(Boolean).join(' · ');
+    // completeness 0 = só identificação (sem notas publicadas): localizável, sem influência no perfil.
+    return [item.brand, CATEGORY_LABELS[item.category], CONCENTRATION_LABELS[item.concentration], item.completeness === 0 ? 'sem notas publicadas' : null].filter(Boolean).join(' · ');
   }
 
   function ratingButtons(currentRating, onRate, small = false) {
@@ -194,12 +195,13 @@ export function createSelectionView(app) {
             type: 'button', class: 'chip chip--sm', 'aria-pressed': String(s.relation === k),
             onclick: () => { s.relation = s.relation === k ? null : k; app.save(); renderSelection(); },
           }, label)))),
+        r.searchOnly ? h('div', { class: 'pick__flags' }, h('span', { class: 'tag tag--muted' }, 'Sem notas olfativas publicadas · não influencia o perfil')) : null,
         r.credit ? h('div', { class: 'pick__flags' }, h('a', { class: 'credit-link', href: r.credit.url, target: '_blank', rel: 'noopener noreferrer' }, r.credit.text))
           : prov && prov !== 'fonte-licenciada' ? h('div', { class: 'pick__flags' }, h('span', { class: 'tag tag--muted' }, r.source?.sourceType === 'base-aberta-licenciada' || prov === 'base-aberta' ? 'Fonte aberta · dados parciais' : prov === 'api-externa' ? (r.source?.cite || PROVENANCE_LABELS[prov]) : (PROVENANCE_LABELS[prov] || prov))) : null,
       ));
     });
 
-    const positives = sels.filter((s) => s.rating === 'amo' || s.rating === 'gosto').length;
+    const positives = sels.filter((s) => (s.rating === 'amo' || s.rating === 'gosto') && !s.record.searchOnly).length;
     const hint = $('#selection-hint');
     const min = app.engineConfig.minPositiveRecommended;
     if (!sels.length) {

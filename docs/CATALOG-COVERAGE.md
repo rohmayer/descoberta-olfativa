@@ -1,21 +1,21 @@
 # Cobertura do catálogo
 
-> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-09 (catálogo 2026-10-29+2078+9015345237). Não edite à mão.
+> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-09 (catálogo 2026-10-29+2105+d137dd15e9). Não edite à mão.
 
 ## Totais (base local em produção)
 
 | Indicador | Quantidade |
 |---|---:|
-| Perfumes | 2078 |
-| Marcas | 187 |
-| Nacionais (Brasil) | 5 |
-| Árabes | 469 |
-| Designer | 837 |
+| Perfumes | 2105 |
+| Marcas | 204 |
+| Nacionais (Brasil) | 28 |
+| Árabes | 472 |
+| Designer | 838 |
 | Nicho | 663 |
 | Tradicionais / artesanais | 89 / 11 |
-| Com pirâmide completa (saída, coração e fundo) | 1837 |
-| Com dados parciais (notas incompletas ou só família/acordes) | 241 |
-| Sem nenhuma nota (só família/caráter) | 0 |
+| Com pirâmide completa (saída, coração e fundo) | 1859 |
+| Com dados parciais (notas incompletas ou só família/acordes) | 246 |
+| Sem nenhuma nota (só família/caráter) | 2 |
 | Pendentes de revisão (fora da produção) | 9 |
 | Duplicados removidos no build | 8 |
 
@@ -24,8 +24,27 @@
 | Fonte | Licença / classificação | Registros | Versão |
 |---|---|---:|---|
 | Scento Perfume Database | CC BY 4.0 | 1479 | 2026.10.29 |
+| Curadoria — Adel Perfumes | Curadoria factual permitida | 1 | — |
+| Curadoria — Amyi | Curadoria factual permitida | 1 | — |
+| Curadoria — Avatim | Curadoria factual permitida | 2 | — |
+| Curadoria — Azza Parfums | Curadoria factual permitida | 3 | — |
+| Curadoria — Eudora | Curadoria factual permitida | 1 | — |
+| Curadoria — Granado | Curadoria factual permitida | 1 | — |
+| Curadoria — In The Box | Curadoria factual permitida | 2 | — |
+| Curadoria — LAB 8 | Curadoria factual permitida | 2 | — |
 | Curadoria — L'Occitane au Brésil | Curadoria permitida | 5 | — |
+| Curadoria — Maison Viegas | Uso restrito | 1 | — |
+| Curadoria — Natura | Curadoria factual permitida | 2 | — |
+| Curadoria — Nuancielo | Curadoria factual permitida | 1 | — |
+| Curadoria — O Boticário | Curadoria factual permitida | 1 | — |
+| Curadoria — Phebo | Curadoria factual permitida | 2 | — |
+| Curadoria — Sapientiae Niche | Curadoria factual permitida | 1 | — |
+| Curadoria — Thera Perfumes | Curadoria factual permitida | 2 | — |
 | Curadoria — Chanel | Não verificada | 6 | — |
+| Curadoria — French Avenue | Uso restrito | 1 | — |
+| Curadoria — Paris Corner | Curadoria factual permitida | 1 | — |
+| Curadoria — Rayhaan | Curadoria factual permitida | 1 | — |
+| Curadoria — ZARA | Curadoria factual permitida | 1 | — |
 | Fragrance Hunter — Fragrance Notes Dataset | CC BY 4.0 | 596 | 2026-12-01 |
 | Wikidata | CC0 1.0 | 25 | 2026-12-09 |
 
@@ -36,23 +55,23 @@ Scento Perfume API (ao vivo): consultada sob demanda quando a busca local encont
 
 | Marca | Prioridade | Em produção | Pendentes | Classificação da fonte | Situação |
 |---|---|---:|---:|---|---|
-| Natura | prioritaria | 0 | 2 | Não verificada | não catalogada — aguarda fonte verificável/autorização |
-| O Boticário | prioritaria | 0 | 6 | Não verificada | não catalogada — aguarda fonte verificável/autorização |
-| LAB 8 | prioritaria | 0 | 0 | Não verificada | não catalogada — aguarda fonte verificável/autorização |
-| Azza Parfums | prioritaria | 0 | 1 | Autorização pendente | não catalogada — aguarda fonte verificável/autorização |
-| Nuancielo | prioritaria | 0 | 0 | Não verificada | não catalogada — aguarda fonte verificável/autorização |
-| Granado | prioritaria | 0 | 0 | Não verificada | não catalogada — aguarda fonte verificável/autorização |
-| Amyi | prioritaria | 0 | 0 | Não verificada | não catalogada — aguarda fonte verificável/autorização |
-| In The Box | prioritaria | 0 | 0 | Não verificada | não catalogada — aguarda fonte verificável/autorização |
-| Adel Perfumes | prioritaria | 0 | 0 | Não verificada | não catalogada — aguarda fonte verificável/autorização |
-| Maison Viegas | prioritaria | 0 | 0 | Não verificada | não catalogada — aguarda fonte verificável/autorização |
-| Thera Perfumes | prioritaria | 0 | 0 | Não verificada | não catalogada — aguarda fonte verificável/autorização |
-| Sapientiae Niche | prioritaria | 0 | 0 | Não verificada | não catalogada — aguarda fonte verificável/autorização |
-| Eudora | complementar | 0 | 0 | Não verificada | não catalogada — aguarda fonte verificável/autorização |
-| Phebo | complementar | 0 | 0 | Não verificada | não catalogada — aguarda fonte verificável/autorização |
+| Natura | prioritaria | 2 | 2 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| O Boticário | prioritaria | 1 | 6 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| LAB 8 | prioritaria | 2 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| Azza Parfums | prioritaria | 3 | 1 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| Nuancielo | prioritaria | 1 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| Granado | prioritaria | 1 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| Amyi | prioritaria | 1 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| In The Box | prioritaria | 2 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| Adel Perfumes | prioritaria | 1 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| Maison Viegas | prioritaria | 1 | 0 | Uso restrito | catalogação iniciada (cobertura do catálogo não comprovada) |
+| Thera Perfumes | prioritaria | 2 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| Sapientiae Niche | prioritaria | 1 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| Eudora | complementar | 1 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| Phebo | complementar | 2 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | Mahogany | complementar | 0 | 0 | Não verificada | não catalogada — aguarda fonte verificável/autorização |
 | L'Occitane au Brésil | complementar | 5 | 0 | Curadoria permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
-| Avatim | complementar | 0 | 0 | Não verificada | não catalogada — aguarda fonte verificável/autorização |
+| Avatim | complementar | 2 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | Água de Cheiro | complementar | 0 | 0 | Não verificada | não catalogada — aguarda fonte verificável/autorização |
 
 Nenhuma marca é considerada completamente catalogada sem evidência de cobertura do catálogo oficial.
@@ -76,7 +95,7 @@ Nenhuma marca é considerada completamente catalogada sem evidência de cobertur
 | Casa | Perfumes na base local | Scento API (consulta pontual) |
 |---|---:|---|
 | Chanel | 14 | 0 resultados |
-| ZARA | 0 | não consultada |
+| ZARA | 1 | — |
 | Dior | 34 | — |
 | Yves Saint Laurent | 36 | — |
 | Giorgio Armani | 31 | — |
@@ -136,10 +155,10 @@ Nenhuma marca é considerada completamente catalogada sem evidência de cobertur
 | Afnan | 54 | — |
 | Rasasi | 17 | — |
 | Al Haramain | 64 | — |
-| French Avenue | 1 | — |
+| French Avenue | 2 | — |
 | Fragrance World | 0 | 0 resultados da casa |
 | Maison Alhambra | 3 | 0 resultados da casa |
-| Paris Corner | 0 | 0 resultados da casa |
+| Paris Corner | 1 | 0 resultados da casa |
 | Swiss Arabian | 3 | — |
 | Ajmal | 21 | — |
 | Al Wataniah | 0 | 0 resultados da casa |
@@ -147,7 +166,7 @@ Nenhuma marca é considerada completamente catalogada sem evidência de cobertur
 | Orientica | 2 | — |
 | Ahmed Al Maghribi | 0 | 0 resultados da casa |
 | Zimaya | 0 | 0 resultados |
-| Rayhaan | 2 | — |
+| Rayhaan | 3 | — |
 | Gulf Orchid | 0 | 0 resultados da casa |
 
 ## Chanel
@@ -177,11 +196,11 @@ Enquanto isso, o usuário pode cadastrar manualmente um perfume Chanel com as ca
 
 | Busca | Primeiro resultado local | Encontrado |
 |---|---|---|
-| Natura Kaiak | — | não |
+| Natura Kaiak | Kaiak Masculino — Natura | sim |
 | Natura Essencial | — | não |
 | Malbec | — | não |
 | Egeo Dolce | — | não |
-| LAB 8 Effervescent | — | não |
+| LAB 8 Effervescent | Effervescent — LAB 8 | sim |
 | Bleu de Chanel EDP | Bleu de Chanel — Chanel | sim |
 | Bleu de Chanel Parfum | Bleu de Chanel — Chanel | sim |
 | Chanel Nº 5 | Nº 5 — Chanel | sim |
@@ -211,7 +230,7 @@ Verificação na API ao vivo em 2026-12-08:
 
 ## Imagens de frascos
 
-Perfumes com imagem autorizada: **14** de 2078. Os demais exibem um placeholder neutro. Regras em docs/IMAGES.md.
+Perfumes com imagem autorizada: **14** de 2105. Os demais exibem um placeholder neutro. Regras em docs/IMAGES.md.
 
 | Perfume | Concentração | Licença | Origem |
 |---|---|---|---|
@@ -234,7 +253,7 @@ Perfumes com imagem autorizada: **14** de 2078. Os demais exibem um placeholder 
 
 | Nível | Perfumes |
 |---|---:|
-| nao-verificada | 1898 |
+| nao-verificada | 1925 |
 | popular | 134 |
 | entusiastas | 29 |
 | muito-popular | 17 |
@@ -243,49 +262,49 @@ Classificação preliminar, sem métricas de vendas, avaliações ou buscas; pen
 
 ## Curadoria externa (lotes)
 
-Registros pesquisados um a um em fontes citadas. Só entram no catálogo com base de reutilização (licença ou política da marca) **e** revisão de direitos aprovada pelo proprietário. Os dados dos lotes ficam fora do repositório público (`private/`); aqui aparece só a situação. Procedimento: `npm run curation:review` (docs/DATA-SOURCES.md).
+Registros pesquisados um a um em fontes citadas e revisados **campo a campo** (docs/CURATION-POLICY.md): fatos entram sem licença quando a fonte não registra restrição; um campo coberto por restrição fica pendente sem impedir os demais. O lote bruto fica fora do repositório público (`private/`). Procedimento: `npm run curation:review`.
 
-| Lote | Data | Registros | Casas | Incorporados | Pendentes | Duplicados (base local) | Duplicados (Scento e 10ML ao vivo) |
-|---|---|---:|---:|---:|---:|---:|---:|
-| lote-01 | 2026-12-09 | 27 | 19 | 0 | 27 | 0 | 0 |
+| Lote | Data | Registros | Casas | Incorporados por completo | Incorporados em parte | Pendentes | Duplicados (base local) | Duplicados (Scento e 10ML ao vivo) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| lote-01 | 2026-12-09 | 27 | 19 | 25 | 2 | 0 | 27 | não consultado |
 
-### lote-01: registros e impedimentos
+### lote-01: registros
 
-| Casa | Perfume | Situação | Impedimento |
-|---|---|---|---|
-| LAB 8 | Effervescent | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
-| LAB 8 | Effervescent Summer | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
-| O Boticário | Egeo Bomb Black | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
-| Natura | Kaiak Masculino | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
-| Natura | Kaiak Urbe Masculino | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
-| Azza Parfums | Azza Titanium | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
-| Azza Parfums | Vibrattion | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
-| Azza Parfums | Seduction Elixir | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
-| Granado | Époque Tropical | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
-| Amyi | Amyi VIII | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
-| In The Box | Fresh and Senses | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
-| In The Box | My Duality | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
-| Adel Perfumes | Maison 5 | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
-| Maison Viegas | Private Island | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
-| Thera Perfumes | Amatus | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
-| Thera Perfumes | Bella | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
-| Sapientiae Niche | Etéreo | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
-| Eudora | Club 6 | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
-| Paris Corner | Voux Turquoise | pendente | sem licença de reutilização informada; marca sem ficha de política de fonte no projeto; revisão de direitos pendente |
-| French Avenue | Vulcan Black Friday | pendente | sem licença de reutilização informada; marca sem ficha de política de fonte no projeto; revisão de direitos pendente |
-| Rayhaan | Terra | pendente | sem licença de reutilização informada; marca sem ficha de política de fonte no projeto; revisão de direitos pendente |
-| ZARA | Red Temptation | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
-| Nuancielo | Try Me! | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente; fonte secundária (confirmar com a marca) |
-| Phebo | Aura | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
-| Phebo | Fava Tonka | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
-| Avatim | Terroir Nº 02 | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
-| Avatim | Gigi | pendente | sem licença de reutilização informada; política da marca não permite reutilização (não verificada ou autorização pendente); revisão de direitos pendente |
+| Casa | Perfume | Situação | Campos pendentes | Motivo |
+|---|---|---|---|---|
+| LAB 8 | Effervescent | incorporado | — | — |
+| LAB 8 | Effervescent Summer | incorporado | — | — |
+| O Boticário | Egeo Bomb Black | incorporado | — | — |
+| Natura | Kaiak Masculino | incorporado | — | — |
+| Natura | Kaiak Urbe Masculino | incorporado | — | — |
+| Azza Parfums | Azza Titanium | incorporado | — | — |
+| Azza Parfums | Vibrattion | incorporado | — | — |
+| Azza Parfums | Seduction Elixir | incorporado | — | — |
+| Granado | Époque Tropical | incorporado | — | — |
+| Amyi | Amyi VIII | incorporado | — | — |
+| In The Box | Fresh and Senses | incorporado | — | — |
+| In The Box | My Duality | incorporado | — | — |
+| Adel Perfumes | Maison 5 | incorporado | — | — |
+| Maison Viegas | Private Island | parcial | notas, rótulo de família, família, subfamília | termos da fonte proíbem reproduzir o material sem consentimento escrito |
+| Thera Perfumes | Amatus | incorporado | — | — |
+| Thera Perfumes | Bella | incorporado | — | — |
+| Sapientiae Niche | Etéreo | incorporado | — | — |
+| Eudora | Club 6 | incorporado | — | — |
+| Paris Corner | Voux Turquoise | incorporado | — | — |
+| French Avenue | Vulcan Black Friday | parcial | notas | termos da fonte proíbem reproduzir o material sem consentimento escrito |
+| Rayhaan | Terra | incorporado | — | — |
+| ZARA | Red Temptation | incorporado | — | — |
+| Nuancielo | Try Me! | incorporado | — | — |
+| Phebo | Aura | incorporado | — | — |
+| Phebo | Fava Tonka | incorporado | — | — |
+| Avatim | Terroir Nº 02 | incorporado | — | — |
+| Avatim | Gigi | incorporado | — | — |
 
 ## Lacunas identificadas
 
-- Casas internacionais prioritárias ausentes da base local: ZARA, BDK Parfums, Essential Parfums, Fragrance World, Paris Corner, Al Wataniah, Ahmed Al Maghribi, Zimaya, Gulf Orchid.
+- Casas internacionais prioritárias ausentes da base local: BDK Parfums, Essential Parfums, Fragrance World, Al Wataniah, Ahmed Al Maghribi, Zimaya, Gulf Orchid.
 - Perfumaria brasileira: 18 marcas sem registros em produção. Situação de cada site oficial na tabela "Perfumaria brasileira" acima e em docs/DATA-SOURCES.md (HTTP 403, domínios inexistentes ou não confirmados, termos não localizados).
 - Chanel: termos do site oficial exigem consentimento prévio por escrito para reprodução de conteúdo; os registros atuais vêm da Wikipédia (CC BY-SA) e ficam como "parcial".
 - ZARA: o site oficial responde com verificação anti-robô; nenhum dado extraído.
-- Curadoria externa lote-01: 27 de 27 registros aguardam autorização de reutilização e revisão de direitos (tabela acima).
-- Público (masculino/feminino) conhecido em 209 de 2078 perfumes.
+- Curadoria externa lote-01: 2 registro(s) com campos pendentes e 0 pendente(s) por inteiro (tabela acima).
+- Público (masculino/feminino) conhecido em 219 de 2105 perfumes.

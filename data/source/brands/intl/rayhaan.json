@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "brand": "Rayhaan",
+  "slug": "rayhaan",
+  "country": "United Arab Emirates",
+  "category": "arabe",
+  "tier": "complementar",
+  "officialSite": "https://rayhaanperfumes.me",
+  "sourcePolicy": {
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+      "imagens",
+      "textos"
+    ],
+    "termsUrl": "https://rayhaanperfumes.me/policies/terms-of-service",
+    "note": "Termos lidos em 2026-12-09 (modelo padrão Shopify): proíbem reproduzir ou revender \"any portion of the Service\" sem permissão; a cláusula trata do serviço da loja, não de fatos sobre produtos (interpretação registrada para revisão do proprietário). Sem proibição de coleta automatizada. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
+  },
+  "records": [
+    {
+      "name": "Terra",
+      "aliases": [
+        "Rayhaan Terra"
+      ],
+      "concentration": "eau-de-parfum",
+      "concentrationLabel": "eau-de-parfum",
+      "audience": "masculino",
+      "notes": {
+        "top": [
+          "Frankincense",
+          "Cardamom",
+          "Elemi",
+          "Lime",
+          "Bergamot",
+          "Sichuan Pepper"
+        ],
+        "heart": [
+          "Patchouli",
+          "Anise",
+          "Coriander",
+          "Absinthe",
+          "Cumin",
+          "Orange Blossom",
+          "Saffron",
+          "Geranium",
+          "Rose"
+        ],
+        "base": [
+          "Frankincense",
+          "Vanilla",
+          "Benzoin",
+          "Amber",
+          "Oud",
+          "Opoponax",
+          "Birch",
+          "Ambergris",
+          "Labdanum",
+          "Musk"
+        ]
+      },
+      "unmatchedNotes": [
+        "Maltol"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/rayhaan-terra",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "leitura-manual-fonte-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Lote de curadoria externa: registro factual individual. Dados factuais lidos na página oficial do produto."
+      },
+      "audienceStatedBy": "marca",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "audience": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    }
+  ]
+}

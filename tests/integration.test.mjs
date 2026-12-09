@@ -37,12 +37,17 @@ const PRESENT = [
   ['Naxos', '1861 Naxos', 'Xerjoff'],
   ['Alexandria II', 'Alexandria II', 'Xerjoff'],
   ['Hawas Black', 'Hawas Black', 'Rasasi'],
+  // v1.4.3: lote 01 de curadoria (fatos revisados por campo, docs/CURATION-POLICY.md).
+  ['Natura Kaiak', 'Kaiak Masculino', 'Natura'],
+  ['LAB 8 Effervescent', 'Effervescent', 'LAB 8'],
+  ['egeo bomb black', 'Egeo Bomb Black', 'O Boticário'],
+  ['club 6', 'Club 6', 'Eudora'],
 ];
 // Ausentes da base local (sem fonte aberta/autorizada): a busca não pode inventar nem confundir.
 // Bleu de Chanel EDP/Parfum: a fonte não separa as pirâmides por concentração, então não há registro específico.
 const ABSENT = [
-  ['Natura Kaiak', 'kaiak'], ['Natura Essencial', 'essencial'], ['Malbec', 'malbec'], ['Egeo Dolce', 'egeo dolce'],
-  ['LAB 8 Effervescent', 'effervescent'], ['Bleu de Chanel EDP', 'bleu de chanel'], ['Bleu de Chanel Parfum', 'bleu de chanel'],
+  ['Natura Essencial', 'essencial'], ['Malbec', 'malbec'], ['Egeo Dolce', 'egeo dolce'],
+  ['Bleu de Chanel EDP', 'bleu de chanel'], ['Bleu de Chanel Parfum', 'bleu de chanel'],
 
   ['Oud for Glory', 'oud for glory'],
 ];
@@ -63,7 +68,6 @@ for (const [q, target] of ABSENT) {
       // mas nunca como se fosse a concentração pedida.
       if (wanted && normalize(`${it.brand} ${it.name}`).includes(target)) assert.notEqual(it.concentration, wanted, `${q}: ${it.name}`);
       else assert.ok(!normalize(`${it.brand} ${it.name}`).includes(target), `${q}: ${it.name} — ${it.brand}`);
-      assert.ok(!['natura', 'o boticario', 'lab 8'].includes(normalize(it.brand)));
     }
   });
 }

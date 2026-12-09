@@ -121,21 +121,20 @@ L.push('Classificação preliminar, sem métricas de vendas, avaliações ou bus
 
 // Lotes de curadoria externa: só a situação (os dados ficam fora do repositório até a autorização).
 const REASON_LABELS = {
-  'sem-licenca': 'sem licença de reutilização informada',
-  'politica-da-marca': 'política da marca não permite reutilização (não verificada ou autorização pendente)',
-  'marca-sem-ficha': 'marca sem ficha de política de fonte no projeto',
-  'revisao-de-direitos-pendente': 'revisão de direitos pendente',
-  'fonte-secundaria': 'fonte secundária (confirmar com a marca)',
+  'restricao-de-reproducao-nos-termos': 'termos da fonte proíbem reproduzir o material sem consentimento escrito',
+  'uso-nao-aprovado': 'a marca recusou o uso',
+  'fontes-conflitantes': 'fontes conflitantes',
 };
+const FIELD_LABELS = { notes: 'notas', familySourceLabel: 'rótulo de família', family: 'família', subfamily: 'subfamília', audience: 'público' };
 const curation = (() => { try { return JSON.parse(readFileSync(join(ROOT, 'data/source/curation-status.json'), 'utf8')).lots; } catch { return []; } })();
 if (curation.length) {
-  L.push('## Curadoria externa (lotes)', '', 'Registros pesquisados um a um em fontes citadas. Só entram no catálogo com base de reutilização (licença ou política da marca) **e** revisão de direitos aprovada pelo proprietário. Os dados dos lotes ficam fora do repositório público (`private/`); aqui aparece só a situação. Procedimento: `npm run curation:review` (docs/DATA-SOURCES.md).', '');
-  L.push('| Lote | Data | Registros | Casas | Incorporados | Pendentes | Duplicados (base local) | Duplicados (Scento e 10ML ao vivo) |', '|---|---|---:|---:|---:|---:|---:|---:|');
-  for (const l of curation) L.push(`| ${l.id} | ${l.date} | ${l.records} | ${l.houses} | ${l.incorporated} | ${l.pending} | ${l.localDuplicates} | ${l.liveChecked ? l.liveDuplicates : 'não consultado'} |`);
+  L.push('## Curadoria externa (lotes)', '', 'Registros pesquisados um a um em fontes citadas e revisados **campo a campo** (docs/CURATION-POLICY.md): fatos entram sem licença quando a fonte não registra restrição; um campo coberto por restrição fica pendente sem impedir os demais. O lote bruto fica fora do repositório público (`private/`). Procedimento: `npm run curation:review`.', '');
+  L.push('| Lote | Data | Registros | Casas | Incorporados por completo | Incorporados em parte | Pendentes | Duplicados (base local) | Duplicados (Scento e 10ML ao vivo) |', '|---|---|---:|---:|---:|---:|---:|---:|---:|');
+  for (const l of curation) L.push(`| ${l.id} | ${l.date} | ${l.records} | ${l.houses} | ${l.incorporated} | ${l.partial ?? 0} | ${l.pending} | ${l.localDuplicates} | ${l.liveChecked ? l.liveDuplicates : 'não consultado'} |`);
   L.push('');
   for (const l of curation) {
-    L.push(`### ${l.id}: registros e impedimentos`, '', '| Casa | Perfume | Situação | Impedimento |', '|---|---|---|---|');
-    for (const it of l.items) L.push(`| ${it.brand} | ${it.name} | ${it.status} | ${it.reasons.map((r) => REASON_LABELS[r] || r).join('; ') || '—'} |`);
+    L.push(`### ${l.id}: registros`, '', '| Casa | Perfume | Situação | Campos pendentes | Motivo |', '|---|---|---|---|---|');
+    for (const it of l.items) L.push(`| ${it.brand} | ${it.name} | ${it.status} | ${(it.pendingFields || []).map((f) => FIELD_LABELS[f] || f).join(', ') || '—'} | ${it.reasons.map((r) => REASON_LABELS[r] || r).join('; ') || '—'} |`);
     L.push('');
   }
 }
@@ -146,7 +145,7 @@ L.push(`- Casas internacionais prioritárias ausentes da base local: ${missing.j
 L.push(`- Perfumaria brasileira: ${brSlugs.length} marcas sem registros em produção. Situação de cada site oficial na tabela "Perfumaria brasileira" acima e em docs/DATA-SOURCES.md (HTTP 403, domínios inexistentes ou não confirmados, termos não localizados).`);
 L.push('- Chanel: termos do site oficial exigem consentimento prévio por escrito para reprodução de conteúdo; os registros atuais vêm da Wikipédia (CC BY-SA) e ficam como "parcial".');
 L.push('- ZARA: o site oficial responde com verificação anti-robô; nenhum dado extraído.');
-for (const l of curation) if (l.pending) L.push(`- Curadoria externa ${l.id}: ${l.pending} de ${l.records} registros aguardam autorização de reutilização e revisão de direitos (tabela acima).`);
+for (const l of curation) if (l.pending || l.partial) L.push(`- Curadoria externa ${l.id}: ${l.partial || 0} registro(s) com campos pendentes e ${l.pending} pendente(s) por inteiro (tabela acima).`);
 L.push(`- Público (masculino/feminino) conhecido em ${records.filter((r) => r.audience).length} de ${records.length} perfumes.`);
 L.push('');
 

@@ -1,17 +1,19 @@
 {
-  "_comment": "Situação dos lotes de curadoria externa. Só marca, nome, situação e motivo: os dados dos lotes ficam fora do repositório (private/) até a autorização. Gerado por npm run curation:review -- <lote> --resumo-publico.",
+  "_comment": "Situação dos lotes de curadoria externa (revisão por campo, docs/CURATION-POLICY.md). Só marca, nome, situação, campos pendentes e motivo; o lote bruto e os relatórios ficam fora do repositório (private/). Os campos aprovados estão nas fichas por marca. Gerado por npm run curation:review -- <lote> --aplicar --resumo-publico.",
   "lots": [
     {
       "id": "lote-01",
       "date": "2026-12-09",
       "records": 27,
       "houses": 19,
-      "incorporated": 0,
-      "pending": 27,
-      "localDuplicates": 0,
-      "liveChecked": true,
-      "liveDuplicates": 0,
-      "auditSearchesIfAuthorized": {
+      "policy": "revisao-por-campo-v1.4.3",
+      "incorporated": 25,
+      "partial": 2,
+      "pending": 0,
+      "localDuplicates": 27,
+      "liveChecked": false,
+      "liveDuplicates": null,
+      "auditSearchesCovered": {
         "coverage-sample-br.json": [
           "club 6 eudora"
         ],
@@ -28,273 +30,177 @@
         {
           "brand": "LAB 8",
           "name": "Effervescent",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "LAB 8",
           "name": "Effervescent Summer",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "O Boticário",
           "name": "Egeo Bomb Black",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "Natura",
           "name": "Kaiak Masculino",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "Natura",
           "name": "Kaiak Urbe Masculino",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "Azza Parfums",
           "name": "Azza Titanium",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "Azza Parfums",
           "name": "Vibrattion",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "Azza Parfums",
           "name": "Seduction Elixir",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "Granado",
           "name": "Époque Tropical",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "Amyi",
           "name": "Amyi VIII",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "In The Box",
           "name": "Fresh and Senses",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "In The Box",
           "name": "My Duality",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "Adel Perfumes",
           "name": "Maison 5",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "Maison Viegas",
           "name": "Private Island",
-          "status": "pendente",
+          "status": "parcial",
+          "pendingFields": [
+            "notes",
+            "familySourceLabel",
+            "family",
+            "subfamily"
+          ],
           "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
+            "restricao-de-reproducao-nos-termos"
           ]
         },
         {
           "brand": "Thera Perfumes",
           "name": "Amatus",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "Thera Perfumes",
           "name": "Bella",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "Sapientiae Niche",
           "name": "Etéreo",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "Eudora",
           "name": "Club 6",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "Paris Corner",
           "name": "Voux Turquoise",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "marca-sem-ficha",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "French Avenue",
           "name": "Vulcan Black Friday",
-          "status": "pendente",
+          "status": "parcial",
+          "pendingFields": [
+            "notes"
+          ],
           "reasons": [
-            "sem-licenca",
-            "marca-sem-ficha",
-            "revisao-de-direitos-pendente"
+            "restricao-de-reproducao-nos-termos"
           ]
         },
         {
           "brand": "Rayhaan",
           "name": "Terra",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "marca-sem-ficha",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "ZARA",
           "name": "Red Temptation",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "Nuancielo",
           "name": "Try Me!",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente",
-            "fonte-secundaria"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "Phebo",
           "name": "Aura",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "Phebo",
           "name": "Fava Tonka",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "Avatim",
           "name": "Terroir Nº 02",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         },
         {
           "brand": "Avatim",
           "name": "Gigi",
-          "status": "pendente",
-          "reasons": [
-            "sem-licenca",
-            "politica-da-marca",
-            "revisao-de-direitos-pendente"
-          ]
+          "status": "incorporado",
+          "reasons": []
         }
       ]
     }

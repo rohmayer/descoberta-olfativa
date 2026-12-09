@@ -9,8 +9,9 @@ import { concentrationFromLabel } from '../js/utils/concentration.js';
 import { samePerfume, canonicalName, identityOf } from '../js/services/identity.js';
 import { CONCENTRATION_LABELS } from '../js/ui/labels.js';
 import { queryConcentration } from '../js/services/relevance.js';
-import { mapFamily, decidePermission, convertRecord, relations, inspirationFromUrl } from '../tools/lib/curation.mjs';
-import { model, allRecords, ROOT } from './helpers.mjs';
+import { mapFamily, reviewFields, publishableRecord, convertRecord, relations, inspirationFromUrl } from '../tools/lib/curation.mjs';
+import { validateBrandFile } from '../tools/lib/brand-records.mjs';
+import { model, taxonomy, allRecords, ROOT } from './helpers.mjs';
 
 test('Deo Parfum e Deo Colônia são preservados, nunca convertidos para EDP/EDC', () => {
   assert.equal(concentrationFromLabel('Deo Parfum'), 'deo-parfum');
@@ -51,16 +52,55 @@ const fake = (over = {}) => ({
   top_notes: 'Bergamota;Pera', heart_notes: 'Jasmim;Nota Inventada da Marca', base_notes: 'Almíscar;Baunilha', ...over,
 });
 
-test('permissão: dupla trava (base de reutilização E revisão aprovada) e fonte secundária', () => {
-  assert.equal(decidePermission(fake(), { sourcePolicy: { classification: 'Não verificada' } }).permitted, false);
-  assert.equal(decidePermission(fake(), null).permitted, false);
-  assert.equal(decidePermission(fake({ review_status: 'aprovado' }), { sourcePolicy: { classification: 'Não verificada' } }).permitted, false, 'aprovar sem licença não basta');
-  assert.equal(decidePermission(fake(), { sourcePolicy: { classification: 'Curadoria permitida' } }).permitted, false, 'política sem revisão não basta');
-  assert.equal(decidePermission(fake({ review_status: 'aprovado' }), { sourcePolicy: { classification: 'Curadoria permitida' } }).permitted, true);
-  assert.equal(decidePermission(fake({ review_status: 'aprovado', license: 'Autorização por escrito da marca, 2026-12-10' }), null).permitted, true);
-  const sec = decidePermission(fake({ review_status: 'aprovado', license: 'x', provider: 'curadoria-fonte-secundaria', provenance: 'editorial' }), null);
-  assert.equal(sec.permitted, false);
-  assert.match(sec.reasons.join(' '), /fonte secundária/);
+test('revisão por campo: falta de licença não bloqueia fatos; restrição bloqueia só o que cobre', () => {
+  const conv = (over, brandFile = null) => convertRecord(fake(over), { model, brandFile, lotDate: '2026-12-09' });
+  // Sem licença e sem restrição registrada: fatos publicados.
+  const free = conv({}, { sourcePolicy: { classification: 'Curadoria factual permitida', restrictions: ['imagens', 'textos'] } });
+  assert.equal(free.record.curation.license, null);
+  assert.equal(free.review.decision, 'incorporado');
+  assert.equal(free.review.fieldReview.notes.status, 'fato-verificado');
+  assert.equal(free.review.fieldReview.family.status, 'classificacao-editorial', 'família do app é classificação editorial');
+  assert.equal(free.review.fieldReview.concentration.status, 'fato-verificado');
+  assert.ok(!free.review.fieldReview.license, 'nenhuma licença fictícia');
+  // Restrição a fotos e textos não bloqueia fatos; restrição de reprodução do material retém notas e família.
+  const restricted = conv({}, { sourcePolicy: { classification: 'Uso restrito', restrictions: ['imagens', 'textos', 'reproducao-de-material'] } });
+  assert.equal(restricted.review.decision, 'parcial');
+  assert.deepEqual(restricted.review.pendingFields.sort(), ['family', 'familySourceLabel', 'notes', 'subfamily']);
+  assert.equal(restricted.review.fieldReview.name.status, 'fato-verificado', 'identificação nominativa continua publicável');
+  assert.equal(restricted.review.dataLevel, 'identificacao');
+  const pub = publishableRecord(restricted.record, restricted.review);
+  assert.ok(!pub.notes && !pub.family && !pub.familySourceLabel, 'campo pendente não leva valor ao catálogo');
+  assert.equal(pub.dataLevel, 'identificacao');
+  assert.equal(pub.concentration, 'deo-parfum');
+  // Marca que recusou: nada é publicado.
+  assert.equal(conv({}, { sourcePolicy: { restrictions: ['uso-nao-aprovado'] } }).review.decision, 'pendente');
+  // Fonte secundária: fatos entram como "parcial"; público só quando declarado pela marca.
+  const sec = conv({ provider: 'curadoria-fonte-secundaria', provenance: 'editorial', audience: 'feminino' });
+  assert.equal(sec.record.verification.status, 'parcial');
+  assert.equal(sec.review.fieldReview.audience.status, 'fato-pendente');
+  // Fontes conflitantes: o campo fica pendente, o resto entra.
+  const conf = convertRecord({ ...fake({ audience: 'masculino' }), conflicts: [{ field: 'audience', note: 'página e embalagem divergem' }] }, { model, brandFile: null, lotDate: '2026-12-09' });
+  assert.deepEqual(conf.review.pendingFields, ['audience']);
+});
+
+test('ficha da marca: campo pendente com valor é erro; licença aberta exige nome da licença', () => {
+  const ctx = { families: new Set(Object.keys(taxonomy.families)), dims: new Set(), characters: new Set(), resolveNote: (n) => model.resolveNote(n) };
+  const base = { name: 'Aurora', sources: [{ type: 'site-oficial', url: 'https://example.com/p', checkedAt: '2026-12-09' }], verification: { status: 'verificado', method: 'leitura-manual-fonte-oficial' } };
+  const file = (rec) => ({ brand: 'Casa Teste', slug: 'casa-teste', sourcePolicy: { classification: 'Curadoria factual permitida', restrictions: ['imagens'] }, records: [rec] });
+  assert.equal(validateBrandFile(file({ ...base, dataLevel: 'identificacao' }), ctx, 't').errors.length, 0, 'registro só de identificação é válido');
+  assert.ok(validateBrandFile(file({ ...base }), ctx, 't').errors.length, 'sem dados olfativos nem dataLevel: erro');
+  assert.ok(validateBrandFile(file({ ...base, dataLevel: 'identificacao', notes: { flat: ['Vanilla'] }, fieldReview: { notes: { status: 'direitos-pendentes' } } }), ctx, 't').errors.some((e) => /não pode levar valor/.test(e)));
+  assert.ok(validateBrandFile(file({ ...base, dataLevel: 'identificacao', fieldReview: { image: { status: 'licenca-aberta-verificada' } } }), ctx, 't').errors.some((e) => /nome da licença/.test(e)));
+  assert.ok(validateBrandFile({ ...file(base), sourcePolicy: { classification: 'Curadoria factual permitida', restrictions: ['qualquer'] } }, ctx, 't').errors.some((e) => /restrição desconhecida/.test(e)));
+});
+
+test('registro só de identificação: aparece na busca, não entra nas recomendações', () => {
+  const so = allRecords().filter((r) => r.searchOnly);
+  for (const r of so) {
+    assert.equal(r.completeness, 0, r.name);
+    assert.ok(r.limitations.includes('sem-dados-olfativos'));
+    assert.deepEqual(r.accords, []);
+  }
 });
 
 test('conversão para o formato nativo: concentração comercial, notas sem correspondência, lista sem pirâmide', () => {
@@ -68,7 +108,7 @@ test('conversão para o formato nativo: concentração comercial, notas sem corr
   assert.equal(c.record.concentration, 'deo-parfum');
   assert.equal(c.record.concentrationLabel, 'Deo Parfum');
   assert.equal(c.record.family, 'floral');
-  assert.equal(c.record.verification.status, 'pendente');
+  assert.equal(c.record.verification.status, 'verificado');
   assert.deepEqual(c.unmatched, ['Nota Inventada da Marca']);
   assert.ok(c.record.notes.top.includes('Bergamot'));
   const flat = convertRecord(fake({ top_notes: '', heart_notes: '', base_notes: '', notes: 'Laranja;Baunilha;Almíscar' }), { model, brandFile: null, lotDate: '2026-12-09' });

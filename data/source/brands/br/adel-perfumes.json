@@ -7,9 +7,97 @@
   "tier": "prioritaria",
   "officialSite": null,
   "sourcePolicy": {
-    "classification": "Não verificada",
-    "checkedAt": "2026-12-08",
-    "note": "Domínio presumido (adelperfumes.com.br) não existe (falha de DNS); domínio oficial a confirmar pelo proprietário."
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+      "imagens",
+      "textos"
+    ],
+    "termsUrl": "https://www.useadel.com.br/",
+    "note": "Loja Nuvemshop: aviso legal sem cláusula sobre reutilização de informações de produto; robots.txt permite /produtos. Nenhuma restrição a fatos encontrada. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
   },
-  "records": []
+  "records": [
+    {
+      "name": "Maison 5",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Neroli",
+          "Ylang-Ylang",
+          "Bergamot",
+          "Lime"
+        ],
+        "heart": [
+          "Aldehydes",
+          "Iris",
+          "Jasmine",
+          "Rose",
+          "Lily of the Valley"
+        ],
+        "base": [
+          "Vetiver",
+          "Sandalwood",
+          "Vanilla",
+          "Musk",
+          "Amber"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.useadel.com.br/produtos/maison-5-50ml/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Adel Perfumes"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "leitura-manual-fonte-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Lote de curadoria externa: registro factual individual. Dados factuais lidos na página oficial do produto."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    }
+  ]
 }

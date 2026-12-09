@@ -7,9 +7,253 @@
   "tier": "complementar",
   "officialSite": "https://www.phebo.com.br",
   "sourcePolicy": {
-    "classification": "Não verificada",
-    "checkedAt": "2026-12-08",
-    "note": "Site oficial recusa acesso automatizado (HTTP 403) neste ambiente; termos não lidos."
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+      "imagens",
+      "textos",
+      "coleta-automatizada"
+    ],
+    "note": "Site oficial responde ao acesso automatizado com HTTP 403 (proteção anti-robô, que não é contornada); termos de uso não puderam ser lidos e busca pública não encontrou cláusula sobre informações de produto. Nenhuma restrição a fatos encontrada: dados factuais lidos manualmente pela curadoria externa na página oficial do produto. Pendência: conferir os termos quando legíveis. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
   },
-  "records": []
+  "records": [
+    {
+      "name": "Aura",
+      "family": "floral",
+      "subfamily": "amadeirada",
+      "familySourceLabel": "Floral amadeirado",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Lime",
+          "Lavandin",
+          "Mandarin"
+        ],
+        "heart": [
+          "Neroli",
+          "Nutmeg",
+          "Pink Pepper"
+        ],
+        "base": [
+          "Cedarwood",
+          "Musk",
+          "Amberwood"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://phebo.granado.com.br/phebo/perfume-aura-phebo-100ml",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Phebo"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "leitura-manual-fonte-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Lote de curadoria externa: registro factual individual. Dados factuais lidos na página oficial do produto."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Fava Tonka",
+      "family": "ambarada",
+      "subfamily": "verde-aromatica",
+      "familySourceLabel": "Oriental verde",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Blackcurrant",
+          "Lime",
+          "Bergamot"
+        ],
+        "heart": [
+          "Tonka Bean",
+          "Vanilla",
+          "Benzoin"
+        ],
+        "base": [
+          "Musk",
+          "Sandalwood",
+          "Cedarwood"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://phebo.granado.com.br/phebo/perfume-phebo-fava-tonka-100ml",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Phebo"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "leitura-manual-fonte-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Lote de curadoria externa: registro factual individual. Dados factuais lidos na página oficial do produto."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    }
+  ]
 }

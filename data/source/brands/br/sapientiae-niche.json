@@ -7,9 +7,103 @@
   "tier": "prioritaria",
   "officialSite": "https://www.sapientiaeniche.com.br",
   "sourcePolicy": {
-    "classification": "Não verificada",
-    "checkedAt": "2026-12-08",
-    "note": "Domínio responde com página protegida por senha (loja fechada ao público); nada consultado."
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+      "imagens",
+      "textos"
+    ],
+    "termsUrl": "https://www.sapientiaeniche.com.br/",
+    "note": "Loja Nuvemshop lida em 2026-12-09: sem termos de uso (rodapé só tem Sobre, Loja, Prazos, Contato); apenas aviso \"Todos os direitos reservados\", que protege textos e imagens, não fatos. Nenhuma restrição a fatos encontrada. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
   },
-  "records": []
+  "records": [
+    {
+      "name": "Etéreo",
+      "concentration": "extrait",
+      "concentrationLabel": "extrait",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Bergamot",
+          "Lavender",
+          "Pink Pepper"
+        ],
+        "heart": [
+          "Cedarwood",
+          "Mimosa"
+        ],
+        "base": [
+          "Patchouli",
+          "Oakmoss",
+          "Ambergris"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.sapientiaeniche.com.br/produtos/perfume-etereo-extrait-parfum/?entry_path=category",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Sapientiae Niche"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "leitura-manual-fonte-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Lote de curadoria externa: registro factual individual. Dados factuais lidos na página oficial do produto."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    }
+  ]
 }

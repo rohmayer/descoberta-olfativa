@@ -19,7 +19,7 @@ import { execFileSync } from 'node:child_process';
 import { createFeatureModel } from '../js/engine/features.js';
 import { houseKey } from '../js/services/identity.js';
 import { normalize } from '../js/utils/text.js';
-import { convertRecord, relations } from './lib/curation.mjs';
+import { convertRecord, relations, publishableRecord } from './lib/curation.mjs';
 import { validateBrandFile } from './lib/brand-records.mjs';
 import { isTarget, parseTarget } from './audit-match.mjs';
 
@@ -112,8 +112,8 @@ const groupByBrand = (list) => {
   }
   return out;
 };
-const eligible = converted.filter((c) => c.permission.permitted);
-const pending = converted.filter((c) => !c.permission.permitted);
+const eligible = converted.filter((c) => c.review.decision !== 'pendente');
+const pending = converted.filter((c) => c.review.decision !== 'incorporado');
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'convertido.json'), `${JSON.stringify({ lot: lot.title, date: lot.date, private: true, brands: groupByBrand(converted) }, null, 2)}\n`);
 writeFileSync(join(outDir, 'pendentes.json'), `${JSON.stringify({ lot: lot.title, private: true, brands: groupByBrand(pending) }, null, 2)}\n`);
@@ -126,8 +126,9 @@ const lines = [
   `# Revisão do lote: ${lot.title}`, '',
   `Gerado em ${new Date().toISOString().slice(0, 10)} por \`tools/curation-review.mjs\`. **Arquivo privado: não publicar.**`, '',
   `- Registros: ${converted.length} de ${new Set(converted.map((c) => houseKey(c.record.brand))).size} casas`,
-  `- Elegíveis para incorporação: **${eligible.length}**`,
-  `- Pendentes de autorização/revisão: **${pending.length}**`,
+  `- Incorporáveis por completo: **${converted.filter((c) => c.review.decision === 'incorporado').length}**`,
+  `- Incorporáveis em parte (campos pendentes retidos): **${converted.filter((c) => c.review.decision === 'parcial').length}**`,
+  `- Pendentes por inteiro: **${converted.filter((c) => c.review.decision === 'pendente').length}**`,
   `- Notas: ${converted.reduce((s, c) => s + c.noteIds.length + c.unmatched.length, 0)} citadas, ${converted.reduce((s, c) => s + c.unmatched.length, 0)} sem correspondência na taxonomia (mantidas como texto, sem peso)`,
   `- Duplicidades na base local: ${converted.filter((c) => c.relations.some((r) => r.kind === 'duplicado')).length}`,
   LIVE ? `- Duplicidades nas fontes ao vivo (Scento, 10ML): ${converted.filter((c) => c.live.some((l) => l.relations?.some((r) => r.kind === 'duplicado'))).length}` : '- Fontes ao vivo: não consultadas (use --ao-vivo)',
@@ -138,7 +139,8 @@ for (const c of converted) {
   const r = c.record;
   lines.push(`## ${r.brand} — ${r.name}`, '');
   lines.push(`- Fonte: ${c.rec.url} (verificada em ${c.rec.verified_at || '—'}; ${c.rec.provider})`);
-  lines.push(`- Permissão: ${c.permission.permitted ? '**permitido**' : `**pendente** — ${c.permission.reasons.join('; ')}`}`);
+  lines.push(`- Decisão: **${c.review.decision}**${c.review.pendingFields.length ? ` — campos pendentes: ${c.review.pendingFields.join(', ')} (${c.review.reasons.join('; ')})` : ''}`);
+  lines.push(`- Revisão por campo: ${Object.entries(c.review.fieldReview).map(([f, v]) => `${f}=${v.status}`).join(', ')}`);
   lines.push(`- Concentração: ${c.rec.concentration ? `"${c.rec.concentration}" → ${r.concentration || 'sem correspondência (não convertida)'}` : 'não informada pela fonte'}`);
   lines.push(`- Família: ${c.rec.family_source_label ? `"${r.familySourceLabel}" → ${r.family || '—'}${r.subfamily ? ` / ${r.subfamily}` : ''}` : 'não informada pela fonte'}`);
   lines.push(`- Notas: ${c.pyramid ? 'pirâmide (saída/coração/fundo)' : 'lista sem estágios (sem pirâmide inventada)'}; ${c.noteIds.length} reconhecidas${c.unmatched.length ? `; sem correspondência: ${c.unmatched.join(', ')}` : ''}`);
@@ -150,46 +152,47 @@ for (const c of converted) {
   lines.push('');
 }
 writeFileSync(join(outDir, 'relatorio.md'), `${lines.join('\n')}\n`);
-writeFileSync(join(outDir, 'relatorio.json'), `${JSON.stringify(converted.map((c) => ({ brand: c.record.brand, name: c.record.name, permitted: c.permission.permitted, reasons: c.permission.reasons, concentration: c.record.concentration || null, family: c.record.family || null, unmatched: c.unmatched, relations: c.relations.map((r) => ({ kind: r.kind, name: r.other.name, brand: r.other.brand, where: r.other.where })), live: c.live })), null, 2)}\n`);
+writeFileSync(join(outDir, 'relatorio.json'), `${JSON.stringify(converted.map((c) => ({ brand: c.record.brand, name: c.record.name, decision: c.review.decision, pendingFields: c.review.pendingFields, reasons: c.review.reasons, fieldReview: c.review.fieldReview, concentration: c.record.concentration || null, family: c.record.family || null, unmatched: c.unmatched, relations: c.relations.map((r) => ({ kind: r.kind, name: r.other.name, brand: r.other.brand, where: r.other.where })), live: c.live })), null, 2)}\n`);
 
-console.log(`${converted.length} registros · ${eligible.length} elegíveis · ${pending.length} pendentes · saída em ${relOut}`);
+const count = (d) => converted.filter((c) => c.review.decision === d).length;
+console.log(`${converted.length} registros · ${count('incorporado')} completos · ${count('parcial')} parciais · ${count('pendente')} pendentes · saída em ${relOut}`);
 
 // Resumo público (relatórios de cobertura): sem notas, famílias, concentrações, endereços ou textos do lote.
 if (PUBLIC_SUMMARY) {
-  const reasonCode = (r) => (r.startsWith('licença') ? 'sem-licenca' : r.startsWith('política') ? 'politica-da-marca' : r.startsWith('marca sem ficha') ? 'marca-sem-ficha'
-    : r.startsWith('revisão') ? 'revisao-de-direitos-pendente' : r.startsWith('fonte secundária') ? 'fonte-secundaria' : 'outro');
+  const reasonCode = (r) => (r.startsWith('termos') ? 'restricao-de-reproducao-nos-termos' : r.startsWith('marca recusou') ? 'uso-nao-aprovado'
+    : r.startsWith('audience') ? 'fontes-conflitantes' : 'outro');
   const statusPath = join(ROOT, 'data/source/curation-status.json');
   const status = existsSync(statusPath) ? readJson(statusPath) : { _comment: '', lots: [] };
-  status._comment = 'Situação dos lotes de curadoria externa. Só marca, nome, situação e motivo: os dados dos lotes ficam fora do repositório (private/) até a autorização. Gerado por npm run curation:review -- <lote> --resumo-publico.';
+  status._comment = 'Situação dos lotes de curadoria externa (revisão por campo, docs/CURATION-POLICY.md). Só marca, nome, situação, campos pendentes e motivo; o lote bruto e os relatórios ficam fora do repositório (private/). Os campos aprovados estão nas fichas por marca. Gerado por npm run curation:review -- <lote> --aplicar --resumo-publico.';
   const id = basename(dirname(resolve(input)));
   const entry = {
     id, date: lot.date, records: converted.length, houses: new Set(converted.map((c) => houseKey(c.record.brand))).size,
-    incorporated: eligible.length && APPLY ? eligible.length : 0, pending: pending.length,
+    policy: 'revisao-por-campo-v1.4.3',
+    incorporated: APPLY ? count('incorporado') : 0, partial: APPLY ? count('parcial') : 0, pending: count('pendente') + (APPLY ? 0 : count('incorporado') + count('parcial')),
     localDuplicates: converted.filter((c) => c.relations.some((r) => r.kind === 'duplicado')).length,
     liveChecked: LIVE, liveDuplicates: LIVE ? converted.filter((c) => c.live.some((l) => l.relations?.some((r) => r.kind === 'duplicado'))).length : null,
-    auditSearchesIfAuthorized: Object.fromEntries(auditHits.map((a) => [a.file, a.hits])),
-    items: converted.map((c) => ({ brand: c.record.brand, name: c.record.name, status: c.permission.permitted ? (APPLY ? 'incorporado' : 'elegivel') : 'pendente', reasons: [...new Set(c.permission.reasons.map(reasonCode))] })),
+    auditSearchesCovered: Object.fromEntries(auditHits.map((a) => [a.file, a.hits])),
+    items: converted.map((c) => ({ brand: c.record.brand, name: c.record.name, status: APPLY || c.review.decision === 'pendente' ? c.review.decision : `elegivel-${c.review.decision}`, ...(c.review.pendingFields.length ? { pendingFields: c.review.pendingFields } : {}), reasons: [...new Set(c.review.reasons.map(reasonCode))] })),
   };
   status.lots = [...status.lots.filter((l) => l.id !== id), entry];
   writeFileSync(statusPath, `${JSON.stringify(status, null, 2)}\n`);
   console.log(`Resumo público gravado em data/source/curation-status.json (${id}).`);
 }
 
-// Aplicação: só registros permitidos, acrescentados à ficha da marca e validados.
+// Aplicação: campos aprovados entram na ficha da marca; campos pendentes ficam de fora (revisão por campo).
 if (APPLY) {
-  if (!eligible.length) { console.log('Nada a aplicar: nenhum registro tem uso permitido.'); process.exit(0); }
+  if (!eligible.length) { console.log('Nada a aplicar.'); process.exit(0); }
   for (const c of eligible) {
     const bf = brandFileOf(c.record.brand);
     if (!bf) { console.log(`Pulado (marca sem ficha): ${c.record.brand} — ${c.record.name}`); continue; }
-    const { brand, curation, ...rec } = c.record;
-    rec.verification = { ...rec.verification, status: rec.sources.some((s) => s.type === 'site-oficial') ? 'verificado' : 'parcial', method: 'leitura-manual-fonte-oficial' };
+    const rec = publishableRecord(c.record, c.review);
     const key = (x) => `${normalize(x.name)}|${x.concentration || ''}`;
-    const idx = bf.data.records.findIndex((x) => key(x) === key(rec) || (normalize(x.name) === normalize(rec.name) && !x.sources?.length));
+    const idx = bf.data.records.findIndex((x) => key(x) === key(rec));
     if (idx >= 0) bf.data.records[idx] = rec; else bf.data.records.push(rec);
-    const v = validateBrandFile(bf.data, { families }, basename(bf.path));
+    const v = validateBrandFile(bf.data, { families, dims: new Set(taxonomy.dimensions.map((d) => (typeof d === 'string' ? d : d.id))), characters: new Set(Object.keys(taxonomy.character)), resolveNote: (n) => model.resolveNote(n) }, basename(bf.path));
     if (v.errors?.length) { console.error(`Ficha ${basename(bf.path)} inválida após aplicar:`, v.errors); process.exit(1); }
     writeFileSync(bf.path, `${JSON.stringify(bf.data, null, 2)}\n`);
-    console.log(`Aplicado: ${c.record.brand} — ${c.record.name}`);
+    console.log(`Aplicado (${c.review.decision}): ${c.record.brand} — ${c.record.name}`);
   }
   console.log('Rode npm run build:catalog para reconstruir o catálogo.');
 }

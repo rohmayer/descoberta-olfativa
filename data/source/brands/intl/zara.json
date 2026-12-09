@@ -7,9 +7,107 @@
   "tier": "prioritaria",
   "officialSite": "https://www.zara.com",
   "sourcePolicy": {
-    "classification": "Não verificada",
-    "checkedAt": "2026-12-08",
-    "note": "www.zara.com responde ao acesso automatizado com página de verificação anti-robô (~2 KB), sem conteúdo nem termos legíveis. Posicionamento: moda acessível (categoria de recomendação designer). Nenhum dado extraído; aguardando fonte oficial ou autorização."
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+      "imagens",
+      "textos",
+      "coleta-automatizada"
+    ],
+    "note": "Site oficial responde ao acesso automatizado com HTTP 403 (proteção anti-robô, que não é contornada); termos de uso não puderam ser lidos e busca pública não encontrou cláusula sobre informações de produto. Nenhuma restrição a fatos encontrada: dados factuais lidos manualmente pela curadoria externa na página oficial do produto. Pendência: conferir os termos quando legíveis. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
   },
-  "records": []
+  "records": [
+    {
+      "name": "Red Temptation",
+      "aliases": [
+        "Red Zara Temptation"
+      ],
+      "concentration": "eau-de-parfum",
+      "concentrationLabel": "eau-de-parfum",
+      "notes": {
+        "flat": [
+          "Saffron",
+          "Coriander",
+          "Bitter orange",
+          "Jasmine",
+          "White Flowers",
+          "Praline",
+          "Oakmoss",
+          "Amberwood",
+          "Musk"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.zara.com/br/pt/red-zara-temptation-edp-50-ml--1-7-fl--oz---p20110675.html",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — ZARA"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "leitura-manual-fonte-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Lote de curadoria externa: registro factual individual. Dados factuais lidos na página oficial do produto. A fonte lista as notas sem divisão por estágio; nenhuma pirâmide foi inventada."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        }
+      }
+    }
+  ]
 }

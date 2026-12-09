@@ -7,9 +7,98 @@
   "tier": "prioritaria",
   "officialSite": "https://www.nuancielo.com.br",
   "sourcePolicy": {
-    "classification": "Não verificada",
-    "checkedAt": "2026-12-08",
-    "note": "Site oficial recusa acesso automatizado (HTTP 403) neste ambiente; termos não lidos."
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+      "imagens",
+      "textos",
+      "coleta-automatizada"
+    ],
+    "note": "Site oficial responde ao acesso automatizado com HTTP 403. Registro do lote 01 vem de fonte secundária (Guido Decants, loja especializada, sem termos de uso publicados em 2026-12-09); status \"parcial\" até conferência com a marca. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
   },
-  "records": []
+  "records": [
+    {
+      "name": "Try Me!",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Bergamot",
+          "Lavender"
+        ],
+        "heart": [
+          "Cherry",
+          "Jasmine",
+          "Freesia"
+        ],
+        "base": [
+          "Tonka Bean",
+          "Vanilla",
+          "Chocolate",
+          "Caramel",
+          "Amber",
+          "Cedarwood"
+        ]
+      },
+      "sources": [
+        {
+          "type": "loja-especializada",
+          "url": "https://guidodecants.com.br/produtos/try-me-nuancielo/?entry_path=category",
+          "checkedAt": "2026-12-09",
+          "title": "Fonte secundária (curadoria externa)"
+        }
+      ],
+      "verification": {
+        "status": "parcial",
+        "method": "leitura-manual-fonte-secundaria",
+        "checkedAt": "2026-12-09",
+        "note": "Lote de curadoria externa: registro factual individual. Fonte secundária (loja especializada); dados factuais conferidos na página citada."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-secundaria",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-secundaria",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-secundaria",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-secundaria",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        }
+      }
+    }
+  ]
 }

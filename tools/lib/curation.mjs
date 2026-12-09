@@ -84,11 +84,16 @@ export function withoutQualifiers(raw) {
 export const listOf = (v) => (Array.isArray(v) ? v : String(v ?? '').split(';')).map((x) => String(x).trim()).filter(Boolean);
 
 /** Resolve notas na taxonomia: { ids, names (nome em inglês da taxonomia), unmatched (texto da fonte) }. */
+// Trechos de texto que escapam para a lista de notas ("Formato", "São perfumes de alta fixação", "projeção",
+// "Coentro Fundo Âmbar" com rótulo de etapa no meio) nunca são notas: descartados, nem como texto sem peso.
+const PROSE = /\b(?:formato|fixa[cç][aã]o|proje[cç][aã]o|destaques?|f[oó]rmula|suavidade|aconchegante|ingredientes como|s[aã]o perfumes?|topo|corpo|fundo|sa[ií]da)\b/i;
+export const isProse = (raw) => PROSE.test(raw) || String(raw).trim().split(/\s+/).length > 5;
+
 export function resolveList(model, list) {
   const ids = []; const names = []; const unmatched = [];
   for (const raw of list) {
     const m = model.resolveNote(raw) || model.resolveNote(withoutQualifiers(raw));
-    if (!m) { unmatched.push(raw); continue; }
+    if (!m) { if (!isProse(raw)) unmatched.push(raw); continue; }
     if (ids.includes(m.id)) continue;
     ids.push(m.id);
     names.push(m.en || m.id);

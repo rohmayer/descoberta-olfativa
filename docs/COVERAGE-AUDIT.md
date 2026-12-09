@@ -11,7 +11,7 @@ Fontes externas: retrato de 2026-12-09 gravado por `npm run audit:live` (Scento 
 | Amostra | Itens | Base local | Scento Perfume API | 10ML Fragrance Index | Combinado | Meta 95% |
 |---|---:|---:|---:|---:|---:|---|
 | Amostra original — 100 perfumes populares no Brasil | 100 | 88.0% | 57.0% | 79.0% | 92.0% | **não atingida** |
-| Amostra complementar — 200 itens equilibrados | 200 | 67.5% | 34.5% | 66.0% | 82.0% | **não atingida** |
+| Amostra complementar — 200 itens equilibrados | 200 | 68.0% | 34.5% | 66.0% | 82.5% | **não atingida** |
 
 ## Amostra original — 100 perfumes populares no Brasil
 
@@ -87,22 +87,22 @@ Amostra: `data/source/coverage-sample-complementar.json` (versão 2026-12-09), 2
 
 | Métrica | Base local | Scento Perfume API | 10ML Fragrance Index | Combinado (o que o visitante vê) |
 |---|---:|---:|---:|---:|
-| Encontrados | 135/200 (67.5%) | 69/200 (34.5%) | 132/200 (66.0%) | 164/200 (82.0%) |
-| Encontrados em 1º lugar | 135/200 (67.5%) | 68/200 (34.0%) | 122/200 (61.0%) | 164/200 (82.0%) |
-| Existe na fonte | 135/200 (67.5%) | 69/200 (34.5%) | 132/200 (66.0%) | 165/200 (82.5%) |
+| Encontrados | 136/200 (68.0%) | 69/200 (34.5%) | 132/200 (66.0%) | 165/200 (82.5%) |
+| Encontrados em 1º lugar | 136/200 (68.0%) | 68/200 (34.0%) | 122/200 (61.0%) | 165/200 (82.5%) |
+| Existe na fonte | 136/200 (68.0%) | 69/200 (34.5%) | 132/200 (66.0%) | 166/200 (83.0%) |
 | Existe, mas a busca não trouxe | 0 | 0 | 0 | 1 |
-| Sem o perfume, mas mostrou outros (irrelevantes) | 14 | 7 | 13 | 15 |
+| Sem o perfume, mas mostrou outros (irrelevantes) | 13 | 7 | 13 | 14 |
 | Resultados externos descartados pela regra de relevância | — | 511 | 903 | — |
 
-Ausências reais (o perfume não existe na base local nem nas respostas das fontes externas): **35/200**.
+Ausências reais (o perfume não existe na base local nem nas respostas das fontes externas): **34/200**.
 
-Buscas em que o visitante veria resultados sem o perfume procurado: "coffee man", "coffee woman", "glamour boticario", "biografia natura", "essencial oud", "kalimat arabian oud", "bleu de chanel edt", "bleu de chanel edp", "bleu de chanel parfum", "zara tobacco collection", "j'adore l'or", "memoir of a trespasser", "tommy hilfiger tommy", "comme des garcons 2", "dirham ard al zaafaran". (Os resultados mostrados nesses casos contêm todas as palavras distintivas da busca, exatas ou com pequeno erro de digitação — por exemplo outra versão da mesma linha, a mesma fragrância sem concentração conhecida ou outra grafia do nome, como "Kalemat" —; não são substituições só pela marca ou por uma palavra genérica. Grafias diferentes não contam como encontradas.)
+Buscas em que o visitante veria resultados sem o perfume procurado: "coffee man", "coffee woman", "glamour boticario", "biografia natura", "kalimat arabian oud", "bleu de chanel edt", "bleu de chanel edp", "bleu de chanel parfum", "zara tobacco collection", "j'adore l'or", "memoir of a trespasser", "tommy hilfiger tommy", "comme des garcons 2", "dirham ard al zaafaran". (Os resultados mostrados nesses casos contêm todas as palavras distintivas da busca, exatas ou com pequeno erro de digitação — por exemplo outra versão da mesma linha, a mesma fragrância sem concentração conhecida ou outra grafia do nome, como "Kalemat" —; não são substituições só pela marca ou por uma palavra genérica. Grafias diferentes não contam como encontradas.)
 
 ### Por segmento
 
 | Segmento | Base local | Scento Perfume API | 10ML Fragrance Index | Combinado |
 |---|---:|---:|---:|---:|
-| nacional | 15/25 (60.0%) | 0/25 (0.0%) | 0/25 (0.0%) | 15/25 (60.0%) |
+| nacional | 16/25 (64.0%) | 0/25 (0.0%) | 0/25 (0.0%) | 16/25 (64.0%) |
 | arabe | 17/25 (68.0%) | 8/25 (32.0%) | 19/25 (76.0%) | 22/25 (88.0%) |
 | designer | 19/25 (76.0%) | 9/25 (36.0%) | 16/25 (64.0%) | 20/25 (80.0%) |
 | nicho | 20/25 (80.0%) | 20/25 (80.0%) | 24/25 (96.0%) | 24/25 (96.0%) |
@@ -115,7 +115,7 @@ Buscas em que o visitante veria resultados sem o perfume procurado: "coffee man"
 
 | Público | Base local | Scento Perfume API | 10ML Fragrance Index | Combinado |
 |---|---:|---:|---:|---:|
-| masculino | 52/71 (73.2%) | 28/71 (39.4%) | 45/71 (63.4%) | 60/71 (84.5%) |
+| masculino | 53/71 (74.6%) | 28/71 (39.4%) | 45/71 (63.4%) | 61/71 (85.9%) |
 | compartilhado | 40/74 (54.1%) | 22/74 (29.7%) | 55/74 (74.3%) | 59/74 (79.7%) |
 | feminino | 43/55 (78.2%) | 19/55 (34.5%) | 32/55 (58.2%) | 45/55 (81.8%) |
 
@@ -123,11 +123,11 @@ Buscas em que o visitante veria resultados sem o perfume procurado: "coffee man"
 
 | Dado | Perfumes |
 |---|---:|
-| Com alguma nota | 161/165 (97.6%) |
-| Com pirâmide completa | 135/165 (81.8%) |
-| Com família olfativa | 131/165 (79.4%) |
-| Com concentração | 121/165 (73.3%) |
-| Com imagem autorizada | 3/165 (1.8%) |
+| Com alguma nota | 162/166 (97.6%) |
+| Com pirâmide completa | 136/166 (81.9%) |
+| Com família olfativa | 132/166 (79.5%) |
+| Com concentração | 122/166 (73.5%) |
+| Com imagem autorizada | 3/166 (1.8%) |
 
 ### Por marca (marcas com 2 ou mais itens)
 
@@ -135,7 +135,7 @@ Buscas em que o visitante veria resultados sem o perfume procurado: "coffee man"
 |---|---:|---:|---:|
 | O Boticário | 14 | 9 | 9 |
 | Lattafa | 10 | 7 | 10 |
-| Natura | 8 | 5 | 5 |
+| Natura | 8 | 6 | 6 |
 | Chanel | 7 | 3 | 3 |
 | Dior | 6 | 5 | 5 |
 | French Avenue | 4 | 1 | 3 |
@@ -179,32 +179,32 @@ Buscas das amostras cobertas por registros de lotes de curadoria externa (revis�
 | lote-01 | `coverage-sample-br.json` | 1 (club 6 eudora) |
 | lote-01 | `coverage-sample-complementar.json` | 6 (egeo bomb black, effervescent, voux turquoise, vulcan black friday, rayhaan terra, zara red temptation) |
 | lote-02-nacionais | `coverage-sample-br.json` | 7 (kaiak, essencial natura, malbec, egeo dolce, lily boticario, zaad, club 6 eudora) |
-| lote-02-nacionais | `coverage-sample-complementar.json` | 15 (egeo bomb black, malbec gold, malbec ultra bleu, floratta red, arbo boticario, natura homem, kaiak aventura, una natura, imensi eudora, egeo vanilla vibe, zaad mondo, lily absolu, luna absoluta, kriska natura, quasar brave) |
+| lote-02-nacionais | `coverage-sample-complementar.json` | 16 (egeo bomb black, malbec gold, malbec ultra bleu, floratta red, arbo boticario, natura homem, kaiak aventura, una natura, essencial oud, imensi eudora, egeo vanilla vibe, zaad mondo, lily absolu, luna absoluta, kriska natura, quasar brave) |
 
 ## Catálogo local publicado
 
 | Métrica | Valor |
 |---|---:|
-| Fragrâncias | 3802 |
-| Marcas | 265 |
-| Com pirâmide completa (saída, coração e fundo) | 2861/3802 (75.2%) |
-| Com alguma nota | 3281/3802 (86.3%) |
-| Com família olfativa conhecida | 2326/3802 (61.2%) |
-| Com concentração conhecida | 2055/3802 (54.1%) |
-| Com dados olfativos suficientes (completude ≥ 0,6, o limite usado pelo algoritmo) | 1915/3802 (50.4%) |
+| Fragrâncias | 3846 |
+| Marcas | 266 |
+| Com pirâmide completa (saída, coração e fundo) | 2881/3846 (74.9%) |
+| Com alguma nota | 3311/3846 (86.1%) |
+| Com família olfativa conhecida | 2357/3846 (61.3%) |
+| Com concentração conhecida | 2094/3846 (54.4%) |
+| Com dados olfativos suficientes (completude ≥ 0,6, o limite usado pelo algoritmo) | 1933/3846 (50.3%) |
 | Com imagem autorizada | 19 |
 | Com ano ≥ 2022 conhecido (lançamentos recentes) | 52 |
 
 | Origem do registro | Perfumes |
 |---|---:|
-| catálogo por marca | 1614 |
+| catálogo por marca | 1658 |
 | scento-db | 1477 |
 | fragrance-hunter | 590 |
 | wikidata | 121 |
 
 | Categoria | Perfumes |
 |---|---:|
-| nacional | 1227 |
+| nacional | 1271 |
 | designer | 851 |
 | arabe | 771 |
 | nicho | 678 |
@@ -338,7 +338,7 @@ Buscas das amostras cobertas por registros de lotes de curadoria externa (revis�
 | ekos castanha | Ekos Castanha — Natura | nacional | não | não | não | não encontrado |
 | una natura | Una — Natura | nacional | 1º | não | não | 1º (local) |
 | biografia natura | Biografia — Natura | nacional | não | não | não | não (mostrou 5) |
-| essencial oud | Essencial Oud — Natura | nacional | não | não | não | não (mostrou 5) |
+| essencial oud | Essencial Oud — Natura | nacional | 1º | não | não | 1º (local) |
 | imensi eudora | Imensi — Eudora | nacional | 1º | não | não | 1º (local) |
 | egeo vanilla vibe | Egeo Vanilla Vibe — O Boticário | nacional | 1º | não | não | 1º (local) |
 | granado bebe | Bebê — Granado | nacional | não | não | não | não encontrado |

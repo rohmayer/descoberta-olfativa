@@ -207,14 +207,14 @@
     {
       "id": "lote-02-nacionais",
       "date": "2026-12-09",
-      "records": 574,
+      "records": 573,
       "houses": 5,
       "policy": "revisao-por-campo-v1.4.4",
       "existing": 4,
-      "incorporated": 562,
-      "partial": 8,
+      "incorporated": 557,
+      "partial": 12,
       "pending": 0,
-      "localDuplicates": 9,
+      "localDuplicates": 571,
       "liveChecked": false,
       "liveDuplicates": null,
       "auditSearchesCovered": {
@@ -236,6 +236,7 @@
           "natura homem",
           "kaiak aventura",
           "una natura",
+          "essencial oud",
           "imensi eudora",
           "egeo vanilla vibe",
           "zaad mondo",
@@ -1989,9 +1990,14 @@
         },
         {
           "brand": "Natura",
-          "name": "Essencial Oud Feminino",
-          "status": "incorporado",
-          "reasons": []
+          "name": "Essencial Oud",
+          "status": "parcial",
+          "pendingFields": [
+            "audience"
+          ],
+          "reasons": [
+            "fontes-conflitantes"
+          ]
         },
         {
           "brand": "Natura",
@@ -2217,8 +2223,13 @@
         {
           "brand": "Natura",
           "name": "Humor a Dois",
-          "status": "incorporado",
-          "reasons": []
+          "status": "parcial",
+          "pendingFields": [
+            "notes"
+          ],
+          "reasons": [
+            "outro"
+          ]
         },
         {
           "brand": "Natura",
@@ -2277,8 +2288,13 @@
         {
           "brand": "Natura",
           "name": "Humor Liberta",
-          "status": "incorporado",
-          "reasons": []
+          "status": "parcial",
+          "pendingFields": [
+            "notes"
+          ],
+          "reasons": [
+            "outro"
+          ]
         },
         {
           "brand": "Natura",
@@ -2312,7 +2328,7 @@
         },
         {
           "brand": "Natura",
-          "name": "Ilía Feminino",
+          "name": "Ilía",
           "status": "incorporado",
           "reasons": []
         },
@@ -2409,8 +2425,13 @@
         {
           "brand": "Natura",
           "name": "Kaiak Extremo",
-          "status": "incorporado",
-          "reasons": []
+          "status": "parcial",
+          "pendingFields": [
+            "notes"
+          ],
+          "reasons": [
+            "outro"
+          ]
         },
         {
           "brand": "Natura",
@@ -2458,7 +2479,12 @@
           "brand": "Natura",
           "name": "Kaiak Urbe",
           "status": "ja-existente",
-          "reasons": []
+          "pendingFields": [
+            "notes"
+          ],
+          "reasons": [
+            "outro"
+          ]
         },
         {
           "brand": "Natura",
@@ -2624,12 +2650,6 @@
         {
           "brand": "Natura",
           "name": "Essencial Exclusivo Masculino",
-          "status": "incorporado",
-          "reasons": []
-        },
-        {
-          "brand": "Natura",
-          "name": "Essencial Oud Masculino",
           "status": "incorporado",
           "reasons": []
         },

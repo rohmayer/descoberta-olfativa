@@ -3762,163 +3762,6 @@
       }
     },
     {
-      "name": "Essencial Oud Feminino",
-      "concentration": "deo-parfum",
-      "concentrationLabel": "Deo Parfum",
-      "family": "amadeirada",
-      "subfamily": "floral",
-      "familySourceLabel": "Amadeirado / Floral",
-      "audience": "feminino",
-      "origin": "Brazil",
-      "notes": {
-        "top": [
-          "Bergamot",
-          "Cardamom",
-          "Saffron"
-        ],
-        "heart": [
-          "Geranium",
-          "Cypriol",
-          "Cinnamon",
-          "Praline",
-          "Gurjum Balsam"
-        ],
-        "base": [
-          "Amber",
-          "Cedarwood",
-          "Sandalwood",
-          "Musk",
-          "Ambrocenide",
-          "Patchouli",
-          "Cashmeran",
-          "Fir Balsam",
-          "Copaiba Balm"
-        ]
-      },
-      "unmatchedNotes": [
-        "elimi",
-        "oud oil"
-      ],
-      "sources": [
-        {
-          "type": "site-oficial",
-          "url": "https://www.natura.com.br/p/deo-parfum-essencial-oud-feminino-100-ml/NATBRA-76425",
-          "checkedAt": "2026-12-09",
-          "title": "Página do produto — Natura (via planilha do proprietário)"
-        }
-      ],
-      "verification": {
-        "status": "parcial",
-        "method": "planilha-do-proprietario-fonte-oficial",
-        "checkedAt": "2026-12-09",
-        "note": "Planilha do proprietário compilada a partir da página oficial citada; a página não foi conferida nesta revisão (acesso bloqueado ou domínio não liberado). Preço, textos de venda e estimativas da planilha não foram usados."
-      },
-      "audienceStatedBy": "marca",
-      "fieldReview": {
-        "name": {
-          "status": "fato-verificado",
-          "basis": "identificação nominativa do produto (nome, marca, concentração)",
-          "source": 0,
-          "method": "planilha-do-proprietario-fonte-oficial",
-          "restrictions": [
-            "imagens",
-            "textos",
-            "coleta-automatizada"
-          ]
-        },
-        "brand": {
-          "status": "fato-verificado",
-          "basis": "identificação nominativa do produto (nome, marca, concentração)",
-          "source": 0,
-          "method": "planilha-do-proprietario-fonte-oficial",
-          "restrictions": [
-            "imagens",
-            "textos",
-            "coleta-automatizada"
-          ]
-        },
-        "concentration": {
-          "status": "fato-verificado",
-          "basis": "identificação nominativa do produto (nome, marca, concentração)",
-          "source": 0,
-          "method": "planilha-do-proprietario-fonte-oficial",
-          "restrictions": [
-            "imagens",
-            "textos",
-            "coleta-automatizada"
-          ]
-        },
-        "origin": {
-          "status": "fato-verificado",
-          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
-          "source": 0,
-          "method": "planilha-do-proprietario-fonte-oficial",
-          "restrictions": [
-            "imagens",
-            "textos",
-            "coleta-automatizada"
-          ]
-        },
-        "audience": {
-          "status": "fato-verificado",
-          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
-          "source": 0,
-          "method": "planilha-do-proprietario-fonte-oficial",
-          "restrictions": [
-            "imagens",
-            "textos",
-            "coleta-automatizada"
-          ]
-        },
-        "notes": {
-          "status": "fato-verificado",
-          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
-          "source": 0,
-          "method": "planilha-do-proprietario-fonte-oficial",
-          "restrictions": [
-            "imagens",
-            "textos",
-            "coleta-automatizada"
-          ]
-        },
-        "familySourceLabel": {
-          "status": "fato-verificado",
-          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
-          "source": 0,
-          "method": "planilha-do-proprietario-fonte-oficial",
-          "restrictions": [
-            "imagens",
-            "textos",
-            "coleta-automatizada"
-          ]
-        },
-        "family": {
-          "status": "classificacao-editorial",
-          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
-          "source": 0,
-          "method": "planilha-do-proprietario-fonte-oficial",
-          "restrictions": [
-            "imagens",
-            "textos",
-            "coleta-automatizada"
-          ],
-          "derivedFrom": "familySourceLabel"
-        },
-        "subfamily": {
-          "status": "classificacao-editorial",
-          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
-          "source": 0,
-          "method": "planilha-do-proprietario-fonte-oficial",
-          "restrictions": [
-            "imagens",
-            "textos",
-            "coleta-automatizada"
-          ],
-          "derivedFrom": "familySourceLabel"
-        }
-      }
-    },
-    {
       "name": "Essencial Oud Pimenta Feminino",
       "concentration": "deo-parfum",
       "concentrationLabel": "Deo Parfum",
@@ -8730,25 +8573,6 @@
       "familySourceLabel": "Amadeirado / Cítrico",
       "audience": "masculino",
       "origin": "Brazil",
-      "notes": {
-        "top": [
-          "Pepper",
-          "Bergamot"
-        ],
-        "heart": [
-          "Violet",
-          "Geranium",
-          "Jasmine"
-        ],
-        "base": [
-          "Musk",
-          "Vetiver",
-          "Amber"
-        ]
-      },
-      "unmatchedNotes": [
-        "notas aldeídicas"
-      ],
       "sources": [
         {
           "type": "site-oficial",
@@ -8821,15 +8645,16 @@
           ]
         },
         "notes": {
-          "status": "fato-verificado",
-          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "status": "fato-pendente",
+          "basis": "fontes conflitantes: campo fora da publicação até confirmação",
           "source": 0,
           "method": "planilha-do-proprietario-fonte-oficial",
           "restrictions": [
             "imagens",
             "textos",
             "coleta-automatizada"
-          ]
+          ],
+          "evidence": "mesma pirâmide de \"Humor Liberta\" na planilha (possível cópia entre linhas); página oficial não conferida"
         },
         "familySourceLabel": {
           "status": "fato-verificado",
@@ -10128,25 +9953,6 @@
       "familySourceLabel": "Amadeirado / Frutal",
       "audience": "unissex",
       "origin": "Brazil",
-      "notes": {
-        "top": [
-          "Pepper",
-          "Bergamot"
-        ],
-        "heart": [
-          "Violet",
-          "Geranium",
-          "Jasmine"
-        ],
-        "base": [
-          "Musk",
-          "Vetiver",
-          "Amber"
-        ]
-      },
-      "unmatchedNotes": [
-        "notas aldeídicas"
-      ],
       "sources": [
         {
           "type": "site-oficial",
@@ -10219,15 +10025,16 @@
           ]
         },
         "notes": {
-          "status": "fato-verificado",
-          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "status": "fato-pendente",
+          "basis": "fontes conflitantes: campo fora da publicação até confirmação",
           "source": 0,
           "method": "planilha-do-proprietario-fonte-oficial",
           "restrictions": [
             "imagens",
             "textos",
             "coleta-automatizada"
-          ]
+          ],
+          "evidence": "mesma pirâmide de \"Humor a Dois\" na planilha (possível cópia entre linhas); página oficial não conferida"
         },
         "familySourceLabel": {
           "status": "fato-verificado",
@@ -11022,10 +10829,7 @@
       }
     },
     {
-      "name": "Ilía Feminino",
-      "aliases": [
-        "Ilía"
-      ],
+      "name": "Ilía",
       "concentration": "deo-parfum",
       "concentrationLabel": "Deo Parfum",
       "family": "floral",
@@ -11084,17 +10888,6 @@
           ]
         },
         "brand": {
-          "status": "fato-verificado",
-          "basis": "identificação nominativa do produto (nome, marca, concentração)",
-          "source": 0,
-          "method": "planilha-do-proprietario-fonte-oficial",
-          "restrictions": [
-            "imagens",
-            "textos",
-            "coleta-automatizada"
-          ]
-        },
-        "aliases": {
           "status": "fato-verificado",
           "basis": "identificação nominativa do produto (nome, marca, concentração)",
           "source": 0,
@@ -13099,25 +12892,6 @@
       "familySourceLabel": "Aromático / Ambarado",
       "audience": "masculino",
       "origin": "Brazil",
-      "notes": {
-        "top": [
-          "Mint",
-          "Green leaves"
-        ],
-        "heart": [
-          "Geranium",
-          "Basil",
-          "Lavender"
-        ],
-        "base": [
-          "Amber",
-          "Sandalwood",
-          "Copaiba Balm"
-        ]
-      },
-      "unmatchedNotes": [
-        "diidromircenol"
-      ],
       "sources": [
         {
           "type": "site-oficial",
@@ -13190,15 +12964,16 @@
           ]
         },
         "notes": {
-          "status": "fato-verificado",
-          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "status": "fato-pendente",
+          "basis": "fontes conflitantes: campo fora da publicação até confirmação",
           "source": 0,
           "method": "planilha-do-proprietario-fonte-oficial",
           "restrictions": [
             "imagens",
             "textos",
             "coleta-automatizada"
-          ]
+          ],
+          "evidence": "mesma pirâmide de \"Kaiak Urbe\" na planilha (possível cópia entre linhas); página oficial não conferida"
         },
         "familySourceLabel": {
           "status": "fato-verificado",
@@ -17876,163 +17651,6 @@
       }
     },
     {
-      "name": "Essencial Oud Masculino",
-      "concentration": "deo-parfum",
-      "concentrationLabel": "Deo Parfum",
-      "family": "amadeirada",
-      "subfamily": "especiada",
-      "familySourceLabel": "Amadeirado / Especiado",
-      "audience": "masculino",
-      "origin": "Brazil",
-      "notes": {
-        "top": [
-          "Bergamot",
-          "Cardamom",
-          "Saffron"
-        ],
-        "heart": [
-          "Geranium",
-          "Cypriol",
-          "Cinnamon",
-          "Praline",
-          "Gurjum Balsam"
-        ],
-        "base": [
-          "Amber",
-          "Cedarwood",
-          "Sandalwood",
-          "Musk",
-          "Ambrocenide",
-          "Patchouli",
-          "Cashmeran",
-          "Fir Balsam",
-          "Copaiba Balm"
-        ]
-      },
-      "unmatchedNotes": [
-        "elimi",
-        "oud oil"
-      ],
-      "sources": [
-        {
-          "type": "site-oficial",
-          "url": "https://www.natura.com.br/p/deo-parfum-essencial-miniatura-masculino-25ml/NATBRA-255956",
-          "checkedAt": "2026-12-09",
-          "title": "Página do produto — Natura (via planilha do proprietário)"
-        }
-      ],
-      "verification": {
-        "status": "parcial",
-        "method": "planilha-do-proprietario-fonte-oficial",
-        "checkedAt": "2026-12-09",
-        "note": "Planilha do proprietário compilada a partir da página oficial citada; a página não foi conferida nesta revisão (acesso bloqueado ou domínio não liberado). Preço, textos de venda e estimativas da planilha não foram usados."
-      },
-      "audienceStatedBy": "marca",
-      "fieldReview": {
-        "name": {
-          "status": "fato-verificado",
-          "basis": "identificação nominativa do produto (nome, marca, concentração)",
-          "source": 0,
-          "method": "planilha-do-proprietario-fonte-oficial",
-          "restrictions": [
-            "imagens",
-            "textos",
-            "coleta-automatizada"
-          ]
-        },
-        "brand": {
-          "status": "fato-verificado",
-          "basis": "identificação nominativa do produto (nome, marca, concentração)",
-          "source": 0,
-          "method": "planilha-do-proprietario-fonte-oficial",
-          "restrictions": [
-            "imagens",
-            "textos",
-            "coleta-automatizada"
-          ]
-        },
-        "concentration": {
-          "status": "fato-verificado",
-          "basis": "identificação nominativa do produto (nome, marca, concentração)",
-          "source": 0,
-          "method": "planilha-do-proprietario-fonte-oficial",
-          "restrictions": [
-            "imagens",
-            "textos",
-            "coleta-automatizada"
-          ]
-        },
-        "origin": {
-          "status": "fato-verificado",
-          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
-          "source": 0,
-          "method": "planilha-do-proprietario-fonte-oficial",
-          "restrictions": [
-            "imagens",
-            "textos",
-            "coleta-automatizada"
-          ]
-        },
-        "audience": {
-          "status": "fato-verificado",
-          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
-          "source": 0,
-          "method": "planilha-do-proprietario-fonte-oficial",
-          "restrictions": [
-            "imagens",
-            "textos",
-            "coleta-automatizada"
-          ]
-        },
-        "notes": {
-          "status": "fato-verificado",
-          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
-          "source": 0,
-          "method": "planilha-do-proprietario-fonte-oficial",
-          "restrictions": [
-            "imagens",
-            "textos",
-            "coleta-automatizada"
-          ]
-        },
-        "familySourceLabel": {
-          "status": "fato-verificado",
-          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
-          "source": 0,
-          "method": "planilha-do-proprietario-fonte-oficial",
-          "restrictions": [
-            "imagens",
-            "textos",
-            "coleta-automatizada"
-          ]
-        },
-        "family": {
-          "status": "classificacao-editorial",
-          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
-          "source": 0,
-          "method": "planilha-do-proprietario-fonte-oficial",
-          "restrictions": [
-            "imagens",
-            "textos",
-            "coleta-automatizada"
-          ],
-          "derivedFrom": "familySourceLabel"
-        },
-        "subfamily": {
-          "status": "classificacao-editorial",
-          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
-          "source": 0,
-          "method": "planilha-do-proprietario-fonte-oficial",
-          "restrictions": [
-            "imagens",
-            "textos",
-            "coleta-automatizada"
-          ],
-          "derivedFrom": "familySourceLabel"
-        }
-      }
-    },
-    {
       "name": "Humor na Medida",
       "concentration": "deo-colonia",
       "concentrationLabel": "Desodorante Colônia",
@@ -21853,6 +21471,162 @@
             "textos",
             "coleta-automatizada"
           ]
+        }
+      }
+    },
+    {
+      "name": "Essencial Oud",
+      "concentration": "deo-parfum",
+      "concentrationLabel": "Deo Parfum",
+      "family": "amadeirada",
+      "subfamily": "floral",
+      "familySourceLabel": "Amadeirado / Floral",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Bergamot",
+          "Cardamom",
+          "Saffron"
+        ],
+        "heart": [
+          "Geranium",
+          "Cypriol",
+          "Cinnamon",
+          "Praline",
+          "Gurjum Balsam"
+        ],
+        "base": [
+          "Amber",
+          "Cedarwood",
+          "Sandalwood",
+          "Musk",
+          "Ambrocenide",
+          "Patchouli",
+          "Cashmeran",
+          "Fir Balsam",
+          "Copaiba Balm"
+        ]
+      },
+      "unmatchedNotes": [
+        "elimi",
+        "oud oil"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.natura.com.br/p/deo-parfum-essencial-oud-feminino-100-ml/NATBRA-76425",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Natura (via planilha do proprietário)"
+        }
+      ],
+      "verification": {
+        "status": "parcial",
+        "method": "planilha-do-proprietario-fonte-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Planilha do proprietário compilada a partir da página oficial citada; a página não foi conferida nesta revisão (acesso bloqueado ou domínio não liberado). Preço, textos de venda e estimativas da planilha não foram usados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "planilha-do-proprietario-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "planilha-do-proprietario-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "planilha-do-proprietario-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "planilha-do-proprietario-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "audience": {
+          "status": "fato-pendente",
+          "basis": "fontes conflitantes: campo fora da publicação até confirmação",
+          "source": 0,
+          "method": "planilha-do-proprietario-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ],
+          "evidence": "a planilha informa públicos diferentes (feminino e masculino) para o mesmo perfume, com as mesmas notas"
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "planilha-do-proprietario-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "planilha-do-proprietario-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "planilha-do-proprietario-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "planilha-do-proprietario-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ],
+          "derivedFrom": "familySourceLabel"
         }
       }
     }

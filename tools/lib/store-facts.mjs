@@ -44,7 +44,21 @@ export const splitNotes = (s) => s
   .filter((x) => x && x.length <= 40 && !/\d{2,}/.test(x) && x.split(' ').length <= 5 && !/[→»…]|^(conhecer|ver|veja|saiba|comprar|adicionar|compartilhar|description|descri[cç][aã]o|ficha t[eé]cnica|r[oó]tulo|size|tamanho|estilo|perfume|deo parfum|eau de)\b/i.test(x));
 
 /** Extrai fatos rotulados de uma lista de linhas. */
-export function parseProductText(lines) {
+// Rótulos explícitos que algumas lojas escrevem na MESMA linha ("Família Olfativa: X Topo: a, b Corpo: c Fundo: d").
+const INLINE_LABEL = /(?:fam[ií]lia olfativa|notas? de (?:topo|sa[ií]da|cabe[cç]a|cora[cç][aã]o|corpo|fundo|base)|topo|sa[ií]da|cora[cç][aã]o|corpo|fundo)\s*:/giu;
+/** Quebra uma linha em várias quando ela traz dois ou mais rótulos explícitos de família/etapa. */
+export function splitInlineLabels(line) {
+  const hits = [...line.matchAll(INLINE_LABEL)].filter((m) => m.index === 0 || /[\s.;,]/.test(line[m.index - 1]));
+  if (hits.length < 2) return [line];
+  const parts = [];
+  let start = 0;
+  for (const m of hits) { if (m.index > start) parts.push(line.slice(start, m.index)); start = m.index; }
+  parts.push(line.slice(start));
+  return parts.map((x) => x.trim()).filter(Boolean);
+}
+
+export function parseProductText(rawLines) {
+  const lines = rawLines.flatMap(splitInlineLabels);
   const out = { top: [], heart: [], base: [], flat: [], familyLabel: null, concentrationLabel: null, audience: null, perfumers: [] };
   let current = null; let budget = 0;
   for (let i = 0; i < lines.length; i++) {
@@ -99,7 +113,7 @@ export function parseProductText(lines) {
   return out;
 }
 
-const NON_PERFUME = /\b(kit|combo|body ?splash|hidratante|lo[cç][aã]o|sabonete|creme|[oó]leo|vela|difusor|home ?spray|aromatizador|refil|necessaire|amostra|amostras|miniatura|mini perfumes?|travel size|duo|trio|experi[eê]ncia|caixa|sacola|presente|gift|cart[aã]o|vale|capilar|cabelo|cabelos|hair|mist|body mist|shower|gel|shampoo|condicionador|esfoliante|desodorante (?:roll|aerosol|antitranspirante)|antitranspirante|perfume de ambiente|[aá]gua perfumada para roupas|cupom|chaveiro|porta)\b/i;
+const NON_PERFUME = /\b(kit|combo|body ?lotion|lotion|desodorante corporal|colecao|\d+ fragrancias|mini|body ?splash|hidratante|lo[cç][aã]o|sabonete|creme|[oó]leo|vela|difusor|home ?spray|aromatizador|refil|necessaire|amostra|amostras|miniatura|mini perfumes?|travel size|duo|trio|experi[eê]ncia|caixa|sacola|presente|gift|cart[aã]o|vale|capilar|cabelo|cabelos|hair|mist|body mist|shower|gel|shampoo|condicionador|esfoliante|desodorante (?:roll|aerosol|antitranspirante)|antitranspirante|perfume de ambiente|[aá]gua perfumada para roupas|cupom|chaveiro|porta)\b/i;
 
 /** É um perfume (e não kit, cosmético ou acessório)? */
 export function isPerfumeProduct({ title = '', url = '', productType = '', tags = [], facts }) {

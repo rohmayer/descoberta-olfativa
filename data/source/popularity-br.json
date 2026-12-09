@@ -4,7 +4,7 @@
   "version": "2026-12-09",
   "method": "curadoria-editorial",
   "reviewStatus": "pendente-revisao-curador",
-  "methodNote": "Não há métricas quantitativas autorizadas e verificáveis de vendas, buscas ou avaliações no Brasil disponíveis para o projeto. Esta é uma classificação editorial qualitativa preliminar (elaborada com assistência de IA a partir do reconhecimento público das fragrâncias, sem números), pendente de revisão por Roger Mayer. Não atribui popularidade a todos os perfumes de uma marca: cada fragrância é classificada individualmente; as não listadas ficam como 'nao-verificada'. v1.4.3: incluídas fragrâncias nacionais de grande distribuição (Natura, O Boticário, Eudora) que entraram no catálogo pela curadoria por campo; mesmo método, mesma revisão pendente.",
+  "methodNote": "Não há métricas quantitativas autorizadas e verificáveis de vendas, buscas ou avaliações no Brasil disponíveis para o projeto. Esta é uma classificação editorial qualitativa preliminar (elaborada com assistência de IA a partir do reconhecimento público das fragrâncias, sem números), pendente de revisão por Roger Mayer. Não atribui popularidade a todos os perfumes de uma marca: cada fragrância é classificada individualmente; as não listadas ficam como 'nao-verificada'. v1.4.3: incluídas fragrâncias nacionais de grande distribuição (Natura, O Boticário, Eudora) que entraram no catálogo pela curadoria por campo; mesmo método, mesma revisão pendente. v1.4.4: incluídas fragrâncias específicas das cinco grandes marcas da planilha nacional (O Boticário, Natura, Avon, Eudora, Jequiti); cada uma classificada individualmente, sem números, mesmo método e mesma revisão pendente. Flankers e demais versões ficam 'nao-verificada'.",
   "tiers": {
     "muito-popular": "Muito popular",
     "popular": "Popular",
@@ -941,6 +941,171 @@
       "tier": "popular",
       "addedIn": "1.4.3",
       "basis": "linha nacional de grande distribuição (venda direta e lojas próprias da marca em todo o país); classificação editorial qualitativa, sem números"
+    },
+    {
+      "brand": "O Boticário",
+      "name": "Malbec",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "O Boticário",
+      "name": "Lily",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "O Boticário",
+      "name": "Egeo Dolce",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "O Boticário",
+      "name": "Floratta Blue",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "O Boticário",
+      "name": "Quasar Classic",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "Natura",
+      "name": "Essencial",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "Avon",
+      "name": "Far Away Original",
+      "tier": "muito-popular"
+    },
+    {
+      "brand": "O Boticário",
+      "name": "Zaad",
+      "tier": "popular"
+    },
+    {
+      "brand": "O Boticário",
+      "name": "Malbec Gold",
+      "tier": "popular"
+    },
+    {
+      "brand": "O Boticário",
+      "name": "Uomini",
+      "tier": "popular"
+    },
+    {
+      "brand": "O Boticário",
+      "name": "Arbo",
+      "tier": "popular"
+    },
+    {
+      "brand": "O Boticário",
+      "name": "Glamour Secrets Black",
+      "tier": "popular"
+    },
+    {
+      "brand": "O Boticário",
+      "name": "Liz",
+      "tier": "popular"
+    },
+    {
+      "brand": "O Boticário",
+      "name": "Floratta Rose",
+      "tier": "popular"
+    },
+    {
+      "brand": "O Boticário",
+      "name": "Egeo Choc",
+      "tier": "popular"
+    },
+    {
+      "brand": "O Boticário",
+      "name": "Egeo Red",
+      "tier": "popular"
+    },
+    {
+      "brand": "O Boticário",
+      "name": "Insensatez",
+      "tier": "popular"
+    },
+    {
+      "brand": "O Boticário",
+      "name": "Coffee Woman Seduction Floriental Frutal",
+      "tier": "popular"
+    },
+    {
+      "brand": "Natura",
+      "name": "Una",
+      "tier": "popular"
+    },
+    {
+      "brand": "Natura",
+      "name": "Luna Clássico",
+      "tier": "popular"
+    },
+    {
+      "brand": "Natura",
+      "name": "Ilía",
+      "tier": "popular"
+    },
+    {
+      "brand": "Natura",
+      "name": "Humor a Dois",
+      "tier": "popular"
+    },
+    {
+      "brand": "Natura",
+      "name": "Kriska",
+      "tier": "popular"
+    },
+    {
+      "brand": "Natura",
+      "name": "Homem Cor.agio",
+      "tier": "popular"
+    },
+    {
+      "brand": "Natura",
+      "name": "Biografia Feminino",
+      "tier": "popular"
+    },
+    {
+      "brand": "Natura",
+      "name": "Biografia Masculino",
+      "tier": "popular"
+    },
+    {
+      "brand": "Natura",
+      "name": "Essencial Oud",
+      "tier": "popular"
+    },
+    {
+      "brand": "Avon",
+      "name": "Segno Original",
+      "tier": "popular"
+    },
+    {
+      "brand": "Eudora",
+      "name": "Imensi",
+      "tier": "popular"
+    },
+    {
+      "brand": "Eudora",
+      "name": "La Victorie",
+      "tier": "popular"
+    },
+    {
+      "brand": "Eudora",
+      "name": "Kiss Me Now",
+      "tier": "popular"
+    },
+    {
+      "brand": "Jequiti",
+      "name": "Royalmadeira",
+      "tier": "popular"
+    },
+    {
+      "brand": "Jequiti",
+      "name": "Portiolli",
+      "tier": "popular"
     }
   ]
 }

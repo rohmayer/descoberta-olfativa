@@ -130,8 +130,9 @@ Penalidades:
 
 - Excluídos: perfumes avaliados e outras concentrações do mesmo perfume (mesma marca + nome). Flankers podem aparecer, sinalizados.
 - Reordenação gulosa determinística: −0,02 por perfume da mesma marca já escolhido; −0,04 para quase-duplicatas (cosseno > 0,985).
+- **Elegibilidade por evidência (v1.4.4)**: perfumes só de busca (sem dados) ou só com a família nunca são recomendados; perfumes com 1–2 notas (ou só caráter) têm afinidade limitada a 79%; com 3 notas ou mais, sem limite adicional. Detalhes em `docs/CURATION-POLICY.md`.
 - Só são exibidos candidatos com score ≥ 0,55 e cosseno ≥ 0,6. Se nenhum atingir o limiar, a interface comunica a limitação em vez de mostrar recomendações artificiais.
-- **Afinidade exibida** = score × 100.
+- **Afinidade exibida** = score × 100, nunca 100% (teto 99%).
 
 ### Popularidade no Brasil (desempate entre afinidades próximas)
 

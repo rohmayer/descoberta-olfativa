@@ -37,6 +37,13 @@ export const STORES = {
   adel: { platform: 'nuvemshop', host: 'www.useadel.com.br', file: 'br/adel-perfumes.json' },
   thera: { platform: 'nuvemshop', host: 'www.theracosmeticos.com.br', file: 'br/thera-perfumes.json', pathFilter: /\/produtos\/(perfume|deo|colonia)/ },
   lab8: { platform: 'nuvemshop', host: 'lab8oficial.com.br', file: 'br/lab8.json' },
+  // v1.4.4: produtos no domínio raiz (sem www), liberado no ambiente a pedido do proprietário.
+  'agua-de-cheiro': {
+    platform: 'nuvemshop', host: 'aguadecheiro.com.br', file: 'br/agua-de-cheiro.json',
+    // O nome da marca entra no título ("Água de Cheiro Tenerife", "Tenerife - Clássicos Água de Cheiro") e
+    // "Momentos" é a linha de 30 ml do mesmo perfume (volume não cria perfume).
+    nameCleanup: [/^\s*[áa]gua de cheiro\s+/i, /\s+[-–]\s+(?:cl[áa]ssicos\s+)?[áa]gua de cheiro\s*$/i, /\s+momentos\s*$/i, [/\bNigths\b/, 'Nights']],
+  },
   sapientiae: { platform: 'nuvemshop', host: 'www.sapientiaeniche.com.br', file: 'br/sapientiae-niche.json' },
   'maison-viegas': { platform: 'nuvemshop', host: 'maisonviegas.com.br', file: 'br/maison-viegas.json' },
   inthebox: { platform: 'shopify', host: 'intheboxperfumes.com.br', file: 'br/in-the-box.json' },
@@ -156,7 +163,10 @@ async function run(id) {
   for (const pg of pages) {
     const facts = parseProductText(pg.lines);
     if (!isPerfumeProduct({ title: pg.title, url: pg.url, productType: pg.productType, tags: pg.tags, facts })) { stats.skipped++; continue; }
-    const { name, alias, concentrationLabel, audience } = cleanProductName(pg.title, brandFile.brand);
+    const cleaned = cleanProductName(pg.title, brandFile.brand);
+    const { alias, concentrationLabel, audience } = cleaned;
+    let { name } = cleaned;
+    for (const c of store.nameCleanup || []) name = (Array.isArray(c) ? name.replace(c[0], c[1]) : name.replace(c, '')).trim();
     if (!name) { stats.skipped++; continue; }
     const concLabel = concentrationLabel || facts.concentrationLabel;
     const rec = {
@@ -170,7 +180,14 @@ async function run(id) {
     };
     const conv = convertRecord(rec, { model, brandFile, lotDate: TODAY });
     const key = `${normalize(conv.record.name)}|${conv.record.concentration || ''}`;
-    if (seen.has(key)) continue;
+    // Mesmo perfume em duas páginas (outro volume): fica a página com mais notas reconhecidas.
+    if (seen.has(key)) {
+      const prev = records.findIndex((r) => `${normalize(r.name)}|${r.concentration || ''}` === key);
+      const count = (r) => Object.values(r?.notes || {}).flat().length;
+      if (prev < 0 || conv.noteIds.length <= count(records[prev])) continue;
+      const [gone] = records.splice(prev, 1); stats.perfumes--;
+      if (Object.values(gone.notes || {}).flat().length || gone.family) stats.complete--; else stats.identification--;
+    }
     seen.add(key);
     const insp = inspirationFromText(pg.title, pg.url);
     if (insp) conv.record.inspiredBy = { brand: null, name: insp, evidence: 'declarado pela marca no título ou endereço da página' };

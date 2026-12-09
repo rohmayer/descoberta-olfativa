@@ -1,21 +1,21 @@
 # Cobertura do catálogo
 
-> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-09 (catálogo 2026-10-29+3802+7186c43342). Não edite à mão.
+> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-09 (catálogo 2026-10-29+3846+5610fe305c). Não edite à mão.
 
 ## Totais (base local em produção)
 
 | Indicador | Quantidade |
 |---|---:|
-| Perfumes | 3802 |
-| Marcas | 266 |
-| Nacionais (Brasil) | 1227 |
+| Perfumes | 3846 |
+| Marcas | 267 |
+| Nacionais (Brasil) | 1271 |
 | Árabes | 771 |
 | Designer | 851 |
 | Nicho | 678 |
 | Tradicionais / artesanais | 94 / 11 |
-| Com pirâmide completa (saída, coração e fundo) | 2861 |
-| Com dados parciais (notas incompletas ou só família/acordes) | 941 |
-| Sem nenhuma nota (só família/caráter) | 521 |
+| Com pirâmide completa (saída, coração e fundo) | 2881 |
+| Com dados parciais (notas incompletas ou só família/acordes) | 965 |
+| Sem nenhuma nota (só família/caráter) | 535 |
 | Pendentes de revisão (fora da produção) | 8 |
 | Duplicados removidos no build | 25 |
 
@@ -25,6 +25,7 @@
 |---|---|---:|---|
 | Scento Perfume Database | CC BY 4.0 | 1479 | 2026.10.29 |
 | Curadoria — Adel Perfumes | Curadoria factual permitida | 103 | — |
+| Curadoria — Água de Cheiro | Curadoria factual permitida | 45 | — |
 | Curadoria — Amyi | Curadoria factual permitida | 21 | — |
 | Curadoria — Avatim | Curadoria factual permitida | 2 | — |
 | Curadoria — Azza Parfums | Curadoria factual permitida | 139 | — |
@@ -35,7 +36,7 @@
 | Curadoria — LAB 8 | Curadoria factual permitida | 50 | — |
 | Curadoria — L'Occitane au Brésil | Curadoria permitida | 5 | — |
 | Curadoria — Maison Viegas | Uso restrito | 16 | — |
-| Curadoria — Natura | Curadoria factual permitida | 170 | — |
+| Curadoria — Natura | Curadoria factual permitida | 169 | — |
 | Curadoria — Nuancielo | Curadoria factual permitida | 1 | — |
 | Curadoria — O Boticário | Curadoria factual permitida | 145 | — |
 | Curadoria — Phebo | Curadoria factual permitida | 2 | — |
@@ -58,7 +59,7 @@ Scento Perfume API (ao vivo): consultada sob demanda quando a busca local encont
 
 | Marca | Prioridade | Em produção | Pendentes | Classificação da fonte | Situação |
 |---|---|---:|---:|---|---|
-| Natura | prioritaria | 170 | 2 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| Natura | prioritaria | 169 | 2 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | O Boticário | prioritaria | 145 | 6 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | LAB 8 | prioritaria | 50 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | Azza Parfums | prioritaria | 139 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
@@ -75,7 +76,7 @@ Scento Perfume API (ao vivo): consultada sob demanda quando a busca local encont
 | Mahogany | complementar | 0 | 0 | Não verificada | não catalogada — aguarda fonte verificável/autorização |
 | L'Occitane au Brésil | complementar | 5 | 0 | Curadoria permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | Avatim | complementar | 2 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
-| Água de Cheiro | complementar | 0 | 0 | Não verificada | não catalogada — aguarda fonte verificável/autorização |
+| Água de Cheiro | complementar | 45 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 
 Nenhuma marca é considerada completamente catalogada sem evidência de cobertura do catálogo oficial.
 
@@ -232,7 +233,7 @@ Verificação na API ao vivo em 2026-12-08:
 
 ## Imagens de frascos
 
-Perfumes com imagem autorizada: **19** de 3802. Os demais exibem um placeholder neutro. Regras em docs/IMAGES.md.
+Perfumes com imagem autorizada: **19** de 3846. Os demais exibem um placeholder neutro. Regras em docs/IMAGES.md.
 
 | Perfume | Concentração | Licença | Origem |
 |---|---|---|---|
@@ -260,10 +261,10 @@ Perfumes com imagem autorizada: **19** de 3802. Os demais exibem um placeholder 
 
 | Nível | Perfumes |
 |---|---:|
-| nao-verificada | 3618 |
-| popular | 137 |
+| nao-verificada | 3628 |
+| popular | 163 |
 | entusiastas | 29 |
-| muito-popular | 18 |
+| muito-popular | 26 |
 
 Classificação preliminar, sem métricas de vendas, avaliações ou buscas; pendente de revisão do curador (ver docs/METHODOLOGY.md).
 
@@ -274,7 +275,7 @@ Registros pesquisados um a um em fontes citadas e revisados **campo a campo** (d
 | Lote | Data | Registros | Casas | Incorporados por completo | Incorporados em parte | Pendentes | Duplicados (base local) | Duplicados (Scento e 10ML ao vivo) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | lote-01 | 2026-12-09 | 27 | 19 | 25 | 2 | 0 | 27 | não consultado |
-| lote-02-nacionais | 2026-12-09 | 574 | 5 | 562 | 8 | 0 | 9 | não consultado |
+| lote-02-nacionais | 2026-12-09 | 573 | 5 | 557 | 12 | 0 | 571 | não consultado |
 
 ### lote-01: registros
 
@@ -598,7 +599,7 @@ Registros pesquisados um a um em fontes citadas e revisados **campo a campo** (d
 | Natura | Essencial Exclusivo Floral | incorporado | — | — |
 | Natura | Essencial Intenso | incorporado | — | — |
 | Natura | Essencial Mirra | incorporado | — | — |
-| Natura | Essencial Oud Feminino | incorporado | — | — |
+| Natura | Essencial Oud | parcial | público | fontes conflitantes |
 | Natura | Essencial Oud Pimenta Feminino | incorporado | — | — |
 | Natura | Essencial Oud Pimenta Masculino | incorporado | — | — |
 | Natura | Essencial Oud Vanilla | incorporado | — | — |
@@ -635,7 +636,7 @@ Registros pesquisados um a um em fontes citadas e revisados **campo a campo** (d
 | Natura | Homem Tato | incorporado | — | — |
 | Natura | Homem Verum | incorporado | — | — |
 | Natura | Humor + Ânimo | incorporado | — | — |
-| Natura | Humor a Dois | incorporado | — | — |
+| Natura | Humor a Dois | parcial | notas | outro |
 | Natura | Humor a Rigor | incorporado | — | — |
 | Natura | Humor Alquimia | incorporado | — | — |
 | Natura | Humor Beija Eu | incorporado | — | — |
@@ -645,13 +646,13 @@ Registros pesquisados um a um em fontes citadas e revisados **campo a campo** (d
 | Natura | Humor Elevado | incorporado | — | — |
 | Natura | Humor Envolve | incorporado | — | — |
 | Natura | Humor Festival | incorporado | — | — |
-| Natura | Humor Liberta | incorporado | — | — |
+| Natura | Humor Liberta | parcial | notas | outro |
 | Natura | Humor Me Beija | incorporado | — | — |
 | Natura | Humor On-line | incorporado | — | — |
 | Natura | Humor Primeiro | incorporado | — | — |
 | Natura | Humor Próprio | incorporado | — | — |
 | Natura | Humor Química | incorporado | — | — |
-| Natura | Ilía Feminino | incorporado | — | — |
+| Natura | Ilía | incorporado | — | — |
 | Natura | Ilía Completa | incorporado | — | — |
 | Natura | Ilía Dual | incorporado | — | — |
 | Natura | Ilía Flor de Laranjeira | incorporado | — | — |
@@ -667,7 +668,7 @@ Registros pesquisados um a um em fontes citadas e revisados **campo a campo** (d
 | Natura | Kaiak Aventura | incorporado | — | — |
 | Natura | Kaiak Aventura Intensa | incorporado | — | — |
 | Natura | Kaiak Clássico | incorporado | — | — |
-| Natura | Kaiak Extremo | incorporado | — | — |
+| Natura | Kaiak Extremo | parcial | notas | outro |
 | Natura | Kaiak K | incorporado | — | — |
 | Natura | Kaiak K Max | incorporado | — | — |
 | Natura | Kaiak O2 | incorporado | — | — |
@@ -675,7 +676,7 @@ Registros pesquisados um a um em fontes citadas e revisados **campo a campo** (d
 | Natura | Kaiak Pulso | incorporado | — | — |
 | Natura | Kaiak Sonar | incorporado | — | — |
 | Natura | Kaiak Ultra | incorporado | — | — |
-| Natura | Kaiak Urbe | ja-existente | — | — |
+| Natura | Kaiak Urbe | ja-existente | notas | outro |
 | Natura | Kaiak Vital | incorporado | — | — |
 | Natura | Kriska | incorporado | — | — |
 | Natura | Kriska Delírio | incorporado | — | — |
@@ -703,7 +704,6 @@ Registros pesquisados um a um em fontes citadas e revisados **campo a campo** (d
 | Natura | Luna Rubi | incorporado | — | — |
 | Natura | Luna Viva | incorporado | — | — |
 | Natura | Essencial Exclusivo Masculino | incorporado | — | — |
-| Natura | Essencial Oud Masculino | incorporado | — | — |
 | Natura | Humor na Medida | incorporado | — | — |
 | Natura | Kaiak Oceano Feminino | incorporado | — | — |
 | Natura | Luna Girl | incorporado | — | — |
@@ -894,5 +894,5 @@ Registros pesquisados um a um em fontes citadas e revisados **campo a campo** (d
 - Chanel: termos do site oficial exigem consentimento prévio por escrito para reprodução de conteúdo; os registros atuais vêm da Wikipédia (CC BY-SA) e ficam como "parcial".
 - ZARA: o site oficial responde com verificação anti-robô; nenhum dado extraído.
 - Curadoria externa lote-01: 2 registro(s) com campos pendentes e 0 pendente(s) por inteiro (tabela acima).
-- Curadoria externa lote-02-nacionais: 8 registro(s) com campos pendentes e 0 pendente(s) por inteiro (tabela acima).
-- Público (masculino/feminino) conhecido em 930 de 3802 perfumes.
+- Curadoria externa lote-02-nacionais: 12 registro(s) com campos pendentes e 0 pendente(s) por inteiro (tabela acima).
+- Público (masculino/feminino) conhecido em 943 de 3846 perfumes.

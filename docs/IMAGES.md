@@ -1,6 +1,14 @@
 # Imagens de frascos
 
-As miniaturas aparecem nas sugestões de busca, na lista de perfumes selecionados e nas recomendações. Sem imagem autorizada, a interface mostra um **placeholder neutro** (contorno de frasco em dourado suave), sem nenhum aviso de erro.
+> **v1.4.4: fotos desligadas na interface** por decisão do proprietário. `APP_CONFIG.features.bottleImages = false`
+> (`js/config.js`): nenhuma foto, placeholder ou ícone de frasco é renderizado na busca, na seleção ou nas
+> recomendações, e nenhum arquivo de `assets/bottles/` é baixado (o teste e2e confere). Os cards são
+> tipográficos (marca, nome, afinidade, categoria, família, concentração, acordes, notas, clima, ocasiões).
+> O registro de imagens (`data/source/images.json`), os arquivos e as licenças abaixo continuam no projeto;
+> para religar, basta `bottleImages: true`. A pesquisa de novas imagens está suspensa. O gráfico radar e a
+> imagem de compartilhamento do DNA olfativo (Instagram Stories) não mudam.
+
+Quando ligadas, as miniaturas aparecem nas sugestões de busca, na lista de perfumes selecionados e nas recomendações. Sem imagem autorizada, a interface mostra um **placeholder neutro** (contorno de frasco em dourado suave), sem nenhum aviso de erro.
 
 ## Regras
 

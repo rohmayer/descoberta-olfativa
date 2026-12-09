@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "catalogVersion": "2026-10-29+3802+7186c43342",
- "generatedAt": "2026-12-09T19:52:16.826Z",
- "recordCount": 3802,
+ "catalogVersion": "2026-10-29+3846+5610fe305c",
+ "generatedAt": "2026-12-09T21:03:09.445Z",
+ "recordCount": 3846,
  "index": "catalog/index.json",
  "taxonomy": "olfactory-taxonomy.json",
  "shards": [
@@ -36,7 +36,7 @@
   },
   {
    "file": "catalog/shard-007.json",
-   "count": 302
+   "count": 346
   }
  ],
  "sources": [
@@ -58,6 +58,12 @@
    "name": "Curadoria — Adel Perfumes",
    "license": "Curadoria factual permitida",
    "records": 103
+  },
+  {
+   "id": "marca:agua-de-cheiro",
+   "name": "Curadoria — Água de Cheiro",
+   "license": "Curadoria factual permitida",
+   "records": 45
   },
   {
    "id": "marca:amyi",
@@ -123,7 +129,7 @@
    "id": "marca:natura",
    "name": "Curadoria — Natura",
    "license": "Curadoria factual permitida",
-   "records": 170
+   "records": 169
   },
   {
    "id": "marca:nuancielo",
@@ -225,17 +231,17 @@
    "nicho": 678,
    "arabe": 771,
    "artesanal": 11,
-   "nacional": 1227,
+   "nacional": 1271,
    "outra": 170
   },
   "byAudience": {
-   "desconhecido": 2872,
-   "masculino": 500,
-   "feminino": 419,
+   "desconhecido": 2903,
+   "masculino": 506,
+   "feminino": 426,
    "unissex": 11
   },
-  "withPopularityBR": 184,
+  "withPopularityBR": 218,
   "withAuthorizedImage": 19,
-  "withPyramid": 2993
+  "withPyramid": 3023
  }
 }

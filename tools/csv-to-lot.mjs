@@ -112,6 +112,12 @@ const CONC_IN_TITLE = [
 ];
 
 const rows = parseCsv(readFileSync(input, 'utf8'));
+const rawNoteSet = (x) => new Set(['Notas de topo', 'Notas de coração', 'Notas de fundo'].flatMap((k) => String(x[k] || '').split(/\s*(?:,|;|\se\s)\s*/)).map(normalize).filter(Boolean));
+function sameRawNotes(a, b) {
+  const A = rawNoteSet(a); const B = rawNoteSet(b);
+  if (A.size < 4 || B.size < 4) return false;
+  return [...A].filter((x) => B.has(x)).length / Math.min(A.size, B.size) >= 0.8;
+}
 const sameName = new Map();
 for (const r of rows) { const k = `${normalize(r.Marca)}|${normalize(r.Perfume)}`; sameName.set(k, (sameName.get(k) || 0) + 1); }
 
@@ -127,7 +133,11 @@ const records = rows.map((r, i) => {
   // Mesmo nome na mesma marca com público diferente (Biografia Feminino × Masculino): versões distintas.
   const baseName = (x) => normalize(x.Perfume.replace(/\bminiatura\b/gi, ' '));
   const twins = rows.filter((x) => normalize(x.Marca) === normalize(brand) && baseName(x) === baseName(r));
-  if (twins.length > 1 && new Set(twins.map((x) => normalize(x['Gênero']))).size > 1 && audience && !normalize(name).includes(audience)) {
+  // Só são versões distintas se as notas também diferem. Mesmas notas com público diferente = o mesmo perfume
+  // com público contraditório na planilha (ex.: Essencial Oud "Feminino" × miniatura "Masculino"): não separa.
+  const otherGender = twins.filter((x) => normalize(x['Gênero']) !== normalize(r['Gênero']));
+  const genderSplit = otherGender.length > 0 && otherGender.some((x) => !sameRawNotes(x, r));
+  if (twins.length > 1 && genderSplit && audience && !normalize(name).includes(audience)) {
     name = `${name} ${audience === 'feminino' ? 'Feminino' : audience === 'masculino' ? 'Masculino' : 'Unissex'}`;
     stats.renamed.push(`${brand} ${r.Perfume} → ${name}`);
   }
@@ -211,6 +221,7 @@ for (let i = records.length - 1; i >= 0; i--) {
   }
 }
 const noteSet = (x) => new Set([x.top_notes, x.heart_notes, x.base_notes, x.notes].join(';').split(';').map(normalize).filter(Boolean));
+const overlap = (A, B) => (!A.size || !B.size ? 0 : [...A].filter((x) => B.has(x)).length / Math.min(A.size, B.size));
 const keep = [];
 for (const rec of records) {
   // Nome sem palavras que não distinguem perfumes ("Edição Limitada", "2 unidades", "Woman"); concentração e
@@ -220,7 +231,12 @@ for (const rec of records) {
     .filter((w) => w && !NON_DISTINGUISHING.has(w) && !/^\d+$/.test(w)).join(' ');
   const compat = (a, b) => !a || !b || a === b;
   const twin = keep.find((k) => normalize(k.brand) === normalize(rec.brand) && core(k) === core(rec)
-    && compat(concentrationFromLabel(k.concentration), concentrationFromLabel(rec.concentration)) && compat(k.audience, rec.audience));
+    && compat(concentrationFromLabel(k.concentration), concentrationFromLabel(rec.concentration))
+    && (compat(k.audience, rec.audience) || (noteSet(k).size >= 4 && overlap(noteSet(k), noteSet(rec)) >= 0.8)));
+  if (twin && twin.audience && rec.audience && twin.audience !== rec.audience) {
+    // Mesmo perfume (mesmas notas) com públicos diferentes na planilha: o público fica pendente.
+    twin.conflicts.push({ field: 'audience', note: `a planilha informa públicos diferentes (${twin.audience} e ${rec.audience}) para o mesmo perfume, com as mesmas notas` });
+  }
   if (twin) {
     const a = noteSet(twin); const b = noteSet(rec);
     const inter = [...a].filter((x) => b.has(x)).length;
@@ -243,6 +259,24 @@ for (const rec of records) {
   keep.push(rec);
 }
 
+// A mesma pirâmide (4+ notas das colunas da planilha) em perfumes de NOMES diferentes da mesma marca é
+// provável cópia entre linhas (ex.: Kaiak Extremo × Kaiak Urbe). Sem conferir a página oficial, não dá para
+// saber qual linha está certa: as notas de todos os envolvidos ficam pendentes.
+const columnNotes = (x) => new Set([x.top_notes, x.heart_notes, x.base_notes].join(';').split(';').map(normalize).filter(Boolean));
+const copiedPyramids = [];
+for (const a of keep) {
+  const A = columnNotes(a);
+  if (A.size < 4) continue;
+  // Um nome contido no outro ("Lily" × "Splash Lily") é outra versão da mesma fragrância: mesma pirâmide é esperada.
+  const words = (x) => normalize(x.name).split(' ').filter((w) => w && !NON_DISTINGUISHING.has(w));
+  const nested = (x, y) => { const X = words(x); const Y = new Set(words(y)); return X.every((w) => Y.has(w)); };
+  const same = keep.filter((b) => b !== a && normalize(b.brand) === normalize(a.brand) && columnNotes(b).size === A.size
+    && [...columnNotes(b)].every((n) => A.has(n)) && !nested(a, b) && !nested(b, a));
+  if (!same.length) continue;
+  a.conflicts.push({ field: 'notes', note: `mesma pirâmide de ${same.map((b) => `"${b.name}"`).join(', ')} na planilha (possível cópia entre linhas); página oficial não conferida` });
+  copiedPyramids.push(`${a.brand} ${a.name} = ${same.map((b) => b.name).join(', ')}`);
+}
+
 const lot = {
   title: 'Lote 02 — planilha de perfumes nacionais (grandes marcas)',
   date: new Date().toISOString().slice(0, 10),
@@ -257,5 +291,6 @@ writeFileSync(output, `${JSON.stringify(lot, null, 2)}\n`);
 console.log(`${records.length} linhas → ${keep.length} registros em ${rel}; fora do lote: ${excluded.length} (${excluded.map((e) => `${e.brand} ${e.name} [${e.reason}]`).join(' | ')})`);
 console.log(`notas reconhecidas na descrição oficial (sem notas estruturadas): ${stats.fromDescription} (com etapas rotuladas: ${stats.pyramidFromDescription || 0})`);
 console.log(`renomeados por público: ${stats.renamed.join(' | ') || '—'}`);
+console.log(`pirâmides repetidas entre nomes diferentes (notas pendentes): ${copiedPyramids.join(' | ') || '—'}`);
 console.log(`conflitos de concentração: ${stats.concentrationConflicts.length}`);
 for (const c of stats.concentrationConflicts) console.log(`  ${c}`);

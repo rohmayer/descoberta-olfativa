@@ -18,27 +18,27 @@
     "file": "data/source/coverage-sample-complementar.json",
     "version": "2026-12-09",
     "total": 200,
-    "local": 135,
+    "local": 136,
     "scento-api": 69,
     "10ml": 132,
-    "combined": 164,
-    "anywhere": 165,
-    "shownWithoutTarget": 15
+    "combined": 165,
+    "anywhere": 166,
+    "shownWithoutTarget": 14
    }
   ],
   "catalog": {
-   "fragrances": 3802,
-   "brands": 265,
-   "withFullPyramid": 2861,
-   "withAnyNotes": 3281,
-   "withFamily": 2326,
-   "withConcentration": 2055,
+   "fragrances": 3846,
+   "brands": 266,
+   "withFullPyramid": 2881,
+   "withAnyNotes": 3311,
+   "withFamily": 2357,
+   "withConcentration": 2094,
    "withImage": 19,
-   "sufficient": 1915,
+   "sufficient": 1933,
    "recentSince2022": 52,
    "byProvider": {
     "scento-db": 1477,
-    "catálogo por marca": 1614,
+    "catálogo por marca": 1658,
     "fragrance-hunter": 590,
     "wikidata": 121
    },
@@ -48,7 +48,7 @@
     "nicho": 678,
     "arabe": 771,
     "artesanal": 11,
-    "nacional": 1227,
+    "nacional": 1271,
     "outra": 170
    }
   }
@@ -6528,12 +6528,18 @@
      "segment": "nacional",
      "audience": "masculino",
      "local": {
-      "inCatalog": false,
-      "position": null,
-      "top": "Essencial Oud Feminino — Natura",
-      "shownWhenAbsent": 5
+      "inCatalog": true,
+      "position": 1,
+      "top": "Essencial Oud — Natura",
+      "shownWhenAbsent": 0
      },
-     "localInfo": null,
+     "localInfo": {
+      "notes": true,
+      "pyramid": true,
+      "family": true,
+      "concentration": "deo-parfum",
+      "image": false
+     },
      "ext": {
       "scento-api": {
        "status": "ok",
@@ -6557,12 +6563,12 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 5,
+      "position": 1,
+      "via": "local",
+      "shown": 4,
       "remoteQueried": false
      },
-     "anywhere": false
+     "anywhere": true
     },
     {
      "query": "imensi eudora",

@@ -40,9 +40,11 @@ Quando os termos não puderam ser lidos, a fonte fica como **Não verificada** e
 | Maison Viegas, French Avenue | Uso restrito (termos proíbem reprodução/uso sem autorização) | Só nome, marca e concentração; notas e família com direitos pendentes |
 | Paris Corner (loja oficial) | Curadoria factual permitida | **Ativa**: 255 perfumes |
 | Mahogany | Não verificada (termos só carregam por script) | Nenhuma |
-| Água de Cheiro | Não verificada (produtos em domínio não liberado) | Nenhuma |
+| Água de Cheiro (aguadecheiro.com.br, v1.4.4) | Curadoria factual permitida (restrições: imagens, textos) | **Ativa**: fatos das páginas de produto pelo coletor (domínio raiz liberado na v1.4.4) |
+| Planilha de perfumes nacionais do proprietário (v1.4.4): Natura, O Boticário, Jequiti, Avon, Eudora | Dado do proprietário compilado das páginas oficiais; não é autorização automática | **Ativa**: revisão por campo, `verification.status: parcial`; páginas oficiais **não conferidas** (HTTP 403 ou domínio não liberado). Preço, descrições, estimativas e "Inspirado em" não usados |
 | ZARA (zara.com) | Não verificada | Nenhuma: verificação anti-robô |
-| Natura, O Boticário, Eudora, Granado, Phebo, Avatim, Nuancielo, ZARA | Acesso recusado (HTTP 403); termos não lidos — tratados como restritos (imagens, textos, coleta automatizada) | Nenhuma coleta; só registros pontuais do lote 01 e da curadoria anterior (ver `docs/BRAND-AUTHORIZATIONS.md`) |
+| Natura, O Boticário, Eudora, Granado, Phebo, Avatim, Nuancielo, ZARA | Acesso recusado (HTTP 403); termos não lidos — tratados como restritos (imagens, textos, coleta automatizada) | Nenhuma coleta; registros do lote 01 e, para Natura, O Boticário e Eudora, da planilha do proprietário (v1.4.4) |
+| Jequiti, Avon (v1.4.4) | Não verificada (domínios não liberados; nenhuma coleta) | Só os registros da planilha do proprietário. Avon é casa norte-americana (categoria "outra"), recomendável normalmente |
 | Popularidade no Brasil (`popularity-br.json`) | Curadoria editorial própria, pendente de revisão | **Ativa**: só desempate entre afinidades próximas |
 | Registro manual do usuário | Dado do próprio usuário | **Ativo**: identificado como "Informado por você" |
 
@@ -50,7 +52,7 @@ Quando os termos não puderam ser lidos, a fonte fica como **Não verificada** e
 
 | Campo | Registro |
 |---|---|
-| Ferramenta | `tools/collect-store-facts.mjs` (lógica em `tools/lib/store-facts.mjs`; testes em `tests/store-facts.test.mjs` com páginas fictícias) |
+| Ferramenta (v1.4.4: + Água de Cheiro; rótulos de etapa na mesma linha, "Família Olfativa: … Topo: … Corpo: … Fundo: …", são separados) | `tools/collect-store-facts.mjs` (lógica em `tools/lib/store-facts.mjs`; testes em `tests/store-facts.test.mjs` com páginas fictícias) |
 | Plataformas | Nuvemshop (páginas de produto do sitemap) e Shopify (`/products.json`, interface pública da loja) |
 | Quando roda | Só para casas com `sourcePolicy.classification` sem restrição de coleta automatizada ou de uso (`coleta-automatizada`, `uso-nao-aprovado` impedem a coleta) |
 | Cuidados | robots.txt respeitado; uma página a cada 1,5 s; para no primeiro HTTP 403 ou 429, sem contornar; cache em `private/coleta/cache` (fora do Git) |
@@ -239,7 +241,9 @@ Cobertura extra da API em relação ao dataset: o OpenAPI informa "1,600+" perfu
 | Lattafa | lattafa.com · lattafastore.com.br | 2026-12-09: HTTP 403 e HTTP 451 | Autorização pendente (base local + 10ML) |
 | Sapientiae Niche | https://www.sapientiaeniche.com.br | página protegida por senha (loja fechada) | Não verificada |
 | Eudora, Phebo, Avatim | sites oficiais | HTTP 403 | Não verificada |
-| Mahogany, Água de Cheiro | sites oficiais | HTTP 200, sem link para termos de uso | Não verificada |
+| Mahogany | site oficial | HTTP 200; termos só carregam por script | Não verificada |
+| Água de Cheiro | https://aguadecheiro.com.br (domínio raiz; o "www" só redireciona) | 2026-12-09: loja Nuvemshop, sem termos de uso publicados; política de trocas sem cláusula sobre reprodução; robots.txt permite produtos | Curadoria factual permitida (v1.4.4) |
+| Jequiti | https://www.jequiti.com.br | domínio não liberado; nada acessado | Não verificada (dados só da planilha do proprietário) |
 | L'Occitane au Brésil | https://br.loccitaneaubresil.com | termos lidos (ver ficha) | Curadoria permitida |
 
 O bloqueio 403 não foi contornado. Caminhos possíveis, por marca:
@@ -270,6 +274,14 @@ O bloqueio 403 não foi contornado. Caminhos possíveis, por marca:
 
 ## Curadoria externa (lotes)
 
+**Lote 02 — planilha nacional do proprietário (v1.4.4)**: 598 linhas (Natura 192, O Boticário 146, Jequiti 111,
+Avon 81, Eudora 68). Convertida por `tools/csv-to-lot.mjs` para um lote privado (`private/`, fora do Git) e
+revisada por campo: 562 novos completos, 8 parciais (concentração em conflito com o título do produto), 4 já
+existentes (não reaplicados: Club 6, Egeo Bomb Black, Kaiak, Kaiak Urbe), 20 linhas do mesmo perfume (outro
+volume, miniatura, edição limitada, embalagem de presente, outro nome) e 4 rejeitadas (1 kit com vários
+perfumes, 3 perfumes capilares). Resumo público em `data/source/curation-status.json`. Checagem ao vivo na
+Scento/10ML: ver `docs/PROGRESS.md`.
+
 Lotes de registros pesquisados um a um, com a fonte de cada um, entregues ao proprietário para revisão de direitos. Procedimento e formato em `docs/DATA.md` ("Lote de curadoria externa"); situação de cada registro em `docs/CATALOG-COVERAGE.md`.
 
 **Lote 01 (2026-12-09)**: 27 registros de 19 casas (17 nacionais e nicho brasileiro, 3 árabes, ZARA). **Incorporados: 0. Pendentes: 27.** Todos chegaram com `license: null` e `review_status: pending_reuse_review`, e nenhuma das 19 casas tem política que permita reutilização (15 "Não verificada", Azza "Autorização pendente", French Avenue, Paris Corner e Rayhaan sem ficha); Nuancielo vem ainda de fonte secundária. O arquivo bruto e a conversão ficam fora do repositório. Nenhum duplicado na base local, nas fichas por marca nem na Scento/10ML ao vivo. Se autorizado, o lote cobriria 1 busca da amostra original e 6 da complementar da auditoria (hoje nacionais 0/25).
@@ -281,6 +293,8 @@ Para as fontes pendentes, o proprietário pode usar o modelo de `docs/AUTHORIZAT
 Neste ambiente (Claude Code na nuvem), o proprietário autorizou um ambiente dedicado, `descoberta-olfativa`, com estes domínios liberados: `www.scento.com`, `www.fragrantica.com`, `www.chanel.com`, `www.natura.com.br`, `www.boticario.com.br` e `www.granado.com.br`. Na Fase 3 entraram `www.zara.com`, `en.wikipedia.org`, `pt.wikipedia.org`, `commons.wikimedia.org`, `upload.wikimedia.org` e os sites das marcas brasileiras (`www.lab8.com.br`, `www.azzaparfums.com.br`, `www.nuancielo.com.br`, `www.amyi.com.br`, `www.intheboxperfumes.com.br`, `www.adelperfumes.com.br`, `www.maisonviegas.com.br`, `www.theraperfumes.com.br`, `www.sapientiaeniche.com.br`, `www.eudora.com.br`, `www.phebo.com.br`, `www.mahogany.com.br`, `br.loccitaneaubresil.com`, `www.avatim.com.br`, `www.aguadecheiro.com.br`).
 
 Na Fase 4 entraram `query.wikidata.org`, `www.wikidata.org`, `world.openbeautyfacts.org`, `static.openbeautyfacts.org`, `images.openbeautyfacts.org`, `parfumbible.com` e `fragrancehunter.ai`. Na v1.4 entraram `mcp.10ml.com` e `10ml.com` (10ML Fragrance Index), `rohmayer.github.io` (conferência da versão publicada) e os domínios informados pelo proprietário (`www.useadel.com.br`, `www.theracosmeticos.com.br`, `uk.shopfrenchavenue.com`, `lattafa.com`, `www.lattafastore.com.br`), usados só para ler termos e avisos legais, e `chat.whatsapp.com` (conferência do link do grupo de ofertas).
+
+Na v1.4.4 entrou `aguadecheiro.com.br` (domínio raiz da Água de Cheiro, onde ficam os produtos), a pedido do proprietário.
 
 Domínios que ainda faltam, **só depois de o proprietário confirmar que são oficiais**: `amyi.co`, `intheboxperfumes.com.br`, `maisonviegas.com.br` e os domínios reais de Adel Perfumes e Thera Perfumes.
 Para incluir outros domínios (por exemplo, os sites oficiais das demais marcas), use o menu do ambiente na barra de título da sessão: **Edit → Network access → Allowed domains**. As instruções estão em https://code.claude.com/docs/en/cloud-environments#network-access.

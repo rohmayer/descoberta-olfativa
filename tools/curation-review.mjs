@@ -68,7 +68,10 @@ const lotMethods = new Set(lot.records.map((r) => r.verification_method).filter(
 const appliedFromLot = new Set(brandFiles.flatMap((b) => (b.data.records || [])
   .filter((r) => lotMethods.has(r.verification?.method) && (r.sources || []).some((x) => lotUrls.has(x.url)))
   .map((r) => `${normalize(r.brand || b.data.brand)}|${normalize(r.name)}|${r.concentration || ''}`)));
-const fromThisLot = (r) => appliedFromLot.has(`${normalize(r.brand)}|${normalize(r.name)}|${r.concentration || ''}`);
+// No catálogo publicado, a origem é reconhecida pela URL E pelo título da fonte gravado por este lote.
+const lotSources = new Set(lot.records.filter((r) => r.url && r.source_title).map((r) => `${r.url}|${r.source_title}`));
+const fromThisLot = (r) => appliedFromLot.has(`${normalize(r.brand)}|${normalize(r.name)}|${r.concentration || ''}`)
+  || (r.source?.sources || []).some((x) => lotSources.has(`${x.url}|${x.title}`));
 const known = [
   ...catalog.map((r) => ({ name: r.name, brand: r.brand, concentration: r.concentration || null, aliases: r.aliases || [], noteIds: Object.values(r.notes || {}).flat(), where: fromThisLot(r) ? `este lote (já aplicado, ${r.id})` : `catálogo (${r.id})` })),
   ...brandFiles.flatMap((b) => (b.data.records || []).filter((r) => !['verificado', 'parcial'].includes(r.verification?.status))

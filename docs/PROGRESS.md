@@ -4,28 +4,30 @@ Arquivo para retomar o trabalho em outra sessão sem reconstruir o contexto. Atu
 
 Última atualização: **2026-12-09**. Branch: `claude/sharp-wozniak-o300tb`. PR: rohmayer/descoberta-olfativa#1 (para `main`, ainda não mesclado).
 
-## Estado atual (v1.3.0, Fase 4: expansão do catálogo)
-
-A especificação completa da "Fase 4" não chegou nesta conversa; foi executada a "Diretriz complementar obrigatória" de expansão do catálogo, que a complementa.
+## Estado atual (v1.4.0, Fase 4 consolidada)
 
 | Item | Situação |
 |---|---|
-| Catálogo | ✔ 1.489 → 2.095 perfumes, 162 → 187 casas. Fragrance Hunter (CC BY 4.0) +606 perfumes "parciais"; Wikidata (CC0) completa ano e perfumistas |
-| Imagens | ✔ 1 → 14 (13 do Open Beauty Facts, CC BY-SA 3.0, conferidas uma a uma) |
-| Busca | ✔ Apelidos de marca, nomes compactos, nome sem a marca |
-| Auditoria | ⚠ 80/100 da amostra brasileira (meta 95%). Nacionais: 1 de 13. Os 20 ausentes não estão em nenhuma fonte autorizada. `docs/COVERAGE-AUDIT.md` |
-| Atualização contínua | ✔ `npm run update:sources`, `npm run import:check`, workflow manual (sem agendamento) |
-| Fontes pendentes | Fragplace, Fraganty, ScentRev, Noteboxd (chaves do proprietário), Azza e marcas nacionais (autorização). Ver `docs/DATA-SOURCES.md` |
-| Testes | ✔ 105 unitários e de integração; e2e completo aprovado |
-| Publicação | PR atualizado; **não mesclado** |
+| Versão publicada | ✔ Rodapé com versão do app e do catálogo; catálogo com hash de conteúdo; service worker com rede primeiro para o catálogo |
+| Busca | ✔ Relevância igual para todas as fontes; testes negativos (Egeo Bomb Black, Amouage Outlands, Queen of Arabia, Vulcan…) |
+| 10ML Fragrance Index | ✔ Ao vivo (busca e candidatos), com crédito; nada importado para o GitHub. Alto volume: pedir a contact@10ml.com (modelo em `docs/PROVIDERS.md`) |
+| Outros provedores | ⏸ Fraganty, ScentRev, Noteboxd, Fragplace, Fragella: dependem de chave do proprietário e de proxy. Perfume Picks, ScentVerdict, Parfica: só MCP |
+| Marcas brasileiras, ZARA, Chanel, Lattafa, French Avenue | ⏸ Dependem de autorização: `docs/BRAND-AUTHORIZATIONS.md` (tabela e modelos). Nenhuma mensagem enviada |
+| Interface | ✔ Presença da fragrância, sem confiança, sem faixa de público, sem "Externo", cartões objetivos, aviso de afinidade, painel lateral fixo |
+| Catálogo | ✔ 2.085 perfumes, 187 casas (10 duplicados do Fragrance Hunter removidos); 18 notas resolvidas |
+| Imagens | ⚠ 14 (nenhuma fonte nova com licença verificável) |
+| Popularidade | ⚠ 180 fragrâncias em curadoria editorial pendente de revisão; sem dados autorizados novos. Desempate aplicado na lista geral e em cada aba |
+| Auditoria | ⚠ Meta de 95% não atingida. Amostra original (100): base local 82%, combinado com Scento e 10ML 86%. Amostra complementar (200, 8 segmentos): local 57%, combinado 72,5%; nacionais 0/25 em todas as fontes (dependem de autorização). `docs/COVERAGE-AUDIT.md` |
+| Testes | ✔ 119 unitários e de integração; e2e 173/173 (Playwright, emulação; não houve teste em aparelho físico) |
+| Publicação | PR atualizado; **não mesclado**. O Pages publica a branch do PR |
 
-### Próximos lotes (Fase 4)
+### Próximos passos (v1.4)
 
-1. **Marcas nacionais** (maior lacuna: Natura, O Boticário, Eudora, Granado). Caminho: autorização das marcas ou planilha autorizada pelo `npm run import:check`.
-2. **Chaves gratuitas** que dependem do proprietário: Fraganty (por e-mail) e Fragplace (RapidAPI). Com a chave, avaliar termos de armazenamento antes de importar; a chave nunca vai para o site.
-3. **Ausentes de casas internacionais** na amostra: Light Blue Pour Homme, The Most Wanted, Blue Seduction, Ferrari Black, Fantasy, Bade'e Al Oud Oud for Glory. Aguardar novas versões do Fragrance Hunter (`npm run update:sources`) ou outra fonte aberta.
-4. **Notas sem correspondência** do Fragrance Hunter (18, como berry e chili-pepper): incluir sinônimos na taxonomia só quando forem equivalentes.
-5. **Imagens**: novas fotos do Open Beauty Facts e do Commons, uma a uma; fotos próprias do Roger sob licença aberta.
+1. **Roger:** decidir os pedidos de autorização (`docs/BRAND-AUTHORIZATIONS.md`) e, se quiser, o pedido à 10ML para alto volume ou cópia no repositório.
+2. **Roger:** se quiser ativar um provedor com chave, criar a conta, guardar a chave num proxy próprio (nunca no site) e seguir `docs/PROVIDERS.md`.
+3. **Roger:** revisar `data/source/popularity-br.json` e mudar `reviewStatus` para `revisado`.
+4. Repetir a medição ao vivo de tempos em tempos: `npm run audit:live` e `npm run build:catalog`.
+5. Imagens: fotos próprias sob licença aberta ou autorização das marcas.
 
 ## Histórico: v1.2.0, Fase 3
 
@@ -64,13 +66,17 @@ npm run test:live       # Scento API ao vivo (precisa de rede para www.scento.co
 ```
 
 ```bash
+npm run audit:live      # mede Scento e 10ML ao vivo para a auditoria (cerca de 1 hora, ritmo lento)
+```
+
+```bash
 NODE_PATH=$(npm root -g) npm run test:e2e
 ```
 
 ## Próximos passos (em ordem)
 
 1. **Roger:** revisar `data/source/popularity-br.json` (níveis por fragrância) e mudar `reviewStatus` para `revisado` quando concluir.
-2. **Roger:** criar o grupo de ofertas e colocar o link https em `js/config.js` → `offersGroupUrl`. A seção aparece sozinha.
+2. ✔ Grupo de ofertas configurado em `js/config.js` (`offersGroupUrl`).
 3. **Autorizações** (modelo em `docs/AUTHORIZATION-REQUEST-TEMPLATE.md`, envio é decisão do proprietário): Azza Parfums (dados prontos para entrar), Chanel (dados e imagens), Natura, O Boticário, Granado; incluir o pedido de imagens de frascos.
 4. **Domínios a confirmar** antes de liberar na rede: Amyi (`amyi.co`?), In The Box (`intheboxperfumes.com.br`), Maison Viegas (`maisonviegas.com.br`), Adel Perfumes e Thera Perfumes (domínios presumidos não existem).
 5. **Mahogany e Água de Cheiro:** sites acessíveis, mas sem termos localizados; ler num navegador e decidir a classificação.
@@ -94,4 +100,7 @@ NODE_PATH=$(npm root -g) npm run test:e2e
 - Fase 4: bases abertas só adicionam perfumes ausentes; nunca substituem a Scento ou a curadoria. Wikidata só completa campos vazios.
 - Fase 4: APIs com chave (Fragplace, Fraganty, ScentRev, Noteboxd) só com chave do proprietário, fora do site, e depois de ler os termos.
 - Fase 4: domínios liberados: Wikidata, Open Beauty Facts, Parfum Bible e Fragrance Hunter.
+- v1.4: a 10ML entra só ao vivo, com crédito; nada copiado para o GitHub sem autorização de redistribuição.
+- v1.4: MCP não é integração do app; serviços só-MCP não entram.
+- v1.4: amostras de auditoria são fixas e nunca editadas; a regra de correspondência está em `tools/audit-match.mjs`.
 - Fase 3: domínios adicionais liberados no ambiente `descoberta-olfativa` (Wikipédia, Commons, ZARA e sites das marcas brasileiras).

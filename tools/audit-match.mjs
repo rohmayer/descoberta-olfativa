@@ -46,8 +46,18 @@ function concFromSuffix(n, base) {
   return { ok: false };
 }
 
+/**
+ * Mesma casa com o nome escrito de outro jeito: "By Kilian" = "Kilian" = "Kilian Paris";
+ * "Initio" = "Initio Parfums Prives"; "Jovoy" = "Jovoy Paris" (a marca esperada seguida de palavras).
+ */
+const bare = (b) => normalize(b).replace(/^by /, '');
+function sameHouse(candidate, expected) {
+  const c = bare(candidate);
+  return expected.some((e) => { const x = bare(e); return c === x || c.startsWith(`${x} `) || x.startsWith(`${c} `); });
+}
+
 export function isTarget(r, t) {
-  if (!t.anyBrand && !t.brands.includes(normalize(r.brand))) return false;
+  if (!t.anyBrand && !sameHouse(r.brand, t.brands)) return false;
   const candidates = [...new Set([r.name, ...(r.aliases || [])].flatMap((x) => nameVariants(x, r.brand)))];
   const bases = [...new Set(t.names.flatMap((x) => nameVariants(x, r.brand)))];
   for (const n of candidates) {

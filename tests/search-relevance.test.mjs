@@ -94,3 +94,26 @@ test('relevância: "for men"/"for women" só reordenam; "for" continua obrigató
   assert.equal(relevanceScore('reflection man', { brand: 'Amouage', name: 'Reflection Woman' }), 0, '"man" faz parte do nome');
   assert.equal((await local.search('burberry touch for men', { limit: 3 })).items[0]?.name, 'Touch');
 });
+
+test('relevância: palavra curta não vira outra por erro de digitação ("zara gardenia" não traz "Paradise Garden")', () => {
+  assert.equal(relevanceScore('zara gardenia', { brand: 'Jean Paul Gaultier', name: 'Le Beau Paradise Garden' }), 0);
+  assert.ok(relevanceScore('savuage', { brand: 'Dior', name: 'Sauvage' }) > 0, 'erros em palavras maiores continuam aceitos');
+});
+
+test('pesquisa: sem resultado exato na base local, as fontes externas também são consultadas e o nome exato vem primeiro', async () => {
+  const { CatalogService } = await import('../js/services/catalog-service.js');
+  const { APP_CONFIG } = await import('../js/config.js');
+  const remote = { id: 'fake', label: 'Fonte', enabled: true, isAvailable: () => true, calls: 0,
+    async search() { this.calls++; return { items: [{ id: 'fake:hawas', name: 'Hawas', brand: 'Rasasi', remote: true, provider: 'fake' }] }; } };
+  const svc = new CatalogService({ providers: { local, remote: [remote], links: [] }, config: APP_CONFIG });
+  const res = await svc.search('hawas');
+  assert.equal(res.items[0].name, 'Hawas', 'o perfume exato vem antes dos flankers locais');
+  const before = remote.calls;
+  await svc.search('sauvage');
+  assert.equal(remote.calls, before, 'com o perfume exato na base local, nenhuma consulta externa extra');
+});
+
+test('pesquisa local: "zara gardenia" não traz "Paradise Garden" (mesma regra de erro de digitação)', async () => {
+  const res = await local.search('zara gardenia', { limit: 5 });
+  assert.equal(res.items.filter((x) => /paradise/i.test(x.name)).length, 0);
+});

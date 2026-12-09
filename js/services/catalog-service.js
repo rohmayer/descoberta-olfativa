@@ -11,7 +11,7 @@
  * o motor de recomendação calcula o ranking final.
  */
 import { normalize } from '../utils/text.js';
-import { parseQuery, relevanceScore } from './relevance.js';
+import { parseQuery, relevanceScore, isExactMatch } from './relevance.js';
 import { BRAND_SEARCH_ALIASES } from './search-index.js';
 
 const dedupeKey = (item) => `${normalize(item.brand)}|${normalize(item.name)}|${item.concentration || ''}`;
@@ -46,8 +46,13 @@ export class CatalogService {
     let items = local.items;
     let total = local.total;
 
+    const parsed = parseQuery(query);
+    const exact = (it) => isExactMatch(parsed, it, BRAND_SEARCH_ALIASES[normalize(it.brand)] || []);
+    // Fontes externas: quando a base local traz poucos resultados OU nenhum é exatamente o perfume pedido
+    // (ex.: "hawas" trazendo só "Hawas Ice"; "opium ysl" trazendo só "Black Opium").
     const wantRemote = includeRemote === true
-      || (includeRemote === 'auto' && offset === 0 && local.total < this.config.search.remoteThreshold && normalize(query).length >= this.config.search.remoteMinChars);
+      || (includeRemote === 'auto' && offset === 0 && normalize(query).length >= this.config.search.remoteMinChars
+        && (local.total < this.config.search.remoteThreshold || !local.items.some(exact)));
 
     if (wantRemote) {
       const providers = this.remoteProviders();
@@ -58,7 +63,6 @@ export class CatalogService {
       const settled = await Promise.allSettled(providers.map((p) => p.search(query, { signal })));
       // Mesma regra de relevância textual da base local: fontes externas costumam devolver
       // resultados aproximados (mesma marca, palavra genérica em comum), que são descartados.
-      const parsed = parseQuery(query);
       const relevant = (it) => relevanceScore(parsed, it, BRAND_SEARCH_ALIASES[normalize(it.brand)] || []);
       const seen = new Set(local.items.map(looseKey));
       settled.forEach((res, i) => {
@@ -81,6 +85,9 @@ export class CatalogService {
         }
       });
     }
+
+    // Nome exato primeiro (de qualquer fonte), depois os demais na ordem de relevância.
+    if (wantRemote) items = [...items.filter(exact), ...items.filter((it) => !exact(it))];
 
     // Deduplicação final (mesma marca, nome e concentração).
     const unique = new Map();

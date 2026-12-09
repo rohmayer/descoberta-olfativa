@@ -1,5 +1,19 @@
 # Registro de alterações
 
+## 1.4.0 — 2026-12-09 (Fase 4 consolidada)
+
+- **Busca**: a mesma regra de relevância vale para a base local, a Scento e a 10ML. Todas as palavras distintivas precisam corresponder; só a marca ou uma palavra genérica em comum não bastam ("egeo bomb black" não traz Black Opium; "amouage outlands" só traz Outlands; "queen of arabia" não traz Queen of Silk). Concentração e "for men/for women" só reordenam. Sem resultado relevante, a tela diz "não encontrado" e oferece o cadastro manual. Testes negativos incluídos.
+- **10ML Fragrance Index** integrada ao vivo (gratuita, sem chave, uso comercial e cache permitidos): busca e candidatos de recomendação, com o crédito "Data: 10ML Fragrance Index" em cada perfume. Nada é copiado para o GitHub. Casas que a 10ML não cobre (HTTP 400) não suspendem a fonte.
+- **Presença da fragrância** substitui "intensidade" em todo o app (Discreta, Equilibrada, Marcante, Muito marcante, Depende da ocasião), com frases naturais por resposta; testes salvos com os valores antigos são migrados.
+- **Resultado mais limpo**: sem "Confiança da análise" (só uma orientação quando há poucos dados), sem a faixa sobre público desconhecido, sem a etiqueta "Externo". Perfumes sem público conhecido nunca são excluídos.
+- **Cartões de recomendação objetivos**: imagem, nome, marca, afinidade; categoria, família e concentração (quando conhecidas); acordes, notas, clima e ocasiões, com estimativas identificadas; fonte num detalhe expansível. Aviso fixo sobre afinidade e decants.
+- **Conversão**: painel lateral fixo (`position: sticky`) a partir de 1100 px com o grupo gratuito de ofertas no WhatsApp e o Instagram; nas telas menores, os mesmos cards uma vez, depois das recomendações. Sem pop-ups e sem enviar dados do visitante.
+- **Versão publicada**: rodapé com versão do app e do catálogo; a versão do catálogo é um hash do conteúdo, e o service worker busca o catálogo na rede primeiro e troca o cache a cada publicação.
+- **Catálogo**: 2.095 → 2.085 perfumes, removendo 10 duplicados do Fragrance Hunter que repetiam registros da Scento com a marca no nome ("Homme Intense" = "Dior Homme Intense"); nenhuma fragrância perdida. As 18 notas sem correspondência foram resolvidas: 5 sinônimos verificados e 13 matérias distintas (nenhuma fusão de materiais diferentes).
+- **Auditoria de cobertura** ampliada: amostra original de 100 itens (inalterada) + amostra complementar fixa de 200 itens em 8 segmentos (25 cada), medidas na base local, na Scento, na 10ML e no combinado (`docs/COVERAGE-AUDIT.md`, `npm run audit:live`). Combinado: 86% da amostra original e 72,5% da complementar (meta de 95% não atingida; nacionais dependem de autorização). A busca agora consulta as fontes externas também quando a base local não tem o nome exato (ex.: "hawas" só com "Hawas Ice"), e palavras curtas não viram outras por erro de digitação.
+- **Documentação**: autorizações por marca com modelos individualizados (`docs/BRAND-AUTHORIZATIONS.md`), procedimento e proteção de chaves dos provedores e diferença entre MCP e integração do app (`docs/PROVIDERS.md`), fontes, imagens e metodologia atualizadas.
+- Testes: 119 unitários e de integração; e2e completo (173 verificações) aprovado, em navegador emulado (Playwright), não em aparelhos físicos.
+
 ## 1.3.0 — 2026-12-09 (Fase 4: expansão do catálogo)
 
 - **Catálogo**: 1.489 → 2.095 perfumes e 162 → 187 casas. Nova base aberta **Fragrance Hunter** (CC BY 4.0): +606 perfumes como "dados parciais", com a página de origem de cada lista de notas. Nunca substitui a Scento nem a curadoria por marca.

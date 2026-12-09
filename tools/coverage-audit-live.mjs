@@ -3,6 +3,8 @@
  * Medição AO VIVO das fontes externas para a auditoria de cobertura.
  *
  * Executar:  npm run audit:live   (depois: npm run build:catalog, que regenera docs/COVERAGE-AUDIT.md)
+ * Opção --somente-detalhes: reaproveita o retrato gravado e só busca o detalhe dos perfumes esperados
+ * que ainda não o têm (útil quando a regra de correspondência da auditoria muda).
  *
  * Para cada busca das duas amostras fixas (coverage-sample-br.json e coverage-sample-complementar.json),
  * consulta a Scento Perfume API e a 10ML Fragrance Index exatamente como o app faz (mesma busca, mesmo
@@ -35,8 +37,32 @@ const providers = [
 for (const p of providers) p.setContext({ taxonomy, model });
 
 const items = [...readJson('data/source/coverage-sample-br.json').items, ...readJson('data/source/coverage-sample-complementar.json').items];
-const responses = {};
-const details = {};
+const OUT = join(ROOT, 'data', 'catalog', 'coverage-audit-live.json');
+const detailsOnly = process.argv.includes('--somente-detalhes');
+const previous = detailsOnly ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
+const responses = previous?.responses || {};
+const details = previous?.details || {};
+if (detailsOnly) {
+  let added = 0;
+  for (const item of items) {
+    const target = parseTarget(item);
+    for (const p of providers) {
+      const hit = responses[item[0]]?.[p.id]?.items.find((r) => isTarget(r, target));
+      if (!hit || hit.id in details) continue;
+      await sleep(800);
+      const d = await p.getById(hit.id).catch(() => null);
+      details[hit.id] = d ? {
+        notes: ['top', 'heart', 'base', 'flat'].some((t) => (d.notes?.[t] || []).length),
+        pyramid: ['top', 'heart', 'base'].every((t) => (d.notes?.[t] || []).length),
+        family: Boolean(d.family), concentration: d.concentration || null, image: Boolean(d.image),
+      } : null;
+      added++;
+    }
+  }
+  writeFileSync(OUT, JSON.stringify({ ...previous, details }, null, 0));
+  console.log(`Detalhes adicionados: ${added}`);
+  process.exit(0);
+}
 let i = 0;
 for (const item of items) {
   const [query] = item;
@@ -74,6 +100,6 @@ const out = {
   providers: providers.map((p) => ({ id: p.id, label: p.label })),
   responses, details,
 };
-writeFileSync(join(ROOT, 'data', 'catalog', 'coverage-audit-live.json'), JSON.stringify(out, null, 0));
+writeFileSync(OUT, JSON.stringify(out, null, 0));
 const errors = Object.values(responses).flatMap((r) => Object.values(r)).filter((r) => r.status !== 'ok').length;
 console.log(`Buscas: ${Object.keys(responses).length} · respostas com erro: ${errors}`);

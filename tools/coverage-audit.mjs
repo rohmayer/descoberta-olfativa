@@ -112,7 +112,7 @@ function sampleSection(L, title, file, sample, rows) {
   L.push(`Ausências reais (o perfume não existe na base local nem nas respostas das fontes externas): **${realAbsent.length}/${n}**.`, '');
   if (live) {
     const bad = rows.filter((r) => !r.combined?.position && r.combined?.shown);
-    L.push(`Buscas em que o visitante veria resultados sem o perfume procurado: ${bad.length ? bad.map((r) => `"${r.query}"`).join(', ') : 'nenhuma'}. (Resultados mostrados nesses casos contêm todas as palavras distintivas da busca — por exemplo outra versão da mesma linha — e não são substituições por marca ou palavra genérica.)`, '');
+    L.push(`Buscas em que o visitante veria resultados sem o perfume procurado: ${bad.length ? bad.map((r) => `"${r.query}"`).join(', ') : 'nenhuma'}. (Os resultados mostrados nesses casos contêm todas as palavras distintivas da busca, exatas ou com pequeno erro de digitação — por exemplo outra versão da mesma linha, a mesma fragrância sem concentração conhecida ou outra grafia do nome, como "Kalemat" —; não são substituições só pela marca ou por uma palavra genérica. Grafias diferentes não contam como encontradas.)`, '');
   }
   const seg = (key, label) => {
     const g = group(rows, key);

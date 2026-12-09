@@ -9,7 +9,7 @@ Plataforma de inteligência olfativa: a pessoa avalia os perfumes que ama, gosta
 - Pronta para o GitHub Pages (caminhos relativos, `.nojekyll`, `index.html` na raiz).
 - Todo o cálculo é feito **no navegador** do usuário; nenhum dado pessoal é coletado.
 
-Publicação: `https://rohmayer.github.io/descoberta-olfativa/` (GitHub Pages, branch `main`, pasta `/`).
+Publicação: `https://rohmayer.github.io/descoberta-olfativa/` (GitHub Pages). Em 09/12/2026 o Pages está publicando a branch do Pull Request (`claude/sharp-wozniak-o300tb`); a configuração não foi alterada. Confira a versão no rodapé do site.
 
 ## Funcionalidades
 
@@ -137,7 +137,7 @@ Para catalogar perfumes de uma marca, edite `data/source/brands/<região>/<marca
 
 ## Publicação no GitHub Pages
 
-O Pages já está configurado para a branch `main`, pasta raiz. Ao mesclar o Pull Request na `main`, o site é publicado automaticamente. Não há etapa de build: os arquivos gerados do catálogo (`data/`) ficam versionados.
+Em 09/12/2026 as implantações do GitHub Pages (`github-pages`) vêm da branch do Pull Request, `claude/sharp-wozniak-o300tb`: cada push nessa branch atualiza o site. A configuração do Pages não foi alterada (isso depende do proprietário, em Settings → Pages). Não há etapa de build: os arquivos gerados do catálogo (`data/`) ficam versionados. Depois de cada publicação, o rodapé mostra a versão do app e do catálogo, e o service worker troca o cache sozinho.
 
 Depois de publicar, coloque o endereço no link da bio do Instagram. Se usar um domínio próprio, atualize `siteUrl`/`siteLabel` em `js/config.js` e as tags `og:` do `index.html`.
 

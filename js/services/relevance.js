@@ -56,9 +56,11 @@ export function tokenQuality(q, t) {
   if (q.length >= 4 && t.includes(q)) return 0.6;
   const budget = typoBudget(q);
   if (budget && q.length >= 4) {
+    // Palavras de 4 letras: erro de digitação só mantendo a primeira letra ("zara" não vira "para").
+    if (q.length === 4 && q[0] !== t[0]) return 0;
     const d = editDistance(q, t, budget);
     if (d <= budget) return 0.7 - 0.15 * d;
-    if (t.length > q.length + 1 && editDistance(q, t.slice(0, q.length), budget) <= Math.min(1, budget)) return 0.5;
+    if (q.length >= 5 && t.length > q.length + 1 && editDistance(q, t.slice(0, q.length), budget) <= Math.min(1, budget)) return 0.5;
   }
   return 0;
 }
@@ -113,4 +115,25 @@ export function compactWords(n) {
     if ((a.length <= 2 || /^\d+$/.test(a)) && (b.length <= 2 || /^\d+$/.test(b))) out.push(a + b);
   }
   return out;
+}
+
+/**
+ * O resultado é exatamente o perfume pedido (o nome, sem a marca, tem as mesmas palavras distintivas da
+ * consulta)? Consulta só com a marca conta como exata. Usado para decidir se vale consultar as fontes
+ * externas mesmo quando a base local já trouxe vários resultados (ex.: "hawas" só com "Hawas Ice").
+ */
+export function isExactMatch(parsed, item, brandAliases = []) {
+  const q = typeof parsed === 'string' ? parseQuery(parsed) : parsed;
+  const nBrand = normalize(item.brand);
+  const brandWords = new Set([...nBrand.split(' '), ...brandAliases].filter(Boolean));
+  const rest = q.hard.filter((t) => !brandWords.has(t));
+  if (!rest.length) return true;
+  const want = [...new Set(rest)].sort().join(' ');
+  const words = (n) => {
+    let s = normalize(n);
+    if (s.startsWith(`${nBrand} `)) s = s.slice(nBrand.length + 1);
+    if (s.endsWith(` ${nBrand}`)) s = s.slice(0, -nBrand.length - 1);
+    return [...new Set(s.split(' ').filter((t) => t && !STOPWORDS.has(t) && !isSoft(t)))].sort().join(' ');
+  };
+  return [item.name, ...(item.aliases || [])].some((n) => words(n) === want);
 }

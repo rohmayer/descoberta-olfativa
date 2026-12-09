@@ -76,10 +76,12 @@ export class SearchIndex {
       for (const t of this.vocabulary) {
         if (out.has(t)) continue;
         if (q.length >= 4 && t.includes(q)) out.set(t, 0.6);
-        else if (budget) {
+        else if (budget && !(q.length === 4 && q[0] !== t[0])) {
+          // Mesma regra de relevance.js: palavra de 4 letras só aceita erro mantendo a 1ª letra,
+          // e o erro sobre prefixo exige 5 letras ou mais ("zara" não vira "para…").
           const d = editDistance(q, t, budget);
           if (d <= budget) out.set(t, 0.7 - 0.15 * d);
-          else if (t.length > q.length + 1) {
+          else if (q.length >= 5 && t.length > q.length + 1) {
             // Erro de digitação em palavra ainda incompleta: compara com o prefixo.
             const dp = editDistance(q, t.slice(0, q.length), budget);
             if (dp <= Math.min(1, budget)) out.set(t, 0.5);

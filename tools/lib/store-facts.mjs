@@ -184,3 +184,35 @@ export function productDescriptionBlock(html, id = '') {
   return rest.slice(0, ends.length ? Math.min(...ends) : 60000);
 }
 
+
+/**
+ * Desempenho DECLARADO pela marca na página do produto (v1.4.5). Hoje reconhece o bloco "Desempenho" da Adel:
+ * "Termômetro de fixação" (níveis com "· até Nh", o nível do produto marcado por "◀") e "Projeção" seguida do rótulo.
+ * Só devolve o que a página marca explicitamente; nada é deduzido da concentração ou das notas.
+ * @returns {{longevity?:{label:string, hoursUpTo?:number}, projection?:{label:string}}|null}
+ */
+export function parseDeclaredPerformance(lines) {
+  const out = {};
+  const i = lines.findIndex((l) => /^term[oô]metro de fixa[cç][aã]o$/i.test(l));
+  if (i >= 0) {
+    for (let j = i + 1; j < Math.min(lines.length, i + 20); j++) {
+      const l = lines[j];
+      if (!l.startsWith('◀')) continue;
+      // "◀" sozinho na linha (rótulo na seguinte) ou "◀ Moderada · até 6h" na mesma linha.
+      const rest = l.slice(1).trim();
+      const label = (rest ? rest.split('·')[0] : lines[j + 1] || '').trim();
+      const hoursLine = rest.includes('·') ? rest : lines[j + (rest ? 1 : 2)] || '';
+      const h = /at[ée]\s*(\d{1,2})\s*h\b/i.exec(rest.includes('·') ? rest : hoursLine);
+      if (label && label.length <= 20 && !/^·/.test(label)) {
+        out.longevity = { label, ...(h ? { hoursUpTo: Number(h[1]) } : {}) };
+      }
+      break;
+    }
+  }
+  const k = lines.findIndex((l) => /^proje[cç][aã]o$/i.test(l));
+  if (k >= 0) {
+    const label = (lines[k + 1] || '').trim();
+    if (label && label.length <= 20) out.projection = { label };
+  }
+  return out.longevity || out.projection ? out : null;
+}

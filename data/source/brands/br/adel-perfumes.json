@@ -97,6 +97,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -191,6 +212,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -273,6 +315,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -349,6 +412,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -439,6 +523,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -517,6 +622,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -624,6 +750,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -716,6 +863,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -805,6 +973,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Suave",
+          "level": "discreta"
         }
       }
     },
@@ -898,6 +1087,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -974,6 +1184,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -1062,6 +1293,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Suave",
+          "level": "discreta"
         }
       }
     },
@@ -1139,6 +1391,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -1235,6 +1508,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -1330,6 +1624,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -1427,6 +1742,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -1516,6 +1852,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -1614,6 +1971,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -1694,6 +2072,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -1805,6 +2204,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -1901,6 +2321,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -1995,6 +2436,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -2086,6 +2548,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -2194,6 +2677,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -2288,6 +2792,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -2380,6 +2905,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -2458,6 +3004,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Suave",
+          "level": "discreta"
         }
       }
     },
@@ -2568,6 +3135,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -2669,6 +3257,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -2746,6 +3355,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -2837,6 +3467,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -2916,6 +3567,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -3004,6 +3676,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -3081,6 +3774,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -3178,6 +3892,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -3268,6 +4003,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -3376,6 +4132,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -3455,6 +4232,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -3549,6 +4347,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -3640,6 +4459,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -3722,6 +4562,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Muito alta",
+          "level": "muito-forte"
         }
       }
     },
@@ -3835,6 +4696,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -3924,6 +4806,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -3995,6 +4898,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -4085,6 +5009,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -4182,6 +5127,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -4272,6 +5238,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -4367,6 +5354,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -4462,6 +5470,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -4554,6 +5583,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -4660,6 +5710,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -4736,6 +5807,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Suave",
+          "level": "discreta"
         }
       }
     },
@@ -4830,6 +5922,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -4919,6 +6032,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -4998,6 +6132,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -5075,6 +6230,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Muito alta",
+          "level": "muito-forte"
         }
       }
     },
@@ -5147,6 +6323,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -5220,6 +6417,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -5301,6 +6519,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -5395,6 +6634,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -5471,6 +6731,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Muito alta",
+          "level": "muito-forte"
         }
       }
     },
@@ -5549,6 +6830,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -5627,6 +6929,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -5701,6 +7024,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -5779,6 +7123,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -5857,6 +7222,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -5928,6 +7314,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -6001,6 +7408,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Suave",
+          "level": "discreta"
         }
       }
     },
@@ -6082,6 +7510,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -6158,6 +7607,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -6237,6 +7707,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -6317,6 +7808,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -6393,6 +7905,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -6468,6 +8001,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -6552,6 +8106,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -6627,6 +8202,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -6708,6 +8304,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -6797,6 +8414,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -6869,6 +8507,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -6963,6 +8622,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -7042,6 +8722,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Suave",
+          "level": "discreta"
         }
       }
     },
@@ -7122,6 +8823,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -7216,6 +8938,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -7306,6 +9049,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -7396,6 +9160,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -7481,6 +9266,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -7555,6 +9361,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -7629,6 +9456,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -7705,6 +9553,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -7780,6 +9649,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -7860,6 +9750,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -7938,6 +9849,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -8013,6 +9945,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Muito alta",
+          "level": "muito-forte"
         }
       }
     },
@@ -8088,6 +10041,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -8166,6 +10140,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -8248,6 +10243,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -8325,6 +10341,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -8401,6 +10438,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Suave",
+          "level": "discreta"
         }
       }
     },
@@ -8478,6 +10536,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Moderada",
+          "hoursUpTo": 6
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -8557,6 +10636,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Extrema",
+          "hoursUpTo": 12
+        },
+        "projection": {
+          "label": "Alta",
+          "level": "forte"
         }
       }
     },
@@ -8636,6 +10736,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -8714,6 +10835,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     },
@@ -8790,6 +10932,27 @@
             "imagens",
             "textos"
           ]
+        },
+        "performance": {
+          "status": "fato-verificado",
+          "basis": "desempenho estimado declarado pela própria marca na página do produto (fixação em horas e projeção), reexpresso em estrutura própria",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "checkedAt": "2026-12-09",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      },
+      "performance": {
+        "longevity": {
+          "label": "Alta",
+          "hoursUpTo": 8
+        },
+        "projection": {
+          "label": "Moderada",
+          "level": "moderada"
         }
       }
     }

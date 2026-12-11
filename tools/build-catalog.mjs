@@ -298,6 +298,8 @@ function fromBrand(r, file, meta) {
     ...(r.familySourceLabel ? { familySourceLabel: r.familySourceLabel } : {}),
     ...(r.collection ? { collection: r.collection } : {}),
     ...(r.unmatchedNotes?.length ? { sourceNotesWithoutMatch: r.unmatchedNotes } : {}),
+    // Desempenho declarado pela marca (informativo; não entra no vetor nem na afinidade).
+    ...(r.performance ? { performance: { ...r.performance, source: 'marca' } } : {}),
     searchOnly: r.dataLevel === 'identificacao',
   };
 }

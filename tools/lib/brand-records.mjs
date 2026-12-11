@@ -12,6 +12,7 @@
  */
 
 import { CONCENTRATIONS } from '../../js/utils/concentration.js';
+import { normalizePerformance } from '../../js/services/performance.js';
 
 export const PRODUCTION_STATUSES = new Set(['verificado', 'parcial']);
 export const ALL_STATUSES = new Set(['verificado', 'parcial', 'pendente', 'nao-verificado', 'rejeitado']);
@@ -35,7 +36,7 @@ export const FIELD_STATUSES = new Set([
 export const APPROVED_FIELD_STATUSES = new Set(['fato-verificado', 'classificacao-editorial', 'estimativa-algoritmica', 'licenca-aberta-verificada', 'autorizacao-expressa-verificada']);
 export const REVIEWABLE_FIELDS = new Set([
   'name', 'brand', 'aliases', 'concentration', 'year', 'perfumers', 'origin', 'collection', 'flankerOf', 'audience', 'notes',
-  'family', 'subfamily', 'familySourceLabel', 'inspiredBy', 'image', 'description',
+  'family', 'subfamily', 'familySourceLabel', 'inspiredBy', 'image', 'description', 'performance',
 ]);
 /** Valor presente no registro para o campo (para impedir publicar um campo pendente). */
 const hasValue = (r, f) => {
@@ -110,6 +111,11 @@ export function validateBrandFile(file, ctx, fileName = '') {
     const validSources = sources.filter((s) => isHttps(s.url) && isDate(s.checkedAt) && SOURCE_TYPES.has(s.type));
     if (sources.length !== validSources.length) recErrors.push('fonte inválida (exige url https, checkedAt AAAA-MM-DD e type conhecido)');
 
+    // Desempenho (v1.4.5): informativo, só o declarado por fonte; exige revisão aprovada do campo.
+    if (r?.performance !== undefined) {
+      if (!normalizePerformance(r.performance)) recErrors.push('performance: sem fixação, projeção ou duração reconhecíveis');
+      if (!APPROVED_FIELD_STATUSES.has(r?.fieldReview?.performance?.status)) recErrors.push('performance: exige fieldReview.performance aprovado');
+    }
     for (const [f, rev] of Object.entries(r?.fieldReview || {})) {
       if (!REVIEWABLE_FIELDS.has(f)) recErrors.push(`fieldReview: campo desconhecido "${f}"`);
       if (!FIELD_STATUSES.has(rev?.status)) recErrors.push(`fieldReview.${f}: situação inválida "${rev?.status}"`);

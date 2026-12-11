@@ -155,7 +155,21 @@ Origem geográfica (`origin`), posicionamento de mercado e categoria de recomend
 
 ### Cartão de recomendação (v1.4)
 
-Objetivo, sem parágrafos longos: imagem (ou placeholder), nome, marca e afinidade; etiquetas de categoria, família e concentração (só quando o dado existe — nada é inventado); e as características **acordes, notas, clima e ocasiões**, com as estimativas do algoritmo identificadas. A origem dos dados fica num detalhe expansível ("Fonte dos dados"). Abaixo das recomendações, o aviso fixo: "O índice de afinidade mede semelhança olfativa com seu perfil e não é garantia de satisfação. Antes de comprar um frasco completo, experimente um decant/amostra fracionada para entender o comportamento na sua pele."
+Objetivo, sem parágrafos longos: imagem (ou placeholder), nome, marca e afinidade; etiquetas de categoria, família e concentração (só quando o dado existe — nada é inventado); e as características **acordes, notas, clima e ocasiões** (e, desde a v1.4.5, **fixação, projeção e duração da projeção**), com as estimativas identificadas. A origem dos dados fica num detalhe expansível ("Fonte dos dados"). Abaixo das recomendações, o aviso fixo: "O índice de afinidade mede semelhança olfativa com seu perfil e não é garantia de satisfação. Antes de comprar um frasco completo, experimente um decant/amostra fracionada para entender o comportamento na sua pele."
+
+### Desempenho estimado (v1.4.5, somente informativo)
+
+Cada card mostra **Fixação**, **Projeção** e **Duração da projeção**, marcadas como estimativa, com o aviso "Desempenho estimado: varia conforme a pele, o clima e a aplicação." e a fonte.
+
+| Fonte (ordem) | O que fornece | Como aparece |
+|---|---|---|
+| Própria marca, página oficial do produto (hoje: Adel, 103 perfumes) | nível de fixação com horas ("até 8h") e rótulo de projeção | "Até 8 h · alta" · projeção convertida para o nível (Suave → discreta, Moderada → moderada, Alta → forte, Muito alta/Extrema → muito forte) |
+| 10ML Fragrance Index, ao vivo (perfis editoriais completos; ~481 na documentação da 10ML) | `longevity` e `projection` de 1 a 5 | "Longa (4 de 5) · horas não informadas pela fonte" · projeção 1–2 discreta, 3 moderada, 4 forte, 5 muito forte, com "(N de 5)"; crédito "Data: 10ML Fragrance Index" |
+
+- A 10ML só é usada para o **mesmo perfume na mesma concentração** (mesma casa, mesmo nome sem o rótulo de concentração). Registro sem concentração conhecida não recebe dado de nenhuma versão.
+- A escala da 10ML **não é convertida em horas** (a fonte não define horas). Nenhuma fonte usada informa a **duração da projeção**: o campo mostra "Sem dados suficientes".
+- Nada é deduzido da concentração, da família ou das notas; sem dado da fonte → "Sem dados suficientes".
+- O campo `performance` não entra no vetor, na afinidade, na popularidade nem na seleção (`js/services/performance.js`; teste `tests/performance.test.mjs`).
 
 ## 4. Estimativas do algoritmo
 

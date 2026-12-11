@@ -14,6 +14,7 @@ import { normalize } from '../utils/text.js';
 import { parseQuery, relevanceScore, isExactMatch } from './relevance.js';
 import { BRAND_SEARCH_ALIASES } from './search-index.js';
 import { identityOf, samePerfume, dedupeItems, canonicalEntry } from './identity.js';
+import { normalizePerformance } from './performance.js';
 
 /** Nome alternativo verificado → nome canônico (o nome da fonte vira apelido); completa a concentração confirmada. */
 function canonicalize(item) {
@@ -27,6 +28,7 @@ export class CatalogService {
   constructor({ providers, config }) {
     this.providers = providers; // { local, manual, remote: [], links: [] }
     this.config = config;
+    this.performanceMemo = new Map();
   }
 
   get local() {
@@ -177,6 +179,35 @@ export class CatalogService {
       }
     }
     return [...out.values()];
+  }
+
+  /** Desempenho já conhecido sem consulta: o declarado na própria fonte do registro (marca ou perfil 10ML). */
+  knownPerformance(record) {
+    return record?.performance ? normalizePerformance(record.performance, record.performance.source || record.source?.provider || null) : null;
+  }
+
+  /** Há como consultar desempenho fora do registro (10ML disponível)? */
+  canLookupPerformance() {
+    return (this.providers.remote || []).some((p) => typeof p.performanceFor === 'function' && p.isAvailable());
+  }
+
+  /**
+   * Desempenho estimado (v1.4.5) — SOMENTE informativo: não altera afinidade, ranking nem seleção.
+   * Ordem: o dado da própria fonte do registro; sem ele, a 10ML (mesmo perfume e mesma concentração).
+   * Sem dado seguro → null (o card mostra "Sem dados suficientes").
+   */
+  performanceFor(record, { signal } = {}) {
+    const known = this.knownPerformance(record);
+    if (known) return Promise.resolve(known);
+    const key = record?.id;
+    if (key && this.performanceMemo.has(key)) return this.performanceMemo.get(key);
+    const provider = (this.providers.remote || []).find((p) => typeof p.performanceFor === 'function' && p.isAvailable());
+    if (!provider) return Promise.resolve(null);
+    const task = provider.performanceFor(record, { signal })
+      .then((perf) => perf || null)
+      .catch(() => { if (key) this.performanceMemo.delete(key); return null; });
+    if (key) this.performanceMemo.set(key, task);
+    return task;
   }
 
   externalLinks(record) {

@@ -2,9 +2,24 @@
 
 Arquivo para retomar o trabalho em outra sessão sem reconstruir o contexto. Atualize-o ao final de cada etapa.
 
-Última atualização: **2026-12-09 (v1.4.4)**. Branch: `claude/sharp-wozniak-o300tb`. PR: rohmayer/descoberta-olfativa#1 (para `main`, ainda não mesclado).
+Última atualização: **2026-12-11 (v1.4.5)**. Branch: `claude/sharp-wozniak-o300tb`. PR: rohmayer/descoberta-olfativa#1 (para `main`, ainda não mesclado).
 
-## Estado atual (v1.4.4, planilha nacional do proprietário + cards sem fotos)
+## Estado atual (v1.4.5, desempenho estimado nos cards)
+
+| Item | Situação |
+|---|---|
+| Fixação, projeção e duração da projeção | ✔ Nos cards, padrão de Acordes/Notas/Clima/Ocasiões, marcadas como estimativa, com aviso e fonte. Somente informativo (afinidade, popularidade e seleção inalteradas; teste compara o ranking com e sem o campo) |
+| Fonte: marca | ✔ Adel, 103/103 perfumes (fixação em horas + projeção), das páginas oficiais em cache (`tools/collect-performance.mjs`) |
+| Fonte: 10ML ao vivo | ✔ Escalas 1–5 (sem horas), mesmo perfume e mesma concentração; sem concentração → sem dado. Na conferência ao vivo, 3 dos 12 cards de dois perfis de teste tinham dado (1 Adel, 2 da 10ML) |
+| Duração da projeção | ⚠ Nenhuma fonte usada informa: "Sem dados suficientes" em todos os cards |
+| Testes | ✔ 161 unitários/integração; e2e 195/195 (navegador emulado) |
+
+### Próximos passos (v1.4.5)
+
+1. Ampliar fontes de desempenho só com dados declarados pela marca ou fontes autorizadas (nenhuma das demais lojas coletadas publica fixação/projeção em formato estruturado).
+2. Se surgir fonte com duração da projeção, preencher `projectionHours` (o card já está pronto para isso).
+
+## Histórico: v1.4.4 (planilha nacional do proprietário + cards sem fotos)
 
 | Item | Situação |
 |---|---|
@@ -20,7 +35,7 @@ Arquivo para retomar o trabalho em outra sessão sem reconstruir o contexto. Atu
 | Checagem ao vivo | ✔ Amostra de 20 registros (4 por marca) na Scento e na 10ML: 40/40 consultas respondidas, nenhuma duplicata (a rodada com os 574 registros foi interrompida: lenta e pesada para os limites das fontes; a busca do app já unifica resultados externos com `identity.js`) |
 | Auditoria de qualidade (amostra) | ✔ Anomalias corrigidas: embalagem de presente ("com Lata") e perfumes capilares viravam perfumes; Essencial Oud separado por público com as mesmas notas; pirâmides copiadas (Kaiak Extremo × Kaiak Urbe, Humor a Dois × Humor Liberta) → notas pendentes; um registro verificado do lote 01 (Club 6) chegou a ser sobrescrito numa reaplicação e foi restaurado, com teste. Não é uma auditoria completa dos 598 |
 
-### Próximos passos (v1.4.4)
+### Próximos passos (registrados na v1.4.4)
 
 1. **Roger:** revisar a popularidade editorial e conferir no navegador os 12 parciais (concentração, público ou notas pendentes) e os pares de pirâmide repetida.
 2. Autorização ou acesso às páginas de Natura, O Boticário, Eudora, Jequiti e Avon para passar os registros de `parcial` a `verificado`.

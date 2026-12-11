@@ -130,6 +130,22 @@ async function journey(browser, base, contextOptions, label) {
   check(cards.filter((c) => c.tags.length >= 3).length >= 3, `${label}: categoria, família e concentração exibidas quando existem`);
   check(cards.some((c) => c.facts.includes('Clima')) && cards.some((c) => c.facts.includes('Ocasiões')), `${label}: clima e ocasiões exibidos`);
   check(cards.every((c) => c.longest < 140), `${label}: sem textos longos nos cards (${Math.max(...cards.map((c) => c.longest))} caracteres)`);
+  // v1.4.5: desempenho estimado — três campos no padrão dos demais, marcados como estimativa; sem fonte → "Sem dados suficientes".
+  await page.waitForFunction(() => ![...document.querySelectorAll('.rec__perf-value')].some((e) => e.textContent === 'Consultando…'), null, { timeout: 15000 });
+  const perf = await page.$$eval('.rec', (els) => els.map((e) => {
+    const rows = [...e.querySelectorAll('.rec__fact--perf')];
+    return {
+      labels: rows.map((r) => r.querySelector('dt').firstChild.textContent),
+      est: rows.every((r) => r.querySelector('.rec__est')?.textContent === 'estimativa'),
+      values: rows.map((r) => r.querySelector('dd').textContent),
+      afterOccasions: [...e.querySelectorAll('.rec__fact dt')].map((t) => t.firstChild.textContent).indexOf('Fixação') > [...e.querySelectorAll('.rec__fact dt')].map((t) => t.firstChild.textContent).indexOf('Notas'),
+      note: e.querySelector('.rec__perf-note')?.textContent || '',
+      adel: e.querySelector('.rec__brand')?.textContent === 'Adel Perfumes',
+    };
+  }));
+  check(perf.every((c) => JSON.stringify(c.labels) === JSON.stringify(['Fixação', 'Projeção', 'Duração da projeção']) && c.est && c.afterOccasions), `${label}: fixação, projeção e duração da projeção em todos os cards, marcadas como estimativa`);
+  check(perf.every((c) => c.note.startsWith('Desempenho estimado: varia conforme a pele, o clima e a aplicação.')), `${label}: aviso de que o desempenho é estimado`);
+  check(perf.filter((c) => !c.adel).every((c) => c.values.every((v) => v === 'Sem dados suficientes')), `${label}: sem fonte disponível (10ML fora do ar) → "Sem dados suficientes", nada estimado pela concentração`);
   check(resultText.includes('O índice de afinidade mede semelhança olfativa com seu perfil e não é garantia de satisfação. Antes de comprar um frasco completo, experimente um decant/amostra fracionada para entender o comportamento na sua pele.'), `${label}: aviso de afinidade com a redação exata`);
   const groupLinks = await page.$$eval('a[data-cta="offers"]', (a) => a.filter((x) => x.offsetParent !== null).map((x) => x.href));
   const instaLinks = await page.$$eval('a[data-cta="instagram"]', (a) => a.filter((x) => x.offsetParent !== null).map((x) => x.href));
@@ -416,6 +432,58 @@ async function externalSource(browser, base) {
   await ctx.close();
 }
 
+/** v1.4.5: desempenho via 10ML simulada (todo perfume consultado "existe" como Eau de Parfum, fixação 4 e projeção 3). */
+async function performanceCards(browser, base) {
+  const label = 'Desempenho estimado (10ML simulada)';
+  // Registros sem concentração não recebem o dado de nenhuma versão (ver TenMlProvider.performanceFor).
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
+  await ctx.route('https://www.scento.com/**', (route) => route.abort('failed'));
+  await ctx.route('https://fonts.googleapis.com/**', (route) => route.abort('failed'));
+  await ctx.route('https://fonts.gstatic.com/**', (route) => route.abort('failed'));
+  const asked = [];
+  await ctx.route('https://mcp.10ml.com/**', (route) => {
+    const u = new URL(route.request().url());
+    const m = /\/perfumes\/([^/]+)$/.exec(u.pathname);
+    const json = (status, body) => route.fulfill({ status, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(body) });
+    if (m && u.searchParams.get('house')) {
+      const name = decodeURIComponent(m[1]);
+      asked.push(name);
+      return json(200, { found: true, exact: true, perfume: { id: 'stub-perfume', name, house: u.searchParams.get('house'), concentration: 'EDP', longevity: 4, projection: 3 } });
+    }
+    if (m) return json(404, { found: false });
+    return json(200, { total: 0, results: [] });
+  });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(base);
+  await page.click('#cta-start');
+  for (const [q, r] of [['sauvage', 'Amo'], ['aventus', 'Amo']]) {
+    await page.fill('#search-input', q);
+    await page.waitForFunction((t) => [...document.querySelectorAll('.result__name')].some((e) => e.textContent.toLowerCase().startsWith(t)), q, { timeout: 10000 });
+    await page.locator('.result__main').first().click();
+    await page.locator('.result.is-open .result__rate button', { hasText: new RegExp(`^${r}$`) }).click();
+  }
+  await page.click('#to-prefs');
+  await page.click('#to-result');
+  await page.waitForSelector('#view-resultado:not([hidden]) .rec', { timeout: 15000 });
+  await page.waitForFunction(() => ![...document.querySelectorAll('.rec__perf-value')].some((e) => e.textContent === 'Consultando…'), null, { timeout: 15000 });
+  const cards = await page.$$eval('.rec', (els) => els.map((e) => ({
+    edp: [...e.querySelectorAll('.rec__tags .tag')].some((t) => t.textContent === 'Eau de Parfum'),
+    values: [...e.querySelectorAll('.rec__perf-value')].map((d) => d.textContent),
+    credit: Boolean(e.querySelector('.rec__perf-note a[href="https://10ml.com/perfume-api"]')),
+    brandDeclared: (e.querySelector('.rec__perf-note')?.textContent || '').includes('a própria marca'),
+  })));
+  const withData = cards.filter((c) => c.values[1] === 'Moderada (3 de 5)');
+  check(withData.length >= 1, `${label}: card com projeção da fonte (${withData.length} de ${cards.length})`);
+  check(withData.every((c) => c.values[0] === 'Longa (4 de 5) · horas não informadas pela fonte' && c.values[2] === 'Sem dados suficientes'), `${label}: fixação na escala da fonte, sem horas inventadas; duração da projeção sem dados`);
+  check(withData.every((c) => c.edp && c.credit), `${label}: só a mesma concentração (Eau de Parfum) recebe o dado, com crédito "Data: 10ML Fragrance Index"`);
+  check(cards.filter((c) => !c.edp && !c.brandDeclared).every((c) => c.values.every((v) => v === 'Sem dados suficientes')), `${label}: outra concentração ou concentração não informada → "Sem dados suficientes"`);
+  check(asked.length > 0 && asked.length <= 24, `${label}: consulta só os cards exibidos (${asked.length} consultas)`);
+  check(errors.length === 0, `${label}: sem erros de JavaScript ${errors.join(' | ')}`);
+  await ctx.close();
+}
+
 (async () => {
   const server = await serve();
   const base = `http://localhost:${server.address().port}/`;
@@ -429,6 +497,7 @@ async function externalSource(browser, base) {
     await imagesAndCta(browser, base, { label: 'CTA com o link real' });
     await stickySidebar(browser, base);
     await externalSource(browser, base);
+    await performanceCards(browser, base);
     await imagesAndCta(browser, base, { label: 'Arquivos de frascos indisponíveis', breakImages: true });
   } finally {
     await browser.close();

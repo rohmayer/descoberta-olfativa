@@ -16,6 +16,7 @@
 import { DataProvider } from './base-provider.js';
 import { fetchJson, createCache, createLimiter } from '../utils/http.js';
 import { normalize } from '../utils/text.js';
+import { normalizePerformance } from '../services/performance.js';
 
 export const TENML_CREDIT = { text: 'Data: 10ML Fragrance Index', url: 'https://10ml.com/perfume-api' };
 
@@ -56,6 +57,20 @@ const DIM_FILTER = {
 const str = (v, max = 160) => (typeof v === 'string' ? v.slice(0, max).trim() : '');
 const strList = (v, maxItems = 40) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string').slice(0, maxItems).map((x) => x.slice(0, 80).trim()).filter(Boolean) : []);
 const validId = (id) => /^[a-z0-9][a-z0-9-]{1,150}$/.test(id);
+
+/** Nome sem o rótulo de concentração ("Sauvage Eau de Toilette" e "Shalimar EDP" → "sauvage", "shalimar"). */
+const CONC_WORDS = /\b(?:eau de parfum|eau de toilette|eau de cologne|extrait de parfum|edp|edt|edc|parfum|extrait|cologne)\b/g;
+export const baseName = (name) => normalize(name).replace(CONC_WORDS, ' ').replace(/\s+/g, ' ').trim();
+
+/** longevity/projection da 10ML (escalas 1–5) → desempenho normalizado, com crédito à fonte. */
+export function tenmlPerformance(p) {
+  const L = Number.isInteger(p?.longevity) ? p.longevity : null;
+  const P = Number.isInteger(p?.projection) ? p.projection : null;
+  return normalizePerformance({
+    ...(L ? { longevity: { scale: L } } : {}),
+    ...(P ? { projection: { scale: P } } : {}),
+  }, '10ml');
+}
 
 export function tenmlFamily(label) {
   const n = normalize(label);
@@ -117,7 +132,8 @@ export class TenMlProvider extends DataProvider {
     } catch (err) {
       // HTTP 400 é a resposta da 10ML para "não coberto pelo índice" (ex.: casa que ela não cataloga):
       // é uma ausência legítima, não uma falha do serviço, e não deve suspender a fonte.
-      if (err.kind === 'http' && err.status === 400) {
+      // 404 em /perfumes/{nome} é "não está no índice" (resposta {"found":false}): também é ausência legítima.
+      if (err.kind === 'http' && (err.status === 400 || err.status === 404)) {
         const empty = { total: 0, results: [], found: false, notCovered: true };
         this.cache.set(url, empty);
         return empty;
@@ -221,6 +237,9 @@ export class TenMlProvider extends DataProvider {
       credit: TENML_CREDIT,
       provenance: { type: 'api-externa', status: pyr ? 'completo' : 'parcial' },
     };
+    // Desempenho (informativo, só nos perfis editoriais completos da 10ML): não entra no vetor nem na afinidade.
+    const perf = tenmlPerformance(p);
+    if (perf) record.performance = perf;
     if (this.model) {
       const f = this.model.vectorize(record);
       const CLIMATE = { summer: 'quente', winter: 'frio', spring: 'ameno', autumn: 'ameno' };
@@ -231,6 +250,32 @@ export class TenMlProvider extends DataProvider {
       record.completeness = this.model.completeness(record);
     }
     return record;
+  }
+
+  /**
+   * Desempenho estimado de um registro de OUTRA fonte (v1.4.5, informativo): procura o mesmo perfume na 10ML
+   * (mesma casa, mesmo nome sem o rótulo de concentração e MESMA concentração). Registro sem concentração não
+   * recebe dado: o desempenho de uma versão não é atribuído a outra. Sem correspondência segura → null.
+   */
+  async performanceFor(record, { signal } = {}) {
+    if (record?.source?.provider === this.id) return record.performance || null;
+    if (!record?.name || !record?.brand || !record.concentration) return null;
+    const data = await this.request(`/perfumes/${encodeURIComponent(str(record.name, 80))}`, { house: str(record.brand, 80), format: 'detailed' }, { signal });
+    const first = data?.found && data.perfume;
+    if (!first || normalize(first.house) !== normalize(record.brand)) return null;
+    const base = baseName(record.name);
+    const candidates = [first];
+    // Outras concentrações do mesmo perfume (ex.: "Sauvage" devolve a EDP; a EDT está em other_versions).
+    for (const id of strList(first.other_versions, 6)) {
+      if (!validId(id)) continue;
+      try {
+        const v = await this.request(`/perfumes/${encodeURIComponent(id)}`, { format: 'detailed' }, { signal });
+        if (v?.found && v.perfume) candidates.push(v.perfume);
+      } catch (err) { if (err.kind === 'aborted') throw err; }
+    }
+    const same = candidates.filter((p) => normalize(p.house) === normalize(record.brand) && baseName(p.name) === base);
+    const match = same.find((p) => CONCENTRATIONS[normalize(p.concentration)] === record.concentration);
+    return match ? tenmlPerformance(match) : null;
   }
 
   externalLink(record) {

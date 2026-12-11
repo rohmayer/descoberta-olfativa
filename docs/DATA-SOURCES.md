@@ -122,7 +122,8 @@ Cobertura extra da API em relação ao dataset: o OpenAPI informa "1,600+" perfu
 | Termos | Gratuita, sem chave; uso comercial permitido; cache permitido; crédito visível "Data: 10ML Fragrance Index" com link obrigatório; ritmo educado; avisar contact@10ml.com antes de volume alto. Conteúdo editorial, sem imagens. Redistribuição integral num repositório público não é tratada nos termos. |
 | Classificação | **Consulta autorizada** |
 | Cobertura | 6.018 perfumes, 249 casas, 285 notas (designer, nicho, árabe, indie, celebridade). Sem Chanel, ZARA e marcas brasileiras. |
-| Status | **Ativa** como fonte ao vivo (busca e candidatos), com crédito em cada perfume. Nenhum registro importado para o GitHub. Para alto volume ou cópia no repositório: modelo de pedido em `docs/PROVIDERS.md`. |
+| Desempenho (v1.4.5) | `longevity` (1 "short" a 5 "very long") e `projection` (1 "skin scent" a 5 "fills a room") dos perfis editoriais completos (`format=detailed`), consultados ao vivo só para os cards exibidos e só para o mesmo perfume na mesma concentração; 404 ("não está no índice") é ausência legítima, não falha. Crédito no card. Nada gravado no repositório. |
+| Status | **Ativa** como fonte ao vivo (busca, candidatos e desempenho estimado), com crédito em cada perfume. Nenhum registro importado para o GitHub. Para alto volume ou cópia no repositório: modelo de pedido em `docs/PROVIDERS.md`. |
 
 ### Fragrance Hunter — Fragrance Notes Dataset
 

@@ -152,6 +152,16 @@ Regras aplicadas pelo validador:
 
 Cada registro de marca pode ter `fieldReview`: um objeto por campo publicado com `status`, `basis` (fundamento), `source` (índice em `sources`), `method` (`leitura-manual-fonte-oficial`, `leitura-manual-fonte-secundaria`, `extracao-automatica-pagina-oficial`…) e, quando houver, `restrictions`, `derivedFrom` e `evidence`. Situações aceitas: `fato-verificado`, `fato-pendente`, `classificacao-editorial`, `estimativa-algoritmica`, `licenca-aberta-verificada`, `autorizacao-expressa-verificada`, `direitos-pendentes`, `uso-restrito`, `uso-nao-aprovado`. Só os aprovados (`fato-verificado`, `classificacao-editorial`, `estimativa-algoritmica`, `licenca-aberta-verificada`, `autorizacao-expressa-verificada`) são publicados; os demais campos ficam vazios. A casa declara em `sourcePolicy.restrictions` o que os termos restringem (`imagens`, `textos`, `coleta-automatizada`, `reproducao-de-material`, `dados-de-produto`, `uso-nao-aprovado`); o validador recusa códigos desconhecidos. Regras completas: `docs/CURATION-POLICY.md`.
 
+### Desempenho declarado pela marca (v1.4.5)
+
+Campo opcional `performance` no registro de marca, informativo (não entra no vetor nem na afinidade):
+
+```json
+"performance": { "longevity": { "label": "Alta", "hoursUpTo": 8 }, "projection": { "label": "Moderada", "level": "moderada" } }
+```
+
+Exige `fieldReview.performance` aprovado; o validador recusa valores irreconhecíveis. `node tools/collect-performance.mjs [--aplicar]` lê só as páginas oficiais já guardadas em `private/coleta/cache` (hoje: Adel, bloco "Termômetro de fixação" e "Projeção"), ligando cada registro à página pelo endereço de origem. Rode-o de novo depois de recoletar a loja. No catálogo, o campo recebe `source: "marca"`.
+
 Coleta em lojas oficiais: `NODE_USE_ENV_PROXY=1 node tools/collect-store-facts.mjs --loja=<id> [--limite=N] [--depurar] [--aplicar]` ou `--todas`. Sem `--aplicar`, só mostra o resultado; com `--aplicar`, refaz os registros automáticos da mesma página e mantém os revisados à mão. Relatório em `private/coleta/` (fora do Git).
 
 ## Registros editoriais (`data/source/editorial/*.json`)

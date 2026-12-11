@@ -1,5 +1,16 @@
 # Registro de alterações
 
+## 1.4.5 — 2026-12-11 (desempenho estimado nos cards)
+
+- **Fixação, projeção e duração da projeção** nos cards das recomendações, no mesmo padrão de Acordes, Notas, Clima e Ocasiões, marcadas como "estimativa", com o aviso "Desempenho estimado: varia conforme a pele, o clima e a aplicação." e a fonte do dado.
+- Fontes, em ordem: (1) **a própria marca**, na página oficial do produto: Adel declara "Termômetro de fixação" (nível e "até N h") e "Projeção" — **103 perfumes**, lidos das páginas oficiais já guardadas pelo coletor (`tools/collect-performance.mjs`, nenhum pedido novo à loja), com revisão por campo `fato-verificado`; (2) **10ML Fragrance Index**, consulta ao vivo para os cards exibidos: escalas editoriais de 1 a 5 de fixação ("short" a "very long") e projeção ("skin scent" a "fills a room"), só quando a 10ML tem o **mesmo perfume na mesma concentração** (mesma casa, mesmo nome sem o rótulo de concentração); nada copiado para o repositório; crédito "Data: 10ML Fragrance Index" com link no card.
+- Projeção em quatro níveis: discreta, moderada, forte, muito forte (Adel: Suave → discreta, Alta → forte, Muito alta → muito forte; 10ML: 1–2 → discreta, 3 → moderada, 4 → forte, 5 → muito forte, com a nota original "N de 5").
+- Fixação em horas só quando a fonte declara horas (Adel: "Até 8 h · alta"). A 10ML não informa horas: o card mostra "Longa (4 de 5) · horas não informadas pela fonte", sem converter a escala em horas.
+- **Duração da projeção**: nenhuma fonte usada declara esse dado; o campo mostra "Sem dados suficientes".
+- Sem dado da fonte, perfume sem concentração conhecida ou concentração diferente da versão da 10ML → "Sem dados suficientes". Nada é deduzido da concentração, da família ou das notas.
+- **Somente informativo**: o desempenho não entra no vetor olfativo, na afinidade, no ranking de popularidade nem na seleção das recomendações (teste compara o ranking com e sem o campo: idêntico). O catálogo só ganhou o campo `performance` nos 103 registros Adel; vetores e índice inalterados.
+- Testes: 161 unitários e de integração; e2e 195/195 em navegador emulado (inclui um cenário com a 10ML simulada e o caso da 10ML fora do ar).
+
 ## 1.4.4 — 2026-12-09 (catálogo nacional da planilha do proprietário, cards sem fotos)
 
 - **Planilha de perfumes nacionais do proprietário** (598 linhas: Natura 192, O Boticário 146, Jequiti 111, Avon 81, Eudora 68), mantida fora do repositório (`private/`). Nova ferramenta `tools/csv-to-lot.mjs` (planilha → lote privado) e revisão por campo com `npm run curation:review`. Resultado das 598 linhas: **557 novos completos, 12 parciais, 4 já existentes** (Club 6, Egeo Bomb Black, Kaiak, Kaiak Urbe: não reaplicados, nada sobrescrito; diferenças num relatório privado de oportunidades), **21 do mesmo perfume** (outro volume, miniatura, edição limitada, "2 unidades", embalagem de presente, outro nome) e **4 rejeitadas** (1 kit com vários perfumes, 3 perfumes capilares).

@@ -9,6 +9,8 @@ import { renderRadar, renderBars, radarValues } from './charts.js';
 import { drawShareCard, canvasToBlob } from './share-card.js';
 import { CATEGORY_LABELS, CONCENTRATION_LABELS, PROVENANCE_LABELS } from './labels.js';
 import { bottle, bottleCredit } from './bottle.js';
+import { performanceTexts, PERFORMANCE_DISCLAIMER, NO_DATA } from '../services/performance.js';
+import { TENML_CREDIT } from '../providers/tenml-provider.js';
 
 // Selo exibido só para os níveis superiores (curadoria editorial; ver Metodologia).
 const POPULARITY_TAGS = { 'muito-popular': 'Muito popular no Brasil', popular: 'Popular no Brasil', entusiastas: 'Reconhecido por entusiastas' };
@@ -44,6 +46,7 @@ export function createResultView(app) {
     const fact = (label, values, estimate) => (values.length
       ? h('div', { class: 'rec__fact' }, h('dt', {}, label, estimate ? h('span', { class: 'rec__est' }, 'estimativa') : null), h('dd', {}, values.join(' · ')))
       : null);
+    const perf = performanceBlock(r);
     return h('article', { class: 'rec' },
       h('div', { class: 'rec__head' },
         bottle(r.image, { size: 'lg', alt: `Frasco de ${r.name}` }),
@@ -62,7 +65,9 @@ export function createResultView(app) {
         fact('Acordes', accords, r.provenance?.type !== 'base-aberta'),
         fact('Notas', noteIds.map((n) => L.note(n)), false),
         fact('Clima', climates, true),
-        fact('Ocasiões', occasions, true)),
+        fact('Ocasiões', occasions, true),
+        perf.rows),
+      perf.note,
       // Crédito visível quando a fonte exige (10ML: "Data: 10ML Fragrance Index", com link).
       r.credit ? h('p', { class: 'rec__credit' }, h('a', { href: r.credit.url, target: '_blank', rel: 'noopener noreferrer' }, r.credit.text)) : null,
       h('details', { class: 'rec__more' },
@@ -71,6 +76,37 @@ export function createResultView(app) {
         bottleCredit(r.image),
         links.length ? h('div', { class: 'rec__links' }, links.map((l) => h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.label))) : null),
     );
+  }
+
+  /**
+   * Desempenho estimado (v1.4.5): fixação, projeção e duração da projeção, sempre visíveis e marcados como
+   * estimativa. Informativo: não participa da afinidade, do ranking nem da seleção. O dado vem da própria
+   * fonte do registro ou, sem ele, da 10ML (consulta ao vivo); sem dado seguro → "Sem dados suficientes".
+   */
+  function performanceBlock(r) {
+    const known = app.catalog.knownPerformance?.(r) || null;
+    const pending = !known && Boolean(app.catalog.canLookupPerformance?.());
+    const cell = () => h('dd', { class: 'rec__perf-value' }, pending ? 'Consultando…' : NO_DATA);
+    const cells = { longevity: cell(), projection: cell(), projectionDuration: cell() };
+    const row = (label, el) => h('div', { class: 'rec__fact rec__fact--perf' }, h('dt', {}, label, h('span', { class: 'rec__est' }, 'estimativa')), el);
+    const rows = [row('Fixação', cells.longevity), row('Projeção', cells.projection), row('Duração da projeção', cells.projectionDuration)];
+    const note = h('p', { class: 'rec__perf-note' }, PERFORMANCE_DISCLAIMER);
+    const fill = (p) => {
+      const t = performanceTexts(p);
+      for (const k of Object.keys(cells)) {
+        cells[k].textContent = t[k];
+        cells[k].classList.toggle('rec__perf-value--empty', t[k] === NO_DATA);
+      }
+      if (p?.source === 'marca') replace(note, `${PERFORMANCE_DISCLAIMER} Fonte: a própria marca (site oficial).`);
+      else if (p?.source === '10ml') {
+        // Crédito exigido pelos termos da 10ML onde os dados aparecem.
+        replace(note, `${PERFORMANCE_DISCLAIMER} `,
+          h('a', { href: TENML_CREDIT.url, target: '_blank', rel: 'noopener noreferrer' }, TENML_CREDIT.text), '.');
+      } else replace(note, PERFORMANCE_DISCLAIMER);
+    };
+    fill(known);
+    if (pending) app.catalog.performanceFor(r).then(fill).catch(() => fill(null));
+    return { rows, note };
   }
 
   // "no site oficial da marca" ou "pela varejista Nordstrom" (sem o rótulo interno da base).

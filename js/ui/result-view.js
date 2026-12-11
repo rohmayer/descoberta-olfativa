@@ -9,7 +9,7 @@ import { renderRadar, renderBars, radarValues } from './charts.js';
 import { drawShareCard, canvasToBlob } from './share-card.js';
 import { CATEGORY_LABELS, CONCENTRATION_LABELS, PROVENANCE_LABELS } from './labels.js';
 import { bottle, bottleCredit } from './bottle.js';
-import { performanceTexts, PERFORMANCE_DISCLAIMER, NO_DATA } from '../services/performance.js';
+import { performanceTexts, PERFORMANCE_NOTICE, NO_DATA } from '../services/performance.js';
 import { TENML_CREDIT } from '../providers/tenml-provider.js';
 
 // Selo exibido só para os níveis superiores (curadoria editorial; ver Metodologia).
@@ -73,40 +73,49 @@ export function createResultView(app) {
       h('details', { class: 'rec__more' },
         h('summary', {}, 'Fonte dos dados'),
         sourceLine(r),
+        perf.source,
         bottleCredit(r.image),
         links.length ? h('div', { class: 'rec__links' }, links.map((l) => h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.label))) : null),
     );
   }
 
   /**
-   * Desempenho estimado (v1.4.5): fixação, projeção e duração da projeção, sempre visíveis e marcados como
-   * estimativa. Informativo: não participa da afinidade, do ranking nem da seleção. O dado vem da própria
-   * fonte do registro ou, sem ele, da 10ML (consulta ao vivo); sem dado seguro → "Sem dados suficientes".
+   * Desempenho estimado (v1.4.6): "Fixação estimada", "Projeção estimada" e "Duração da projeção", sempre visíveis.
+   * Informativo: não participa da afinidade, do ranking, do DNA nem da seleção. Ordem por campo: a própria marca →
+   * base de relatos consolidados → 10ML (consulta ao vivo, só a projeção). Sem dado seguro → "Sem dados suficientes".
+   * O aviso sobre a variação fica uma única vez na seção de recomendações (PERFORMANCE_NOTICE), não em cada card.
    */
   function performanceBlock(r) {
     const known = app.catalog.knownPerformance?.(r) || null;
-    const pending = !known && Boolean(app.catalog.canLookupPerformance?.());
-    const cell = () => h('dd', { class: 'rec__perf-value' }, pending ? 'Consultando…' : NO_DATA);
+    const pending = Boolean(app.catalog.needsPerformanceLookup?.(r));
+    const cell = () => h('dd', { class: 'rec__perf-value' });
     const cells = { longevity: cell(), projection: cell(), projectionDuration: cell() };
-    const row = (label, el) => h('div', { class: 'rec__fact rec__fact--perf' }, h('dt', {}, label, h('span', { class: 'rec__est' }, 'estimativa')), el);
-    const rows = [row('Fixação', cells.longevity), row('Projeção', cells.projection), row('Duração da projeção', cells.projectionDuration)];
-    const note = h('p', { class: 'rec__perf-note' }, PERFORMANCE_DISCLAIMER);
-    const fill = (p) => {
+    const row = (label, el) => h('div', { class: 'rec__fact rec__fact--perf' }, h('dt', {}, label), el);
+    const rows = [row('Fixação estimada', cells.longevity), row('Projeção estimada', cells.projection), row('Duração da projeção', cells.projectionDuration)];
+    const credit = h('p', { class: 'rec__perf-note', hidden: true });
+    const source = h('p', { class: 'rec__source', hidden: true });
+    const fill = (p, waiting = false) => {
       const t = performanceTexts(p);
       for (const k of Object.keys(cells)) {
-        cells[k].textContent = t[k];
-        cells[k].classList.toggle('rec__perf-value--empty', t[k] === NO_DATA);
+        const empty = t[k] === NO_DATA;
+        // Enquanto a 10ML responde, só a projeção ausente fica "Consultando…".
+        cells[k].textContent = waiting && empty && k === 'projection' ? 'Consultando…' : t[k];
+        cells[k].classList.toggle('rec__perf-value--empty', empty);
       }
-      if (p?.source === 'marca') replace(note, `${PERFORMANCE_DISCLAIMER} Fonte: a própria marca (site oficial).`);
-      else if (p?.source === '10ml') {
-        // Crédito exigido pelos termos da 10ML onde os dados aparecem.
-        replace(note, `${PERFORMANCE_DISCLAIMER} `,
-          h('a', { href: TENML_CREDIT.url, target: '_blank', rel: 'noopener noreferrer' }, TENML_CREDIT.text), '.');
-      } else replace(note, PERFORMANCE_DISCLAIMER);
+      const origins = new Set(Object.values(p?.sources || {}));
+      // Crédito exigido pelos termos da 10ML onde os dados dela aparecem.
+      if (origins.has('10ml')) {
+        replace(credit, 'Projeção: ', h('a', { href: TENML_CREDIT.url, target: '_blank', rel: 'noopener noreferrer' }, TENML_CREDIT.text), '.');
+        credit.hidden = false;
+      } else credit.hidden = true;
+      const parts = [];
+      if (origins.has('marca')) parts.push('informado pela própria marca no site oficial');
+      if (origins.has('relatos')) parts.push('consolidado de relatos públicos de uso de fontes independentes');
+      if (parts.length) { replace(source, `Fixação e projeção: ${parts.join('; ')}.`); source.hidden = false; } else source.hidden = true;
     };
-    fill(known);
-    if (pending) app.catalog.performanceFor(r).then(fill).catch(() => fill(null));
-    return { rows, note };
+    fill(known, pending);
+    if (pending) app.catalog.performanceFor(r).then((p) => fill(p)).catch(() => fill(known));
+    return { rows, note: credit, source };
   }
 
   // "no site oficial da marca" ou "pela varejista Nordstrom" (sem o rótulo interno da base).
@@ -320,6 +329,8 @@ export function createResultView(app) {
           : null,
         !recs.insufficient && recs.byCategory.length ? tabs : null,
         recsContainer,
+        // Aviso único sobre fixação e projeção (redação do proprietário), discreto, para toda a seção.
+        !recs.insufficient ? h('p', { class: 'perf-notice' }, PERFORMANCE_NOTICE) : null,
         h('p', { class: 'affinity-note' }, AFFINITY_NOTICE),
 
         ctaInline(),

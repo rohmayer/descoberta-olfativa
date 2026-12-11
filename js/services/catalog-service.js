@@ -14,7 +14,7 @@ import { normalize } from '../utils/text.js';
 import { parseQuery, relevanceScore, isExactMatch } from './relevance.js';
 import { BRAND_SEARCH_ALIASES } from './search-index.js';
 import { identityOf, samePerfume, dedupeItems, canonicalEntry } from './identity.js';
-import { normalizePerformance } from './performance.js';
+import { normalizePerformance, mergePerformance } from './performance.js';
 
 /** Nome alternativo verificado → nome canônico (o nome da fonte vira apelido); completa a concentração confirmada. */
 function canonicalize(item) {
@@ -181,7 +181,10 @@ export class CatalogService {
     return [...out.values()];
   }
 
-  /** Desempenho já conhecido sem consulta: o declarado na própria fonte do registro (marca ou perfil 10ML). */
+  /**
+   * Desempenho já conhecido sem consulta, gravado no catálogo pelo build: declarado pela marca e/ou consolidado
+   * da base de relatos (data/source/performance/relatos.json), com a origem de cada campo.
+   */
   knownPerformance(record) {
     return record?.performance ? normalizePerformance(record.performance, record.performance.source || record.source?.provider || null) : null;
   }
@@ -191,21 +194,25 @@ export class CatalogService {
     return (this.providers.remote || []).some((p) => typeof p.performanceFor === 'function' && p.isAvailable());
   }
 
+  /** O card precisa de consulta ao vivo? Só quando falta a projeção (a 10ML só complementa a projeção). */
+  needsPerformanceLookup(record) {
+    return !this.knownPerformance(record)?.projection && this.canLookupPerformance();
+  }
+
   /**
-   * Desempenho estimado (v1.4.5) — SOMENTE informativo: não altera afinidade, ranking nem seleção.
-   * Ordem: o dado da própria fonte do registro; sem ele, a 10ML (mesmo perfume e mesma concentração).
-   * Sem dado seguro → null (o card mostra "Sem dados suficientes").
+   * Desempenho estimado — SOMENTE informativo: não altera afinidade, ranking, DNA nem seleção.
+   * Ordem por campo: marca → relatos consolidados → 10ML (consulta ao vivo, só a projeção, mesmo perfume e
+   * mesma concentração). Sem dado seguro → null (o card mostra "Sem dados suficientes").
    */
   performanceFor(record, { signal } = {}) {
     const known = this.knownPerformance(record);
-    if (known) return Promise.resolve(known);
+    if (known?.projection || !this.canLookupPerformance()) return Promise.resolve(known);
     const key = record?.id;
     if (key && this.performanceMemo.has(key)) return this.performanceMemo.get(key);
     const provider = (this.providers.remote || []).find((p) => typeof p.performanceFor === 'function' && p.isAvailable());
-    if (!provider) return Promise.resolve(null);
     const task = provider.performanceFor(record, { signal })
-      .then((perf) => perf || null)
-      .catch(() => { if (key) this.performanceMemo.delete(key); return null; });
+      .then((live) => mergePerformance(known, live?.projection ? { projection: live.projection, source: '10ml' } : null))
+      .catch(() => { if (key) this.performanceMemo.delete(key); return known; });
     if (key) this.performanceMemo.set(key, task);
     return task;
   }

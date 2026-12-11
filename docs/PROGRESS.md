@@ -2,9 +2,25 @@
 
 Arquivo para retomar o trabalho em outra sessão sem reconstruir o contexto. Atualize-o ao final de cada etapa.
 
-Última atualização: **2026-12-11 (v1.4.5)**. Branch: `claude/sharp-wozniak-o300tb`. PR: rohmayer/descoberta-olfativa#1 (para `main`, ainda não mesclado).
+Última atualização: **2026-12-11 (v1.4.6)**. Branch: `claude/sharp-wozniak-o300tb`. PR: rohmayer/descoberta-olfativa#1 (para `main`, ainda não mesclado).
 
-## Estado atual (v1.4.5, desempenho estimado nos cards)
+## Estado atual (v1.4.6, base de relatos de desempenho)
+
+| Item | Situação |
+|---|---|
+| Base de relatos | ✔ `data/source/performance/relatos.json`: 174 perfumes (fixação 172, projeção 143, duração 55); 197 pesquisados (15 sem dados suficientes, 8 descartados). Registro de pesquisa privado em `private/desempenho/` (fora do Git) |
+| Catálogo | ✔ Fixação 275 · projeção 246 · duração da projeção 55 perfumes (de 3.846). Populares no Brasil (218): fixação 69%, projeção 60% |
+| Recomendações exibidas | ⚠ Em 291 perfis simulados (3.686 cards, 1.642 perfumes distintos), 16% dos cards têm fixação e 12,6% projeção: as recomendações se espalham por um rabo longo de perfumes pouco discutidos |
+| Interface | ✔ "Fixação estimada", "Projeção estimada", "Duração da projeção"; aviso único na seção; sem indicador numérico |
+| Testes | ✔ 166 unitários/integração; e2e 204/204 (navegador emulado) |
+
+### Próximos passos (v1.4.6)
+
+1. Continuar a pesquisa pelos perfumes mais exibidos sem dados (lista gerada simulando perfis; ver o método na seção "Base de relatos" de `docs/DATA.md`). Pendentes já identificados: Creed Bois du Portugal, Montale Arabians Tonka, Nishane/Initio restantes, Armaf e Afnan menos discutidos, nacionais Thera, Água de Cheiro e Jequiti (relatos escassos).
+2. Conferir página a página os relatos mais influentes e marcar `V:conferida`.
+3. Corrigir no catálogo concentrações ambíguas encontradas na pesquisa (Luna Rossa Carbon, L'Homme Prada, Club de Nuit Iconic, CH, Gucci Guilty, Essencial Oud) para poder incorporar seus relatos.
+
+## Histórico: v1.4.5 (desempenho estimado nos cards)
 
 | Item | Situação |
 |---|---|
@@ -14,7 +30,7 @@ Arquivo para retomar o trabalho em outra sessão sem reconstruir o contexto. Atu
 | Duração da projeção | ⚠ Nenhuma fonte usada informa: "Sem dados suficientes" em todos os cards |
 | Testes | ✔ 161 unitários/integração; e2e 195/195 (navegador emulado) |
 
-### Próximos passos (v1.4.5)
+### Próximos passos registrados na v1.4.5
 
 1. Ampliar fontes de desempenho só com dados declarados pela marca ou fontes autorizadas (nenhuma das demais lojas coletadas publica fixação/projeção em formato estruturado).
 2. Se surgir fonte com duração da projeção, preencher `projectionHours` (o card já está pronto para isso).

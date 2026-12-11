@@ -130,22 +130,30 @@ async function journey(browser, base, contextOptions, label) {
   check(cards.filter((c) => c.tags.length >= 3).length >= 3, `${label}: categoria, família e concentração exibidas quando existem`);
   check(cards.some((c) => c.facts.includes('Clima')) && cards.some((c) => c.facts.includes('Ocasiões')), `${label}: clima e ocasiões exibidos`);
   check(cards.every((c) => c.longest < 140), `${label}: sem textos longos nos cards (${Math.max(...cards.map((c) => c.longest))} caracteres)`);
-  // v1.4.5: desempenho estimado — três campos no padrão dos demais, marcados como estimativa; sem fonte → "Sem dados suficientes".
+  // v1.4.6: desempenho estimado — três campos no padrão dos demais; faixas e níveis padronizados; aviso único na seção.
   await page.waitForFunction(() => ![...document.querySelectorAll('.rec__perf-value')].some((e) => e.textContent === 'Consultando…'), null, { timeout: 15000 });
   const perf = await page.$$eval('.rec', (els) => els.map((e) => {
     const rows = [...e.querySelectorAll('.rec__fact--perf')];
+    const dts = [...e.querySelectorAll('.rec__fact dt')].map((t) => t.firstChild.textContent);
+    const src = [...e.querySelectorAll('.rec__source')].find((x) => x.textContent.startsWith('Fixação e projeção:'));
     return {
-      labels: rows.map((r) => r.querySelector('dt').firstChild.textContent),
-      est: rows.every((r) => r.querySelector('.rec__est')?.textContent === 'estimativa'),
+      labels: rows.map((r) => r.querySelector('dt').textContent),
       values: rows.map((r) => r.querySelector('dd').textContent),
-      afterOccasions: [...e.querySelectorAll('.rec__fact dt')].map((t) => t.firstChild.textContent).indexOf('Fixação') > [...e.querySelectorAll('.rec__fact dt')].map((t) => t.firstChild.textContent).indexOf('Notas'),
-      note: e.querySelector('.rec__perf-note')?.textContent || '',
-      adel: e.querySelector('.rec__brand')?.textContent === 'Adel Perfumes',
+      afterNotes: dts.indexOf('Fixação estimada') > dts.indexOf('Notas'),
+      cardNote: [...e.querySelectorAll('.rec__perf-note')].some((n) => !n.hidden),
+      hasSource: Boolean(src && !src.hidden),
+      numeric: /\d+\s*%|confian/i.test(rows.map((r) => r.textContent).join(' ')),
     };
   }));
-  check(perf.every((c) => JSON.stringify(c.labels) === JSON.stringify(['Fixação', 'Projeção', 'Duração da projeção']) && c.est && c.afterOccasions), `${label}: fixação, projeção e duração da projeção em todos os cards, marcadas como estimativa`);
-  check(perf.every((c) => c.note.startsWith('Desempenho estimado: varia conforme a pele, o clima e a aplicação.')), `${label}: aviso de que o desempenho é estimado`);
-  check(perf.filter((c) => !c.adel).every((c) => c.values.every((v) => v === 'Sem dados suficientes')), `${label}: sem fonte disponível (10ML fora do ar) → "Sem dados suficientes", nada estimado pela concentração`);
+  const LON = ['Até 4 horas', '4 a 6 horas', '6 a 8 horas', '8 a 10 horas', '10 a 12 horas', '12 horas ou mais', 'Sem dados suficientes'];
+  const PRJ = ['Discreta', 'Moderada', 'Forte', 'Muito forte', 'Sem dados suficientes'];
+  check(perf.every((c) => JSON.stringify(c.labels) === JSON.stringify(['Fixação estimada', 'Projeção estimada', 'Duração da projeção']) && c.afterNotes), `${label}: "Fixação estimada", "Projeção estimada" e "Duração da projeção" em todos os cards`);
+  check(perf.every((c) => LON.includes(c.values[0]) && PRJ.includes(c.values[1]) && !c.numeric), `${label}: faixas e níveis padronizados, sem indicador numérico de confiança`);
+  check(perf.filter((c) => !c.hasSource).every((c) => c.values.every((v) => v === 'Sem dados suficientes')), `${label}: sem fonte (10ML fora do ar) → "Sem dados suficientes", nada estimado pela concentração`);
+  check(perf.some((c) => c.hasSource && c.values[0] !== 'Sem dados suficientes'), `${label}: ao menos um card com fixação da base (${perf.filter((c) => c.hasSource).length} de ${perf.length})`);
+  check(perf.every((c) => !c.cardNote), `${label}: sem aviso repetido em cada card`);
+  const notices = await page.$$eval('.perf-notice', (els) => els.filter((x) => x.offsetParent !== null).map((x) => x.textContent));
+  check(notices.length === 1 && notices[0] === 'As estimativas de fixação e projeção são baseadas em informações disponíveis e relatos de utilização, podendo variar conforme a pele, o clima e a aplicação.', `${label}: aviso único e discreto na seção de recomendações, com a redação exata`);
   check(resultText.includes('O índice de afinidade mede semelhança olfativa com seu perfil e não é garantia de satisfação. Antes de comprar um frasco completo, experimente um decant/amostra fracionada para entender o comportamento na sua pele.'), `${label}: aviso de afinidade com a redação exata`);
   const groupLinks = await page.$$eval('a[data-cta="offers"]', (a) => a.filter((x) => x.offsetParent !== null).map((x) => x.href));
   const instaLinks = await page.$$eval('a[data-cta="instagram"]', (a) => a.filter((x) => x.offsetParent !== null).map((x) => x.href));
@@ -432,7 +440,7 @@ async function externalSource(browser, base) {
   await ctx.close();
 }
 
-/** v1.4.5: desempenho via 10ML simulada (todo perfume consultado "existe" como Eau de Parfum, fixação 4 e projeção 3). */
+/** v1.4.6: projeção via 10ML simulada (todo perfume consultado "existe" como Eau de Parfum, longevidade 4 e projeção 3). */
 async function performanceCards(browser, base) {
   const label = 'Desempenho estimado (10ML simulada)';
   // Registros sem concentração não recebem o dado de nenhuma versão (ver TenMlProvider.performanceFor).
@@ -471,14 +479,14 @@ async function performanceCards(browser, base) {
   const cards = await page.$$eval('.rec', (els) => els.map((e) => ({
     edp: [...e.querySelectorAll('.rec__tags .tag')].some((t) => t.textContent === 'Eau de Parfum'),
     values: [...e.querySelectorAll('.rec__perf-value')].map((d) => d.textContent),
-    credit: Boolean(e.querySelector('.rec__perf-note a[href="https://10ml.com/perfume-api"]')),
-    brandDeclared: (e.querySelector('.rec__perf-note')?.textContent || '').includes('a própria marca'),
+    credit: Boolean(e.querySelector('.rec__perf-note:not([hidden]) a[href="https://10ml.com/perfume-api"]')),
+    catalog: [...e.querySelectorAll('.rec__source')].some((x) => !x.hidden && x.textContent.startsWith('Fixação e projeção:')),
   })));
-  const withData = cards.filter((c) => c.values[1] === 'Moderada (3 de 5)');
-  check(withData.length >= 1, `${label}: card com projeção da fonte (${withData.length} de ${cards.length})`);
-  check(withData.every((c) => c.values[0] === 'Longa (4 de 5) · horas não informadas pela fonte' && c.values[2] === 'Sem dados suficientes'), `${label}: fixação na escala da fonte, sem horas inventadas; duração da projeção sem dados`);
-  check(withData.every((c) => c.edp && c.credit), `${label}: só a mesma concentração (Eau de Parfum) recebe o dado, com crédito "Data: 10ML Fragrance Index"`);
-  check(cards.filter((c) => !c.edp && !c.brandDeclared).every((c) => c.values.every((v) => v === 'Sem dados suficientes')), `${label}: outra concentração ou concentração não informada → "Sem dados suficientes"`);
+  const viaTenml = cards.filter((c) => c.credit);
+  check(viaTenml.length >= 1, `${label}: card com projeção da 10ML (${viaTenml.length} de ${cards.length})`);
+  check(viaTenml.every((c) => c.values[1] === 'Moderada' && c.edp), `${label}: só a mesma concentração (Eau de Parfum) recebe a projeção, com crédito "Data: 10ML Fragrance Index"`);
+  check(viaTenml.filter((c) => !c.catalog).every((c) => c.values[0] === 'Sem dados suficientes' && c.values[2] === 'Sem dados suficientes'), `${label}: escala de longevidade da 10ML não vira horas; duração sem dados`);
+  check(cards.filter((c) => !c.edp && !c.catalog).every((c) => c.values.every((v) => v === 'Sem dados suficientes')), `${label}: outra concentração ou concentração não informada → "Sem dados suficientes"`);
   check(asked.length > 0 && asked.length <= 24, `${label}: consulta só os cards exibidos (${asked.length} consultas)`);
   check(errors.length === 0, `${label}: sem erros de JavaScript ${errors.join(' | ')}`);
   await ctx.close();

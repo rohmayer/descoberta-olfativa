@@ -677,5 +677,6 @@ body.is-home .footer { padding-bottom: 2rem; }
 
 /* v1.4.5 — desempenho estimado nos cards (mesmo padrão de Acordes, Notas, Clima e Ocasiões) */
 .rec__perf-value--empty { color: var(--muted); }
+.perf-notice { margin: .9rem 0 0; font-size: .74rem; line-height: 1.5; color: var(--muted); }
 .rec__perf-note { margin: 0; font-size: .72rem; line-height: 1.45; color: var(--muted); }
 .rec__perf-note a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold-line); }

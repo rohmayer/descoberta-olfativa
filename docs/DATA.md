@@ -162,6 +162,29 @@ Campo opcional `performance` no registro de marca, informativo (não entra no ve
 
 Exige `fieldReview.performance` aprovado; o validador recusa valores irreconhecíveis. `node tools/collect-performance.mjs [--aplicar]` lê só as páginas oficiais já guardadas em `private/coleta/cache` (hoje: Adel, bloco "Termômetro de fixação" e "Projeção"), ligando cada registro à página pelo endereço de origem. Rode-o de novo depois de recoletar a loja. No catálogo, o campo recebe `source: "marca"`.
 
+### Base de relatos de desempenho (v1.4.6)
+
+`data/source/performance/relatos.json` — um item por perfume do catálogo, ligado pelo `id` (exemplo ilustrativo do formato):
+
+```json
+{ "id": "sc-dior-sauvage-eau-de-toilette", "brand": "Dior", "name": "Sauvage", "concentration": "eau-de-toilette",
+  "longevity": [[6, 8], [8, 10], [12, null]], "projection": ["forte", "muito-forte"], "projectionDuration": [[2, 3], [2, 4]],
+  "sources": [{ "url": "https://…", "type": "review" }], "researchedAt": "2026-12-11", "verification": "relatos-de-busca",
+  "note": "versão Elixir excluída",
+  "consolidated": { "longevity": { "min": 8, "max": 10 }, "projection": "forte", "projectionDuration": { "min": 2, "max": 3.5 },
+                    "reports": { "longevity": 3, "projection": 2, "projectionDuration": 2 }, "consistency": "media" } }
+```
+
+`longevity` e `projectionDuration`: um par `[mín, máx]` de horas por relato (`máx = null` para "N horas ou mais"). `verification`: `relatos-de-busca` (números lidos nos resultados de busca das páginas citadas) ou `fontes-conferidas`. Só números e níveis; nenhum texto de avaliação. Não usar Fragrantica nem Parfumo.
+
+Atualização: anote a pesquisa num arquivo privado (`private/desempenho/lote-AAAA-MM-DD.txt`, fora do Git), uma linha por perfume:
+
+```
+<id>|L:6-8,8-10,12+|P:forte,moderada|D:2-3,1-2|S:https://…,https://…|N:observação curta
+```
+
+e rode `node tools/performance-import.mjs private/desempenho/lote-*.txt` (recusa id inexistente, fonte proibida e valor inválido; recalcula o resumo consolidado) e `npm run build:catalog`. O build confere marca, nome e concentração de cada item e aplica: marca → relatos (por campo).
+
 Coleta em lojas oficiais: `NODE_USE_ENV_PROXY=1 node tools/collect-store-facts.mjs --loja=<id> [--limite=N] [--depurar] [--aplicar]` ou `--todas`. Sem `--aplicar`, só mostra o resultado; com `--aplicar`, refaz os registros automáticos da mesma página e mantém os revisados à mão. Relatório em `private/coleta/` (fora do Git).
 
 ## Registros editoriais (`data/source/editorial/*.json`)

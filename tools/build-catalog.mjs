@@ -31,6 +31,8 @@ import { cleanTitle, fhBrand, nameVariants, brandlessAlias, ACCORD_TO_CHARACTER 
 import { identityOf, samePerfume, canonicalEntry, houseKey } from '../js/services/identity.js';
 import { CONCENTRATIONS, concentrationFromLabel } from '../js/utils/concentration.js';
 import { APPROVED_REVIEW } from './lib/curation.mjs';
+import { consolidate } from './lib/performance-consolidation.mjs';
+import { normalizePerformance, mergePerformance } from '../js/services/performance.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'data', 'source');
@@ -299,7 +301,7 @@ function fromBrand(r, file, meta) {
     ...(r.collection ? { collection: r.collection } : {}),
     ...(r.unmatchedNotes?.length ? { sourceNotesWithoutMatch: r.unmatchedNotes } : {}),
     // Desempenho declarado pela marca (informativo; não entra no vetor nem na afinidade).
-    ...(r.performance ? { performance: { ...r.performance, source: 'marca' } } : {}),
+    ...(r.performance ? { performance: normalizePerformance(r.performance, 'marca') } : {}),
     searchOnly: r.dataLevel === 'identificacao',
   };
 }
@@ -700,6 +702,36 @@ for (const r of records) {
   final.push(r);
 }
 
+// ------------------------------------------------------- Desempenho (v1.4.6, informativo)
+// Ordem por campo: declarado pela marca → relatos consolidados (data/source/performance/relatos.json).
+// Não entra no vetor, na afinidade nem na seleção. O relato precisa apontar para o MESMO registro
+// (marca, nome e concentração conferidos): versões, flankers e contratipos não herdam desempenho.
+const perfReport = { entries: 0, applied: 0, longevity: 0, projection: 0, projectionDuration: 0, fromBrand: 0 };
+{
+  const path = join(SRC, 'performance', 'relatos.json');
+  const relatos = existsSync(path) ? readJson(path).entries : [];
+  const byId = new Map(final.map((r) => [r.id, r]));
+  perfReport.entries = relatos.length;
+  for (const e of relatos) {
+    const r = byId.get(e.id);
+    if (!r) { errors.push(`performance/relatos.json: "${e.id}" não existe no catálogo`); continue; }
+    if (r.brand !== e.brand || r.name !== e.name || (r.concentration || null) !== (e.concentration || null)) {
+      errors.push(`performance/relatos.json: "${e.id}" não confere (marca, nome ou concentração mudou)`); continue;
+    }
+    const c = consolidate(e);
+    if (c.errors.length) { errors.push(`performance/relatos.json: "${e.id}": ${c.errors.join('; ')}`); continue; }
+    const merged = mergePerformance(r.performance, { ...c, source: 'relatos' });
+    if (merged) { r.performance = merged; perfReport.applied++; }
+  }
+  for (const r of final) {
+    if (!r.performance) continue;
+    r.performance = mergePerformance(r.performance); // formato único: campos + origem por campo
+    if (!r.performance) { delete r.performance; continue; }
+    for (const k of ['longevity', 'projection', 'projectionDuration']) if (r.performance[k]) perfReport[k]++;
+    if (Object.values(r.performance.sources).includes('marca')) perfReport.fromBrand++;
+  }
+}
+
 for (const e of popularity.entries) {
   const k = `${normalize(e.brand)}|${normalize(e.name)}`;
   if (!popularityUsed.has(k)) errors.push(`popularity-br.json: "${e.brand} — ${e.name}" não existe no catálogo`);
@@ -779,6 +811,7 @@ const report = {
   brands: brandReport,
   openSources: openReport,
   wikidata: wikidataReport,
+  performance: perfReport,
   lowCompleteness: final.filter((r) => r.completeness < 0.5).map((r) => r.id),
 };
 writeFileSync(join(CATALOG, 'build-report.json'), JSON.stringify(report, null, 1));

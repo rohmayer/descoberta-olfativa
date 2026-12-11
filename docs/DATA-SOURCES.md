@@ -122,7 +122,7 @@ Cobertura extra da API em relação ao dataset: o OpenAPI informa "1,600+" perfu
 | Termos | Gratuita, sem chave; uso comercial permitido; cache permitido; crédito visível "Data: 10ML Fragrance Index" com link obrigatório; ritmo educado; avisar contact@10ml.com antes de volume alto. Conteúdo editorial, sem imagens. Redistribuição integral num repositório público não é tratada nos termos. |
 | Classificação | **Consulta autorizada** |
 | Cobertura | 6.018 perfumes, 249 casas, 285 notas (designer, nicho, árabe, indie, celebridade). Sem Chanel, ZARA e marcas brasileiras. |
-| Desempenho (v1.4.5) | `longevity` (1 "short" a 5 "very long") e `projection` (1 "skin scent" a 5 "fills a room") dos perfis editoriais completos (`format=detailed`), consultados ao vivo só para os cards exibidos e só para o mesmo perfume na mesma concentração; 404 ("não está no índice") é ausência legítima, não falha. Crédito no card. Nada gravado no repositório. |
+| Desempenho (v1.4.6) | Só `projection` (1 "skin scent" a 5 "fills a room") dos perfis editoriais completos (`format=detailed`), consultada ao vivo só para os cards exibidos sem projeção conhecida e só para o mesmo perfume na mesma concentração; a escala `longevity` não define horas e não é usada; 404 ("não está no índice") é ausência legítima, não falha. Crédito no card. Nada gravado no repositório. |
 | Status | **Ativa** como fonte ao vivo (busca, candidatos e desempenho estimado), com crédito em cada perfume. Nenhum registro importado para o GitHub. Para alto volume ou cópia no repositório: modelo de pedido em `docs/PROVIDERS.md`. |
 
 ### Fragrance Hunter — Fragrance Notes Dataset
@@ -154,6 +154,16 @@ Cobertura extra da API em relação ao dataset: o OpenAPI informa "1,600+" perfu
 | Licença | Base: ODbL; conteúdos individuais: DbCL; **fotos de produtos: CC BY-SA 3.0**. Os termos avisam que marcas e desenhos de embalagem podem ter direitos de terceiros |
 | Cobertura | 464 produtos de perfume consultados. Os dados trazem ingredientes INCI, **não notas olfativas**: não foram usados como notas |
 | Integração | Imagens: comparação exata de marca, nome e concentração e conferência visual do rótulo. 13 aceitas, 13 recusadas (rótulo ilegível ou foto ruim). Ver `docs/IMAGES.md` |
+
+### Relatos públicos de desempenho (v1.4.6)
+
+| Item | Detalhe |
+|---|---|
+| Conteúdo | Números e níveis de fixação, projeção e duração da projeção relatados em páginas públicas: lojas e revendedores com avaliações de clientes, blogs e revistas, fóruns (Basenotes e outros), avaliações de consumidores (Reclame Aqui, Influenster, Notino, Walmart e outros). 827 referências de 277 sites para 174 perfumes |
+| Uso | Fatos numéricos consolidados (mediana, faixa recorrente); nenhum texto das avaliações é reproduzido. Endereços guardados em `data/source/performance/relatos.json` |
+| Verificação | `relatos-de-busca`: números lidos nos resultados de busca, sem abrir cada página individualmente; nenhuma página foi declarada como conferida |
+| Exclusões | Fragrantica e Parfumo (e páginas que consolidam dados deles), sites com estimativas modeladas, marketing da marca, anúncios, outras concentrações/versões/flankers, original de contratipos |
+| Status | **Ativa** como base complementar (somente informativa) |
 
 ### Fragrantica
 

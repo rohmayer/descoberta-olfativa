@@ -2,6 +2,142 @@
  "schemaVersion": 1,
  "entries": [
   {
+   "id": "br-eudora-impression-eau-de-parfum",
+   "brand": "Eudora",
+   "name": "Impression",
+   "concentration": "eau-de-parfum",
+   "longevity": [],
+   "projection": [
+    "forte",
+    "forte",
+    "moderada"
+   ],
+   "projectionDuration": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3.5
+    ]
+   ],
+   "sources": [
+    {
+     "url": "https://www.perfumart.com.br/resenhas/impression",
+     "type": "review"
+    },
+    {
+     "url": "https://omelhorperfume.com/resenhas/eudora/resenha-perfume-impression-resenha-notas-impression/",
+     "type": "review"
+    },
+    {
+     "url": "https://cheirosissimo.com.br/eudora-impression-eau-de-parfum-e-bom/",
+     "type": "review"
+    },
+    {
+     "url": "https://produto.mercadolivre.com.br/MLB-878510159-impression-eau-de-parfum-100ml-masculino-perfume-eudora-_JM",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "fixação sem horas suficientes nos relatos; Impression In Black excluído",
+   "consolidated": {
+    "longevity": null,
+    "projection": "forte",
+    "projectionDuration": {
+     "min": 2.5,
+     "max": 3
+    },
+    "reports": {
+     "longevity": 0,
+     "projection": 3,
+     "projectionDuration": 2
+    },
+    "consistency": null
+   }
+  },
+  {
+   "id": "br-eudora-impression-in-black-eau-de-parfum",
+   "brand": "Eudora",
+   "name": "Impression In Black",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     8,
+     8
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "projection": [
+    "moderada",
+    "forte",
+    "moderada",
+    "moderada",
+    "discreta"
+   ],
+   "projectionDuration": [
+    [
+     1,
+     2
+    ],
+    [
+     0.5,
+     1
+    ]
+   ],
+   "sources": [
+    {
+     "url": "https://www.perfumart.com.br/resenhas/impression-in-black",
+     "type": "review"
+    },
+    {
+     "url": "https://omelhorperfume.com/resenhas/eudora/resenha-perfume-impression-in-black-resenha-notas-impression-in-black/",
+     "type": "review"
+    },
+    {
+     "url": "http://2xicarasdecafe.blogspot.com/2019/04/impression-in-black-eudora.html",
+     "type": "review"
+    },
+    {
+     "url": "https://jornalecommerce.com/ficha-tecnica-eudora-impression-audaz-e-impression-in-black/",
+     "type": "review"
+    },
+    {
+     "url": "https://produto.mercadolivre.com.br/MLB-1066233283-impression-in-black-eau-de-parfum-100ml-eudora-_JM",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "textos promocionais de listas excluídos",
+   "consolidated": {
+    "longevity": {
+     "min": 6,
+     "max": 8
+    },
+    "projection": "moderada",
+    "projectionDuration": {
+     "min": 1,
+     "max": 1.5
+    },
+    "reports": {
+     "longevity": 3,
+     "projection": 5,
+     "projectionDuration": 2
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
    "id": "br-eudora-la-victorie-eau-de-parfum",
    "brand": "Eudora",
    "name": "La Victorie",
@@ -205,6 +341,75 @@
     },
     "reports": {
      "longevity": 4,
+     "projection": 3,
+     "projectionDuration": 2
+    },
+    "consistency": "media"
+   }
+  },
+  {
+   "id": "br-natura-humor-e-paz-deo-colonia",
+   "brand": "Natura",
+   "name": "Humor e Paz",
+   "concentration": "deo-colonia",
+   "longevity": [
+    [
+     3,
+     5
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "projection": [
+    "discreta",
+    "moderada",
+    "moderada"
+   ],
+   "projectionDuration": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "sources": [
+    {
+     "url": "https://cheirosissimo.com.br/natura-paz-e-humor-e-bom/",
+     "type": "review"
+    },
+    {
+     "url": "https://www.brasilperfumes.com.br/perfume-masculino-humor/",
+     "type": "review"
+    },
+    {
+     "url": "https://www.osmoz.com.br/perfumes/natura/5564/humor-6--paz-e-humor",
+     "type": "review"
+    },
+    {
+     "url": "http://meucantinhodosperfumes.blogspot.com/2015/10/resenha-linha-humor-natura.html",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "fixação de 2015 excluída (relato cita frascos mais recentes mais fracos)",
+   "consolidated": {
+    "longevity": {
+     "min": 4,
+     "max": 6
+    },
+    "projection": "moderada",
+    "projectionDuration": {
+     "min": 1,
+     "max": 1
+    },
+    "reports": {
+     "longevity": 2,
      "projection": 3,
      "projectionDuration": 2
     },
@@ -1211,6 +1416,47 @@
    }
   },
   {
+   "id": "br-o-boticario-uomini-black-deo-colonia",
+   "brand": "O Boticário",
+   "name": "Uomini Black",
+   "concentration": "deo-colonia",
+   "longevity": [],
+   "projection": [
+    "forte",
+    "forte",
+    "moderada"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://omelhorperfume.com/resenhas/o-boticario/resenha-perfume-uomini-black-resenha-notas-uomini-black/",
+     "type": "review"
+    },
+    {
+     "url": "http://2xicarasdecafe.blogspot.com/2017/10/uomini-black-o-boticario-resenha.html",
+     "type": "review"
+    },
+    {
+     "url": "https://www.mercadolivre.com.br/blog/reviews/boticario-uomini-black-black-deo-colonia-masculino",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "fixação com um único relato em horas; Uomini original excluído",
+   "consolidated": {
+    "longevity": null,
+    "projection": "forte",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 0,
+     "projection": 3,
+     "projectionDuration": 0
+    },
+    "consistency": null
+   }
+  },
+  {
    "id": "br-o-boticario-uomini-deo-colonia",
    "brand": "O Boticário",
    "name": "Uomini",
@@ -1309,6 +1555,62 @@
    }
   },
   {
+   "id": "fh-dior-forever-and-ever-dior-eau-de-toilette",
+   "brand": "Dior",
+   "name": "Forever And Ever Dior",
+   "concentration": "eau-de-toilette",
+   "longevity": [
+    [
+     12,
+     12
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "projection": [
+    "moderada",
+    "discreta"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://basenotes.com/fragrances/forever-and-ever-dior-by-christian-dior.26125239/reviews/",
+     "type": "forum"
+    },
+    {
+     "url": "https://makeupstore.com/product/1474/",
+     "type": "review"
+    },
+    {
+     "url": "https://thesnifftest.co.uk/dior/dior-forever-and-ever/",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "Les Créations de Monsieur Dior excluído",
+   "consolidated": {
+    "longevity": {
+     "min": 6,
+     "max": 8
+    },
+    "projection": "discreta",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 3,
+     "projection": 2,
+     "projectionDuration": 0
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
    "id": "fh-diptyque-eau-capitale",
    "brand": "Diptyque",
    "name": "Eau Capitale",
@@ -1363,6 +1665,502 @@
     "projectionDuration": null,
     "reports": {
      "longevity": 4,
+     "projection": 0,
+     "projectionDuration": 0
+    },
+    "consistency": "media"
+   }
+  },
+  {
+   "id": "fh-givenchy-organza-eau-de-parfum",
+   "brand": "Givenchy",
+   "name": "Organza",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     8,
+     10
+    ],
+    [
+     6,
+     12
+    ],
+    [
+     14,
+     14
+    ]
+   ],
+   "projection": [
+    "moderada",
+    "forte"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://perfumecompass.com/reviews/givenchy-organza-review/",
+     "type": "review"
+    },
+    {
+     "url": "https://perfashiononline.com/givenchy-organza-eau-de-parfum-review/",
+     "type": "review"
+    },
+    {
+     "url": "https://basenotes.com/fragrances/organza-by-givenchy.10211541/reviews/",
+     "type": "forum"
+    },
+    {
+     "url": "https://www.walmart.com/reviews/product/37653490",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "guia de loja sem fonte verificável excluído; relatos divergentes sobre reformulação",
+   "consolidated": {
+    "longevity": {
+     "min": 8,
+     "max": 10
+    },
+    "projection": "moderada",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 3,
+     "projection": 2,
+     "projectionDuration": 0
+    },
+    "consistency": "media"
+   }
+  },
+  {
+   "id": "fh-hermes-twilly-eau-poivre",
+   "brand": "Hermès",
+   "name": "Twilly Eau Poivre",
+   "concentration": null,
+   "longevity": [
+    [
+     8,
+     8
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "projection": [
+    "moderada",
+    "moderada"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://content.reviewr.org/hermes-twilly-dhermes-eau-poivree-edp/",
+     "type": "review"
+    },
+    {
+     "url": "https://floatingindreams.com/2022/11/11/hermes-twilly-dhermes-eau-poivree-review/",
+     "type": "review"
+    },
+    {
+     "url": "https://reviews.femaledaily.com/products/fragrance/edp/hermes/twilly-dhermes-eau-poivree",
+     "type": "review"
+    },
+    {
+     "url": "https://vioralondon.com/best-hermes-twilly-perfumes/",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "concentração não informada no catálogo; existe só como EDP",
+   "consolidated": {
+    "longevity": {
+     "min": 6,
+     "max": 8
+    },
+    "projection": "moderada",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 5,
+     "projection": 2,
+     "projectionDuration": 0
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
+   "id": "fh-kilian-paris-apple-brandy-on-the-rocks",
+   "brand": "Kilian Paris",
+   "name": "Apple Brandy On The Rocks",
+   "concentration": null,
+   "longevity": [
+    [
+     6,
+     8
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     10
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   "projection": [
+    "moderada",
+    "forte"
+   ],
+   "projectionDuration": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "sources": [
+    {
+     "url": "https://www.venbafragrance.com/products/kilian-apple-brandy-on-the-rocks-edp",
+     "type": "review"
+    },
+    {
+     "url": "https://bestmenscolognes.com/apple-brandy-on-the-rocks-by-kilian/",
+     "type": "review"
+    },
+    {
+     "url": "https://seraphinescents.com/blogs/fragrance-guides/apple-brandy-by-kilian-on-the-rocks-perfume-singapore",
+     "type": "review"
+    },
+    {
+     "url": "https://www.bloomingdales.com/shop/product/kilian-apple-brandy-on-the-rocks-refillable-perfume?ID=4866142",
+     "type": "review"
+    },
+    {
+     "url": "https://www.temptalia.com/kilian-apple-brandy-on-the-rocks-perfume-review/",
+     "type": "review"
+    },
+    {
+     "url": "https://basenotes.com/fragrances/apple-brandy-on-the-rocks-by-by-kilian.26180341",
+     "type": "forum"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "concentração não informada no catálogo; existe só como EDP",
+   "consolidated": {
+    "longevity": {
+     "min": 6,
+     "max": 8
+    },
+    "projection": "moderada",
+    "projectionDuration": {
+     "min": 2.5,
+     "max": 2.5
+    },
+    "reports": {
+     "longevity": 6,
+     "projection": 2,
+     "projectionDuration": 2
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
+   "id": "fh-kilian-paris-woman-in-gold",
+   "brand": "Kilian Paris",
+   "name": "Woman In Gold",
+   "concentration": null,
+   "longevity": [
+    [
+     7.5,
+     7.5
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "projection": [],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://bestmenscolognes.com/woman-in-gold-by-kilian/",
+     "type": "review"
+    },
+    {
+     "url": "https://www.perfume.com/kilian/woman-in-gold/women-perfume",
+     "type": "review"
+    },
+    {
+     "url": "https://www.macys.com/shop/product/kilian-paris-woman-in-gold-eau-de-parfum-fragrance-collection?ID=24445790",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "concentração não informada no catálogo; existe só como EDP",
+   "consolidated": {
+    "longevity": {
+     "min": 6,
+     "max": 8
+    },
+    "projection": null,
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 3,
+     "projection": 0,
+     "projectionDuration": 0
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
+   "id": "fh-marc-jacobs-daisy-love-eau-so-sweet",
+   "brand": "Marc Jacobs",
+   "name": "Daisy Love Eau So Sweet",
+   "concentration": null,
+   "longevity": [
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     12,
+     12
+    ]
+   ],
+   "projection": [
+    "discreta",
+    "moderada",
+    "discreta"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://perfumecompass.com/reviews/marc-jacobs-daisy-love-eau-so-sweet-review/",
+     "type": "review"
+    },
+    {
+     "url": "https://www.perfume.com/marc-jacobs/daisy-love-eau-so-sweet/women-perfume",
+     "type": "review"
+    },
+    {
+     "url": "https://pabangoph.com/blogs/news/marc-jacobs-daisy-love-eau-so-sweet-review-the-contagious-air-of-love",
+     "type": "review"
+    },
+    {
+     "url": "https://www.walmart.com/reviews/product/241371077",
+     "type": "review"
+    },
+    {
+     "url": "https://au.fragrancenet.com/perfume/marc-jacobs/marc-jacobs-daisy-love-eau-so-sweet/edt",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "concentração não informada no catálogo; existe só como EDT",
+   "consolidated": {
+    "longevity": {
+     "min": 4,
+     "max": 6
+    },
+    "projection": "discreta",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 4,
+     "projection": 3,
+     "projectionDuration": 0
+    },
+    "consistency": "media"
+   }
+  },
+  {
+   "id": "fh-michael-kors-wonderlust-eau-de-voyage",
+   "brand": "Michael Kors",
+   "name": "Wonderlust Eau de Voyage",
+   "concentration": null,
+   "longevity": [
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     6,
+     8
+    ]
+   ],
+   "projection": [],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://escentual.com/blogs/editorial/michael-kors-wonderlust-eau-de-voyage-eau-de-parfum-review",
+     "type": "review"
+    },
+    {
+     "url": "https://www.fragrancex.com/products/michael-kors/michael-kors-wonderlust-eau-de-voyage-perfume",
+     "type": "review"
+    },
+    {
+     "url": "https://www.perfume.com/michael-kors/michael-kors-wonderlust-eau-de-voyage/women-perfume",
+     "type": "review"
+    },
+    {
+     "url": "https://www.fragranceoutlet.com/products/wonderlust-eau-de-voyage-eau-de-parfum-spray-for-women-by-michael-kors",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "concentração não informada no catálogo; existe só como EDP; Wonderlust original excluído",
+   "consolidated": {
+    "longevity": {
+     "min": 6,
+     "max": 8
+    },
+    "projection": null,
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 4,
+     "projection": 0,
+     "projectionDuration": 0
+    },
+    "consistency": "media"
+   }
+  },
+  {
+   "id": "fh-montale-paris-aoud-ambre",
+   "brand": "Montale",
+   "name": "Paris Aoud Ambre",
+   "concentration": null,
+   "longevity": [
+    [
+     9,
+     9
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "projection": [
+    "forte",
+    "forte"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://basenotes.com/reviews/fragrance/26124906&rt=1",
+     "type": "forum"
+    },
+    {
+     "url": "https://www.basenotes.net/ID26124906.html",
+     "type": "forum"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "Montale comercializa apenas EDP; Aoud Amber Rose excluído; um relato de curta duração sem horas",
+   "consolidated": {
+    "longevity": {
+     "min": 8,
+     "max": 10
+    },
+    "projection": "forte",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 2,
+     "projection": 2,
+     "projectionDuration": 0
+    },
+    "consistency": "media"
+   }
+  },
+  {
+   "id": "fh-nishane-hacivat-x",
+   "brand": "Nishane",
+   "name": "Hacivat X",
+   "concentration": null,
+   "longevity": [
+    [
+     8,
+     10
+    ],
+    [
+     6,
+     10
+    ]
+   ],
+   "projection": [],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://www.thelastspritz.com/fragrance/nishane-hacivat-x",
+     "type": "review"
+    },
+    {
+     "url": "https://thescentbase.com/perfumes/nishane/hacivat-x",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "concentração não informada no catálogo; existe só como extrait; Hacivat original e teste de loja excluídos; projeção com relatos conflitantes",
+   "consolidated": {
+    "longevity": {
+     "min": 8,
+     "max": 10
+    },
+    "projection": null,
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 2,
      "projection": 0,
      "projectionDuration": 0
     },
@@ -1733,6 +2531,138 @@
    }
   },
   {
+   "id": "sc-afnan-supremacy-gold",
+   "brand": "Afnan",
+   "name": "Supremacy Gold",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     8,
+     12
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "projection": [
+    "moderada",
+    "moderada"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://www.scendira.com/products/afnan-supremacy-gold-edp",
+     "type": "review"
+    },
+    {
+     "url": "https://thescentbase.com/perfumes/afnan/supremacy-gold",
+     "type": "review"
+    },
+    {
+     "url": "https://www.perfume.com/afnan/supremacy-gold/men-cologne",
+     "type": "review"
+    },
+    {
+     "url": "https://www.jameela.my/blog/review/supremacy-gold/",
+     "type": "review"
+    },
+    {
+     "url": "https://valleyfragrances.com/blog/best-afnan-perfumes-india/",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "afirmação de marketing da linha excluída",
+   "consolidated": {
+    "longevity": {
+     "min": 6,
+     "max": 8
+    },
+    "projection": "moderada",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 5,
+     "projection": 2,
+     "projectionDuration": 0
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
+   "id": "sc-afnan-supremacy-in-heaven",
+   "brand": "Afnan",
+   "name": "Supremacy in Heaven",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     4,
+     5
+    ],
+    [
+     12,
+     12
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "projection": [
+    "moderada",
+    "moderada"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://www.perfumemajlis.com/perfume-reviews/afnan-supremacy-in-heaven-review/",
+     "type": "review"
+    },
+    {
+     "url": "https://www.fragrancex.com/products/afnan/supremacy-in-heaven-cologne",
+     "type": "review"
+    },
+    {
+     "url": "https://www.thelastspritz.com/fragrance/afnan-supremacy-in-heaven",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "Collector's Edition excluída; estimativa padrão de loja excluída",
+   "consolidated": {
+    "longevity": {
+     "min": 6,
+     "max": 8
+    },
+    "projection": "moderada",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 4,
+     "projection": 2,
+     "projectionDuration": 0
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
    "id": "sc-afnan-supremacy-pink",
    "brand": "Afnan",
    "name": "Supremacy Pink",
@@ -2072,6 +3002,59 @@
    }
   },
   {
+   "id": "sc-armaf-beau-acute-men",
+   "brand": "Armaf",
+   "name": "Beau Acute Men",
+   "concentration": null,
+   "longevity": [
+    [
+     4,
+     5
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "projection": [],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://www.ebay.com/itm/264875011808",
+     "type": "review"
+    },
+    {
+     "url": "https://perfumeonline.ca/products/armaf-beau-acute",
+     "type": "review"
+    },
+    {
+     "url": "https://makeupstore.com/product/458240/",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "Beau Acute é vendido como EDP; relatos do body spray excluídos",
+   "consolidated": {
+    "longevity": {
+     "min": 4,
+     "max": 6
+    },
+    "projection": null,
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 3,
+     "projection": 0,
+     "projectionDuration": 0
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
    "id": "sc-armaf-club-de-nuit-intense-man",
    "brand": "Armaf",
    "name": "Club de Nuit Intense Man",
@@ -2310,6 +3293,119 @@
    }
   },
   {
+   "id": "sc-armaf-connoisseur-man",
+   "brand": "Armaf",
+   "name": "Connoisseur Man",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "projection": [
+    "discreta",
+    "moderada"
+   ],
+   "projectionDuration": [
+    [
+     2,
+     3
+    ],
+    [
+     1.5,
+     1.5
+    ]
+   ],
+   "sources": [
+    {
+     "url": "https://perfumebox.com/products/mc-arcnsr",
+     "type": "review"
+    },
+    {
+     "url": "https://www.tiktok.com/discover/connoisseur-armaf",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "estimativa por concentração (vivir) e anúncios de loja excluídos",
+   "consolidated": {
+    "longevity": {
+     "min": 4,
+     "max": 6
+    },
+    "projection": "discreta",
+    "projectionDuration": {
+     "min": 2,
+     "max": 2.5
+    },
+    "reports": {
+     "longevity": 2,
+     "projection": 2,
+     "projectionDuration": 2
+    },
+    "consistency": "media"
+   }
+  },
+  {
+   "id": "sc-armaf-le-parfait-pour-femme",
+   "brand": "Armaf",
+   "name": "Le Parfait pour Femme",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     5,
+     7
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "projection": [],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://perfumania.com/products/le-parfait-pour-femme-by-armaf-for-women-eau-de-parfum-spray",
+     "type": "review"
+    },
+    {
+     "url": "https://thescentbase.com/sg/perfumes/armaf/le-parfait-pour-femme",
+     "type": "review"
+    },
+    {
+     "url": "https://vioralondon.com/best-armaf-perfumes-for-women-reviewed/",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "Le Parfait masculino e gourmand excluídos",
+   "consolidated": {
+    "longevity": {
+     "min": 4,
+     "max": 6
+    },
+    "projection": null,
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 3,
+     "projection": 0,
+     "projectionDuration": 0
+    },
+    "consistency": "media"
+   }
+  },
+  {
    "id": "sc-armaf-legasi-man",
    "brand": "Armaf",
    "name": "Legasi Man",
@@ -2368,6 +3464,83 @@
     "projectionDuration": null,
     "reports": {
      "longevity": 5,
+     "projection": 0,
+     "projectionDuration": 0
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
+   "id": "sc-armaf-ombre-dor",
+   "brand": "Armaf",
+   "name": "Ombre D'or",
+   "concentration": null,
+   "longevity": [
+    [
+     6,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     9,
+     9
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "projection": [],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://www.perfume.com/armaf/armaf-ombre-d-or/men-cologne",
+     "type": "review"
+    },
+    {
+     "url": "https://perfumelegit.com/products/armaf-ombre-d-or-eau-de-parfum",
+     "type": "review"
+    },
+    {
+     "url": "https://scentbd.com/product/armaf-ombre-dor/",
+     "type": "review"
+    },
+    {
+     "url": "https://www.fragrancex.com/products/armaf/armaf-ombre-d-or-cologne",
+     "type": "review"
+    },
+    {
+     "url": "https://fragrancebuy.ca/products/armaf-ombre-dor-for-man-woman",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "concentração não informada no catálogo; existe só como EDP",
+   "consolidated": {
+    "longevity": {
+     "min": 6,
+     "max": 8
+    },
+    "projection": null,
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 7,
      "projection": 0,
      "projectionDuration": 0
     },
@@ -3548,6 +4721,99 @@
    }
   },
   {
+   "id": "sc-calvin-klein-eternity-for-men-toilette",
+   "brand": "Calvin Klein",
+   "name": "Eternity for Men",
+   "concentration": "eau-de-toilette",
+   "longevity": [
+    [
+     4,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     13,
+     14
+    ]
+   ],
+   "projection": [
+    "moderada",
+    "moderada",
+    "moderada"
+   ],
+   "projectionDuration": [
+    [
+     3,
+     4
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "sources": [
+    {
+     "url": "https://homewisereview.com/unbiased-calvin-klein-eternity-for-men-review/",
+     "type": "review"
+    },
+    {
+     "url": "https://thesmellofman.com/2023/07/06/should-you-buy-calvin-klein-eternity-in-2023/",
+     "type": "review"
+    },
+    {
+     "url": "https://everfumed.com/calvin-klein-eternity-for-men-edt-reviews/",
+     "type": "review"
+    },
+    {
+     "url": "https://mystylegrid.com/calvin-klein-eternity-cologne-review/",
+     "type": "review"
+    },
+    {
+     "url": "https://www.notino.ie/reviews/calvin-klein/eternity-for-men-eau-de-toilette-for-men/",
+     "type": "review"
+    },
+    {
+     "url": "https://basenotes.com/fragrances/eternity-for-men-by-calvin-klein.26120591/reviews/?page=4",
+     "type": "forum"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "EDP e Parfum excluídos; página baseada em dados do Parfumo excluída",
+   "consolidated": {
+    "longevity": {
+     "min": 4,
+     "max": 6
+    },
+    "projection": "moderada",
+    "projectionDuration": {
+     "min": 2.5,
+     "max": 3.5
+    },
+    "reports": {
+     "longevity": 6,
+     "projection": 3,
+     "projectionDuration": 2
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
    "id": "sc-calvin-klein-eternity-parfum",
    "brand": "Calvin Klein",
    "name": "Eternity",
@@ -4077,6 +5343,66 @@
    }
   },
   {
+   "id": "sc-comme-des-garcons-wonderwood",
+   "brand": "Comme des Garçons",
+   "name": "Wonderwood",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     10,
+     10
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     12,
+     null
+    ]
+   ],
+   "projection": [
+    "forte",
+    "discreta"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://basenotes.com/fragrances/wonderwood-by-comme-des-garcons.26132044/reviews/",
+     "type": "forum"
+    },
+    {
+     "url": "https://basenotes.com/fragrances/wonderwood-by-comme-des-garcons.26132044/reviews/positive/",
+     "type": "forum"
+    },
+    {
+     "url": "https://www.influenster.com/reviews/comme-des-garcons-wonderwood-eau-de-parfum",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "relatos muito dispersos; página da versão EDT excluída",
+   "consolidated": {
+    "longevity": {
+     "min": 6,
+     "max": 8
+    },
+    "projection": "discreta",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 4,
+     "projection": 2,
+     "projectionDuration": 0
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
    "id": "sc-creed-aventus",
    "brand": "Creed",
    "name": "Aventus",
@@ -4174,6 +5500,82 @@
      "projectionDuration": 2
     },
     "consistency": "media"
+   }
+  },
+  {
+   "id": "sc-creed-bois-du-portugal",
+   "brand": "Creed",
+   "name": "Bois du Portugal",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     1,
+     3
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     10,
+     10
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "projection": [
+    "moderada",
+    "forte"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://www.perfumemaster.com/creed/bois-du-portugal-mens-cologne",
+     "type": "review"
+    },
+    {
+     "url": "https://content.reviewr.org/creed-bois-du-portugal-edp/",
+     "type": "review"
+    },
+    {
+     "url": "https://basenotes.com/fragrances/bois-du-portugal-by-creed.26120233/reviews/",
+     "type": "forum"
+    },
+    {
+     "url": "https://perfumecompass.com/reviews/creed-bois-du-portugal-review/",
+     "type": "review"
+    },
+    {
+     "url": "https://besuitedaroma.com/creed-bois-du-portugal-review/",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "relatos citam diferenças entre lotes antigos e atuais",
+   "consolidated": {
+    "longevity": {
+     "min": 6,
+     "max": 8
+    },
+    "projection": "moderada",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 6,
+     "projection": 2,
+     "projectionDuration": 0
+    },
+    "consistency": "baixa"
    }
   },
   {
@@ -4361,6 +5763,61 @@
      "projectionDuration": 2
     },
     "consistency": "media"
+   }
+  },
+  {
+   "id": "sc-creed-wind-flowers",
+   "brand": "Creed",
+   "name": "Wind Flowers",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     7
+    ]
+   ],
+   "projection": [
+    "moderada",
+    "moderada"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://www.thelastspritz.com/fragrance/creed-wind-flowers-edp",
+     "type": "review"
+    },
+    {
+     "url": "https://aestetica.net/we-got-up-close-with-10-creed-perfumes-our-review-will-make-you-rethink-luxury/",
+     "type": "review"
+    },
+    {
+     "url": "https://content.reviewr.org/creed-wind-flowers-edp/",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "consolidated": {
+    "longevity": {
+     "min": 6,
+     "max": 8
+    },
+    "projection": "moderada",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 3,
+     "projection": 2,
+     "projectionDuration": 0
+    },
+    "consistency": "alta"
    }
   },
   {
@@ -4583,6 +6040,51 @@
     "projectionDuration": null,
     "reports": {
      "longevity": 4,
+     "projection": 0,
+     "projectionDuration": 0
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
+   "id": "sc-dior-hypnotic-poison-eau-de-parfum",
+   "brand": "Dior",
+   "name": "Hypnotic Poison Eau de Parfum",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     8,
+     10
+    ],
+    [
+     12,
+     null
+    ]
+   ],
+   "projection": [],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://www.thelastspritz.com/fragrance/dior-hypnotic-poison-edp",
+     "type": "review"
+    },
+    {
+     "url": "https://makeupstore.com/product/110049/",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "EDT e Parfum excluídos; relato de frasco suspeito de falsificação excluído",
+   "consolidated": {
+    "longevity": {
+     "min": 10,
+     "max": 12
+    },
+    "projection": null,
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 2,
      "projection": 0,
      "projectionDuration": 0
     },
@@ -4868,6 +6370,58 @@
      "projectionDuration": 2
     },
     "consistency": "baixa"
+   }
+  },
+  {
+   "id": "sc-diptyque-leau-des-hesperides",
+   "brand": "Diptyque",
+   "name": "L'Eau des Hesperides",
+   "concentration": "eau-de-toilette",
+   "longevity": [
+    [
+     6,
+     6
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "projection": [],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://content.reviewr.org/diptyque-leau-des-hesperides-edt/",
+     "type": "review"
+    },
+    {
+     "url": "https://thescentbase.com/ca/perfumes/diptyque/l-eau-des-hesperides",
+     "type": "review"
+    },
+    {
+     "url": "https://www.scentsplit.com/products/diptyque-leau-des-hesperides-edt-sample-decants",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "consolidated": {
+    "longevity": {
+     "min": 0,
+     "max": 4
+    },
+    "projection": null,
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 3,
+     "projection": 0,
+     "projectionDuration": 0
+    },
+    "consistency": "media"
    }
   },
   {
@@ -5176,6 +6730,221 @@
     "reports": {
      "longevity": 6,
      "projection": 0,
+     "projectionDuration": 0
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
+   "id": "sc-frederic-malle-carnal-flower",
+   "brand": "Frédéric Malle",
+   "name": "Carnal Flower",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     8,
+     10
+    ],
+    [
+     8,
+     12
+    ],
+    [
+     12,
+     null
+    ],
+    [
+     11.25,
+     11.25
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "projection": [
+    "forte",
+    "moderada"
+   ],
+   "projectionDuration": [
+    [
+     1,
+     1.5
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "sources": [
+    {
+     "url": "https://www.perfume.com/frederic-malle/carnal-flower/women-perfume",
+     "type": "review"
+    },
+    {
+     "url": "https://dnaperfumo.com/blogs/fragrance-guides-23/carnal-flower-by-frederic-malle-notes-longevity-review",
+     "type": "review"
+    },
+    {
+     "url": "https://elevated-classics.com/the-best-tuberose-perfume-carnal-flower-by-frederic-malle/",
+     "type": "review"
+    },
+    {
+     "url": "https://kafkaesqueblog.com/2014/01/20/frederic-malle-carnal-flower/",
+     "type": "review"
+    },
+    {
+     "url": "https://www.bloomingdales.com/shop/product/frederic-malle-carnal-flower-eau-de-parfum?ID=2822982",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "consolidated": {
+    "longevity": {
+     "min": 10,
+     "max": 12
+    },
+    "projection": "moderada",
+    "projectionDuration": {
+     "min": 1.5,
+     "max": 3
+    },
+    "reports": {
+     "longevity": 5,
+     "projection": 2,
+     "projectionDuration": 2
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
+   "id": "sc-frederic-malle-eau-de-magnolia",
+   "brand": "Frédéric Malle",
+   "name": "Eau de Magnolia",
+   "concentration": "eau-de-toilette",
+   "longevity": [
+    [
+     10,
+     12
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     6,
+     null
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "projection": [
+    "forte",
+    "discreta"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://kafkaesqueblog.com/2014/06/13/frederic-malle-eau-de-magnolia/",
+     "type": "review"
+    },
+    {
+     "url": "https://basenotes.com/fragrances/eau-de-magnolia-by-editions-de-parfums-frederic-malle.26142514/reviews/",
+     "type": "forum"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "fichas de loja e especificações publicadas excluídas",
+   "consolidated": {
+    "longevity": {
+     "min": 8,
+     "max": 10
+    },
+    "projection": "discreta",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 4,
+     "projection": 2,
+     "projectionDuration": 0
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
+   "id": "sc-frederic-malle-music-for-a-while",
+   "brand": "Frédéric Malle",
+   "name": "Music for a While",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     11,
+     12
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "projection": [
+    "moderada",
+    "moderada",
+    "forte"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://basenotes.com/fragrances/music-for-a-while-by-editions-de-parfums-frederic-malle.26154603",
+     "type": "forum"
+    },
+    {
+     "url": "https://colognoisseur.com/tag/frederic-malle-music-for-a-while/",
+     "type": "review"
+    },
+    {
+     "url": "https://basenotes.com/fragrances/music-for-a-while-by-editions-de-parfums-frederic-malle.26154603/reviews/neutral/",
+     "type": "forum"
+    },
+    {
+     "url": "https://www.perfume.com/frederic-malle/music-for-a-while/women-perfume",
+     "type": "review"
+    },
+    {
+     "url": "https://www.fragrancex.com/products/frederic-malle/music-for-a-while-perfume",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "consolidated": {
+    "longevity": {
+     "min": 8,
+     "max": 10
+    },
+    "projection": "moderada",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 6,
+     "projection": 3,
      "projectionDuration": 0
     },
     "consistency": "baixa"
@@ -5732,6 +7501,74 @@
    }
   },
   {
+   "id": "sc-heeley-menthe-fraiche",
+   "brand": "James Heeley",
+   "name": "Menthe Fraîche",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "projection": [
+    "moderada",
+    "discreta",
+    "discreta"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://content.reviewr.org/heeley-menthe-fraiche-edp/",
+     "type": "review"
+    },
+    {
+     "url": "https://beautinow.com/products/james-heeley-menthe-fraiche-eau-de-parfum/",
+     "type": "review"
+    },
+    {
+     "url": "https://basenotes.com/fragrances/menthe-fraiche-fresh-mint-eau-de-menthe-by-heeley.26125552/reviews/",
+     "type": "forum"
+    },
+    {
+     "url": "https://www.luckyscent.com/product/31504/menthe-fra-che-by-heeley",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "consolidated": {
+    "longevity": {
+     "min": 4,
+     "max": 6
+    },
+    "projection": "discreta",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 5,
+     "projection": 3,
+     "projectionDuration": 0
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
    "id": "sc-hugo-boss-boss-bottled",
    "brand": "Hugo Boss",
    "name": "Boss Bottled",
@@ -6095,6 +7932,66 @@
    }
   },
   {
+   "id": "sc-initio-blessed-baraka",
+   "brand": "Initio Parfums Prives",
+   "name": "Blessed Baraka",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     8,
+     12
+    ],
+    [
+     10,
+     10
+    ],
+    [
+     7,
+     10
+    ]
+   ],
+   "projection": [
+    "moderada",
+    "moderada",
+    "forte"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://www.venbafragrance.com/products/initio-parfums-blessed-baraka-edp",
+     "type": "review"
+    },
+    {
+     "url": "https://content.reviewr.org/initio-parfums-blessed-baraka-edp/",
+     "type": "review"
+    },
+    {
+     "url": "https://beautypert.com/best-initio-parfums/",
+     "type": "review"
+    },
+    {
+     "url": "https://www.thelastspritz.com/fragrance/initio-blessed-baraka-edp",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "consolidated": {
+    "longevity": {
+     "min": 10,
+     "max": 12
+    },
+    "projection": "moderada",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 3,
+     "projection": 3,
+     "projectionDuration": 0
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
    "id": "sc-initio-oud-for-greatness",
    "brand": "Initio Parfums Prives",
    "name": "Oud for Greatness",
@@ -6331,6 +8228,67 @@
    }
   },
   {
+   "id": "sc-initio-sugar-blast",
+   "brand": "Initio Parfums Prives",
+   "name": "Sugar Blast",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     6,
+     12
+    ],
+    [
+     8,
+     12
+    ],
+    [
+     12,
+     15
+    ],
+    [
+     24,
+     24
+    ]
+   ],
+   "projection": [],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://foreverlux.co/products/initio-sugar-blast",
+     "type": "review"
+    },
+    {
+     "url": "https://www.venbafragrance.com/products/initio-parfums-sugar-blast-edp",
+     "type": "review"
+    },
+    {
+     "url": "https://scentsorbit.store/initio-sugar-blast-review/",
+     "type": "review"
+    },
+    {
+     "url": "https://www.decanthouse.com/new-release-review-wild-rush-sugar-blast-from-initio-parfums",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "lançamento recente; poucos relatos independentes",
+   "consolidated": {
+    "longevity": {
+     "min": 10,
+     "max": 12
+    },
+    "projection": null,
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 4,
+     "projection": 0,
+     "projectionDuration": 0
+    },
+    "consistency": "media"
+   }
+  },
+  {
    "id": "sc-issey-miyake-leau-dissey-pour-homme",
    "brand": "Issey Miyake",
    "name": "L'Eau d'Issey Pour Homme",
@@ -6406,6 +8364,63 @@
      "projectionDuration": 0
     },
     "consistency": "baixa"
+   }
+  },
+  {
+   "id": "sc-jean-paul-gaultier-classique-toilette",
+   "brand": "Jean Paul Gaultier",
+   "name": "Classique",
+   "concentration": "eau-de-toilette",
+   "longevity": [
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     7
+    ]
+   ],
+   "projection": [
+    "forte",
+    "forte",
+    "discreta"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://southbeachperfumes.com/blogs/the-fragrance-encyclopedia-by-south-beach-perfumes/jean-paul-gaultier-classique-notes-longevity-review-complete-guide",
+     "type": "review"
+    },
+    {
+     "url": "https://basenotes.com/fragrances/classique-eau-de-toilette-jean-paul-gaultier-classique-by-jean-paul-gaultier.10211853/reviews/",
+     "type": "forum"
+    },
+    {
+     "url": "https://www.influenster.com/reviews/jean-paul-gaultier-classique-eau-de-toilette-spray",
+     "type": "review"
+    },
+    {
+     "url": "https://makeupandbeauty.com/jean-paul-gaultier-classique-eau-de-toilette-review/",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "EDP e L'Eau d'Été excluídos; relatos citam possível reformulação",
+   "consolidated": {
+    "longevity": {
+     "min": 6,
+     "max": 8
+    },
+    "projection": "forte",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 2,
+     "projection": 3,
+     "projectionDuration": 0
+    },
+    "consistency": "media"
    }
   },
   {
@@ -6937,6 +8952,151 @@
     "longevity": {
      "min": 10,
      "max": 12
+    },
+    "projection": "moderada",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 6,
+     "projection": 3,
+     "projectionDuration": 0
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
+   "id": "sc-jovoy-psychedelique",
+   "brand": "Jovoy Paris",
+   "name": "Psychédélique",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     12,
+     null
+    ],
+    [
+     12,
+     null
+    ]
+   ],
+   "projection": [
+    "forte",
+    "moderada"
+   ],
+   "projectionDuration": [
+    [
+     2,
+     3
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "sources": [
+    {
+     "url": "https://kafkaesqueblog.com/2013/12/29/jovoy-paris-psychedelique-a-fantastic-trip/",
+     "type": "review"
+    },
+    {
+     "url": "https://basenotes.com/fragrances/psychedelique-by-jovoy.26134647/reviews/",
+     "type": "forum"
+    },
+    {
+     "url": "https://cafleurebon.com/jovoy-paris-psychedelique-review-jacques-flori-2011-best-winter-fragrance-draw-2/",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "comparadores com nota modelada excluídos",
+   "consolidated": {
+    "longevity": {
+     "min": 12,
+     "max": null
+    },
+    "projection": "moderada",
+    "projectionDuration": {
+     "min": 3.5,
+     "max": 4.5
+    },
+    "reports": {
+     "longevity": 2,
+     "projection": 2,
+     "projectionDuration": 2
+    },
+    "consistency": "media"
+   }
+  },
+  {
+   "id": "sc-juliette-has-a-gun-mmmm",
+   "brand": "Juliette Has a Gun",
+   "name": "Mmmm...",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     3,
+     3
+    ],
+    [
+     12,
+     null
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "projection": [
+    "moderada",
+    "forte",
+    "discreta"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://thescentbase.com/perfumes/juliette-has-a-gun/mmmm",
+     "type": "review"
+    },
+    {
+     "url": "https://www.czechhoney.co.uk/2024/02/juliette-has-gun-mmmm-review.html",
+     "type": "review"
+    },
+    {
+     "url": "https://www.influenster.com/reviews/juliette-has-a-gun-mmmmhellip-17-oz-50-ml-eau-de-parfum-spray",
+     "type": "review"
+    },
+    {
+     "url": "https://fragrancebuy.ca/products/juliettehasagunmmm-woman",
+     "type": "review"
+    },
+    {
+     "url": "https://content.reviewr.org/juliette-has-a-gun-mmmm-edp/",
+     "type": "review"
+    },
+    {
+     "url": "https://www.lemon8-app.com/@itssincerelyshante/7332601324884312582?region=us",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "vendedor de contratipo e página automática excluídos",
+   "consolidated": {
+    "longevity": {
+     "min": 4,
+     "max": 6
     },
     "projection": "moderada",
     "projectionDuration": null,
@@ -7609,6 +9769,143 @@
    }
   },
   {
+   "id": "sc-lancome-tresor-midnight-rose",
+   "brand": "Lancôme",
+   "name": "Trésor Midnight Rose",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     6,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "projection": [
+    "forte",
+    "forte"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://www.fragrancex.com/products/lancome/tresor-midnight-rose-perfume",
+     "type": "review"
+    },
+    {
+     "url": "https://www.perfume.com/lancome/tresor-midnight-rose/women-perfume",
+     "type": "review"
+    },
+    {
+     "url": "https://basenotes.com/fragrances/tresor-midnight-rose-by-lancome.26132565",
+     "type": "forum"
+    },
+    {
+     "url": "https://perfumenez.com/blogs/perfume-guide/lancome-tresor-midnight-rose-perfume-review/",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "La Coquette excluída; páginas promocionais e estimativas por composição excluídas",
+   "consolidated": {
+    "longevity": {
+     "min": 6,
+     "max": 8
+    },
+    "projection": "forte",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 4,
+     "projection": 2,
+     "projectionDuration": 0
+    },
+    "consistency": "media"
+   }
+  },
+  {
+   "id": "sc-lancome-tresor-parfum",
+   "brand": "Lancôme",
+   "name": "Trésor",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     6,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     12,
+     null
+    ]
+   ],
+   "projection": [
+    "forte",
+    "moderada",
+    "forte"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://perfumelegit.com/products/lancome-tresor-eau-de-parfum-for-women-1",
+     "type": "review"
+    },
+    {
+     "url": "https://www.thelastspritz.com/fragrance/lancome-tresor-edp",
+     "type": "review"
+    },
+    {
+     "url": "https://www.homewisereview.com/lancome-tresor-eau-de-parfum-review/",
+     "type": "review"
+    },
+    {
+     "url": "https://orvantaperfume.com/tresor-perfume-a-timeless-and-elegant-perfume/",
+     "type": "review"
+    },
+    {
+     "url": "https://basenotes.com/fragrances/tresor-new-by-lancome.10212060/reviews/positive/",
+     "type": "forum"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "Lumineuse, Légère, EDT e original de 1990 excluídos",
+   "consolidated": {
+    "longevity": {
+     "min": 8,
+     "max": 10
+    },
+    "projection": "forte",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 5,
+     "projection": 3,
+     "projectionDuration": 0
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
    "id": "sc-lattafa-asad",
    "brand": "Lattafa",
    "name": "Asad",
@@ -8129,6 +10426,59 @@
     "projectionDuration": null,
     "reports": {
      "longevity": 5,
+     "projection": 0,
+     "projectionDuration": 0
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
+   "id": "sc-lattafa-oud-mood-elixir",
+   "brand": "Lattafa",
+   "name": "Oud Mood Elixir",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "projection": [],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://aetheriumno9.com/blogs/news/oud-mood-elixir-review-the-ultimate-fragrance-for-men",
+     "type": "review"
+    },
+    {
+     "url": "https://www.amazon.in/Lattafa-Parfum-Elixir-Perfume-Women/dp/B08KRSZKNL",
+     "type": "review"
+    },
+    {
+     "url": "https://www.lmching.com/blogs/news/review-lattafa-oud-mood-elixir-100ml",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "Oud Mood original e textos de venda excluídos",
+   "consolidated": {
+    "longevity": {
+     "min": 6,
+     "max": 8
+    },
+    "projection": null,
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 3,
      "projection": 0,
      "projectionDuration": 0
     },
@@ -8708,6 +11058,166 @@
    }
   },
   {
+   "id": "sc-mancera-roses-greedy",
+   "brand": "Mancera",
+   "name": "Roses Greedy",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     8,
+     12
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "projection": [
+    "moderada",
+    "moderada"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://www.scentsangel.com/products/mancera-roses-greedy",
+     "type": "review"
+    },
+    {
+     "url": "https://www.fragrancex.com/products/mancera/mancera-roses-greedy-perfume",
+     "type": "review"
+    },
+    {
+     "url": "https://theperfumeshopusa.com/products/mancera-roses-greedy-by-mancera-for-women",
+     "type": "review"
+    },
+    {
+     "url": "https://perfumecompass.com/reviews/mancera-roses-greedy-review/",
+     "type": "review"
+    },
+    {
+     "url": "https://content.reviewr.org/mancera-roses-greedy-edp/",
+     "type": "review"
+    },
+    {
+     "url": "https://www.influenster.com/reviews/mancera-roses-greedy-eau-de-parfum-spray",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "consolidated": {
+    "longevity": {
+     "min": 8,
+     "max": 10
+    },
+    "projection": "moderada",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 6,
+     "projection": 2,
+     "projectionDuration": 0
+    },
+    "consistency": "media"
+   }
+  },
+  {
+   "id": "sc-mercedes-benz-select-night",
+   "brand": "Mercedes-Benz",
+   "name": "Select Night",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     8,
+     10
+    ],
+    [
+     12,
+     null
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "projection": [
+    "forte",
+    "moderada",
+    "moderada"
+   ],
+   "projectionDuration": [
+    [
+     3,
+     4
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "sources": [
+    {
+     "url": "https://bestmenscolognes.com/select-night-by-mercedes-benz/",
+     "type": "review"
+    },
+    {
+     "url": "https://makeupstore.com/product/462033/",
+     "type": "review"
+    },
+    {
+     "url": "https://www.notino.co.uk/reviews/mercedes-benz/select-night-eau-de-parfum-for-men/",
+     "type": "review"
+    },
+    {
+     "url": "https://basenotes.com/fragrances/mercedes-benz-select-night-by-mercedes-benz.26162339",
+     "type": "forum"
+    },
+    {
+     "url": "https://www.thelastspritz.com/fragrance/mercedes-benz-select-night",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "relato de possível falsificação e estimativa padrão de loja excluídos",
+   "consolidated": {
+    "longevity": {
+     "min": 8,
+     "max": 10
+    },
+    "projection": "moderada",
+    "projectionDuration": {
+     "min": 2.5,
+     "max": 3
+    },
+    "reports": {
+     "longevity": 4,
+     "projection": 3,
+     "projectionDuration": 2
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
    "id": "sc-mfk-baccarat-rouge-540",
    "brand": "Maison Francis Kurkdjian",
    "name": "Baccarat Rouge 540",
@@ -8969,6 +11479,78 @@
    }
   },
   {
+   "id": "sc-montale-arabians-tonka",
+   "brand": "Montale",
+   "name": "Arabians Tonka",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     10,
+     12
+    ],
+    [
+     10,
+     10
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     8,
+     10
+    ]
+   ],
+   "projection": [
+    "muito-forte",
+    "moderada",
+    "moderada"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://esencjazapachu.com/en/blogs/recenzje-perfum/montale-arabians-tonka-recenzje",
+     "type": "review"
+    },
+    {
+     "url": "https://www.thelastspritz.com/fragrance/montale-arabians-tonka",
+     "type": "review"
+    },
+    {
+     "url": "https://www.fragranzo.com/blog/what-does-arabians-tonka-by-montale-smell-like/",
+     "type": "review"
+    },
+    {
+     "url": "https://www.lemon8-app.com/@hardbodyfragrancez/7449517872390455850?region=us",
+     "type": "review"
+    },
+    {
+     "url": "https://perfumeprose.com/arabians-tonka-by-montale-review-sweet-oud-rose-and-big-sillage/",
+     "type": "review"
+    },
+    {
+     "url": "https://basenotes.com/fragrances/arabians-tonka-by-montale.26159871/reviews/positive/",
+     "type": "forum"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "consolidated": {
+    "longevity": {
+     "min": 8,
+     "max": 10
+    },
+    "projection": "moderada",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 4,
+     "projection": 3,
+     "projectionDuration": 0
+    },
+    "consistency": "media"
+   }
+  },
+  {
    "id": "sc-montale-black-aoud",
    "brand": "Montale",
    "name": "Black Aoud",
@@ -9172,6 +11754,63 @@
      "projectionDuration": 0
     },
     "consistency": "baixa"
+   }
+  },
+  {
+   "id": "sc-montale-starry-nights",
+   "brand": "Montale",
+   "name": "Starry Nights",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     8,
+     10
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     15,
+     15
+    ]
+   ],
+   "projection": [
+    "forte",
+    "moderada",
+    "discreta"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://fragrancescentsjoy.com/montale-perfume-review/",
+     "type": "review"
+    },
+    {
+     "url": "https://www.scentsangel.com/products/montale-starry-nights",
+     "type": "review"
+    },
+    {
+     "url": "https://www.venbafragrance.com/products/montale-starry-nights-edp",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "página de contratipo excluída",
+   "consolidated": {
+    "longevity": {
+     "min": 8,
+     "max": 10
+    },
+    "projection": "moderada",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 3,
+     "projection": 3,
+     "projectionDuration": 0
+    },
+    "consistency": "media"
    }
   },
   {
@@ -9961,6 +12600,78 @@
    }
   },
   {
+   "id": "sc-ormonde-jayne-taif",
+   "brand": "Ormonde Jayne",
+   "name": "Ta'if",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     8,
+     10
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "projection": [
+    "moderada",
+    "discreta"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://www.scentsangel.com/products/taif",
+     "type": "review"
+    },
+    {
+     "url": "https://beautinow.com/products/ormondo-jayne-ta-if-eau-de-parfum/",
+     "type": "review"
+    },
+    {
+     "url": "https://thesnifftest.co.uk/ormonde-jayne/ormonde-jayne-taif/",
+     "type": "review"
+    },
+    {
+     "url": "https://thescentbase.com/perfumes/ormonde-jayne/ta-if",
+     "type": "review"
+    },
+    {
+     "url": "https://basenotes.com/fragrances/taif-by-ormonde-jayne.26124175/reviews/",
+     "type": "forum"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "versão Parfum excluída",
+   "consolidated": {
+    "longevity": {
+     "min": 4,
+     "max": 6
+    },
+    "projection": "discreta",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 5,
+     "projection": 2,
+     "projectionDuration": 0
+    },
+    "consistency": "media"
+   }
+  },
+  {
    "id": "sc-parfums-de-marly-delina",
    "brand": "Parfums de Marly",
    "name": "Delina",
@@ -10550,6 +13261,66 @@
    }
   },
   {
+   "id": "sc-profumum-roma-acqua-e-zucchero",
+   "brand": "Profumum Roma",
+   "name": "Acqua e Zucchero",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     8,
+     10
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "projection": [
+    "moderada",
+    "moderada"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://beautinow.com/products/profumum-roma-acqua-e-zucchero-eau-de-parfum/",
+     "type": "review"
+    },
+    {
+     "url": "https://www.venbafragrance.com/products/profumum-roma-aqua-e-zuccero",
+     "type": "review"
+    },
+    {
+     "url": "https://www.temptalia.com/profumum-acqua-e-zucchero-perfume-review/",
+     "type": "review"
+    },
+    {
+     "url": "https://www.makeupalley.com/product/showreview.asp/ItemId=83043/Acqua-e-Zucchero/Profumum-Roma/Fragrances",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "página de amostras com resenha do Fragrantica excluída",
+   "consolidated": {
+    "longevity": {
+     "min": 6,
+     "max": 8
+    },
+    "projection": "moderada",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 3,
+     "projection": 2,
+     "projectionDuration": 0
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
    "id": "sc-rabanne-1-million-lucky",
    "brand": "Rabanne",
    "name": "1 Million Lucky",
@@ -10782,6 +13553,86 @@
      "projectionDuration": 1
     },
     "consistency": "alta"
+   }
+  },
+  {
+   "id": "sc-rabanne-invictus-platinum",
+   "brand": "Rabanne",
+   "name": "Invictus Platinum",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "projection": [
+    "discreta",
+    "moderada",
+    "moderada"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://aromatick.com/blogs/fragrance-reviews/invictus-platinum-review-is-this-fragrance-a-winner",
+     "type": "review"
+    },
+    {
+     "url": "https://www.chaosfragrances.com/blogs/fragrance-guides/which-invictus-lasts-longest",
+     "type": "review"
+    },
+    {
+     "url": "https://www.fragman.com/blogs/fragrance-guide/invictus-platinum-edp-by-paco-rabanne-review-the-mature-invictus-nobody-expected",
+     "type": "review"
+    },
+    {
+     "url": "https://www.thelastspritz.com/fragrance/invictus-platinum",
+     "type": "review"
+    },
+    {
+     "url": "https://content.reviewr.org/paco-rabanne-invictus-platinum-edp/",
+     "type": "review"
+    },
+    {
+     "url": "https://heyscent.com/invictus-platinum-by-paco-rabanne-review/",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "consolidated": {
+    "longevity": {
+     "min": 6,
+     "max": 8
+    },
+    "projection": "moderada",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 6,
+     "projection": 3,
+     "projectionDuration": 0
+    },
+    "consistency": "media"
    }
   },
   {
@@ -11458,6 +14309,124 @@
    }
   },
   {
+   "id": "sc-swiss-arabian-kashkha",
+   "brand": "Swiss Arabian",
+   "name": "Kashkha",
+   "concentration": null,
+   "longevity": [
+    [
+     6,
+     10
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     8,
+     10
+    ]
+   ],
+   "projection": [],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://www.perfume.com/swiss-arabian/swiss-arabian-kashkha/women-perfume?sid=kakshw17w",
+     "type": "review"
+    },
+    {
+     "url": "https://www.fragrancex.com/products/swiss-arabian/swiss-arabian-kashkha-cologne",
+     "type": "review"
+    },
+    {
+     "url": "https://perfumebox.com/products/wp-swkshk-17",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "concentração não informada no catálogo; relatos da EDP; Kashkha da Arabian Oud excluído",
+   "consolidated": {
+    "longevity": {
+     "min": 8,
+     "max": 10
+    },
+    "projection": null,
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 3,
+     "projection": 0,
+     "projectionDuration": 0
+    },
+    "consistency": "alta"
+   }
+  },
+  {
+   "id": "sc-tauer-perfumes-phi-une-rose-de-kandahar",
+   "brand": "Tauer Perfumes",
+   "name": "Phi Une Rose de Kandahar",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     6,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     12,
+     null
+    ],
+    [
+     14,
+     14
+    ]
+   ],
+   "projection": [
+    "forte",
+    "discreta",
+    "forte"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://theperfumebaby.wordpress.com/2017/11/18/review-tauer-une-rose-de-kandahar/",
+     "type": "review"
+    },
+    {
+     "url": "https://chemistinthebottle.wordpress.com/2013/11/12/tauer-phi-une-rose-de-kandahar/",
+     "type": "review"
+    },
+    {
+     "url": "https://kafkaesqueblog.com/2013/11/10/tauer-perfumes-phi-une-rose-de-kandahar/",
+     "type": "review"
+    },
+    {
+     "url": "https://basenotes.com/fragrances/phi-une-rose-de-kandahar-by-tauer.26139872/reviews/?rating=positive",
+     "type": "forum"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "texto de loja excluído; relatos muito divergentes",
+   "consolidated": {
+    "longevity": {
+     "min": 10,
+     "max": 12
+    },
+    "projection": "forte",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 4,
+     "projection": 3,
+     "projectionDuration": 0
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
    "id": "sc-tom-ford-black-orchid",
    "brand": "Tom Ford",
    "name": "Black Orchid",
@@ -11614,6 +14583,75 @@
      "longevity": 4,
      "projection": 2,
      "projectionDuration": 2
+    },
+    "consistency": "media"
+   }
+  },
+  {
+   "id": "sc-tom-ford-noir-de-noir",
+   "brand": "Tom Ford",
+   "name": "Noir de Noir",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     8,
+     12
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     9
+    ],
+    [
+     6,
+     8
+    ]
+   ],
+   "projection": [
+    "moderada",
+    "moderada",
+    "moderada"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://www.fragrancex.com/products/tom-ford/tom-ford-noir-de-noir-perfume",
+     "type": "review"
+    },
+    {
+     "url": "https://basenotes.com/fragrances/noir-de-noir-by-tom-ford.26125946/reviews/",
+     "type": "forum"
+    },
+    {
+     "url": "https://bestmenscolognes.com/noir-de-noir-by-tom-ford-review/",
+     "type": "review"
+    },
+    {
+     "url": "https://besuitedaroma.com/tom-ford-noir-de-noir-review/",
+     "type": "review"
+    },
+    {
+     "url": "https://content.reviewr.org/tom-ford-noir-de-noir-edp/",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "linha do tempo modelada excluída",
+   "consolidated": {
+    "longevity": {
+     "min": 8,
+     "max": 10
+    },
+    "projection": "moderada",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 4,
+     "projection": 3,
+     "projectionDuration": 0
     },
     "consistency": "media"
    }
@@ -12027,6 +15065,178 @@
      "projectionDuration": 2
     },
     "consistency": "media"
+   }
+  },
+  {
+   "id": "sc-valentino-valentina-parfum",
+   "brand": "Valentino",
+   "name": "Valentina",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     6,
+     8
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "projection": [
+    "moderada",
+    "moderada"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://southbeachperfumes.com/blogs/the-fragrance-encyclopedia-by-south-beach-perfumes/valentina-by-valentino-notes-longevity-review-complete-guide",
+     "type": "review"
+    },
+    {
+     "url": "https://www.perfumemaster.com/valentino/valentina-womens-perfume",
+     "type": "review"
+    },
+    {
+     "url": "https://parfum.to/en/blog/which-valentino-perfume-is-better",
+     "type": "review"
+    },
+    {
+     "url": "https://www.scentsangel.com/products/valentina-for-women",
+     "type": "review"
+    },
+    {
+     "url": "https://www.deloox.com/product/1018366/valentino-valentina-eau-de-parfum-80-ml.html",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "Pink, Acqua Floreale e Myrrh Assoluto excluídos",
+   "consolidated": {
+    "longevity": {
+     "min": 4,
+     "max": 6
+    },
+    "projection": "moderada",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 5,
+     "projection": 2,
+     "projectionDuration": 0
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
+   "id": "sc-valentino-valentino-voce-viva-intensa",
+   "brand": "Valentino",
+   "name": "Valentino Voce Viva Intensa",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     8,
+     10
+    ],
+    [
+     8,
+     9.5
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "projection": [
+    "forte",
+    "moderada"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://bestmenscolognes.com/voce-viva-intensa-by-valentino/",
+     "type": "review"
+    },
+    {
+     "url": "https://everfumed.com/valentino-voce-viva-intensa/",
+     "type": "review"
+    },
+    {
+     "url": "https://escentual.com/blogs/editorial/valentino-voce-viva-intensa-eau-de-parfum-review",
+     "type": "review"
+    },
+    {
+     "url": "https://www.lemon8-app.com/@gabaalex/7376997699998302725?region=us",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "Voce Viva (EDP original) excluído",
+   "consolidated": {
+    "longevity": {
+     "min": 8,
+     "max": 10
+    },
+    "projection": "moderada",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 4,
+     "projection": 2,
+     "projectionDuration": 0
+    },
+    "consistency": "media"
+   }
+  },
+  {
+   "id": "sc-valentino-vendetta-uomo",
+   "brand": "Valentino",
+   "name": "Vendetta Uomo",
+   "concentration": "eau-de-parfum",
+   "longevity": [],
+   "projection": [
+    "moderada",
+    "discreta"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://bestmenscolognes.com/vendetta-uomo-valentino/",
+     "type": "review"
+    },
+    {
+     "url": "https://www.nordstrom.com/s/vendetta-uomo-eau-de-parfum/9203596",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "EDP de 2026; Vendetta Uomo EDT de 1991 excluído; fixação com um único relato em horas",
+   "consolidated": {
+    "longevity": null,
+    "projection": "discreta",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 0,
+     "projection": 2,
+     "projectionDuration": 0
+    },
+    "consistency": null
    }
   },
   {
@@ -12455,6 +15665,78 @@
    }
   },
   {
+   "id": "sc-viktor-rolf-flowerbomb-nectar",
+   "brand": "Viktor&Rolf",
+   "name": "Flowerbomb Nectar",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     7,
+     8.5
+    ]
+   ],
+   "projection": [
+    "moderada",
+    "moderada"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://content.reviewr.org/viktor-rolf-flowerbomb-nectar-edp-intense/",
+     "type": "review"
+    },
+    {
+     "url": "https://perfumecompass.com/reviews/viktor-rolf-flowerbomb-nectar-review/",
+     "type": "review"
+    },
+    {
+     "url": "https://www.thelastspritz.com/fragrance/viktor-rolf-flowerbomb-nectar-edp",
+     "type": "review"
+    },
+    {
+     "url": "https://millennialskin.com/2026/08/15/buy-dupe-or-splurge-flowerbomb-nectar/",
+     "type": "review"
+    },
+    {
+     "url": "https://bestmenscolognes.com/flowerbomb-nectar-viktor-rolf/",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "note": "Flowerbomb original excluído",
+   "consolidated": {
+    "longevity": {
+     "min": 8,
+     "max": 10
+    },
+    "projection": "moderada",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 5,
+     "projection": 2,
+     "projectionDuration": 0
+    },
+    "consistency": "baixa"
+   }
+  },
+  {
    "id": "sc-viktor-rolf-spicebomb-extreme",
    "brand": "Viktor&Rolf",
    "name": "Spicebomb Extreme",
@@ -12867,6 +16149,81 @@
      "longevity": 5,
      "projection": 2,
      "projectionDuration": 1
+    },
+    "consistency": "media"
+   }
+  },
+  {
+   "id": "sc-ysl-tuxedo",
+   "brand": "Yves Saint Laurent",
+   "name": "Tuxedo",
+   "concentration": "eau-de-parfum",
+   "longevity": [
+    [
+     12,
+     null
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     5.5,
+     9
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "projection": [
+    "moderada",
+    "moderada"
+   ],
+   "projectionDuration": [],
+   "sources": [
+    {
+     "url": "https://bestcologneformen.com/ysl-tuxedo-review/",
+     "type": "review"
+    },
+    {
+     "url": "https://basenotes.com/fragrances/le-vestiaire-des-parfums-tuxedo-by-yves-saint-laurent.26150760",
+     "type": "forum"
+    },
+    {
+     "url": "https://bestmenscolognes.com/tuxedo-by-ysl/",
+     "type": "review"
+    },
+    {
+     "url": "https://heyscent.com/ysl-tuxedo-smell-like-review/",
+     "type": "review"
+    },
+    {
+     "url": "https://kafkaesqueblog.com/2015/12/16/ysl-tuxedo-le-vestiaire-des-parfums/",
+     "type": "review"
+    }
+   ],
+   "researchedAt": "2026-12-11",
+   "verification": "relatos-de-busca",
+   "consolidated": {
+    "longevity": {
+     "min": 6,
+     "max": 8
+    },
+    "projection": "moderada",
+    "projectionDuration": null,
+    "reports": {
+     "longevity": 6,
+     "projection": 2,
+     "projectionDuration": 0
     },
     "consistency": "media"
    }

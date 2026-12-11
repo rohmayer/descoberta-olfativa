@@ -159,7 +159,7 @@ Cobertura extra da API em relação ao dataset: o OpenAPI informa "1,600+" perfu
 
 | Item | Detalhe |
 |---|---|
-| Conteúdo | Números e níveis de fixação, projeção e duração da projeção relatados em páginas públicas: lojas e revendedores com avaliações de clientes, blogs e revistas, fóruns (Basenotes e outros), avaliações de consumidores (Reclame Aqui, Influenster, Notino, Walmart e outros). 827 referências de 277 sites para 174 perfumes |
+| Conteúdo | Números e níveis de fixação, projeção e duração da projeção relatados em páginas públicas: lojas e revendedores com avaliações de clientes, blogs e revistas, fóruns (Basenotes e outros), avaliações de consumidores (Reclame Aqui, Influenster, Notino, Walmart e outros). 1.036 referências de 312 sites para 226 perfumes |
 | Uso | Fatos numéricos consolidados (mediana, faixa recorrente); nenhum texto das avaliações é reproduzido. Endereços guardados em `data/source/performance/relatos.json` |
 | Verificação | `relatos-de-busca`: números lidos nos resultados de busca, sem abrir cada página individualmente; nenhuma página foi declarada como conferida |
 | Exclusões | Fragrantica e Parfumo (e páginas que consolidam dados deles), sites com estimativas modeladas, marketing da marca, anúncios, outras concentrações/versões/flankers, original de contratipos |

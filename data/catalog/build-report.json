@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T19:23:13.140Z",
+ "generatedAt": "2026-12-11T19:53:33.217Z",
  "recordCount": 3846,
  "errors": [],
  "warnings": [],
@@ -813,11 +813,11 @@
   "skippedLicensee": 3
  },
  "performance": {
-  "entries": 174,
-  "applied": 174,
-  "longevity": 275,
-  "projection": 246,
-  "projectionDuration": 55,
+  "entries": 226,
+  "applied": 226,
+  "longevity": 324,
+  "projection": 287,
+  "projectionDuration": 64,
   "fromBrand": 103
  },
  "lowCompleteness": [

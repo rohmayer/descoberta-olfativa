@@ -170,7 +170,7 @@ Cada card mostra **Fixação estimada**, **Projeção estimada** e **Duração d
 | Fonte (ordem por campo) | O que fornece | Como entra |
 |---|---|---|
 | 1. Própria marca, página oficial (hoje: Adel, 103 perfumes) | nível de fixação "até N h" e rótulo de projeção | "até 6h" → "4 a 6 horas" (a escala da Adel é de 2 em 2 horas); Suave → Discreta, Moderada → Moderada, Alta → Forte, Muito alta/Extrema → Muito forte |
-| 2. Base de relatos (`data/source/performance/relatos.json`, 174 perfumes) | relatos públicos independentes, um número ou faixa por relato | consolidação abaixo |
+| 2. Base de relatos (`data/source/performance/relatos.json`, 226 perfumes) | relatos públicos independentes, um número ou faixa por relato | consolidação abaixo |
 | 3. 10ML Fragrance Index, ao vivo | projeção de 1 a 5 (mesmo perfume, mesma concentração) | só quando falta a projeção: 1–2 Discreta, 3 Moderada, 4 Forte, 5 Muito forte; crédito "Data: 10ML Fragrance Index". A escala de fixação da 10ML não define horas e não é usada |
 
 **Consolidação dos relatos** (`tools/lib/performance-consolidation.mjs`, determinística):

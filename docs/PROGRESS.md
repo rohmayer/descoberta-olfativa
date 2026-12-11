@@ -8,9 +8,9 @@ Arquivo para retomar o trabalho em outra sessão sem reconstruir o contexto. Atu
 
 | Item | Situação |
 |---|---|
-| Base de relatos | ✔ `data/source/performance/relatos.json`: 174 perfumes (fixação 172, projeção 143, duração 55); 197 pesquisados (15 sem dados suficientes, 8 descartados). Registro de pesquisa privado em `private/desempenho/` (fora do Git) |
-| Catálogo | ✔ Fixação 275 · projeção 246 · duração da projeção 55 perfumes (de 3.846). Populares no Brasil (218): fixação 69%, projeção 60% |
-| Recomendações exibidas | ⚠ Em 291 perfis simulados (3.686 cards, 1.642 perfumes distintos), 16% dos cards têm fixação e 12,6% projeção: as recomendações se espalham por um rabo longo de perfumes pouco discutidos |
+| Base de relatos | ✔ `data/source/performance/relatos.json`: 226 perfumes (fixação 221, projeção 184, duração 64); 276 pesquisados (37 sem dados suficientes, 13 descartados). Registro de pesquisa privado em `private/desempenho/` (fora do Git) |
+| Catálogo | ✔ Fixação 324 · projeção 287 · duração da projeção 64 perfumes (de 3.846). Populares no Brasil (218): fixação 71%, projeção 61% |
+| Recomendações exibidas | ⚠ Em 291 perfis simulados (3.686 cards, 1.642 perfumes distintos), 23,7% dos cards têm fixação e 19,3% projeção (eram 16% e 12,6% no primeiro lote): as recomendações se espalham por um rabo longo de perfumes pouco discutidos |
 | Interface | ✔ "Fixação estimada", "Projeção estimada", "Duração da projeção"; aviso único na seção; sem indicador numérico |
 | Testes | ✔ 166 unitários/integração; e2e 204/204 (navegador emulado) |
 

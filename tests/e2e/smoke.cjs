@@ -134,10 +134,39 @@ async function journey(browser, base, contextOptions, label) {
   check(await page.locator('.rec__fact--perf, .rec__perf-value, .rec__perf-note, .perf-notice').count() === 0, `${label}: cards sem linhas de fixação/projeção`);
   check(!/Fixação|Projeção|Duração da projeção|Sem dados suficientes|Sem informação/.test(resultText), `${label}: nenhuma menção a fixação, projeção ou falta de dados no resultado`);
   check(resultText.includes('O índice de afinidade mede semelhança olfativa com seu perfil e não é garantia de satisfação. Antes de comprar um frasco completo, experimente um decant/amostra fracionada para entender o comportamento na sua pele.'), `${label}: aviso de afinidade com a redação exata`);
-  const groupLinks = await page.$$eval('a[data-cta="offers"]', (a) => a.filter((x) => x.offsetParent !== null).map((x) => x.href));
-  const instaLinks = await page.$$eval('a[data-cta="instagram"]', (a) => a.filter((x) => x.offsetParent !== null).map((x) => x.href));
-  check(groupLinks.length === 1 && groupLinks[0] === 'https://chat.whatsapp.com/C6Pg1bydRKvFms4UUFyoVg', `${label}: um botão visível do grupo, com o link real`);
-  check(instaLinks.length === 1 && instaLinks[0] === 'https://www.instagram.com/rogermayer_/', `${label}: um botão visível do Instagram, com o link real`);
+  // Cards do grupo e do Instagram: uma vez no conteúdo (celular) ou no painel lateral (desktop), nunca nos dois.
+  const visibleCta = (kind) => page.$$eval(`.cta-card a[data-cta="${kind}"]`, (a) => a.filter((x) => x.offsetParent !== null).map((x) => x.href));
+  const groupLinks = await visibleCta('offers');
+  const instaLinks = await visibleCta('instagram');
+  check(groupLinks.length === 1 && groupLinks[0] === 'https://chat.whatsapp.com/C6Pg1bydRKvFms4UUFyoVg', `${label}: um card visível do grupo, com o link real`);
+  check(instaLinks.length === 1 && instaLinks[0] === 'https://www.instagram.com/rogermayer_/', `${label}: um card visível do Instagram, com o link real`);
+  // Rodapé fixo (abaixo de 1100 px): grupo e Instagram presos à base da tela durante a rolagem; no desktop, oculto.
+  const wide = page.viewportSize().width >= 1100;
+  const dock = page.locator('.cta-dock');
+  if (wide) {
+    check(await dock.isHidden(), `${label}: sem rodapé fixo no desktop (painel lateral no lugar)`);
+  } else {
+    check(await dock.isVisible(), `${label}: rodapé fixo de grupo e Instagram visível no celular`);
+    const dockLinks = await page.$$eval('.cta-dock a', (a) => a.map((x) => [x.dataset.cta, x.href, x.target, x.textContent]));
+    check(JSON.stringify(dockLinks.map((l) => l.slice(0, 3))) === JSON.stringify([['offers', 'https://chat.whatsapp.com/C6Pg1bydRKvFms4UUFyoVg', '_blank'], ['instagram', 'https://www.instagram.com/rogermayer_/', '_blank']]), `${label}: rodapé fixo com o grupo primeiro e o Instagram depois, links reais em nova aba`);
+    check(/Entrar no grupo/.test(dockLinks[0][3]) && /Seguir Roger Mayer/.test(dockLinks[1][3]), `${label}: chamadas "Entrar no grupo" e "Seguir Roger Mayer" no rodapé fixo`);
+    const pinned = async () => page.evaluate(() => { const r = document.querySelector('.cta-dock').getBoundingClientRect(); return Math.abs(r.bottom - window.innerHeight) < 1.5; });
+    const atTop = await pinned();
+    await page.evaluate(() => document.querySelector('.recs').scrollIntoView());
+    await page.waitForTimeout(200);
+    const atRecs = await pinned();
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForTimeout(200);
+    const atEnd = await pinned();
+    check(atTop && atRecs && atEnd, `${label}: rodapé fixo acompanha a rolagem (preso à base da tela)`);
+    const footerClear = await page.evaluate(() => { const v = document.querySelector('#footer-version').getBoundingClientRect(); return v.bottom <= document.querySelector('.cta-dock').getBoundingClientRect().top; });
+    check(footerClear, `${label}: no fim da página o rodapé fixo não cobre o rodapé do site`);
+    const sizes = await page.$$eval('.cta-dock a', (a) => a.map((x) => x.getBoundingClientRect().height));
+    check(sizes.every((hgt) => hgt >= 44), `${label}: área de toque do rodapé fixo ≥ 44 px`);
+    const cut = await page.$$eval('.cta-dock__label, .cta-dock__micro', (e) => e.some((x) => x.scrollWidth > x.clientWidth + 1));
+    check(!cut, `${label}: textos do rodapé fixo sem corte`);
+    await page.evaluate(() => window.scrollTo(0, 0));
+  }
   check(/^v\d+\.\d+\.\d+ · catálogo /.test(await page.textContent('#footer-version')), `${label}: versão no rodapé`);
 
   // teste concluído: respostas persistidas apagadas; resultado só em memória
@@ -362,6 +391,7 @@ async function stickySidebar(browser, base) {
   const aside = page.locator('.result-aside__inner');
   check(await aside.isVisible(), `${label}: painel visível ao lado do resultado`);
   check(await page.locator('.cta-inline').isHidden(), `${label}: versão compacta oculta no desktop (sem duplicar)`);
+  check(await page.locator('.cta-dock').isHidden(), `${label}: rodapé fixo do celular oculto no desktop`);
   const order = await page.$$eval('.result-aside .cta-card', (c) => c.map((x) => x.className));
   check(/offers/.test(order[0]) && /insta/.test(order[1] || ''), `${label}: grupo de ofertas primeiro, Instagram depois`);
   const overlapAt = async () => page.evaluate(() => {

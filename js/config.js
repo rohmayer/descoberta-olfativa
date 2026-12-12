@@ -5,7 +5,7 @@
 export const APP_CONFIG = Object.freeze({
   appName: 'Descoberta Olfativa',
   /** Versão exibida no rodapé (atualize a cada publicação, junto com VERSION em sw.js). */
-  appVersion: '1.5.0',
+  appVersion: '1.5.1',
   author: 'Roger Mayer',
   instagramHandle: '@rogermayer_',
   instagramUrl: 'https://www.instagram.com/rogermayer_/',

@@ -3,7 +3,7 @@
  * e do catálogo (stale-while-revalidate). Apenas recursos da própria origem são armazenados;
  * respostas de APIs externas nunca passam por este cache.
  */
-const VERSION = 'do-v1.5.0-2026-12-12';
+const VERSION = 'do-v1.5.1-2026-12-12';
 const SHELL = [
   './', 'index.html', 'style.css', 'script.js', 'manifest.webmanifest', 'assets/icon-192.png',
   'assets/fonts/manrope-latin-var.woff2', 'assets/fonts/newsreader-italic-latin-var.woff2',

@@ -1,5 +1,12 @@
 # Registro de alterações
 
+## 1.5.1 — 2026-12-12 (rodapé fixo de conversão no celular)
+
+- **Rodapé fixo** no resultado, em celulares e tablets (abaixo de 1100 px): acompanha a rolagem como o painel lateral do desktop, com dois botões lado a lado, o grupo de ofertas primeiro ("Grupo de ofertas · Entrar no grupo", em terracota) e o Instagram depois ("Instagram · Seguir Roger Mayer", contornado). Mesmos links do painel lateral, abertos em nova aba; nenhum dado enviado; sem pop-up. Fundo carvão com o filete em terracota vibrante (identidade V04). Em telas de até 380 px o microtexto do grupo encurta para "Ofertas", sem cortar o texto.
+- No desktop nada muda: o rodapé fixo fica oculto e o painel lateral continua no lugar. Os cards compactos depois das recomendações continuam no celular.
+- O rodapé fixo fica fora da seção animada do resultado (uma animação com `transform` prenderia o `position: fixed` à seção em vez da tela) e some quando o resultado sai da tela.
+- Testes e2e: rodapé fixo visível no celular e oculto no desktop, ordem e links reais, preso à base da tela no topo, no meio e no fim da rolagem, sem cobrir o rodapé do site, área de toque ≥ 44 px e textos sem corte.
+
 ## 1.5.0 — 2026-12-12 (identidade visual Mayer V04; fixação e projeção removidas)
 
 - **Identidade visual definitiva** (Manual de Identidade Visual Mayer Perfumes V04), aplicada em toda a aplicação e centralizada em variáveis CSS (`style.css`, `:root`; ver `docs/IDENTITY.md`):

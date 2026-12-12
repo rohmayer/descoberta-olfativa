@@ -313,6 +313,7 @@ export function createResultView(app) {
 
       ctaAside()),
     );
+    placeDock(ctaDock());
   }
 
   // ------------------------------------------------------------------ Conversão
@@ -347,14 +348,35 @@ export function createResultView(app) {
     return cards.length ? h('aside', { class: 'result-aside', 'aria-label': 'Grupo de ofertas e Instagram' }, h('div', { class: 'result-aside__inner' }, cards)) : null;
   }
 
+  /** Rodapé fixo no celular e tablet (abaixo de 1100 px): acompanha a rolagem como o painel lateral do desktop. */
+  function ctaDock() {
+    const group = offersGroupLink(app.config);
+    const insta = offersGroupLink({ offersGroupUrl: app.config.instagramUrl });
+    if (!group && !insta) return null;
+    const item = (kind, href, micro, label, iconName) => h('a', { class: `cta-dock__btn cta-dock__btn--${kind}`, 'data-cta': kind === 'offers' ? 'offers' : 'instagram', href, target: '_blank', rel: 'noopener noreferrer' },
+      h('span', { class: 'cta-dock__micro' }, icon(iconName), micro),
+      h('span', { class: 'cta-dock__label' }, label));
+    return h('nav', { class: 'cta-dock', 'aria-label': 'Grupo de ofertas e Instagram' },
+      group ? item('offers', group, [h('span', { class: 'cta-dock__long' }, 'Grupo de ofertas'), h('span', { class: 'cta-dock__short' }, 'Ofertas')], 'Entrar no grupo', 'whatsapp') : null,
+      insta ? item('insta', insta, 'Instagram', 'Seguir Roger Mayer', 'instagram') : null);
+  }
+
   /** Versão compacta dentro do conteúdo, logo após as recomendações (celulares e tablets). */
   function ctaInline() {
     const cards = ctaCards('conteudo').filter(Boolean);
     return cards.length ? h('div', { class: 'cta-inline' }, cards) : null;
   }
 
+  /** O rodapé fixo fica FORA da seção animada (uma animação com transform prenderia o position: fixed
+   *  à seção em vez da tela): logo depois de #view-resultado, oculto pelo CSS quando a seção está oculta. */
+  function placeDock(dock) {
+    document.querySelectorAll('.cta-dock').forEach((d) => d.remove());
+    const section = root.closest('#view-resultado');
+    if (dock && section) section.after(dock);
+  }
+
   /** Remove o resultado da página (usado ao iniciar um novo teste). */
-  function clear() { root.replaceChildren(); }
+  function clear() { root.replaceChildren(); placeDock(null); }
 
   return { render, clear };
 }

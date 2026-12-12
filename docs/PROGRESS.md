@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho em outra sessão sem reconstruir o contexto. Atualize-o ao final de cada etapa.
 
-Última atualização: **2026-12-12 (v1.5.0)**. Branch: `claude/sharp-wozniak-o300tb`. PR: rohmayer/descoberta-olfativa#1 (para `main`, ainda não mesclado).
+Última atualização: **2026-12-12 (v1.5.1)**. Branch: `claude/sharp-wozniak-o300tb`. PR: rohmayer/descoberta-olfativa#1 (para `main`, ainda não mesclado).
 
 ## Estado atual (v1.5.0, identidade visual Mayer V04; fixação e projeção removidas)
 
@@ -11,6 +11,7 @@ Arquivo para retomar o trabalho em outra sessão sem reconstruir o contexto. Atu
 | Identidade visual | ✔ Manual Mayer Perfumes V04 em toda a aplicação: paleta Terracota Intenso, Manrope + Newsreader Italic locais (OFL), grafismos do manual, Stories 1080 × 1920, ícones e imagem OG regenerados. Tokens em `style.css`; documentação em `docs/IDENTITY.md` |
 | Fixação e projeção | ✔ Removidas da interface, do catálogo publicado, do serviço e da 10ML; coleta e importação desativadas (`--reativar`). Dados preservados em `data/source/performance/relatos.json` e nas fichas de marca. Nenhuma pesquisa nova |
 | Presença preferida | ✔ Inalterada |
+| Rodapé fixo (v1.5.1) | ✔ Celular e tablet: grupo de ofertas + Instagram presos à base da tela no resultado; desktop inalterado (painel lateral) |
 | Regressão | ✔ 3.846 perfumes antes e depois; 12 buscas e 60 perfis idênticos (DNA, arquétipos, afinidade, ordem, popularidade, recomendações por categoria) |
 | Testes | ✔ 164 unitários/integração; e2e completo em navegador emulado |
 

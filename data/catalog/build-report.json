@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-12T13:12:10.360Z",
- "recordCount": 3846,
+ "generatedAt": "2026-12-12T21:43:36.665Z",
+ "recordCount": 3844,
  "errors": [],
  "warnings": [],
  "duplicatesRemoved": [
@@ -182,7 +182,10 @@
  "untranslatedMaterials": [],
  "changes": {
   "added": [],
-  "removed": []
+  "removed": [
+   "br-lab8-effervescent-lab-8-niche",
+   "br-lab8-effervescent-summer-lab-8-niche"
+  ]
  },
  "scentoCsvCheck": {
   "file": "perfumes.csv",
@@ -405,7 +408,7 @@
     "note": "Loja Nuvemshop lida em 2026-12-09: sem termos de uso publicados; robots.txt permite páginas de produto. Nenhuma restrição a fatos encontrada. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados.",
     "collectedAt": "2026-12-09"
    },
-   "production": 50,
+   "production": 48,
    "held": []
   },
   {

@@ -60,7 +60,7 @@
         "status": "verificado",
         "method": "leitura-manual-fonte-oficial",
         "checkedAt": "2026-12-09",
-        "note": "Lote de curadoria externa: registro factual individual. Dados factuais lidos na página oficial do produto."
+        "note": "Lote de curadoria externa: registro factual individual. Dados factuais lidos na página oficial do produto. Unificado em 2026-12-12 com o registro \"Effervescent - LAB 8 Niche\": mesma página oficial e mesmo EAN (7898791520288); o nome dele passou a nome alternativo e o público declarado pela marca foi incorporado."
       },
       "fieldReview": {
         "name": {
@@ -144,8 +144,23 @@
             "textos"
           ],
           "derivedFrom": "familySourceLabel"
+        },
+        "audience": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
         }
-      }
+      },
+      "aliases": [
+        "Effervescent - LAB 8 Niche"
+      ],
+      "audience": "masculino",
+      "audienceStatedBy": "marca"
     },
     {
       "name": "Effervescent Summer",
@@ -184,7 +199,7 @@
         "status": "verificado",
         "method": "leitura-manual-fonte-oficial",
         "checkedAt": "2026-12-09",
-        "note": "Lote de curadoria externa: registro factual individual. Dados factuais lidos na página oficial do produto."
+        "note": "Lote de curadoria externa: registro factual individual. Dados factuais lidos na página oficial do produto. Unificado em 2026-12-12 com o registro \"Effervescent Summer - LAB 8 Niche\": mesma página oficial e mesmo EAN (7898791520301); o nome dele passou a nome alternativo e o público declarado pela marca foi incorporado."
       },
       "fieldReview": {
         "name": {
@@ -258,8 +273,23 @@
             "textos"
           ],
           "derivedFrom": "familySourceLabel"
+        },
+        "audience": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
         }
-      }
+      },
+      "aliases": [
+        "Effervescent Summer - LAB 8 Niche"
+      ],
+      "audience": "masculino",
+      "audienceStatedBy": "marca"
     },
     {
       "name": "Blue - LAB 8",
@@ -3473,135 +3503,6 @@
       }
     },
     {
-      "name": "Effervescent - LAB 8 Niche",
-      "family": "citrica",
-      "subfamily": "amadeirada",
-      "familySourceLabel": "Cítrico Amadeirado Ambarado",
-      "audience": "masculino",
-      "origin": "Brazil",
-      "notes": {
-        "top": [
-          "Grapefruit",
-          "Bergamot",
-          "Jasmine",
-          "Magnolia"
-        ],
-        "heart": [
-          "Ginger"
-        ],
-        "base": [
-          "Musk",
-          "Cedarwood",
-          "Amber",
-          "Patchouli",
-          "Iris"
-        ]
-      },
-      "unmatchedNotes": [
-        "Notas Herbais",
-        "Atalcadas"
-      ],
-      "sources": [
-        {
-          "type": "site-oficial",
-          "url": "https://lab8oficial.com.br/produtos/effervescent-100ml/",
-          "checkedAt": "2026-12-09",
-          "title": "Página do produto — LAB 8"
-        }
-      ],
-      "verification": {
-        "status": "verificado",
-        "method": "extracao-automatica-pagina-oficial",
-        "checkedAt": "2026-12-09",
-        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
-      },
-      "audienceStatedBy": "marca",
-      "fieldReview": {
-        "name": {
-          "status": "fato-verificado",
-          "basis": "identificação nominativa do produto (nome, marca, concentração)",
-          "source": 0,
-          "method": "extracao-automatica-pagina-oficial",
-          "restrictions": [
-            "imagens",
-            "textos"
-          ]
-        },
-        "brand": {
-          "status": "fato-verificado",
-          "basis": "identificação nominativa do produto (nome, marca, concentração)",
-          "source": 0,
-          "method": "extracao-automatica-pagina-oficial",
-          "restrictions": [
-            "imagens",
-            "textos"
-          ]
-        },
-        "origin": {
-          "status": "fato-verificado",
-          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
-          "source": 0,
-          "method": "extracao-automatica-pagina-oficial",
-          "restrictions": [
-            "imagens",
-            "textos"
-          ]
-        },
-        "audience": {
-          "status": "fato-verificado",
-          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
-          "source": 0,
-          "method": "extracao-automatica-pagina-oficial",
-          "restrictions": [
-            "imagens",
-            "textos"
-          ]
-        },
-        "notes": {
-          "status": "fato-verificado",
-          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
-          "source": 0,
-          "method": "extracao-automatica-pagina-oficial",
-          "restrictions": [
-            "imagens",
-            "textos"
-          ]
-        },
-        "familySourceLabel": {
-          "status": "fato-verificado",
-          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
-          "source": 0,
-          "method": "extracao-automatica-pagina-oficial",
-          "restrictions": [
-            "imagens",
-            "textos"
-          ]
-        },
-        "family": {
-          "status": "classificacao-editorial",
-          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
-          "source": 0,
-          "method": "extracao-automatica-pagina-oficial",
-          "restrictions": [
-            "imagens",
-            "textos"
-          ],
-          "derivedFrom": "familySourceLabel"
-        },
-        "subfamily": {
-          "status": "classificacao-editorial",
-          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
-          "source": 0,
-          "method": "extracao-automatica-pagina-oficial",
-          "restrictions": [
-            "imagens",
-            "textos"
-          ],
-          "derivedFrom": "familySourceLabel"
-        }
-      }
-    },
-    {
       "name": "Spicy Flame - LAB 8 Niche",
       "family": "especiada",
       "subfamily": "amadeirada",
@@ -4738,132 +4639,6 @@
         {
           "type": "site-oficial",
           "url": "https://lab8oficial.com.br/produtos/vision-100ml/",
-          "checkedAt": "2026-12-09",
-          "title": "Página do produto — LAB 8"
-        }
-      ],
-      "verification": {
-        "status": "verificado",
-        "method": "extracao-automatica-pagina-oficial",
-        "checkedAt": "2026-12-09",
-        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
-      },
-      "audienceStatedBy": "marca",
-      "fieldReview": {
-        "name": {
-          "status": "fato-verificado",
-          "basis": "identificação nominativa do produto (nome, marca, concentração)",
-          "source": 0,
-          "method": "extracao-automatica-pagina-oficial",
-          "restrictions": [
-            "imagens",
-            "textos"
-          ]
-        },
-        "brand": {
-          "status": "fato-verificado",
-          "basis": "identificação nominativa do produto (nome, marca, concentração)",
-          "source": 0,
-          "method": "extracao-automatica-pagina-oficial",
-          "restrictions": [
-            "imagens",
-            "textos"
-          ]
-        },
-        "origin": {
-          "status": "fato-verificado",
-          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
-          "source": 0,
-          "method": "extracao-automatica-pagina-oficial",
-          "restrictions": [
-            "imagens",
-            "textos"
-          ]
-        },
-        "audience": {
-          "status": "fato-verificado",
-          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
-          "source": 0,
-          "method": "extracao-automatica-pagina-oficial",
-          "restrictions": [
-            "imagens",
-            "textos"
-          ]
-        },
-        "notes": {
-          "status": "fato-verificado",
-          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
-          "source": 0,
-          "method": "extracao-automatica-pagina-oficial",
-          "restrictions": [
-            "imagens",
-            "textos"
-          ]
-        },
-        "familySourceLabel": {
-          "status": "fato-verificado",
-          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
-          "source": 0,
-          "method": "extracao-automatica-pagina-oficial",
-          "restrictions": [
-            "imagens",
-            "textos"
-          ]
-        },
-        "family": {
-          "status": "classificacao-editorial",
-          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
-          "source": 0,
-          "method": "extracao-automatica-pagina-oficial",
-          "restrictions": [
-            "imagens",
-            "textos"
-          ],
-          "derivedFrom": "familySourceLabel"
-        },
-        "subfamily": {
-          "status": "classificacao-editorial",
-          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
-          "source": 0,
-          "method": "extracao-automatica-pagina-oficial",
-          "restrictions": [
-            "imagens",
-            "textos"
-          ],
-          "derivedFrom": "familySourceLabel"
-        }
-      }
-    },
-    {
-      "name": "Effervescent Summer - LAB 8 Niche",
-      "family": "citrica",
-      "subfamily": "frutada",
-      "familySourceLabel": "Cítrico Frutado Gourmand",
-      "audience": "masculino",
-      "origin": "Brazil",
-      "notes": {
-        "top": [
-          "Lemon",
-          "Mango",
-          "Ginger",
-          "Berries"
-        ],
-        "heart": [
-          "White Flowers",
-          "Cedarwood",
-          "Coumarin"
-        ],
-        "base": [
-          "Oud",
-          "Musk",
-          "Amber",
-          "Cypriol"
-        ]
-      },
-      "sources": [
-        {
-          "type": "site-oficial",
-          "url": "https://lab8oficial.com.br/produtos/effervescent-summer-100ml/",
           "checkedAt": "2026-12-09",
           "title": "Página do produto — LAB 8"
         }

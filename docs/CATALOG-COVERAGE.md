@@ -1,19 +1,19 @@
 # Cobertura do catálogo
 
-> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-12 (catálogo 2026-10-29+3846+5610fe305c). Não edite à mão.
+> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-12 (catálogo 2026-10-29+3844+5165f13de5). Não edite à mão.
 
 ## Totais (base local em produção)
 
 | Indicador | Quantidade |
 |---|---:|
-| Perfumes | 3846 |
+| Perfumes | 3844 |
 | Marcas | 267 |
-| Nacionais (Brasil) | 1271 |
+| Nacionais (Brasil) | 1269 |
 | Árabes | 771 |
 | Designer | 851 |
 | Nicho | 678 |
 | Tradicionais / artesanais | 94 / 11 |
-| Com pirâmide completa (saída, coração e fundo) | 2881 |
+| Com pirâmide completa (saída, coração e fundo) | 2879 |
 | Com dados parciais (notas incompletas ou só família/acordes) | 965 |
 | Sem nenhuma nota (só família/caráter) | 535 |
 | Pendentes de revisão (fora da produção) | 8 |
@@ -33,7 +33,7 @@
 | Curadoria — Granado | Curadoria factual permitida | 1 | — |
 | Curadoria — In The Box | Curadoria factual permitida | 169 | — |
 | Curadoria — Jequiti | Não verificada | 111 | — |
-| Curadoria — LAB 8 | Curadoria factual permitida | 50 | — |
+| Curadoria — LAB 8 | Curadoria factual permitida | 48 | — |
 | Curadoria — L'Occitane au Brésil | Curadoria permitida | 5 | — |
 | Curadoria — Maison Viegas | Uso restrito | 16 | — |
 | Curadoria — Natura | Curadoria factual permitida | 169 | — |
@@ -61,7 +61,7 @@ Scento Perfume API (ao vivo): consultada sob demanda quando a busca local encont
 |---|---|---:|---:|---|---|
 | Natura | prioritaria | 169 | 2 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | O Boticário | prioritaria | 145 | 6 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
-| LAB 8 | prioritaria | 50 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| LAB 8 | prioritaria | 48 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | Azza Parfums | prioritaria | 139 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | Nuancielo | prioritaria | 1 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | Granado | prioritaria | 1 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
@@ -233,7 +233,7 @@ Verificação na API ao vivo em 2026-12-08:
 
 ## Imagens de frascos
 
-Perfumes com imagem autorizada: **19** de 3846. Os demais exibem um placeholder neutro. Regras em docs/IMAGES.md.
+Perfumes com imagem autorizada: **19** de 3844. Os demais exibem um placeholder neutro. Regras em docs/IMAGES.md.
 
 | Perfume | Concentração | Licença | Origem |
 |---|---|---|---|
@@ -261,7 +261,7 @@ Perfumes com imagem autorizada: **19** de 3846. Os demais exibem um placeholder 
 
 | Nível | Perfumes |
 |---|---:|
-| nao-verificada | 3628 |
+| nao-verificada | 3626 |
 | popular | 163 |
 | entusiastas | 29 |
 | muito-popular | 26 |
@@ -895,4 +895,4 @@ Registros pesquisados um a um em fontes citadas e revisados **campo a campo** (d
 - ZARA: o site oficial responde com verificação anti-robô; nenhum dado extraído.
 - Curadoria externa lote-01: 2 registro(s) com campos pendentes e 0 pendente(s) por inteiro (tabela acima).
 - Curadoria externa lote-02-nacionais: 12 registro(s) com campos pendentes e 0 pendente(s) por inteiro (tabela acima).
-- Público (masculino/feminino) conhecido em 943 de 3846 perfumes.
+- Público (masculino/feminino) conhecido em 943 de 3844 perfumes.

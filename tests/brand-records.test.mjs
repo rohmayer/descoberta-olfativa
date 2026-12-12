@@ -68,3 +68,25 @@ test('marcas: os 18 arquivos brasileiros existem e são válidos', () => {
   }
   for (const f of files) assert.deepEqual(validateBrandFile(readJson(`data/source/brands/br/${f}`), ctx, f).errors, [], f);
 });
+
+test('LAB 8: Effervescent e Effervescent Summer unificados (mesma página oficial e mesmo EAN), com o nome "LAB 8 Niche" como alternativo', async () => {
+  const { allRecords, localProvider } = await import('./helpers.mjs');
+  const recs = allRecords();
+  const ids = new Set(recs.map((r) => r.id));
+  assert.ok(!ids.has('br-lab8-effervescent-lab-8-niche') && !ids.has('br-lab8-effervescent-summer-lab-8-niche'), 'registros duplicados removidos');
+  const eff = recs.find((r) => r.id === 'br-lab8-effervescent-deo-parfum');
+  const sum = recs.find((r) => r.id === 'br-lab8-effervescent-summer');
+  assert.deepEqual(eff.aliases, ['Effervescent - LAB 8 Niche']);
+  assert.deepEqual(sum.aliases, ['Effervescent Summer - LAB 8 Niche']);
+  assert.equal(eff.concentration, 'deo-parfum');
+  assert.equal(eff.audience, 'masculino');
+  assert.equal(sum.audience, 'masculino');
+  for (const url of ['https://lab8oficial.com.br/produtos/effervescent-100ml/', 'https://lab8oficial.com.br/produtos/effervescent-summer-100ml/']) {
+    assert.equal(recs.filter((r) => r.source?.url === url).length, 1, `um único registro para ${url}`);
+  }
+  const prov = localProvider();
+  const find = async (q) => (await prov.search(q, { limit: 12 })).items.map((i) => i.id);
+  assert.deepEqual(await find('effervescent'), ['br-lab8-effervescent-deo-parfum', 'br-lab8-effervescent-summer']);
+  assert.ok((await find('effervescent lab 8 niche')).includes('br-lab8-effervescent-deo-parfum'), 'nome antigo continua encontrando o perfume');
+  assert.ok((await find('effervescent summer lab 8 niche')).includes('br-lab8-effervescent-summer'));
+});

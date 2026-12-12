@@ -1,5 +1,20 @@
 # Registro de alterações
 
+## 1.5.3 — 2026-12-12 (duplicidades da LAB 8 unificadas)
+
+- **Effervescent** e **Effervescent - LAB 8 Niche** eram o mesmo perfume, assim como **Effervescent Summer** e **Effervescent Summer - LAB 8 Niche**. Em cada par, os dois registros vinham da mesma página oficial, que tem um único produto ("Perfume Masculino Effervescent [Summer] 100ml - LAB 8 Niche", uma variação) e um único EAN (7898791520288 e 7898791520301). "LAB 8 Niche" é o nome da linha na loja, não outro perfume.
+- Cada par virou um registro só, mantendo o mais completo e o identificador do registro mantido (`br-lab8-effervescent-deo-parfum` e `br-lab8-effervescent-summer`):
+  - concentração Deo Parfum, verificada manualmente;
+  - notas já mapeadas;
+  - o nome "… - LAB 8 Niche" passou a nome alternativo, e a busca por ele continua encontrando o perfume;
+  - o público declarado pela marca (masculino), que só existia no registro duplicado, foi incorporado com a revisão por campo.
+- Registros removidos: `br-lab8-effervescent-lab-8-niche` e `br-lab8-effervescent-summer-lab-8-niche`. Catálogo: 3.846 → **3.844** perfumes.
+- Comparação antes/depois:
+  - DNA, radar, arquétipos e narrativa idênticos em 84 perfis;
+  - nenhuma afinidade mudou;
+  - onde o duplicado aparecia nas recomendações, entrou o próximo perfume da lista. Antes, quem avaliava "Effervescent" podia receber "Effervescent - LAB 8 Niche" como recomendação.
+- Teste novo trava a unificação (ids, nomes alternativos, público e busca pelo nome antigo).
+
 ## 1.5.2 — 2026-12-12 (ordem no celular)
 
 - No resultado, no celular e no tablet, a seção "Compartilhe seu perfil" passa a vir **antes** dos cards do grupo de ofertas e do Instagram (que continuam depois das recomendações). Nada mais mudou: textos, links, rodapé fixo e o painel lateral do desktop são os mesmos.

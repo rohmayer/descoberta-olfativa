@@ -27,18 +27,18 @@
    }
   ],
   "catalog": {
-   "fragrances": 3846,
+   "fragrances": 3844,
    "brands": 266,
-   "withFullPyramid": 2881,
-   "withAnyNotes": 3311,
-   "withFamily": 2357,
+   "withFullPyramid": 2879,
+   "withAnyNotes": 3309,
+   "withFamily": 2355,
    "withConcentration": 2094,
    "withImage": 19,
    "sufficient": 1933,
    "recentSince2022": 52,
    "byProvider": {
     "scento-db": 1477,
-    "catálogo por marca": 1658,
+    "catálogo por marca": 1656,
     "fragrance-hunter": 590,
     "wikidata": 121
    },
@@ -48,7 +48,7 @@
     "nicho": 678,
     "arabe": 771,
     "artesanal": 11,
-    "nacional": 1271,
+    "nacional": 1269,
     "outra": 170
    }
   }
@@ -5895,8 +5895,8 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 4,
-      "remoteQueried": false
+      "shown": 2,
+      "remoteQueried": true
      },
      "anywhere": true
     },

@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "catalogVersion": "2026-10-29+3846+5610fe305c",
- "generatedAt": "2026-12-12T13:12:10.360Z",
- "recordCount": 3846,
+ "catalogVersion": "2026-10-29+3844+5165f13de5",
+ "generatedAt": "2026-12-12T21:43:36.665Z",
+ "recordCount": 3844,
  "index": "catalog/index.json",
  "taxonomy": "olfactory-taxonomy.json",
  "shards": [
@@ -36,7 +36,7 @@
   },
   {
    "file": "catalog/shard-007.json",
-   "count": 346
+   "count": 344
   }
  ],
  "sources": [
@@ -111,7 +111,7 @@
    "id": "marca:lab8",
    "name": "Curadoria — LAB 8",
    "license": "Curadoria factual permitida",
-   "records": 50
+   "records": 48
   },
   {
    "id": "marca:loccitane-au-bresil",
@@ -231,17 +231,17 @@
    "nicho": 678,
    "arabe": 771,
    "artesanal": 11,
-   "nacional": 1271,
+   "nacional": 1269,
    "outra": 170
   },
   "byAudience": {
-   "desconhecido": 2903,
+   "desconhecido": 2901,
    "masculino": 506,
    "feminino": 426,
    "unissex": 11
   },
   "withPopularityBR": 218,
   "withAuthorizedImage": 19,
-  "withPyramid": 3023
+  "withPyramid": 3021
  }
 }

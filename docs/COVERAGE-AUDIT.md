@@ -185,26 +185,26 @@ Buscas das amostras cobertas por registros de lotes de curadoria externa (revis�
 
 | Métrica | Valor |
 |---|---:|
-| Fragrâncias | 3846 |
+| Fragrâncias | 3844 |
 | Marcas | 266 |
-| Com pirâmide completa (saída, coração e fundo) | 2881/3846 (74.9%) |
-| Com alguma nota | 3311/3846 (86.1%) |
-| Com família olfativa conhecida | 2357/3846 (61.3%) |
-| Com concentração conhecida | 2094/3846 (54.4%) |
-| Com dados olfativos suficientes (completude ≥ 0,6, o limite usado pelo algoritmo) | 1933/3846 (50.3%) |
+| Com pirâmide completa (saída, coração e fundo) | 2879/3844 (74.9%) |
+| Com alguma nota | 3309/3844 (86.1%) |
+| Com família olfativa conhecida | 2355/3844 (61.3%) |
+| Com concentração conhecida | 2094/3844 (54.5%) |
+| Com dados olfativos suficientes (completude ≥ 0,6, o limite usado pelo algoritmo) | 1933/3844 (50.3%) |
 | Com imagem autorizada | 19 |
 | Com ano ≥ 2022 conhecido (lançamentos recentes) | 52 |
 
 | Origem do registro | Perfumes |
 |---|---:|
-| catálogo por marca | 1658 |
+| catálogo por marca | 1656 |
 | scento-db | 1477 |
 | fragrance-hunter | 590 |
 | wikidata | 121 |
 
 | Categoria | Perfumes |
 |---|---:|
-| nacional | 1271 |
+| nacional | 1269 |
 | designer | 851 |
 | arabe | 771 |
 | nicho | 678 |

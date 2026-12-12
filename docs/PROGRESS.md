@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho em outra sessão sem reconstruir o contexto. Atualize-o ao final de cada etapa.
 
-Última atualização: **2026-12-12 (v1.5.1)**. Branch: `claude/sharp-wozniak-o300tb`. PR: rohmayer/descoberta-olfativa#1 (para `main`, ainda não mesclado).
+Última atualização: **2026-12-12 (v1.5.2)**. Branch: `claude/sharp-wozniak-o300tb`. PR: rohmayer/descoberta-olfativa#1 (para `main`, ainda não mesclado).
 
 ## Estado atual (v1.5.0, identidade visual Mayer V04; fixação e projeção removidas)
 

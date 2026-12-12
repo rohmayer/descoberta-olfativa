@@ -293,8 +293,6 @@ export function createResultView(app) {
         recsContainer,
         h('p', { class: 'affinity-note' }, AFFINITY_NOTICE),
 
-        ctaInline(),
-
         h('h3', { class: 'section-title' }, 'Compartilhe seu ', h('em', {}, 'perfil')),
         h('section', { class: 'panel' },
           h('p', { class: 'section-lead', style: { margin: 0 } }, 'Uma imagem vertical para Stories, gerada no seu aparelho.'),
@@ -303,6 +301,9 @@ export function createResultView(app) {
             h('button', { type: 'button', class: 'btn btn--primary', onclick: shareImage }, navigator.share ? 'Compartilhar' : 'Abrir imagem'),
             h('button', { type: 'button', class: 'btn btn--ghost', onclick: saveImage }, 'Salvar imagem'),
             h('button', { type: 'button', class: 'btn btn--ghost', onclick: copyLink }, 'Copiar link'))),
+
+        // No celular, os cards do grupo e do Instagram vêm depois do compartilhamento (no desktop ficam no painel lateral).
+        ctaInline(),
 
         future.length ? h('section', { class: 'panel' }, h('h4', { class: 'panel__title' }, 'Para ir além'),
           h('div', { class: 'chips' }, future.map(([k, url]) => h('a', { class: 'chip', href: url, target: '_blank', rel: 'noopener noreferrer' }, FUTURE_LABELS[k] || k)))) : null,

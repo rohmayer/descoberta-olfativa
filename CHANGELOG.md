@@ -1,5 +1,9 @@
 # Registro de alterações
 
+## 1.5.2 — 2026-12-12 (ordem no celular)
+
+- No resultado, no celular e no tablet, a seção "Compartilhe seu perfil" passa a vir **antes** dos cards do grupo de ofertas e do Instagram (que continuam depois das recomendações). Nada mais mudou: textos, links, rodapé fixo e o painel lateral do desktop são os mesmos.
+
 ## 1.5.1 — 2026-12-12 (rodapé fixo de conversão no celular)
 
 - **Rodapé fixo** no resultado, em celulares e tablets (abaixo de 1100 px): acompanha a rolagem como o painel lateral do desktop, com dois botões lado a lado, o grupo de ofertas primeiro ("Grupo de ofertas · Entrar no grupo", em terracota) e o Instagram depois ("Instagram · Seguir Roger Mayer", contornado). Mesmos links do painel lateral, abertos em nova aba; nenhum dado enviado; sem pop-up. Fundo carvão com o filete em terracota vibrante (identidade V04). Em telas de até 380 px o microtexto do grupo encurta para "Ofertas", sem cortar o texto.

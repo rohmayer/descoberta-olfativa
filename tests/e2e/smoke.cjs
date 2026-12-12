@@ -351,6 +351,8 @@ async function imagesAndCta(browser, base, { offersUrl, breakImages = false, lab
     check((await page.textContent('.cta-inline .cta-card--offers h3')).trim() === 'Seu próximo perfume pode estar aqui.', `${label}: título do CTA`);
     const after = await page.evaluate(() => { const o = document.querySelector('.cta-inline'); const r = [...document.querySelectorAll('.rec')].pop(); return Boolean(o && r && (r.compareDocumentPosition(o) & Node.DOCUMENT_POSITION_FOLLOWING)); });
     check(after, `${label}: no celular, os cards aparecem depois das recomendações, integrados ao conteúdo`);
+    const afterShare = await page.evaluate(() => { const o = document.querySelector('.cta-inline'); const sh = document.querySelector('.share-actions'); return Boolean(o && sh && (sh.compareDocumentPosition(o) & Node.DOCUMENT_POSITION_FOLLOWING)); });
+    check(afterShare, `${label}: no celular, "Compartilhe seu perfil" vem antes dos cards do grupo e do Instagram`);
     const order = await page.$$eval('.cta-inline .cta-card', (c) => c.map((x) => x.className));
     check(/offers/.test(order[0]) && /insta/.test(order[1] || ''), `${label}: grupo de ofertas antes do Instagram`);
     check(await page.locator('.cta-inline a[data-cta="instagram"][href="https://www.instagram.com/rogermayer_/"]').isVisible(), `${label}: Instagram @rogermayer_ no card secundário`);

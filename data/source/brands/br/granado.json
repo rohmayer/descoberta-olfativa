@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "brand": "Granado",
+  "slug": "granado",
+  "country": "Brazil",
+  "category": "nacional",
+  "tier": "prioritaria",
+  "officialSite": "https://www.granado.com.br",
+  "sourcePolicy": {
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+      "imagens",
+      "textos",
+      "coleta-automatizada"
+    ],
+    "note": "Site oficial responde ao acesso automatizado com HTTP 403 (proteção anti-robô, que não é contornada); termos de uso não puderam ser lidos e busca pública não encontrou cláusula sobre informações de produto. Nenhuma restrição a fatos encontrada: dados factuais lidos manualmente pela curadoria externa na página oficial do produto. Pendência: conferir os termos quando legíveis. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
+  },
+  "records": [
+    {
+      "name": "Époque Tropical",
+      "family": "amadeirada",
+      "subfamily": "floral",
+      "familySourceLabel": "Amadeirado floral",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Mandarin",
+          "Cardamom"
+        ],
+        "heart": [
+          "Magnolia",
+          "Rose",
+          "Geranium"
+        ],
+        "base": [
+          "Tonka Bean",
+          "Sandalwood",
+          "Guaiac Wood"
+        ]
+      },
+      "unmatchedNotes": [
+        "Caju"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://www.granado.com.br/granado/perfume-epoque-tropical-granado-75ml",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Granado"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "leitura-manual-fonte-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Lote de curadoria externa: registro factual individual. Dados factuais lidos na página oficial do produto."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "coleta-automatizada"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    }
+  ]
+}

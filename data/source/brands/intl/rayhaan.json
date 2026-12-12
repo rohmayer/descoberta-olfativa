@@ -1,0 +1,2233 @@
+{
+  "schemaVersion": 1,
+  "brand": "Rayhaan",
+  "slug": "rayhaan",
+  "country": "United Arab Emirates",
+  "category": "arabe",
+  "tier": "complementar",
+  "officialSite": "https://rayhaanperfumes.me",
+  "sourcePolicy": {
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+      "imagens",
+      "textos"
+    ],
+    "termsUrl": "https://rayhaanperfumes.me/policies/terms-of-service",
+    "note": "Termos lidos em 2026-12-09 (modelo padrão Shopify): proíbem reproduzir ou revender \"any portion of the Service\" sem permissão; a cláusula trata do serviço da loja, não de fatos sobre produtos (interpretação registrada para revisão do proprietário). Sem proibição de coleta automatizada. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados.",
+    "collectedAt": "2026-12-09"
+  },
+  "records": [
+    {
+      "name": "Terra",
+      "aliases": [
+        "Rayhaan Terra"
+      ],
+      "concentration": "eau-de-parfum",
+      "concentrationLabel": "eau-de-parfum",
+      "audience": "masculino",
+      "notes": {
+        "top": [
+          "Frankincense",
+          "Cardamom",
+          "Elemi",
+          "Lime",
+          "Bergamot",
+          "Sichuan Pepper"
+        ],
+        "heart": [
+          "Patchouli",
+          "Anise",
+          "Coriander",
+          "Absinthe",
+          "Cumin",
+          "Orange Blossom",
+          "Saffron",
+          "Geranium",
+          "Rose"
+        ],
+        "base": [
+          "Frankincense",
+          "Vanilla",
+          "Benzoin",
+          "Amber",
+          "Oud",
+          "Opoponax",
+          "Birch",
+          "Ambergris",
+          "Labdanum",
+          "Musk"
+        ]
+      },
+      "unmatchedNotes": [
+        "Maltol"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/rayhaan-terra",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "leitura-manual-fonte-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Lote de curadoria externa: registro factual individual. Dados factuais lidos na página oficial do produto."
+      },
+      "audienceStatedBy": "marca",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "audience": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Equinox",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/equinox",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Vanilla Vibe",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/vanilla-vibe",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Palawan",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/palawan",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Vantage",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/vantage",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cedrus Blanc",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/cedrus-blanc",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Nava Sol",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/nava-sol",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Pacific Aloha",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/pacific-aloha",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Divine",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/divine",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Azul",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/azul",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Pharaoh",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/wolf-copy",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rayhaan Terra",
+      "aliases": [
+        "Terra"
+      ],
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/rayhaan-terra",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Wolf",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/wolf",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Nocturno Elixir",
+      "concentration": "elixir",
+      "concentrationLabel": "Elixir",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/nocturno-elixir",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Tonquin Giza",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/tonquin-giza",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Tropical Vibe",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/tropical-vibe",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rayhaan Valhalla",
+      "aliases": [
+        "Valhalla"
+      ],
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/rayhaan-valhalla",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rayhaan Jungle Vibe",
+      "aliases": [
+        "Jungle Vibe"
+      ],
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/rayhaan-jungle-vibe",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rayhaan Kiss",
+      "aliases": [
+        "Kiss"
+      ],
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/rayhaan-kiss",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rayhaan Obsidian",
+      "aliases": [
+        "Obsidian"
+      ],
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/rayhaan-obsidian",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rayhaan Aquatica",
+      "aliases": [
+        "Aquatica"
+      ],
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/rayhaan-aquatica",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rayhaan Italia",
+      "aliases": [
+        "Italia"
+      ],
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/rayhaan-italia",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Nocturno",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/nocturno",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Pacific Aura",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/pacific-aura",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rayhaan Tiger",
+      "aliases": [
+        "Tiger"
+      ],
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/rayhaan-tiger",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Crimson",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/crimson",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rayhaan Lion",
+      "aliases": [
+        "Lion"
+      ],
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/rayhaan-lion",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rayhaan Elixir",
+      "aliases": [
+        "Elixir"
+      ],
+      "concentration": "elixir",
+      "concentrationLabel": "Elixir",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/elixir",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Bluetiful",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/bluetiful",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Pretty in Pink",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/pretty-in-pink",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Back to Black",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/back-to-black",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Dahliya",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/dahliya",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Floriana",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/floriana",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ayka",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/ayka",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Dark Leather",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/dark-leather",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Corium",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/corium",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cordova",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/cordova",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Wood Noir",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/wood-noir",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Royal Wood",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/royal-wood",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ellwood",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/ellwood-100-ml",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Pacific",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/pacific",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Fresh Wave",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/fresh-wave-100-ml",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Imperia Legacy",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/imperia-legacy-100-ml",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Imperia",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/imperia",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ocean Rush",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/ocean-rush",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Imperia Intense",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://rayhaanperfumes.me/products/imperia-intense",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Rayhaan"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    }
+  ]
+}

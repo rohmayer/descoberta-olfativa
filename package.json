@@ -1,0 +1,24 @@
+{
+  "name": "descoberta-olfativa",
+  "version": "1.5.2",
+  "private": true,
+  "type": "module",
+  "description": "Descoberta Olfativa by Roger Mayer — perfil olfativo e recomendações de perfumes.",
+  "scripts": {
+    "build:catalog": "node tools/build-catalog.mjs && node tools/coverage-report.mjs && node tools/coverage-audit.mjs",
+    "update:scento": "node tools/fetch-scento-dataset.mjs && npm run build:catalog",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "node tests/e2e/smoke.cjs",
+    "serve": "python3 -m http.server 8080",
+    "test:live": "NODE_USE_ENV_PROXY=1 node --test tests/live/*.test.mjs",
+    "report:coverage": "node tools/coverage-report.mjs",
+    "update:sources": "NODE_USE_ENV_PROXY=1 node tools/fetch-scento-dataset.mjs && NODE_USE_ENV_PROXY=1 node tools/fetch-fragrance-hunter.mjs && NODE_USE_ENV_PROXY=1 node tools/fetch-wikidata.mjs && npm run build:catalog",
+    "curation:review": "node tools/curation-review.mjs",
+    "import:check": "node tools/import-check.mjs",
+    "audit:coverage": "node tools/coverage-audit.mjs",
+    "audit:live": "NODE_USE_ENV_PROXY=1 node tools/coverage-audit-live.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

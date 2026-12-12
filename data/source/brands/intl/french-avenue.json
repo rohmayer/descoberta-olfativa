@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "brand": "French Avenue",
+  "slug": "french-avenue",
+  "country": "United Arab Emirates",
+  "category": "arabe",
+  "tier": "complementar",
+  "officialSite": "https://uk.shopfrenchavenue.com",
+  "sourcePolicy": {
+    "classification": "Uso restrito",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+      "imagens",
+      "textos",
+      "reproducao-de-material",
+      "coleta-automatizada"
+    ],
+    "termsUrl": "https://uk.shopfrenchavenue.com/policies/terms-of-service",
+    "note": "Termos lidos em 2026-12-09 (seção 6): textos, imagens e \"the design, selection, and arrangement thereof\" pertencem à marca; \"You must not reproduce, distribute, ... download, store, or transmit any of the material on the Services without our prior written consent\"; proíbe \"spider, crawl, or scrape\". Notas e família ficam \"direitos-pendentes\" até autorização; nome, marca e concentração (identificação nominativa) publicados. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados."
+  },
+  "records": [
+    {
+      "name": "Vulcan Black Friday",
+      "concentration": "eau-de-parfum",
+      "concentrationLabel": "eau-de-parfum",
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://uk.shopfrenchavenue.com/products/vulcan-black-friday-edp-100ml?variant=43360050839640",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — French Avenue"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "leitura-manual-fonte-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Lote de curadoria externa: registro factual individual. Dados factuais lidos na página oficial do produto."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material",
+            "coleta-automatizada"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material",
+            "coleta-automatizada"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material",
+            "coleta-automatizada"
+          ]
+        },
+        "notes": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material",
+            "coleta-automatizada"
+          ]
+        }
+      }
+    }
+  ]
+}

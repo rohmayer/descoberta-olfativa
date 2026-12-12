@@ -1,0 +1,29 @@
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Recriar o catálogo e verificar se está atualizado
+        run: |
+          node tools/build-catalog.mjs
+          git diff --stat -- data/catalog/index.json data/olfactory-taxonomy.json
+      - name: Testes do algoritmo, da busca e dos provedores
+        run: node --test tests/*.test.mjs
+      - name: Teste de ponta a ponta (Chromium)
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+          node tests/e2e/smoke.cjs

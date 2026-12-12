@@ -1,0 +1,4712 @@
+{
+  "schemaVersion": 1,
+  "brand": "Água de Cheiro",
+  "slug": "agua-de-cheiro",
+  "country": "Brazil",
+  "category": "nacional",
+  "tier": "complementar",
+  "officialSite": "https://www.aguadecheiro.com.br",
+  "sourcePolicy": {
+    "classification": "Curadoria factual permitida",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+      "imagens",
+      "textos"
+    ],
+    "termsUrl": "https://aguadecheiro.com.br/",
+    "note": "Loja Nuvemshop no domínio raiz aguadecheiro.com.br (liberado na v1.4.4): sem termos de uso publicados (só a política de trocas e devoluções, sem cláusula sobre reprodução de informações), verificado em 2026-12-09; robots.txt permite páginas de produto. Nenhuma restrição a fatos encontrada. Mesmo critério das lojas Azza e LAB8 (política de curadoria v1.4.3, docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, público declarado) em estrutura própria; textos de venda e fotos não são usados.",
+    "collectedAt": "2026-12-09"
+  },
+  "records": [
+    {
+      "name": "Everlast Black",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "ambarada",
+      "subfamily": "amadeirada",
+      "familySourceLabel": "Oriental Amadeirado",
+      "audience": "masculino",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Cedarwood",
+          "Cardamom",
+          "Pepper",
+          "Freesia"
+        ],
+        "heart": [
+          "Violet Leaf",
+          "Incense",
+          "Guaiac Wood",
+          "Leather"
+        ],
+        "base": [
+          "Citrus",
+          "Patchouli",
+          "Amber",
+          "Santolina",
+          "Sandalwood"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/everlast-black-deo-colonia-masculina100ml-vmbw/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "audienceStatedBy": "marca",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "audience": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Obelisk Nuit",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "floral",
+      "familySourceLabel": "Floral Envolvente",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Bergamot"
+        ],
+        "heart": [
+          "Night Blooming Jasmine"
+        ],
+        "base": [
+          "Amber"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/obelisk-nuit-deo-colonia90ml-qkeb/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "1920",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "floral",
+      "familySourceLabel": "Floral Romântico",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Pink Pepper"
+        ],
+        "heart": [
+          "Violet"
+        ],
+        "base": [
+          "Sandalwood"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/1920-deo-colonia100ml-sbba/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Hydros",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "verde-aromatica",
+      "familySourceLabel": "Fougére Casual",
+      "audience": "masculino",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Bergamot"
+        ],
+        "heart": [
+          "Anise"
+        ],
+        "base": [
+          "Patchouli"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/hydros-masculino-deo-colonia100ml-i4gp/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "audienceStatedBy": "marca",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "audience": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Obelisk",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "floral",
+      "familySourceLabel": "Floral Romântico",
+      "audience": "feminino",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Peach Blossom"
+        ],
+        "heart": [
+          "Rose"
+        ],
+        "base": [
+          "Vanilla"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/obelisk-deo-colonia-feminina90ml-tpfy/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "audienceStatedBy": "marca",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "audience": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Tenerife",
+      "aliases": [
+        "de Cheiro Tenerife"
+      ],
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "verde-aromatica",
+      "familySourceLabel": "Fougére Despojado",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Rosemary"
+        ],
+        "heart": [
+          "Lavender"
+        ],
+        "base": [
+          "Patchouli"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/deo-colonia-agua-de-cheiro-tenerife-90ml-r0tl/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Clássico XV Fifteen",
+      "familySourceLabel": "Nota de saída: Bergamota, Limão e Violeta",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Bergamot",
+          "Lime",
+          "Violet"
+        ],
+        "heart": [
+          "Jasmine",
+          "Lavender",
+          "Lily of the Valley",
+          "Orange Blossom"
+        ],
+        "base": [
+          "Amber",
+          "Cedarwood",
+          "Guaiac Wood"
+        ]
+      },
+      "unmatchedNotes": [
+        "Mousse"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/perfume-classicos-fifteen-compartilhado90ml-7ami/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Saver Royal Reserve",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Lime",
+          "Bergamot",
+          "Orange",
+          "Rosemary"
+        ],
+        "heart": [
+          "Lavender",
+          "Jasmine",
+          "Neroli",
+          "Coriander"
+        ],
+        "base": [
+          "Amber",
+          "Cedarwood",
+          "Sandalwood",
+          "Patchouli",
+          "Vetiver"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/saver-royal-reserve-deo-colonia95ml-8lo9/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Saver Royal Black",
+      "aliases": [
+        "de Cheiro Saver Royal Black"
+      ],
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Lime",
+          "Bergamot",
+          "Orange",
+          "Rosemary"
+        ],
+        "heart": [
+          "Lavender",
+          "Jasmine",
+          "Neroli",
+          "Benzoin",
+          "Tonka Bean",
+          "Carnation",
+          "Cinnamon",
+          "Nutmeg",
+          "Whisky"
+        ],
+        "base": []
+      },
+      "unmatchedNotes": [
+        "Madeiras Escuras"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/deo-colonia-agua-de-cheiro-saver-royal-black-95ml/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Absinto",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "floral",
+      "subfamily": "ambarada",
+      "familySourceLabel": "Floral oriental",
+      "audience": "feminino",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Tuberose"
+        ],
+        "heart": [
+          "Anise"
+        ],
+        "base": [
+          "Vanilla"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/absinto-feminino-deo-colonia100ml-rbfx/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "audienceStatedBy": "marca",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "audience": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Forum Sândalo",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "amadeirada",
+      "familySourceLabel": "Amadeirado Confortável Top: Bergamota",
+      "origin": "Brazil",
+      "notes": {
+        "top": [],
+        "heart": [
+          "Magnolia"
+        ],
+        "base": [
+          "Sandalwood"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/forum-sandalo-deo-colonia150ml-tgjv/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Attractive Supreme",
+      "family": "floral",
+      "familySourceLabel": "Floral Sensual",
+      "audience": "feminino",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Mango"
+        ],
+        "heart": [
+          "Rose"
+        ],
+        "base": []
+      },
+      "unmatchedNotes": [
+        "Néctar de Framboesa"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/attractive-supreme-feminino100ml-e0qw/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "audienceStatedBy": "marca",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "audience": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Secret of Mermaid",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "floral",
+      "subfamily": "ambarada",
+      "familySourceLabel": "Floral Ambarado",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Amber"
+        ],
+        "heart": [
+          "Orange Blossom"
+        ],
+        "base": []
+      },
+      "unmatchedNotes": [
+        "Chá Branco"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/deo-colonia-secret-of-mermaid-50ml-yyol/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Mystery of unicorn",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "floral",
+      "subfamily": "frutada",
+      "familySourceLabel": "Floral Frutal Gourmand",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Strawberry"
+        ],
+        "heart": [],
+        "base": [
+          "Praline"
+        ]
+      },
+      "unmatchedNotes": [
+        "Flor de Ameixa"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/deo-colonia-mystery-of-unicorn-50ml-dwmp/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Obelisk Rouge",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "amadeirada",
+      "familySourceLabel": "Chipre Glamuroso",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Plum"
+        ],
+        "heart": [
+          "Iris"
+        ],
+        "base": [
+          "Benzoin"
+        ]
+      },
+      "unmatchedNotes": [
+        "Rosas"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/obelisk-rouge-deo-colonia90ml-yaqk/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Attractive Original",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "frutada",
+      "familySourceLabel": "Frutal Marcante",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Anise"
+        ],
+        "heart": [
+          "Jasmine"
+        ],
+        "base": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/perfume-attractive-agua-de-cheiro-original10ml-pqdt/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Absinto Arabian Nights",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "amadeirada",
+      "familySourceLabel": "Amadeirado Sedutor Top: Pimenta",
+      "audience": "masculino",
+      "origin": "Brazil",
+      "notes": {
+        "top": [],
+        "heart": [
+          "Cardamom"
+        ],
+        "base": [
+          "Saffron",
+          "Incense"
+        ]
+      },
+      "unmatchedNotes": [
+        "incensos",
+        "especiarias quentes",
+        "Rosas"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/absinto-arabian-nights-masculino-deo-colonia100ml-a0jj/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "audienceStatedBy": "marca",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "audience": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Absinto Le Jazz Colonia",
+      "audience": "feminino",
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/absinto-le-jazz-colonia-feminino30ml-w86u/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "audienceStatedBy": "marca",
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "audience": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Absinto For Man Shot Colônia",
+      "aliases": [
+        "De Cheiro Absinto For Man Shot Colônia"
+      ],
+      "audience": "masculino",
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/agua-de-cheiro-absinto-for-man-shot-colonia-masculina30ml-k2xt/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "audienceStatedBy": "marca",
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "audience": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ideale Due",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/ideale-due-deo-colonia100ml-cetg/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Selfie Pink",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colonia",
+      "family": "floral",
+      "subfamily": "frutada",
+      "familySourceLabel": "Floral Frutal",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Raspberry"
+        ],
+        "heart": [
+          "Violet"
+        ],
+        "base": [
+          "Sandalwood"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/deo-colonia-selfie-pink10ml-agua-de-cheiro-0vcn/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Sofist",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "floral",
+      "subfamily": "frutada",
+      "familySourceLabel": "Floral Frutal -",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Floral notes"
+        ],
+        "heart": [],
+        "base": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/deo-colonia-sofist10ml-classicos-agua-de-cheiro-dgv7/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Poema",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "frutada",
+      "familySourceLabel": "Frutal Sonhadora",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Green leaves"
+        ],
+        "heart": [
+          "Jasmine"
+        ],
+        "base": [
+          "Musk"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/deo-colonia-poema10ml-classicos-agua-de-cheiro-hu8v/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Oniric",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/deo-colonia-oniric10ml-classicos-agua-de-cheiro-wo2i/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Flagrant",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "ambarada",
+      "familySourceLabel": "Oriental Glamuroso",
+      "origin": "Brazil",
+      "notes": {
+        "top": [],
+        "heart": [
+          "Rose"
+        ],
+        "base": [
+          "Vanilla"
+        ]
+      },
+      "unmatchedNotes": [
+        "Tamarindo"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/deo-colonia-flagrant10ml-classicos-agua-de-cheiro-xr32/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Duna",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/deo-colonia-duna10ml-classicos-agua-de-cheiro-4tz2/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Attractive Pool Party",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "floral",
+      "familySourceLabel": "Floral Moderno",
+      "audience": "feminino",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Freesia"
+        ],
+        "heart": [
+          "Heliotrope"
+        ],
+        "base": [
+          "Praline"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/attractive-pool-party-feminino-deo-colonia100ml-5v1b/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "audienceStatedBy": "marca",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "audience": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Cairo",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colonia",
+      "family": "amadeirada",
+      "familySourceLabel": "Chipre Moderno",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Orange"
+        ],
+        "heart": [
+          "Jasmine"
+        ],
+        "base": [
+          "Musk"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/deo-colonia-cairo10ml-o886/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Sexy Attractive",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colonia",
+      "family": "amadeirada",
+      "subfamily": "floral",
+      "familySourceLabel": "Chipre Floral Frutal",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Pink Pepper",
+          "Pear"
+        ],
+        "heart": [
+          "Red Pepper",
+          "Iris",
+          "Peony"
+        ],
+        "base": [
+          "Patchouli",
+          "Musk",
+          "Honey"
+        ]
+      },
+      "unmatchedNotes": [
+        "Maçã do Amor"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/deo-colonia-sexy-attractive10ml-ce8n/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Absinto Elixir",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colonia",
+      "family": "floral",
+      "subfamily": "frutada",
+      "familySourceLabel": "Floral Frutal",
+      "audience": "feminino",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Mandarin"
+        ],
+        "heart": [
+          "Jasmine"
+        ],
+        "base": [
+          "Sandalwood"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/deo-colonia-absinto-elixir-feminino10ml-f7sq/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "audienceStatedBy": "marca",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "audience": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Absinto Proibido",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colonia",
+      "audience": "feminino",
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/deo-colonia-absinto-proibido-feminino10ml-glyp/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "audienceStatedBy": "marca",
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "audience": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "1920 Gold",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "amadeirada",
+      "familySourceLabel": "Chipre Glamuroso",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Bergamot"
+        ],
+        "heart": [
+          "Jasmine"
+        ],
+        "base": [
+          "Vanilla"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/deo-colonia1920-gold100ml-mv90/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Absinto Oasis",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "audience": "masculino",
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/absinto-oasis-masculino-deo-colonia90ml-jwib/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "audienceStatedBy": "marca",
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "audience": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Absinto Desert",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "audience": "masculino",
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/absinto-desert-masculino-deo-colonia90ml-grqj/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "audienceStatedBy": "marca",
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "audience": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Gusttavo Lima Embaixador Desejo Para Ela",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/gusttavo-lima-embaixador-desejo-para-ela-deo-colonia100ml-fulb/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Attractive Edição Limitada",
+      "concentration": "deo-parfum",
+      "concentrationLabel": "Deo Parfum",
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/deo-parfum-attractive-85ml-edicao-limitada-1g408/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delikad Dream",
+      "aliases": [
+        "De Cheiro Delikad Dream"
+      ],
+      "family": "floral",
+      "familySourceLabel": "Floral Suave",
+      "audience": "feminino",
+      "origin": "Brazil",
+      "notes": {
+        "flat": []
+      },
+      "unmatchedNotes": [
+        "Flores delicadas",
+        "Frutas frescas",
+        "Toque adocicado"
+      ],
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/agua-de-cheiro-delikad-dream-25ml-jd4qn/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "audienceStatedBy": "marca",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "aliases": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "audience": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Umbro Flow",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "verde-aromatica",
+      "familySourceLabel": "Fougère aromático",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Mandarin"
+        ],
+        "heart": [
+          "Sage"
+        ],
+        "base": [
+          "Patchouli"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/umbro-flow-deo-colonia-masculina-100ml/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Umbro EDGE",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "amadeirada",
+      "subfamily": "verde-aromatica",
+      "familySourceLabel": "Amadeirado aromático",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Bergamot"
+        ],
+        "heart": [
+          "Cinnamon"
+        ],
+        "base": [
+          "Vetiver"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/umbro-edge-deo-colonia-masculina-100ml/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Absinto",
+      "concentration": "deo-parfum",
+      "concentrationLabel": "Deo Parfum",
+      "family": "floral",
+      "subfamily": "ambarada",
+      "familySourceLabel": "Floral ambarado",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Anise"
+        ],
+        "heart": [
+          "Tuberose"
+        ],
+        "base": [
+          "Vanilla"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/absinto-deo-parfum-80ml-edicao-limitada/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Saver Royal Blue",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "amadeirada",
+      "subfamily": "especiada",
+      "familySourceLabel": "Amadeirado especiado",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Cardamom"
+        ],
+        "heart": [
+          "Cedarwood"
+        ],
+        "base": [
+          "Vetiver"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/saver-royal-blue-deo-colonia-95ml/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Attractive",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "verde-aromatica",
+      "familySourceLabel": "Aromático fougère",
+      "audience": "masculino",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Rosemary"
+        ],
+        "heart": [
+          "Lavandin"
+        ],
+        "base": [
+          "Amber"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/attractive-masculino-deo-colonia-momentos-30ml/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "audienceStatedBy": "marca",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "audience": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Saver Royal",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "amadeirada",
+      "subfamily": "especiada",
+      "familySourceLabel": "Amadeirado especiado",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Pepper"
+        ],
+        "heart": [
+          "Cedarwood"
+        ],
+        "base": [
+          "Benzoin"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/saver-royal-deo-colonia-momentos-30ml/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "XV Fifteen",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "citrica",
+      "subfamily": "verde-aromatica",
+      "familySourceLabel": "Cítrico aromático",
+      "origin": "Brazil",
+      "notes": {
+        "top": [
+          "Cardamom"
+        ],
+        "heart": [
+          "Lavender"
+        ],
+        "base": [
+          "Musk"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/xv-fifteen-deo-colonia-momentos-30ml/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    },
+    {
+      "name": "Ideale",
+      "concentration": "deo-colonia",
+      "concentrationLabel": "Deo Colônia",
+      "family": "floral",
+      "subfamily": "amadeirada",
+      "familySourceLabel": "Floral amadeirado",
+      "origin": "Brazil",
+      "notes": {
+        "top": [],
+        "heart": [
+          "Orchid"
+        ],
+        "base": [
+          "Musk"
+        ]
+      },
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://aguadecheiro.com.br/produtos/ideale-deo-colonia-momentos-30ml/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Água de Cheiro"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "notes": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ]
+        },
+        "family": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        },
+        "subfamily": {
+          "status": "classificacao-editorial",
+          "basis": "classificação editorial do projeto a partir do rótulo declarado pela fonte",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos"
+          ],
+          "derivedFrom": "familySourceLabel"
+        }
+      }
+    }
+  ]
+}

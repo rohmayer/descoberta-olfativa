@@ -1,0 +1,247 @@
+{
+ "schemaVersion": 1,
+ "catalogVersion": "2026-10-29+3846+5610fe305c",
+ "generatedAt": "2026-12-12T13:12:10.360Z",
+ "recordCount": 3846,
+ "index": "catalog/index.json",
+ "taxonomy": "olfactory-taxonomy.json",
+ "shards": [
+  {
+   "file": "catalog/shard-000.json",
+   "count": 500
+  },
+  {
+   "file": "catalog/shard-001.json",
+   "count": 500
+  },
+  {
+   "file": "catalog/shard-002.json",
+   "count": 500
+  },
+  {
+   "file": "catalog/shard-003.json",
+   "count": 500
+  },
+  {
+   "file": "catalog/shard-004.json",
+   "count": 500
+  },
+  {
+   "file": "catalog/shard-005.json",
+   "count": 500
+  },
+  {
+   "file": "catalog/shard-006.json",
+   "count": 500
+  },
+  {
+   "file": "catalog/shard-007.json",
+   "count": 346
+  }
+ ],
+ "sources": [
+  {
+   "id": "scento-db",
+   "name": "Scento Perfume Database",
+   "publisher": "Scento",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Scento — https://www.scento.com/perfume-database",
+   "url": "https://www.scento.com/perfume-database",
+   "snapshot": "2026-10-29",
+   "version": "2026.10.29",
+   "changes": "Notas e matérias-primas traduzidas para pt-BR; famílias mapeadas para a taxonomia própria; concentrações normalizadas; vetores olfativos, acordes, intensidade, clima e ocasião derivados pelo algoritmo; público inferido apenas do nome comercial; descrições em inglês não utilizadas; registros deduplicados.",
+   "records": 1479
+  },
+  {
+   "id": "marca:adel-perfumes",
+   "name": "Curadoria — Adel Perfumes",
+   "license": "Curadoria factual permitida",
+   "records": 103
+  },
+  {
+   "id": "marca:agua-de-cheiro",
+   "name": "Curadoria — Água de Cheiro",
+   "license": "Curadoria factual permitida",
+   "records": 45
+  },
+  {
+   "id": "marca:amyi",
+   "name": "Curadoria — Amyi",
+   "license": "Curadoria factual permitida",
+   "records": 21
+  },
+  {
+   "id": "marca:avatim",
+   "name": "Curadoria — Avatim",
+   "license": "Curadoria factual permitida",
+   "records": 2
+  },
+  {
+   "id": "marca:azza-parfums",
+   "name": "Curadoria — Azza Parfums",
+   "license": "Curadoria factual permitida",
+   "records": 139
+  },
+  {
+   "id": "marca:eudora",
+   "name": "Curadoria — Eudora",
+   "license": "Curadoria factual permitida",
+   "records": 68
+  },
+  {
+   "id": "marca:granado",
+   "name": "Curadoria — Granado",
+   "license": "Curadoria factual permitida",
+   "records": 1
+  },
+  {
+   "id": "marca:in-the-box",
+   "name": "Curadoria — In The Box",
+   "license": "Curadoria factual permitida",
+   "records": 169
+  },
+  {
+   "id": "marca:jequiti",
+   "name": "Curadoria — Jequiti",
+   "license": "Não verificada",
+   "records": 111
+  },
+  {
+   "id": "marca:lab8",
+   "name": "Curadoria — LAB 8",
+   "license": "Curadoria factual permitida",
+   "records": 50
+  },
+  {
+   "id": "marca:loccitane-au-bresil",
+   "name": "Curadoria — L'Occitane au Brésil",
+   "license": "Curadoria permitida",
+   "records": 5
+  },
+  {
+   "id": "marca:maison-viegas",
+   "name": "Curadoria — Maison Viegas",
+   "license": "Uso restrito",
+   "records": 16
+  },
+  {
+   "id": "marca:natura",
+   "name": "Curadoria — Natura",
+   "license": "Curadoria factual permitida",
+   "records": 169
+  },
+  {
+   "id": "marca:nuancielo",
+   "name": "Curadoria — Nuancielo",
+   "license": "Curadoria factual permitida",
+   "records": 1
+  },
+  {
+   "id": "marca:o-boticario",
+   "name": "Curadoria — O Boticário",
+   "license": "Curadoria factual permitida",
+   "records": 145
+  },
+  {
+   "id": "marca:phebo",
+   "name": "Curadoria — Phebo",
+   "license": "Curadoria factual permitida",
+   "records": 2
+  },
+  {
+   "id": "marca:sapientiae-niche",
+   "name": "Curadoria — Sapientiae Niche",
+   "license": "Curadoria factual permitida",
+   "records": 30
+  },
+  {
+   "id": "marca:thera-perfumes",
+   "name": "Curadoria — Thera Perfumes",
+   "license": "Curadoria factual permitida",
+   "records": 209
+  },
+  {
+   "id": "marca:avon",
+   "name": "Curadoria — Avon",
+   "license": "Não verificada",
+   "records": 80
+  },
+  {
+   "id": "marca:chanel",
+   "name": "Curadoria — Chanel",
+   "license": "Não verificada",
+   "records": 6
+  },
+  {
+   "id": "marca:french-avenue",
+   "name": "Curadoria — French Avenue",
+   "license": "Uso restrito",
+   "records": 1
+  },
+  {
+   "id": "marca:paris-corner",
+   "name": "Curadoria — Paris Corner",
+   "license": "Curadoria factual permitida",
+   "records": 255
+  },
+  {
+   "id": "marca:rayhaan",
+   "name": "Curadoria — Rayhaan",
+   "license": "Curadoria factual permitida",
+   "records": 46
+  },
+  {
+   "id": "marca:zara",
+   "name": "Curadoria — ZARA",
+   "license": "Curadoria factual permitida",
+   "records": 1
+  },
+  {
+   "id": "fragrance-hunter",
+   "name": "Fragrance Hunter — Fragrance Notes Dataset",
+   "license": "CC BY 4.0",
+   "attribution": "Source: Fragrance Hunter (fragrancehunter.ai), A Free Dataset of Sourced Note Lists for 1,064 Fragrances (Dec 2026), 2026-12-01",
+   "url": "https://fragrancehunter.ai/studies/fragrance-notes-dataset",
+   "version": "2026-12-01",
+   "records": 596
+  },
+  {
+   "id": "wikidata",
+   "name": "Wikidata",
+   "license": "CC0 1.0",
+   "url": "https://www.wikidata.org",
+   "version": "2026-12-09",
+   "records": 25,
+   "note": "Enriquecimento de campos (ano, perfumista)"
+  },
+  {
+   "id": "wikidata-identificacao",
+   "name": "Wikidata (registros só de identificação)",
+   "license": "CC0 1.0",
+   "url": "https://www.wikidata.org",
+   "version": "2026-12-09",
+   "records": 121
+  }
+ ],
+ "stats": {
+  "byCategory": {
+   "designer": 851,
+   "tradicional": 94,
+   "nicho": 678,
+   "arabe": 771,
+   "artesanal": 11,
+   "nacional": 1271,
+   "outra": 170
+  },
+  "byAudience": {
+   "desconhecido": 2903,
+   "masculino": 506,
+   "feminino": 426,
+   "unissex": 11
+  },
+  "withPopularityBR": 218,
+  "withAuthorizedImage": 19,
+  "withPyramid": 3023
+ }
+}

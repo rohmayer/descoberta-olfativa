@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "catalogVersion": "2026-10-29+3844+5165f13de5",
- "generatedAt": "2026-12-12T21:43:36.665Z",
- "recordCount": 3844,
+ "catalogVersion": "2026-10-29+3832+0c62d1bc40",
+ "generatedAt": "2026-12-12T22:34:33.874Z",
+ "recordCount": 3832,
  "index": "catalog/index.json",
  "taxonomy": "olfactory-taxonomy.json",
  "shards": [
@@ -36,7 +36,7 @@
   },
   {
    "file": "catalog/shard-007.json",
-   "count": 344
+   "count": 332
   }
  ],
  "sources": [
@@ -81,7 +81,7 @@
    "id": "marca:azza-parfums",
    "name": "Curadoria — Azza Parfums",
    "license": "Curadoria factual permitida",
-   "records": 139
+   "records": 138
   },
   {
    "id": "marca:eudora",
@@ -183,7 +183,7 @@
    "id": "marca:paris-corner",
    "name": "Curadoria — Paris Corner",
    "license": "Curadoria factual permitida",
-   "records": 255
+   "records": 254
   },
   {
    "id": "marca:rayhaan",
@@ -226,22 +226,22 @@
  ],
  "stats": {
   "byCategory": {
-   "designer": 851,
+   "designer": 849,
    "tradicional": 94,
-   "nicho": 678,
-   "arabe": 771,
+   "nicho": 675,
+   "arabe": 765,
    "artesanal": 11,
-   "nacional": 1269,
+   "nacional": 1268,
    "outra": 170
   },
   "byAudience": {
-   "desconhecido": 2901,
-   "masculino": 506,
+   "desconhecido": 2890,
+   "masculino": 505,
    "feminino": 426,
    "unissex": 11
   },
   "withPopularityBR": 218,
   "withAuthorizedImage": 19,
-  "withPyramid": 3021
+  "withPyramid": 3012
  }
 }

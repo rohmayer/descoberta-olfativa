@@ -1392,8 +1392,6 @@
       "aliases": [
         "Elixir"
       ],
-      "concentration": "elixir",
-      "concentrationLabel": "Elixir",
       "notes": {
         "flat": []
       },
@@ -1409,7 +1407,7 @@
         "status": "verificado",
         "method": "extracao-automatica-pagina-oficial",
         "checkedAt": "2026-12-09",
-        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados. Revisão de duplicidades (2026-12-12): a página oficial não declara concentração; \"Elixir\" é o nome do perfume e não a concentração (classificação automática corrigida). A descrição oficial (cítricos, menta, lavanda, benjoim, baunilha, fava-tonka, mel e tabaco) corresponde ao registro Scento \"Elixir\" da Rayhaan, que tem a pirâmide e prevalece na base; este nome fica como apelido de busca."
       },
       "dataLevel": "identificacao",
       "fieldReview": {
@@ -1434,16 +1432,6 @@
           ]
         },
         "aliases": {
-          "status": "fato-verificado",
-          "basis": "identificação nominativa do produto (nome, marca, concentração)",
-          "source": 0,
-          "method": "extracao-automatica-pagina-oficial",
-          "restrictions": [
-            "imagens",
-            "textos"
-          ]
-        },
-        "concentration": {
           "status": "fato-verificado",
           "basis": "identificação nominativa do produto (nome, marca, concentração)",
           "source": 0,

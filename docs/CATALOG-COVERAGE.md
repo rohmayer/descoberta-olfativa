@@ -1,23 +1,23 @@
 # Cobertura do catálogo
 
-> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-12 (catálogo 2026-10-29+3844+5165f13de5). Não edite à mão.
+> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-12 (catálogo 2026-10-29+3832+0c62d1bc40). Não edite à mão.
 
 ## Totais (base local em produção)
 
 | Indicador | Quantidade |
 |---|---:|
-| Perfumes | 3844 |
+| Perfumes | 3832 |
 | Marcas | 267 |
-| Nacionais (Brasil) | 1269 |
-| Árabes | 771 |
-| Designer | 851 |
-| Nicho | 678 |
+| Nacionais (Brasil) | 1268 |
+| Árabes | 765 |
+| Designer | 849 |
+| Nicho | 675 |
 | Tradicionais / artesanais | 94 / 11 |
-| Com pirâmide completa (saída, coração e fundo) | 2879 |
-| Com dados parciais (notas incompletas ou só família/acordes) | 965 |
-| Sem nenhuma nota (só família/caráter) | 535 |
+| Com pirâmide completa (saída, coração e fundo) | 2871 |
+| Com dados parciais (notas incompletas ou só família/acordes) | 961 |
+| Sem nenhuma nota (só família/caráter) | 534 |
 | Pendentes de revisão (fora da produção) | 8 |
-| Duplicados removidos no build | 25 |
+| Duplicados removidos no build | 35 |
 
 ## Fontes e licenças
 
@@ -28,7 +28,7 @@
 | Curadoria — Água de Cheiro | Curadoria factual permitida | 45 | — |
 | Curadoria — Amyi | Curadoria factual permitida | 21 | — |
 | Curadoria — Avatim | Curadoria factual permitida | 2 | — |
-| Curadoria — Azza Parfums | Curadoria factual permitida | 139 | — |
+| Curadoria — Azza Parfums | Curadoria factual permitida | 138 | — |
 | Curadoria — Eudora | Curadoria factual permitida | 68 | — |
 | Curadoria — Granado | Curadoria factual permitida | 1 | — |
 | Curadoria — In The Box | Curadoria factual permitida | 169 | — |
@@ -45,7 +45,7 @@
 | Curadoria — Avon | Não verificada | 80 | — |
 | Curadoria — Chanel | Não verificada | 6 | — |
 | Curadoria — French Avenue | Uso restrito | 1 | — |
-| Curadoria — Paris Corner | Curadoria factual permitida | 255 | — |
+| Curadoria — Paris Corner | Curadoria factual permitida | 254 | — |
 | Curadoria — Rayhaan | Curadoria factual permitida | 46 | — |
 | Curadoria — ZARA | Curadoria factual permitida | 1 | — |
 | Fragrance Hunter — Fragrance Notes Dataset | CC BY 4.0 | 596 | 2026-12-01 |
@@ -62,7 +62,7 @@ Scento Perfume API (ao vivo): consultada sob demanda quando a busca local encont
 | Natura | prioritaria | 169 | 2 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | O Boticário | prioritaria | 145 | 6 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | LAB 8 | prioritaria | 48 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
-| Azza Parfums | prioritaria | 139 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
+| Azza Parfums | prioritaria | 138 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | Nuancielo | prioritaria | 1 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | Granado | prioritaria | 1 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
 | Amyi | prioritaria | 21 | 0 | Curadoria factual permitida | catalogação iniciada (cobertura do catálogo não comprovada) |
@@ -105,7 +105,7 @@ Nenhuma marca é considerada completamente catalogada sem evidência de cobertur
 | Jean Paul Gaultier | 28 | — |
 | Carolina Herrera | 27 | — |
 | Rabanne | 36 | — |
-| Versace | 28 | — |
+| Versace | 27 | — |
 | Dolce&Gabbana | 31 | — |
 | Givenchy | 26 | — |
 | Hugo Boss | 17 | — |
@@ -129,10 +129,10 @@ Nenhuma marca é considerada completamente catalogada sem evidência de cobertur
 |---|---:|---|
 | Xerjoff | 27 | disponível (Naxos, Alexandria II, Erba Pura, Torino 21…) |
 | Nishane | 26 | — |
-| Amouage | 38 | — |
+| Amouage | 37 | — |
 | Creed | 46 | — |
 | Parfums de Marly | 31 | — |
-| Mancera | 48 | — |
+| Mancera | 47 | — |
 | Montale | 39 | — |
 | Maison Francis Kurkdjian | 13 | — |
 | Roja Parfums | 10 | — |
@@ -154,14 +154,14 @@ Nenhuma marca é considerada completamente catalogada sem evidência de cobertur
 | Casa | Perfumes na base local | Scento API (consulta pontual) |
 |---|---:|---|
 | Lattafa | 69 | — |
-| Armaf | 212 | — |
+| Armaf | 208 | — |
 | Afnan | 54 | — |
 | Rasasi | 17 | — |
 | Al Haramain | 64 | — |
 | French Avenue | 2 | — |
 | Fragrance World | 0 | 0 resultados da casa |
 | Maison Alhambra | 3 | 0 resultados da casa |
-| Paris Corner | 255 | 0 resultados da casa |
+| Paris Corner | 254 | 0 resultados da casa |
 | Swiss Arabian | 4 | — |
 | Ajmal | 21 | — |
 | Al Wataniah | 0 | 0 resultados da casa |
@@ -169,7 +169,7 @@ Nenhuma marca é considerada completamente catalogada sem evidência de cobertur
 | Orientica | 2 | — |
 | Ahmed Al Maghribi | 0 | 0 resultados da casa |
 | Zimaya | 0 | 0 resultados |
-| Rayhaan | 46 | — |
+| Rayhaan | 45 | — |
 | Gulf Orchid | 0 | 0 resultados da casa |
 
 ## Chanel
@@ -233,7 +233,7 @@ Verificação na API ao vivo em 2026-12-08:
 
 ## Imagens de frascos
 
-Perfumes com imagem autorizada: **19** de 3844. Os demais exibem um placeholder neutro. Regras em docs/IMAGES.md.
+Perfumes com imagem autorizada: **19** de 3832. Os demais exibem um placeholder neutro. Regras em docs/IMAGES.md.
 
 | Perfume | Concentração | Licença | Origem |
 |---|---|---|---|
@@ -261,7 +261,7 @@ Perfumes com imagem autorizada: **19** de 3844. Os demais exibem um placeholder 
 
 | Nível | Perfumes |
 |---|---:|
-| nao-verificada | 3626 |
+| nao-verificada | 3614 |
 | popular | 163 |
 | entusiastas | 29 |
 | muito-popular | 26 |
@@ -895,4 +895,4 @@ Registros pesquisados um a um em fontes citadas e revisados **campo a campo** (d
 - ZARA: o site oficial responde com verificação anti-robô; nenhum dado extraído.
 - Curadoria externa lote-01: 2 registro(s) com campos pendentes e 0 pendente(s) por inteiro (tabela acima).
 - Curadoria externa lote-02-nacionais: 12 registro(s) com campos pendentes e 0 pendente(s) por inteiro (tabela acima).
-- Público (masculino/feminino) conhecido em 943 de 3844 perfumes.
+- Público (masculino/feminino) conhecido em 942 de 3832 perfumes.

@@ -29,7 +29,7 @@
       "notes": {
         "flat": [
           "Orange",
-          "Lime",
+          "Lemon",
           "Bergamot",
           "Fruit",
           "Vanilla",
@@ -49,7 +49,7 @@
         "status": "verificado",
         "method": "leitura-manual-fonte-oficial",
         "checkedAt": "2026-12-09",
-        "note": "Lote de curadoria externa: registro factual individual. Dados factuais lidos na página oficial do produto. A fonte lista as notas sem divisão por estágio; nenhuma pirâmide foi inventada."
+        "note": "Lote de curadoria externa: registro factual individual. Dados factuais lidos na página oficial do produto. A fonte lista as notas sem divisão por estágio; nenhuma pirâmide foi inventada. Revisão de duplicidades (2026-12-12): o registro automático \"Voux Turquoise Emir\" apontava para a MESMA página oficial (produto único \"VOUX TURQUOISE EMIR\", Eau de Parfum nas etiquetas da loja) e foi unificado a este; o nome comercial completo já é apelido. A nota \"Lime\" foi corrigida para \"Lemon\", como publicado na página oficial."
       },
       "fieldReview": {
         "name": {
@@ -13643,66 +13643,6 @@
         {
           "type": "site-oficial",
           "url": "https://www.pariscornerperfumes.com/products/voux-blue-oud-emir",
-          "checkedAt": "2026-12-09",
-          "title": "Página do produto — Paris Corner"
-        }
-      ],
-      "verification": {
-        "status": "verificado",
-        "method": "extracao-automatica-pagina-oficial",
-        "checkedAt": "2026-12-09",
-        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
-      },
-      "fieldReview": {
-        "name": {
-          "status": "fato-verificado",
-          "basis": "identificação nominativa do produto (nome, marca, concentração)",
-          "source": 0,
-          "method": "extracao-automatica-pagina-oficial",
-          "restrictions": [
-            "imagens",
-            "textos"
-          ]
-        },
-        "brand": {
-          "status": "fato-verificado",
-          "basis": "identificação nominativa do produto (nome, marca, concentração)",
-          "source": 0,
-          "method": "extracao-automatica-pagina-oficial",
-          "restrictions": [
-            "imagens",
-            "textos"
-          ]
-        },
-        "notes": {
-          "status": "fato-verificado",
-          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
-          "source": 0,
-          "method": "extracao-automatica-pagina-oficial",
-          "restrictions": [
-            "imagens",
-            "textos"
-          ]
-        }
-      }
-    },
-    {
-      "name": "Voux Turquoise Emir",
-      "notes": {
-        "flat": [
-          "Orange",
-          "Lemon",
-          "Bergamot",
-          "Fruit",
-          "Vanilla",
-          "Musk",
-          "Amber"
-        ]
-      },
-      "sources": [
-        {
-          "type": "site-oficial",
-          "url": "https://www.pariscornerperfumes.com/products/voux-turquoise-emir",
           "checkedAt": "2026-12-09",
           "title": "Página do produto — Paris Corner"
         }

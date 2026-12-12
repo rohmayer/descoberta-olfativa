@@ -1,5 +1,29 @@
 # Registro de alterações
 
+## 1.5.4 — 2026-12-12 (revisão geral de duplicidades)
+
+- Conferidos os três pares apontados na análise externa:
+  - **Rayhaan Terra**: já era um único registro (`intl-rayhaan-terra-eau-de-parfum`, com "Rayhaan Terra" como nome alternativo); nada mudou.
+  - **Paris Corner Voux Turquoise × Voux Turquoise Emir**: mesmo perfume. Os dois registros apontavam para a mesma página oficial, que tem um único produto ("VOUX TURQUOISE EMIR"). Ficou o registro revisado (`intl-paris-corner-voux-turquoise`, com família); a nota "Lime" foi corrigida para "Lemon", como publicado na página.
+  - **Azza Seduction Elixir (Eau de Parfum × Elixir)**: mesmo perfume. É a mesma página, com a mesma pirâmide e duas variações de volume (17 mL e 50 mL). "Elixir" faz parte do nome e a página declara Eau de Parfum. Ficou `br-azza-parfums-seduction-elixir-eau-de-parfum`.
+- Revisão geral com os mecanismos de auditoria existentes (mesma página, EAN, marca ou linha no nome, grafia, apelidos como perfumes, volume, concentração mal classificada, fornecedores diferentes). Confirmadas mais 9 duplicidades:
+  - Rayhaan Elixir: a concentração tinha sido classificada errado a partir do nome;
+  - Le Labo Thé Noir 29 / Noir 29;
+  - Mancera Gold Intensitive Aoud / Intensitive Aoud Gold;
+  - Tommy Hilfiger Now / Tommy Now;
+  - Amouage Interlude / Interlude Man (mesma página oficial);
+  - Versace Eros / Eros Eau de Toilette;
+  - Armaf Sauville, Shades, Le Parfait e Le Parfait Azure, com as respectivas versões pour Homme, Men e Femme.
+  As pirâmides são idênticas ou quase. As unificações entre fontes ficam em `CANONICAL_NAMES` (`js/services/identity.js`), com a evidência de cada uma. Nomes curtos só valem com a pirâmide conferida. Flankers, reformulações, versões masculina e feminina e concentrações diferentes continuam separados.
+- **Mapeamento de IDs** em `data/source/unified-ids.json`: ID removido → ID mantido, marca, nomes e motivo. Inclui as duas unificações da LAB 8 (v1.5.3).
+- Catálogo: 3.844 → **3.832** perfumes (12 IDs removidos, nenhum perfume novo).
+- Regressão, comparando antes e depois:
+  - 18 buscas idênticas;
+  - 57 de 60 perfis idênticos e 24 de 24 perfis LAB 8 idênticos;
+  - nos 3 perfis restantes, saiu um ID removido e entrou o próximo perfume da lista;
+  - nenhuma afinidade de perfume mantido mudou.
+- Testes novos: cada ID antigo está ausente, cada ID mantido existe e a busca pelo nome antigo o encontra. Os perfumes distintos que se parecem continuam separados.
+
 ## 1.5.3 — 2026-12-12 (duplicidades da LAB 8 unificadas)
 
 - **Effervescent** e **Effervescent - LAB 8 Niche** eram o mesmo perfume, assim como **Effervescent Summer** e **Effervescent Summer - LAB 8 Niche**. Em cada par, os dois registros vinham da mesma página oficial, que tem um único produto ("Perfume Masculino Effervescent [Summer] 100ml - LAB 8 Niche", uma variação) e um único EAN (7898791520288 e 7898791520301). "LAB 8 Niche" é o nome da linha na loja, não outro perfume.

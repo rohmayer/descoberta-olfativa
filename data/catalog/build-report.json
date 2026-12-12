@@ -1,9 +1,16 @@
 {
- "generatedAt": "2026-12-12T21:43:36.665Z",
- "recordCount": 3844,
+ "generatedAt": "2026-12-12T22:34:33.874Z",
+ "recordCount": 3832,
  "errors": [],
  "warnings": [],
  "duplicatesRemoved": [
+  {
+   "id": "sc-le-labo-noir-29",
+   "duplicateOf": "sc-le-labo-the-noir-29",
+   "reason": "mesma identidade (identity.js)",
+   "name": "Noir 29",
+   "keptName": "Thé Noir 29"
+  },
   {
    "id": "sc-afnan-supremacy-collectors-edition-2",
    "duplicateOf": "sc-afnan-supremacy-collectors-edition",
@@ -136,6 +143,48 @@
    "keptName": "Pacific Aura"
   },
   {
+   "id": "intl-rayhaan-rayhaan-elixir",
+   "duplicateOf": "sc-rayhaan-elixir",
+   "reason": "mesma identidade (identity.js)",
+   "name": "Rayhaan Elixir",
+   "keptName": "Elixir"
+  },
+  {
+   "id": "fh-amouage-interlude-man",
+   "duplicateOf": "fh-amouage-interlude",
+   "reason": "mesma identidade (identity.js)",
+   "name": "Interlude Man",
+   "keptName": "Interlude Man"
+  },
+  {
+   "id": "fh-armaf-le-parfait",
+   "duplicateOf": "sc-armaf-le-parfait-pour-homme",
+   "reason": "mesma identidade (identity.js)",
+   "name": "Le Parfait",
+   "keptName": "Le Parfait pour Homme"
+  },
+  {
+   "id": "fh-armaf-le-parfait-azure",
+   "duplicateOf": "sc-armaf-le-parfait-azure-femme",
+   "reason": "mesma identidade (identity.js)",
+   "name": "Le Parfait Azure",
+   "keptName": "Le Parfait Azure Femme"
+  },
+  {
+   "id": "fh-armaf-sauville",
+   "duplicateOf": "sc-armaf-sauville-pour-homme",
+   "reason": "mesma identidade (identity.js)",
+   "name": "Sauville",
+   "keptName": "Sauville pour Homme"
+  },
+  {
+   "id": "fh-armaf-shades",
+   "duplicateOf": "sc-armaf-shades-men",
+   "reason": "mesma identidade (identity.js)",
+   "name": "Shades",
+   "keptName": "Shades Men"
+  },
+  {
    "id": "fh-guerlain-aqua-allegoria-nerolia-vetiver-forte",
    "duplicateOf": "sc-guerlain-aqua-allegoria-forte-nerolia-vetiver",
    "reason": "mesma identidade (identity.js)",
@@ -150,11 +199,25 @@
    "keptName": "La Nuit Trésor"
   },
   {
+   "id": "fh-mancera-intensitive-aoud-gold",
+   "duplicateOf": "fh-mancera-gold-intensitive-aoud",
+   "reason": "mesma identidade (identity.js)",
+   "name": "Intensitive Aoud Gold",
+   "keptName": "Gold Intensitive Aoud"
+  },
+  {
    "id": "fh-rabanne-phantom-parfum",
    "duplicateOf": "sc-rabanne-phantom-parfum",
    "reason": "mesma identidade (identity.js)",
    "name": "Phantom",
    "keptName": "Phantom Parfum"
+  },
+  {
+   "id": "fh-tommy-hilfiger-tommy-now",
+   "duplicateOf": "fh-tommy-hilfiger-now",
+   "reason": "mesma identidade (identity.js)",
+   "name": "Tommy Now",
+   "keptName": "Tommy Now"
   },
   {
    "id": "fh-valentino-donna-born-in-roma-extradose",
@@ -176,6 +239,13 @@
    "reason": "mesma identidade (identity.js)",
    "name": "Uomo Born in Roma",
    "keptName": "Uomo Born in Roma"
+  },
+  {
+   "id": "fh-versace-eros",
+   "duplicateOf": "sc-versace-eros-eau-de-toilette",
+   "reason": "mesma identidade (identity.js)",
+   "name": "Eros",
+   "keptName": "Eros Eau de Toilette"
   }
  ],
  "unmatchedNotes": [],
@@ -183,8 +253,18 @@
  "changes": {
   "added": [],
   "removed": [
-   "br-lab8-effervescent-lab-8-niche",
-   "br-lab8-effervescent-summer-lab-8-niche"
+   "sc-le-labo-noir-29",
+   "br-azza-parfums-seduction-elixir-elixir",
+   "fh-amouage-interlude-man",
+   "fh-armaf-le-parfait",
+   "fh-armaf-le-parfait-azure",
+   "fh-armaf-sauville",
+   "fh-armaf-shades",
+   "fh-mancera-intensitive-aoud-gold",
+   "fh-tommy-hilfiger-tommy-now",
+   "fh-versace-eros",
+   "intl-paris-corner-voux-turquoise-emir",
+   "intl-rayhaan-rayhaan-elixir-elixir"
   ]
  },
  "scentoCsvCheck": {
@@ -302,7 +382,7 @@
     "note": "Loja Nuvemshop: sem termos de uso (apenas políticas de privacidade, frete e trocas), verificado em 2026-12-08/09; robots.txt permite /produtos. Nenhuma restrição a fatos encontrada. Notas e família de contratipos são as declaradas pela própria Azza. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados.",
     "collectedAt": "2026-12-09"
    },
-   "production": 139,
+   "production": 138,
    "held": []
   },
   {
@@ -715,7 +795,7 @@
     "note": "Loja Shopify lida em 2026-12-09: /policies/terms-of-service responde 404 e o rodapé não tem termos de uso. Nenhuma restrição a fatos encontrada. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados.",
     "collectedAt": "2026-12-09"
    },
-   "production": 255,
+   "production": 254,
    "held": []
   },
   {
@@ -1495,7 +1575,6 @@
   "fh-amouage-gold",
   "fh-amouage-honour",
   "fh-amouage-interlude",
-  "fh-amouage-interlude-man",
   "fh-amouage-jubilation-xxv",
   "fh-amouage-love-tuberose",
   "fh-amouage-reflection",
@@ -1512,16 +1591,12 @@
   "fh-armaf-club-de-nuit-private-key-to-my-love",
   "fh-armaf-club-de-nuit-private-key-to-my-soul",
   "fh-armaf-club-de-nuit-private-key-to-my-success",
-  "fh-armaf-le-parfait",
-  "fh-armaf-le-parfait-azure",
   "fh-armaf-odyssey-candee",
   "fh-armaf-odyssey-dubai-chocolat",
   "fh-armaf-odyssey-homme-black",
   "fh-armaf-odyssey-spectra-rainbow-edition",
   "fh-armaf-oros",
   "fh-armaf-oros-donna",
-  "fh-armaf-sauville",
-  "fh-armaf-shades",
   "fh-armaf-shades-wood",
   "fh-armaf-the-pride",
   "fh-armaf-tres-jour",
@@ -1814,7 +1889,6 @@
   "fh-mancera-gold-intensitive-aoud",
   "fh-mancera-gold-prestigium",
   "fh-mancera-hindu-kush",
-  "fh-mancera-intensitive-aoud-gold",
   "fh-mancera-juicy-flowers",
   "fh-mancera-kumkat-wood",
   "fh-mancera-lemon-line",
@@ -1926,7 +2000,6 @@
   "fh-tom-ford-soleil-neige",
   "fh-tom-ford-tobacco-oud",
   "fh-tommy-hilfiger-now",
-  "fh-tommy-hilfiger-tommy-now",
   "fh-tumi-atlas",
   "fh-valentino-donna-born-in-roma-the-gold",
   "fh-versace-atelier-cedrat-de-diamante",
@@ -1934,7 +2007,6 @@
   "fh-versace-atelier-jasmine-au-soleil",
   "fh-versace-bright-crystal",
   "fh-versace-dylan-blue-pour-femme",
-  "fh-versace-eros",
   "fh-versace-eros-energy",
   "fh-versace-eros-flame",
   "fh-versace-eros-pour-femme",
@@ -2235,7 +2307,6 @@
   "intl-paris-corner-voux-patisserie",
   "intl-paris-corner-voux-spices-emir",
   "intl-paris-corner-voux-turquoise",
-  "intl-paris-corner-voux-turquoise-emir",
   "intl-paris-corner-voux-violette-emir",
   "intl-paris-corner-voux-zeste",
   "intl-paris-corner-voux-zingy",
@@ -2282,7 +2353,6 @@
   "intl-rayhaan-pharaoh",
   "intl-rayhaan-pretty-in-pink",
   "intl-rayhaan-rayhaan-aquatica",
-  "intl-rayhaan-rayhaan-elixir-elixir",
   "intl-rayhaan-rayhaan-italia",
   "intl-rayhaan-rayhaan-jungle-vibe",
   "intl-rayhaan-rayhaan-kiss",

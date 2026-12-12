@@ -90,6 +90,77 @@ export const CANONICAL_NAMES = [
     concentration: 'eau-de-parfum',
     evidence: 'Verificado em 2026-12-09: Scento e Fragrance Hunter publicam pirâmides idênticas (bergamota, petitgrain, figo; neroli, figo, rosa; vetiver, cedro, fava-tonka); 10ML ("Aqua Allegoria Nerolia Vetiver Forte") declara Eau de Parfum com neroli, figo, vetiver e fava-tonka. "Aqua Allegoria Nerolia Vetiver" (Eau de Toilette, sem Forte) é outro perfume e não entra.',
   },
+  // Revisão geral de duplicidades (2026-12-12). Nomes curtos e genéricos ("Now", "Interlude", "Shades") só
+  // valem com a pirâmide conferida (conditionalAliases), porque podem nomear outra versão em outra fonte.
+  {
+    brand: 'Le Labo',
+    name: 'Thé Noir 29',
+    aliases: ['Noir 29'],
+    concentration: 'eau-de-parfum',
+    evidence: 'Verificado em 2026-12-12: a Scento publica "Thé Noir 29" e "Noir 29" com a mesma concentração (Eau de Parfum), a mesma família e notas idênticas (chá, bergamota, figo, louro, cedro, vetiver, almíscar). "Noir 29" é forma abreviada do mesmo perfume.',
+  },
+  {
+    brand: 'Mancera',
+    name: 'Gold Intensitive Aoud',
+    aliases: ['Intensitive Aoud Gold'],
+    concentration: null,
+    evidence: 'Verificado em 2026-12-12: o Fragrance Hunter publica "Gold Intensitive Aoud" e "Intensitive Aoud Gold" com notas idênticas (rosa, gerânio, madeiras; âmbar, almíscar). Mesmas palavras em outra ordem. "Black Intensitive Aoud" e as demais cores são outros perfumes e não entram.',
+  },
+  {
+    brand: 'Tommy Hilfiger',
+    name: 'Tommy Now',
+    aliases: [],
+    conditionalAliases: [{ name: 'Now', notes: ['ambroxan', 'cardamom', 'geranium'] }],
+    concentration: null,
+    evidence: 'Verificado em 2026-12-12: o Fragrance Hunter publica "Now" e "Tommy Now" (Tommy Hilfiger) com notas idênticas (bergamota, tangerina; gerânio, gengibre, cardamomo; ambroxan, musgo de carvalho). "Tommy Girl Now" é outro perfume e não entra.',
+  },
+  {
+    brand: 'Amouage',
+    name: 'Interlude Man',
+    aliases: [],
+    conditionalAliases: [{ name: 'Interlude', notes: ['oregano', 'opoponax', 'pimento'] }],
+    concentration: null,
+    evidence: 'Verificado em 2026-12-12: o Fragrance Hunter publica "Interlude" e "Interlude Man" com a mesma pirâmide (bergamota, orégano, pimenta-da-jamaica; âmbar, incenso, láudano, opopânace; couro, oud, patchouli, sândalo), diferindo só por baunilha a mais no primeiro. Interlude Woman, Interlude 53 e Interlude Black Iris são outros perfumes e não entram.',
+  },
+  {
+    brand: 'Versace',
+    name: 'Eros Eau de Toilette',
+    aliases: ['Eros', 'Eros EDT'],
+    concentration: 'eau-de-toilette',
+    evidence: 'Verificado em 2026-12-12: Fragrance Hunter ("Eros", sem concentração) e Scento ("Eros Eau de Toilette") publicam notas idênticas (menta, limão, maçã; fava-tonka, ambroxan, gerânio; baunilha, vetiver, musgo de carvalho, cedro). O nome sem qualificativo é o Eros original, Eau de Toilette; o nome canônico mantém a concentração escrita, como na base de relatos. Eros Eau de Parfum, Eros Parfum, Eros Flame e Eros pour Femme são outros perfumes e não entram.',
+  },
+  {
+    brand: 'Armaf',
+    name: 'Sauville pour Homme',
+    aliases: [],
+    conditionalAliases: [{ name: 'Sauville', notes: ['mint', 'ambroxan', 'labdanum'] }],
+    concentration: 'eau-de-parfum',
+    evidence: 'Verificado em 2026-12-12: Fragrance Hunter ("Sauville") e Scento ("Sauville pour Homme", Eau de Parfum) publicam pirâmides idênticas (menta, limão, pimenta; sálvia, pimenta-rosa, lavanda; vetiver, ambroxan, patchouli, cedro, láudano).',
+  },
+  {
+    brand: 'Armaf',
+    name: 'Shades Men',
+    aliases: [],
+    conditionalAliases: [{ name: 'Shades', notes: ['pineapple', 'violet-leaf', 'rosemary'] }],
+    concentration: null,
+    evidence: 'Verificado em 2026-12-12: Fragrance Hunter ("Shades") e Scento ("Shades Men") publicam a mesma pirâmide (bergamota, cardamomo, lima, abacaxi, ameixa, folha de violeta; gerânio, jasmim, alecrim, sálvia; âmbar cinzento, cedro, patchouli, sândalo, almíscar). "Shades Wood" é outro perfume e não entra.',
+  },
+  {
+    brand: 'Armaf',
+    name: 'Le Parfait pour Homme',
+    aliases: [],
+    conditionalAliases: [{ name: 'Le Parfait', notes: ['blackcurrant', 'pineapple', 'ambergris'] }],
+    concentration: null,
+    evidence: 'Verificado em 2026-12-12: Fragrance Hunter ("Le Parfait") e Scento ("Le Parfait pour Homme") publicam a mesma pirâmide (cassis, abacaxi, limão, bergamota; jasmim, rosa; âmbar cinzento, almíscar, patchouli, baunilha), com "notas especiadas" a mais na Scento. "Le Parfait pour Femme" (notas diferentes), Azure, Adika, Opus, Panache e Mon Amour são outros perfumes e não entram.',
+  },
+  {
+    brand: 'Armaf',
+    name: 'Le Parfait Azure Femme',
+    aliases: [],
+    conditionalAliases: [{ name: 'Le Parfait Azure', notes: ['peach', 'osmanthus', 'tobacco'] }],
+    concentration: 'eau-de-parfum',
+    evidence: 'Verificado em 2026-12-12: Fragrance Hunter ("Le Parfait Azure") e Scento ("Le Parfait Azure Femme", Eau de Parfum) publicam pirâmides idênticas (cardamomo, bergamota, pêssego, rosa; ameixa, osmanto, jasmim, maçã, tuberosa; sândalo, baunilha, tabaco).',
+  },
 ];
 
 const HOUSE_SUFFIXES = ['parfums prives', 'paris', 'london', 'milano', 'new york', 'perfumes', 'parfums', 'fragrances'];

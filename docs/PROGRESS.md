@@ -11,6 +11,7 @@ Arquivo para retomar o trabalho em outra sessão sem reconstruir o contexto. Atu
 | Identidade visual | ✔ Manual Mayer Perfumes V04 em toda a aplicação: paleta Terracota Intenso, Manrope + Newsreader Italic locais (OFL), grafismos do manual, Stories 1080 × 1920, ícones e imagem OG regenerados. Tokens em `style.css`; documentação em `docs/IDENTITY.md` |
 | Fixação e projeção | ✔ Removidas da interface, do catálogo publicado, do serviço e da 10ML; coleta e importação desativadas (`--reativar`). Dados preservados em `data/source/performance/relatos.json` e nas fichas de marca. Nenhuma pesquisa nova |
 | Presença preferida | ✔ Inalterada |
+| Revisão de duplicidades (v1.5.4) | ✔ 11 duplicidades confirmadas além da LAB 8 (Paris Corner, Azza, Rayhaan Elixir, Le Labo, Mancera, Tommy, Amouage, Versace e Armaf); Rayhaan Terra já era único. Mapeamento de IDs em `data/source/unified-ids.json`; catálogo 3.832 |
 | Duplicidades LAB 8 (v1.5.3) | ✔ Effervescent e Effervescent Summer unificados com os registros "- LAB 8 Niche" (mesma página e EAN); catálogo 3.844 |
 | Rodapé fixo (v1.5.1) | ✔ Celular e tablet: grupo de ofertas + Instagram presos à base da tela no resultado; desktop inalterado (painel lateral) |
 | Regressão | ✔ 3.846 perfumes antes e depois; 12 buscas e 60 perfis idênticos (DNA, arquétipos, afinidade, ordem, popularidade, recomendações por categoria) |

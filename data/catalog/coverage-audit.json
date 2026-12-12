@@ -21,34 +21,34 @@
     "local": 136,
     "scento-api": 69,
     "10ml": 132,
-    "combined": 165,
+    "combined": 166,
     "anywhere": 166,
-    "shownWithoutTarget": 14
+    "shownWithoutTarget": 13
    }
   ],
   "catalog": {
-   "fragrances": 3844,
+   "fragrances": 3832,
    "brands": 266,
-   "withFullPyramid": 2879,
-   "withAnyNotes": 3309,
-   "withFamily": 2355,
-   "withConcentration": 2094,
+   "withFullPyramid": 2871,
+   "withAnyNotes": 3298,
+   "withFamily": 2353,
+   "withConcentration": 2091,
    "withImage": 19,
-   "sufficient": 1933,
+   "sufficient": 1931,
    "recentSince2022": 52,
    "byProvider": {
-    "scento-db": 1477,
-    "catálogo por marca": 1656,
-    "fragrance-hunter": 590,
+    "scento-db": 1476,
+    "catálogo por marca": 1653,
+    "fragrance-hunter": 582,
     "wikidata": 121
    },
    "byCategory": {
-    "designer": 851,
+    "designer": 849,
     "tradicional": 94,
-    "nicho": 678,
-    "arabe": 771,
+    "nicho": 675,
+    "arabe": 765,
     "artesanal": 11,
-    "nacional": 1269,
+    "nacional": 1268,
     "outra": 170
    }
   }
@@ -712,15 +712,15 @@
      "audience": "masculino",
      "local": {
       "inCatalog": true,
-      "position": 1,
-      "top": "Eros — Versace",
+      "position": 2,
+      "top": "Eros Pour Femme — Versace",
       "shownWhenAbsent": 0
      },
      "localInfo": {
       "notes": true,
       "pyramid": true,
-      "family": false,
-      "concentration": null,
+      "family": true,
+      "concentration": "eau-de-parfum",
       "image": false
      },
      "ext": {
@@ -758,9 +758,9 @@
       }
      },
      "combined": {
-      "position": 1,
+      "position": 2,
       "via": "local",
-      "shown": 8,
+      "shown": 7,
       "remoteQueried": false
      },
      "anywhere": true
@@ -5945,7 +5945,7 @@
      "combined": {
       "position": 1,
       "via": "local",
-      "shown": 2,
+      "shown": 1,
       "remoteQueried": true
      },
      "anywhere": true
@@ -15151,7 +15151,7 @@
       "inCatalog": false,
       "position": null,
       "top": "Tommy Girl — Tommy Hilfiger",
-      "shownWhenAbsent": 4
+      "shownWhenAbsent": 3
      },
      "localInfo": null,
      "ext": {
@@ -15183,10 +15183,10 @@
       }
      },
      "combined": {
-      "position": null,
-      "via": null,
-      "shown": 4,
-      "remoteQueried": false
+      "position": 4,
+      "via": "10ml",
+      "shown": 10,
+      "remoteQueried": true
      },
      "anywhere": true
     },

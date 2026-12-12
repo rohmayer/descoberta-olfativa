@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { validateBrandFile } from '../tools/lib/brand-records.mjs';
-import { ROOT, model, taxonomy, readJson } from './helpers.mjs';
+import { ROOT, model, taxonomy, readJson, allRecords } from './helpers.mjs';
 
 const ctx = {
   dims: new Set(taxonomy.dimensions.map((d) => (typeof d === 'string' ? d : d.id))),
@@ -89,4 +89,43 @@ test('LAB 8: Effervescent e Effervescent Summer unificados (mesma página oficia
   assert.deepEqual(await find('effervescent'), ['br-lab8-effervescent-deo-parfum', 'br-lab8-effervescent-summer']);
   assert.ok((await find('effervescent lab 8 niche')).includes('br-lab8-effervescent-deo-parfum'), 'nome antigo continua encontrando o perfume');
   assert.ok((await find('effervescent summer lab 8 niche')).includes('br-lab8-effervescent-summer'));
+});
+
+test('Unificações registradas em unified-ids.json: ID antigo ausente, ID mantido presente e encontrado pelo nome antigo', async () => {
+  const { allRecords, localProvider } = await import('./helpers.mjs');
+  const { entries } = readJson('data/source/unified-ids.json');
+  const recs = allRecords();
+  const byId = new Map(recs.map((r) => [r.id, r]));
+  const prov = localProvider();
+  const olds = new Set(entries.map((e) => e.oldId));
+  assert.equal(olds.size, entries.length, 'cada ID antigo aparece uma vez');
+  for (const e of entries) {
+    assert.ok(!byId.has(e.oldId), `${e.oldId} removido`);
+    assert.ok(!olds.has(e.keptId), `${e.keptId} não pode ser também um ID removido`);
+    const kept = byId.get(e.keptId);
+    assert.ok(kept, `${e.keptId} mantido`);
+    assert.equal(kept.brand, e.brand);
+    assert.equal(kept.name, e.keptName);
+    assert.ok(e.reason && e.date, `${e.oldId}: motivo e data`);
+    const q = `${e.oldName} ${e.brand}`;
+    const found = (await prov.search(q, { limit: 12 })).items.map((i) => i.id);
+    assert.ok(found.includes(e.keptId), `"${q}" encontra ${e.keptId}`);
+  }
+});
+
+test('Revisão de duplicidades: perfumes distintos, flankers e concentrações diferentes continuam separados', () => {
+  const ids = new Set(allRecords().map((r) => r.id));
+  for (const id of [
+    'sc-versace-eros-eau-de-parfum', 'sc-armaf-le-parfait-pour-femme', 'fh-armaf-shades-wood', 'sc-amouage-interlude-black-iris',
+    'fh-guerlain-lapetite-robe-noire', 'sc-guerlain-la-petite-robe-noire', 'intl-rayhaan-terra-eau-de-parfum',
+  ]) assert.ok(ids.has(id), `${id} preservado`);
+  const recs = allRecords();
+  const ray = recs.filter((r) => r.brand === 'Rayhaan' && /terra/i.test(r.name));
+  assert.equal(ray.length, 1, 'Rayhaan Terra: um único registro');
+  assert.ok(ray[0].aliases.includes('Rayhaan Terra'));
+  const voux = recs.filter((r) => r.brand === 'Paris Corner' && /voux turquoise/i.test(r.name));
+  assert.equal(voux.length, 1, 'Voux Turquoise: um único registro');
+  const sed = recs.filter((r) => r.brand === 'Azza Parfums' && r.name === 'Seduction Elixir');
+  assert.equal(sed.length, 1, 'Seduction Elixir: um único registro');
+  assert.equal(sed[0].concentration, 'eau-de-parfum');
 });

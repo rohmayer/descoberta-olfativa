@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "brand": "Chanel",
+  "slug": "chanel",
+  "country": "France",
+  "category": "designer",
+  "tier": "prioritaria",
+  "officialSite": "https://www.chanel.com",
+  "sourcePolicy": {
+    "classification": "Não verificada",
+    "checkedAt": "2026-12-08",
+    "note": "Site oficial não usado: sem termos que autorizem reutilização de conteúdo. Fatos olfativos tomados da Wikipédia em inglês (CC BY-SA 4.0, com atribuição por registro); status \"parcial\" até conferência com fonte oficial."
+  },
+  "records": [
+    {
+      "name": "Égoïste",
+      "aliases": [
+        "Egoiste"
+      ],
+      "year": 1990,
+      "perfumers": [
+        "Jacques Polge"
+      ],
+      "notes": {
+        "top": [
+          "Rosewood",
+          "Mahogany",
+          "Coriander"
+        ],
+        "heart": [
+          "Cinnamon",
+          "Rose",
+          "Carnation"
+        ],
+        "base": [
+          "Sandalwood",
+          "Tobacco",
+          "Ambrette",
+          "Dried Fruits"
+        ]
+      },
+      "sources": [
+        {
+          "type": "base-aberta-licenciada",
+          "url": "https://en.wikipedia.org/wiki/%C3%89go%C3%AFste",
+          "checkedAt": "2026-12-08",
+          "title": "Wikipedia (en) — Égoïste",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "\"Égoïste\", colaboradores da Wikipédia, CC BY-SA 4.0"
+        }
+      ],
+      "verification": {
+        "status": "parcial",
+        "method": "leitura-manual-base-aberta",
+        "checkedAt": "2026-12-08",
+        "note": "Concentração não informada na fonte; pirâmide do artigo."
+      }
+    },
+    {
+      "name": "Antaeus",
+      "year": 1981,
+      "notes": {
+        "top": [
+          "Clary Sage",
+          "Coriander",
+          "Bergamot"
+        ],
+        "heart": [
+          "Rose",
+          "Thyme",
+          "Basil"
+        ],
+        "base": [
+          "Castoreum",
+          "Leather",
+          "Labdanum",
+          "Patchouli"
+        ]
+      },
+      "sources": [
+        {
+          "type": "base-aberta-licenciada",
+          "url": "https://en.wikipedia.org/wiki/Antaeus_(perfume)",
+          "checkedAt": "2026-12-08",
+          "title": "Wikipedia (en) — Antaeus (perfume)",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "\"Antaeus (perfume)\", colaboradores da Wikipédia, CC BY-SA 4.0"
+        }
+      ],
+      "verification": {
+        "status": "parcial",
+        "method": "leitura-manual-base-aberta",
+        "checkedAt": "2026-12-08",
+        "note": "Concentração não informada; \"Cistus\" registrado como láudano (cistus labdanum)."
+      }
+    },
+    {
+      "name": "Bleu de Chanel",
+      "year": 2010,
+      "perfumers": [
+        "Jacques Polge"
+      ],
+      "family": "amadeirada",
+      "subfamily": "verde-aromatica",
+      "notes": {
+        "top": [
+          "Lemon",
+          "Mint",
+          "Pink Pepper",
+          "Grapefruit"
+        ],
+        "heart": [
+          "Ginger",
+          "Nutmeg",
+          "Jasmine"
+        ],
+        "base": [
+          "Labdanum",
+          "Sandalwood",
+          "Patchouli",
+          "Vetiver",
+          "Incense",
+          "Cedar",
+          "White Musk"
+        ]
+      },
+      "sources": [
+        {
+          "type": "base-aberta-licenciada",
+          "url": "https://en.wikipedia.org/wiki/Bleu_de_Chanel",
+          "checkedAt": "2026-12-08",
+          "title": "Wikipedia (en) — Bleu de Chanel",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "\"Bleu de Chanel\", colaboradores da Wikipédia, CC BY-SA 4.0"
+        }
+      ],
+      "verification": {
+        "status": "parcial",
+        "method": "leitura-manual-base-aberta",
+        "checkedAt": "2026-12-08",
+        "note": "A fonte descreve a linha (EDT, EDP, Parfum) sem separar as pirâmides; por isso o registro fica sem concentração. Família \"woody aromatic\" da fonte. \"Iso E Super\" omitido (molécula sem correspondência na taxonomia)."
+      }
+    },
+    {
+      "name": "Coco",
+      "concentration": "eau-de-parfum",
+      "year": 1984,
+      "perfumers": [
+        "Jacques Polge"
+      ],
+      "family": "ambarada",
+      "subfamily": "floral",
+      "notes": {
+        "top": [
+          "Mandarin"
+        ],
+        "heart": [
+          "Jasmine",
+          "Ylang-Ylang",
+          "Orange Blossom"
+        ],
+        "base": [
+          "Patchouli",
+          "Tonka Bean",
+          "Benzoin"
+        ]
+      },
+      "sources": [
+        {
+          "type": "base-aberta-licenciada",
+          "url": "https://en.wikipedia.org/wiki/Coco_(perfume)",
+          "checkedAt": "2026-12-08",
+          "title": "Wikipedia (en) — Coco (perfume)",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "\"Coco (perfume)\", colaboradores da Wikipédia, CC BY-SA 4.0"
+        }
+      ],
+      "verification": {
+        "status": "parcial",
+        "method": "leitura-manual-base-aberta",
+        "checkedAt": "2026-12-08",
+        "note": "Família \"amber floral\" da fonte."
+      }
+    },
+    {
+      "name": "Coco Mademoiselle",
+      "concentration": "eau-de-parfum",
+      "year": 2001,
+      "perfumers": [
+        "Jacques Polge"
+      ],
+      "family": "floral",
+      "subfamily": "amadeirada",
+      "notes": {
+        "top": [
+          "Orange",
+          "Bergamot",
+          "Mandarin"
+        ],
+        "heart": [
+          "Rose",
+          "Jasmine",
+          "Ylang-Ylang",
+          "Mimosa",
+          "Iris"
+        ],
+        "base": [
+          "Patchouli",
+          "Vetiver",
+          "Vanilla",
+          "White Musk",
+          "Opoponax",
+          "Tonka Bean"
+        ]
+      },
+      "sources": [
+        {
+          "type": "base-aberta-licenciada",
+          "url": "https://en.wikipedia.org/wiki/Coco_Mademoiselle",
+          "checkedAt": "2026-12-08",
+          "title": "Wikipedia (en) — Coco Mademoiselle",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "\"Coco Mademoiselle\", colaboradores da Wikipédia, CC BY-SA 4.0"
+        }
+      ],
+      "verification": {
+        "status": "parcial",
+        "method": "leitura-manual-base-aberta",
+        "checkedAt": "2026-12-08",
+        "note": "Família \"woody floral\" da fonte. \"Curaçao tunisiano\" omitido."
+      }
+    },
+    {
+      "name": "Nº 5",
+      "concentration": "eau-de-parfum",
+      "aliases": [
+        "N°5",
+        "No 5",
+        "No. 5",
+        "Chanel No 5",
+        "Numero 5"
+      ],
+      "perfumers": [
+        "Ernest Beaux"
+      ],
+      "family": "floral",
+      "notes": {
+        "flat": [
+          "Aldehydes",
+          "Rose",
+          "Jasmine",
+          "Iris",
+          "Musk"
+        ]
+      },
+      "sources": [
+        {
+          "type": "base-aberta-licenciada",
+          "url": "https://en.wikipedia.org/wiki/Chanel_No._5",
+          "checkedAt": "2026-12-08",
+          "title": "Wikipedia (en) — Chanel No. 5",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "\"Chanel No. 5\", colaboradores da Wikipédia, CC BY-SA 4.0"
+        }
+      ],
+      "verification": {
+        "status": "parcial",
+        "method": "leitura-manual-base-aberta",
+        "checkedAt": "2026-12-08",
+        "note": "A fonte descreve a composição (aldeídos, rosa, jasmim, íris, almíscares), sem pirâmide formal nem distinção por concentração; registradas como notas gerais. Composição original de 1921 (Ernest Beaux)."
+      }
+    }
+  ]
+}

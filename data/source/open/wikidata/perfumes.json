@@ -1,0 +1,2463 @@
+{
+ "source": "Wikidata",
+ "license": "CC0 1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "retrievedAt": "2026-12-09",
+ "query": "Itens com P31/P279* = Q131746 (perfume): rótulo, marca (P1716/P176), data (P571/P577), criador (P170/P287). Ver tools/fetch-wikidata.mjs.",
+ "items": [
+  {
+   "qid": "Q1024786",
+   "label": "Fame",
+   "brands": [
+    "Haus Laboratories",
+    "Lady Gaga"
+   ],
+   "years": [
+    "2012"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q104777313",
+   "label": "L'Origan",
+   "brands": [
+    "Coty"
+   ],
+   "years": [
+    "1905"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q104777364",
+   "label": "Ambre Antique",
+   "brands": [
+    "Coty"
+   ],
+   "years": [
+    "1905"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q104875877",
+   "label": "Miss Dior Chérie",
+   "brands": [
+    "Christian Dior"
+   ],
+   "years": [
+    "2005"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q104876384",
+   "label": "Santal 33",
+   "brands": [
+    "Le Labo"
+   ],
+   "years": [
+    "2011"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q105809730",
+   "label": "Narciso Rodriguez for Her",
+   "brands": [
+    "Narciso Rodriguez"
+   ],
+   "years": [
+    "2003"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q106626237",
+   "label": "Cordon Vert",
+   "brands": [
+    "Coty"
+   ],
+   "years": [
+    "1905"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q106761672",
+   "label": "Lampblack",
+   "brands": [
+    "FZOTIC"
+   ],
+   "years": [
+    "2013"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q106762225",
+   "label": "Maai",
+   "brands": [
+    "Bogue Profumo"
+   ],
+   "years": [
+    "2014"
+   ],
+   "perfumers": [
+    "Antonio Gardoni"
+   ]
+  },
+  {
+   "qid": "Q106762672",
+   "label": "Cadavre Exquis",
+   "brands": [
+    "FZOTIC"
+   ],
+   "years": [
+    "2016"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q106762683",
+   "label": "Corpse Reviver",
+   "brands": [
+    "FZOTIC"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q108656317",
+   "label": "Narcisse Noir",
+   "brands": [
+    "Parfums Caron"
+   ],
+   "years": [
+    "1911"
+   ],
+   "perfumers": [
+    "Ernest Daltroff"
+   ]
+  },
+  {
+   "qid": "Q110263664",
+   "label": "Daisy",
+   "brands": [
+    "Marc Jacobs"
+   ],
+   "years": [
+    "2007"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q1159330",
+   "label": "Shalimar",
+   "brands": [
+    "Guerlain"
+   ],
+   "years": [
+    "1921"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q121083360",
+   "label": "Luciano Pavarotti",
+   "brands": [
+    "Eurocosmesi"
+   ],
+   "years": [
+    "1994"
+   ],
+   "perfumers": [
+    "David Apel",
+    "Pierre Dinand"
+   ]
+  },
+  {
+   "qid": "Q124984770",
+   "label": "Byredo Infra Luna",
+   "brands": [
+    "Byredo"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q124991780",
+   "label": "Mojave Ghost",
+   "brands": [
+    "Byredo"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q125006160",
+   "label": "Byredo Mister Marvelous",
+   "brands": [
+    "Byredo"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q125800101",
+   "label": "Tommy Girl",
+   "brands": [
+    "Tommy Hilfiger"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q125907954",
+   "label": "Bibliothèque",
+   "brands": [
+    "Byredo"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q132801819",
+   "label": "Dewberry",
+   "brands": [
+    "The Body Shop"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q137182953",
+   "label": "Tom Ford for Men",
+   "brands": [
+    "Tom Ford"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q137183811",
+   "label": "Counterplay",
+   "brands": [
+    "Mind Games"
+   ],
+   "years": [
+    "2024"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q137183849",
+   "label": "Bianco Latte",
+   "brands": [
+    "Giardini di Toscana"
+   ],
+   "years": [
+    "2023"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q137184064",
+   "label": "1969",
+   "brands": [
+    "Histoires de Parfums"
+   ],
+   "years": [
+    "2001"
+   ],
+   "perfumers": [
+    "Gerald Ghislain",
+    "Sylvie Jourdet"
+   ]
+  },
+  {
+   "qid": "Q137213178",
+   "label": "Tonka Cola",
+   "brands": [
+    "Mancera"
+   ],
+   "years": [],
+   "perfumers": [
+    "Pierre Montale"
+   ]
+  },
+  {
+   "qid": "Q137337051",
+   "label": "BOSS ALIVE",
+   "brands": [
+    "Coty"
+   ],
+   "years": [
+    "2020"
+   ],
+   "perfumers": [
+    "Annick Ménardo",
+    "Hugo Boss"
+   ]
+  },
+  {
+   "qid": "Q137361933",
+   "label": "Cuir InfraRouge",
+   "brands": [
+    "Maison Crivelli"
+   ],
+   "years": [
+    "2024"
+   ],
+   "perfumers": [
+    "Jordi Fernández"
+   ]
+  },
+  {
+   "qid": "Q137383096",
+   "label": "Blondpurple",
+   "brands": [
+    "Perroy"
+   ],
+   "years": [
+    "2024"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q137386796",
+   "label": "God Bless Cola",
+   "brands": [
+    "Versȧtile Paris"
+   ],
+   "years": [
+    "2023"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q137454537",
+   "label": "Patchouli Sublime",
+   "brands": [
+    "Nicolaï Paris"
+   ],
+   "years": [
+    "2017"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q137527355",
+   "label": "Zelen",
+   "brands": [
+    "Boka Fragrance"
+   ],
+   "years": [
+    "2023"
+   ],
+   "perfumers": [
+    "Boris Zrnic"
+   ]
+  },
+  {
+   "qid": "Q137581884",
+   "label": "Safran Secret",
+   "brands": [
+    "Maison Crivelli"
+   ],
+   "years": [
+    "2022",
+    "2025"
+   ],
+   "perfumers": [
+    "Gaël Montero"
+   ]
+  },
+  {
+   "qid": "Q137825310",
+   "label": "Ganymede",
+   "brands": [
+    "Marc-Antoine Barrois"
+   ],
+   "years": [
+    "2019"
+   ],
+   "perfumers": [
+    "Quentin Bisch"
+   ]
+  },
+  {
+   "qid": "Q137912111",
+   "label": "Winter 26",
+   "brands": [
+    "Ffern"
+   ],
+   "years": [
+    "2025"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q137971189",
+   "label": "Autumn 25",
+   "brands": [
+    "Ffern"
+   ],
+   "years": [
+    "2025"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q138028241",
+   "label": "This is Not a Pipe",
+   "brands": [
+    "Demeter Fragrance Library"
+   ],
+   "years": [
+    "1998"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q138034992",
+   "label": "Zephyr",
+   "brands": [
+    "Neil Morris Fragrances"
+   ],
+   "years": [],
+   "perfumers": [
+    "Neil Morris"
+   ]
+  },
+  {
+   "qid": "Q138297662",
+   "label": "Solar Canopy",
+   "brands": [
+    "Future Society"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q138313741",
+   "label": "Because I'm Free",
+   "brands": [
+    "Gritti"
+   ],
+   "years": [
+    "2023"
+   ],
+   "perfumers": [
+    "Luca Gritti"
+   ]
+  },
+  {
+   "qid": "Q138576966",
+   "label": "Wūlóng Chá X",
+   "brands": [
+    "Nishane"
+   ],
+   "years": [
+    "2023"
+   ],
+   "perfumers": [
+    "Julien Rasquinet"
+   ]
+  },
+  {
+   "qid": "Q138605631",
+   "label": "Tobacco Honey",
+   "brands": [
+    "Guerlain"
+   ],
+   "years": [
+    "2023"
+   ],
+   "perfumers": [
+    "Delphine Jelk"
+   ]
+  },
+  {
+   "qid": "Q138611384",
+   "label": "September",
+   "brands": [
+    "Björk and Berries"
+   ],
+   "years": [
+    "2020"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q138701281",
+   "label": "Molecule 03",
+   "brands": [
+    "Escentric Molecules"
+   ],
+   "years": [
+    "2010"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q138754545",
+   "label": "Black Flower Mexican Vanilla",
+   "brands": [
+    "Dame Perfumery"
+   ],
+   "years": [
+    "2014"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q138766540",
+   "label": "Opulent Dubai",
+   "brands": [
+    "Lattafa"
+   ],
+   "years": [
+    "2025"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q138773649",
+   "label": "Virtus",
+   "brands": [
+    "Navitus Parfums"
+   ],
+   "years": [
+    "2019"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q138795798",
+   "label": "Deep Viola",
+   "brands": [
+    "Byredo"
+   ],
+   "years": [
+    "2020"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q138816607",
+   "label": "Cascadia",
+   "brands": [
+    "Firn Handcrafted"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q138867078",
+   "label": "Pear Jam",
+   "brands": [
+    "Nette"
+   ],
+   "years": [
+    "2024"
+   ],
+   "perfumers": [
+    "Rodrigo Flores-Roux"
+   ]
+  },
+  {
+   "qid": "Q139250750",
+   "label": "Jasmin Gyokuro",
+   "brands": [
+    "Parfums Artimique"
+   ],
+   "years": [
+    "2023"
+   ],
+   "perfumers": [
+    "Cristiano Canali"
+   ]
+  },
+  {
+   "qid": "Q139265288",
+   "label": "Take Me to the River",
+   "brands": [
+    "4160 Tuesdays"
+   ],
+   "years": [
+    "2018"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q139850943",
+   "label": "Marine Aqua",
+   "brands": [
+    "MAISON AMIIR"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q139850984",
+   "label": "MAISON AMIIR",
+   "brands": [
+    "MAISON AMIIR"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q139851006",
+   "label": "MAISON AMIIR",
+   "brands": [
+    "MAISON AMIIR"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q139901743",
+   "label": "Spring 26",
+   "brands": [
+    "Ffern"
+   ],
+   "years": [
+    "2026"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q139903229",
+   "label": "Bijou Zafran",
+   "brands": [
+    "Ormonde Jayne"
+   ],
+   "years": [
+    "2026"
+   ],
+   "perfumers": [
+    "Linda Pilkington",
+    "Élodie Bernard"
+   ]
+  },
+  {
+   "qid": "Q139980194",
+   "label": "Angel Nova",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2020"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q139980332",
+   "label": "Angel Nova",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2021"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q139980728",
+   "label": "Angel Muse",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2016"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q139980849",
+   "label": "Angel Muse",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2017"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q139989391",
+   "label": "Jardin d'Amalfi",
+   "brands": [
+    "Creed"
+   ],
+   "years": [
+    "2011"
+   ],
+   "perfumers": [
+    "Olivier Creed"
+   ]
+  },
+  {
+   "qid": "Q139989688",
+   "label": "Angel Stellar",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2025"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q139989992",
+   "label": "Angel Fantasm",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2024"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q139990105",
+   "label": "Angel Elixir",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2023"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q139990185",
+   "label": "Let It Rock",
+   "brands": [
+    "Vivienne Westwood"
+   ],
+   "years": [
+    "2007"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q139990264",
+   "label": "Boudoir",
+   "brands": [
+    "Vivienne Westwood"
+   ],
+   "years": [
+    "1998"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q139990340",
+   "label": "Anglomania",
+   "brands": [
+    "Vivienne Westwood"
+   ],
+   "years": [
+    "2005"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q139990627",
+   "label": "Naughty Alice",
+   "brands": [
+    "Vivienne Westwood"
+   ],
+   "years": [
+    "2010"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q139991116",
+   "label": "Cheeky Alice",
+   "brands": [
+    "Vivienne Westwood"
+   ],
+   "years": [
+    "2011"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q139991158",
+   "label": "Flirty Alice",
+   "brands": [
+    "Vivienne Westwood"
+   ],
+   "years": [
+    "2013"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q139991574",
+   "label": "Sunny Alice",
+   "brands": [
+    "Vivienne Westwood"
+   ],
+   "years": [
+    "2014"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q139992070",
+   "label": "Acqua Fiorentina",
+   "brands": [
+    "Creed"
+   ],
+   "years": [
+    "2012"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140001990",
+   "label": "Mon Boudoir",
+   "brands": [
+    "Vivienne Westwood"
+   ],
+   "years": [
+    "2013"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140002309",
+   "label": "Boudoir Sin Garden",
+   "brands": [
+    "Vivienne Westwood"
+   ],
+   "years": [
+    "2007"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140003040",
+   "label": "Libertine",
+   "brands": [
+    "Vivienne Westwood"
+   ],
+   "years": [
+    "2000"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140003429",
+   "label": "Eternity Moment",
+   "brands": [
+    "Calvin Klein"
+   ],
+   "years": [
+    "2004"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140003843",
+   "label": "Eternity for Men",
+   "brands": [
+    "Calvin Klein"
+   ],
+   "years": [
+    "2019"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140003880",
+   "label": "Eternity for Men",
+   "brands": [
+    "Calvin Klein"
+   ],
+   "years": [
+    "1990"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140011937",
+   "label": "Eternity Flame",
+   "brands": [
+    "Calvin Klein"
+   ],
+   "years": [
+    "2019"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140012833",
+   "label": "Eternity Flame For Men",
+   "brands": [
+    "Calvin Klein"
+   ],
+   "years": [
+    "2019"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140013590",
+   "label": "Eternity Aqua",
+   "brands": [
+    "Calvin Klein"
+   ],
+   "years": [
+    "2012"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140014562",
+   "label": "Eternity Aqua for Men",
+   "brands": [
+    "Calvin Klein"
+   ],
+   "years": [
+    "2010"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140018525",
+   "label": "Obsession for Men",
+   "brands": [
+    "Calvin Klein"
+   ],
+   "years": [
+    "1986"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140075144",
+   "label": "Horchata de Vanille",
+   "brands": [
+    "Sphinx Fragrances"
+   ],
+   "years": [
+    "2022"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140077185",
+   "label": "Blueberry Jam",
+   "brands": [
+    "Enrico Buccella"
+   ],
+   "years": [
+    "2025"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140078542",
+   "label": "Alien",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2005"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140078574",
+   "label": "Alien Eau de Toilette",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2009"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140078599",
+   "label": "Alien Man",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2018"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140078650",
+   "label": "Alien Goddess",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2021"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140078747",
+   "label": "Alien Goddess Intense",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2022"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140078802",
+   "label": "Alien Goddess Supra Florale",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2023"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140078826",
+   "label": "Alien Hypersense",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2024"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140078884",
+   "label": "Alien Pulp",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2025"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140078914",
+   "label": "Alien Essence Absolue",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2012"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140078941",
+   "label": "Alien Flora Futura",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2018"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140079365",
+   "label": "Alien Mirage",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2020"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140080065",
+   "label": "Alien Man Mirage",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2020"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140083800",
+   "label": "Alien Musc Mysterieux",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2017"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140084447",
+   "label": "Alien Fusion",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2019"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140084488",
+   "label": "Alien Man Fusion",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2019"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140084520",
+   "label": "Alien Eau Extraordinaire",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2014"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140084579",
+   "label": "Mugler Show",
+   "brands": [
+    "Mugler"
+   ],
+   "years": [
+    "2013"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140101602",
+   "label": "Poison Girl",
+   "brands": [
+    "Christian Dior"
+   ],
+   "years": [
+    "2016"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140147917",
+   "label": "Cascadia",
+   "brands": [
+    "Firn Handcrafted"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140237028",
+   "label": "Ha Long Bay",
+   "brands": [
+    "Jovoy"
+   ],
+   "years": [
+    "2025"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140266694",
+   "label": "Crystal Noir EDT",
+   "brands": [
+    "Versace"
+   ],
+   "years": [
+    "2004"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140298435",
+   "label": "Odéon",
+   "brands": [
+    "Memo Paris"
+   ],
+   "years": [
+    "2020"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140319395",
+   "label": "Super Cedar",
+   "brands": [
+    "Byredo"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140319399",
+   "label": "Desert Dawn",
+   "brands": [
+    "Byredo"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140406909",
+   "label": "Gold Juice",
+   "brands": [
+    "BORNTOSTANDOUT"
+   ],
+   "years": [
+    "2025"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140453489",
+   "label": "Printemps",
+   "brands": [
+    "Organ Tale"
+   ],
+   "years": [
+    "2024"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140499603",
+   "label": "Amber Invite",
+   "brands": [
+    "Eternal Perfume Oils"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140499633",
+   "label": "Pear Pressure",
+   "brands": [
+    "Eternal Perfume Oils"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140499690",
+   "label": "Khamrah",
+   "brands": [
+    "Lattafa"
+   ],
+   "years": [
+    "2022"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140511997",
+   "label": "Chemin d'Amande",
+   "brands": [
+    "Une Nuit Nomade"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140611048",
+   "label": "Vanilla Embers",
+   "brands": [
+    "Eauso Vert"
+   ],
+   "years": [
+    "2022"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140797138",
+   "label": "WAJD LAYL",
+   "brands": [
+    "WAJD Fragrances"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140797447",
+   "label": "WAJD SABAH",
+   "brands": [
+    "WAJD Fragrances"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q140797503",
+   "label": "WAJD BARR",
+   "brands": [
+    "WAJD Fragrances"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141098533",
+   "label": "Pear Inc.",
+   "brands": [
+    "Juliette Has a Gun"
+   ],
+   "years": [
+    "2021"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141099119",
+   "label": "Banana Rush",
+   "brands": [
+    "Juliette Has a Gun"
+   ],
+   "years": [
+    "2026"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141099579",
+   "label": "Future Memories",
+   "brands": [
+    "Byredo"
+   ],
+   "years": [
+    "2026"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141442739",
+   "label": "Byronic Hero",
+   "brands": [
+    "Serviette"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141467058",
+   "label": "Tobacco Vanille",
+   "brands": [
+    "Tom Ford"
+   ],
+   "years": [
+    "2007"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141467134",
+   "label": "Memory Motel",
+   "brands": [
+    "Une Nuit Nomade"
+   ],
+   "years": [
+    "2017"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141482725",
+   "label": "Melón Malo",
+   "brands": [
+    "BORNTOSTANDOUT"
+   ],
+   "years": [
+    "2026"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141490815",
+   "label": "Zamira",
+   "brands": [
+    "Karakash"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141561383",
+   "label": "Allure",
+   "brands": [
+    "Chanel"
+   ],
+   "years": [
+    "1999"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141561443",
+   "label": "Allure",
+   "brands": [
+    "Chanel"
+   ],
+   "years": [
+    "1996"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141595001",
+   "label": "Pistachio Sundae",
+   "brands": [
+    "A₂O Lab"
+   ],
+   "years": [
+    "2025"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141641013",
+   "label": "Pineapple",
+   "brands": [
+    "Dolce & Gabbana"
+   ],
+   "years": [
+    "2020"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141641341",
+   "label": "Lemon",
+   "brands": [
+    "Dolce & Gabbana"
+   ],
+   "years": [
+    "2020"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141671496",
+   "label": "New York",
+   "brands": [
+    "Nicolaï Paris"
+   ],
+   "years": [
+    "1989"
+   ],
+   "perfumers": [
+    "Patricia de Nicolaï"
+   ]
+  },
+  {
+   "qid": "Q141714299",
+   "label": "Levant",
+   "brands": [
+    "Ormonde Jayne"
+   ],
+   "years": [
+    "2020"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141714895",
+   "label": "24, Faubourg",
+   "brands": [
+    "Hermès"
+   ],
+   "years": [
+    "1995"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141736032",
+   "label": "Shalimar",
+   "brands": [
+    "Guerlain"
+   ],
+   "years": [
+    "1925"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141751434",
+   "label": "Shroom Cola",
+   "brands": [
+    "Brain Dead",
+    "Maak Lab"
+   ],
+   "years": [
+    "2020"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141760078",
+   "label": "Goldblooming",
+   "brands": [
+    "Brain Dead",
+    "Maak Lab"
+   ],
+   "years": [
+    "2025"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141761243",
+   "label": "Saint Petal",
+   "brands": [
+    "BORNTOSTANDOUT"
+   ],
+   "years": [
+    "2026"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141774515",
+   "label": "45°",
+   "brands": [
+    "Trudon"
+   ],
+   "years": [
+    "2025"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141775618",
+   "label": "Dark Rum",
+   "brands": [
+    "Malin+Goetz"
+   ],
+   "years": [
+    "2017"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141775669",
+   "label": "Dark Rum",
+   "brands": [
+    "Malin+Goetz"
+   ],
+   "years": [
+    "2014"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141781398",
+   "label": "Coromandel",
+   "brands": [
+    "Chanel"
+   ],
+   "years": [
+    "2007"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141781715",
+   "label": "Coromandel",
+   "brands": [
+    "Chanel"
+   ],
+   "years": [
+    "2016"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141795904",
+   "label": "Espresso Please",
+   "brands": [
+    "Gleam"
+   ],
+   "years": [
+    "2023"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141795953",
+   "label": "Vanilla Crush",
+   "brands": [
+    "Gleam"
+   ],
+   "years": [
+    "2023"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141819894",
+   "label": "Ambra del Nepal",
+   "brands": [
+    "Spezierie Palazzo Vecchio"
+   ],
+   "years": [
+    "1990"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141828135",
+   "label": "Drip",
+   "brands": [
+    "Bujairami"
+   ],
+   "years": [
+    "2025"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141828332",
+   "label": "Afternoon Swim",
+   "brands": [
+    "Louis Vuitton"
+   ],
+   "years": [
+    "2019"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q141828706",
+   "label": "Oud and Lychee",
+   "brands": [
+    "Swiss Arabian"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q142070428",
+   "label": "Hasaa",
+   "brands": [
+    "ABC Fragrances",
+    "Al Absar"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q142081786",
+   "label": "Smoked Hotness of White Milk",
+   "brands": [
+    "The Dua Brand"
+   ],
+   "years": [
+    "2026"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q142118381",
+   "label": "Mochi Musk",
+   "brands": [
+    "Mancera"
+   ],
+   "years": [
+    "2026"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q142120470",
+   "label": "Ambre Latte",
+   "brands": [
+    "Essential Parfums"
+   ],
+   "years": [
+    "2026"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q142126787",
+   "label": "Orange x Santal",
+   "brands": [
+    "Essential Parfums"
+   ],
+   "years": [
+    "2018"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q142130311",
+   "label": "Eternal Lily Amber",
+   "brands": [
+    "Bohoboco"
+   ],
+   "years": [
+    "2022"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q142229842",
+   "label": "Santal Painkiller",
+   "brands": [
+    "BLNDGRPHY"
+   ],
+   "years": [
+    "2024"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q142242662",
+   "label": "Passion Pit",
+   "brands": [
+    "BYZA"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q142256398",
+   "label": "Cashmere Vanille",
+   "brands": [
+    "Aroma Concepts"
+   ],
+   "years": [
+    "2026"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q142294536",
+   "label": "Echelon Soleil",
+   "brands": [
+    "Aroma Concepts"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q142339762",
+   "label": "Thai Soda",
+   "brands": [
+    "One Day"
+   ],
+   "years": [
+    "2021"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q142342537",
+   "label": "Goldstream",
+   "brands": [
+    "Amaranth Fragrances"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q142342620",
+   "label": "Gentle Fluidity Gold Edition",
+   "brands": [
+    "Maison Francis Kurkdjian"
+   ],
+   "years": [
+    "2019"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q142381376",
+   "label": "God of Fire",
+   "brands": [
+    "Stéphane Humbert Lucas"
+   ],
+   "years": [
+    "2022"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q16034558",
+   "label": "Allure Homme",
+   "brands": [
+    "Chanel"
+   ],
+   "years": [],
+   "perfumers": [
+    "Jacques Polge"
+   ]
+  },
+  {
+   "qid": "Q16034587",
+   "label": "Pour un homme",
+   "brands": [
+    "Parfums Caron"
+   ],
+   "years": [
+    "1934"
+   ],
+   "perfumers": [
+    "Ernest Daltroff"
+   ]
+  },
+  {
+   "qid": "Q1608715",
+   "label": "Opium",
+   "brands": [
+    "YSL Beauty",
+    "Yves Saint Laurent"
+   ],
+   "years": [
+    "1977"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q1616038",
+   "label": "Mitsouko",
+   "brands": [
+    "Guerlain"
+   ],
+   "years": [
+    "1919"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q16526408",
+   "label": "Ambre Sultan",
+   "brands": [
+    "Serge Lutens"
+   ],
+   "years": [
+    "1993"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q16979438",
+   "label": "Jazz",
+   "brands": [
+    "Yves Saint Laurent"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q17105080",
+   "label": "Dune",
+   "brands": [
+    "Parfums Christian Dior"
+   ],
+   "years": [
+    "1991"
+   ],
+   "perfumers": [
+    "Jean-Louis Sieuzac",
+    "Maurice Roger"
+   ]
+  },
+  {
+   "qid": "Q17560895",
+   "label": "Ysatis",
+   "brands": [
+    "Givenchy"
+   ],
+   "years": [
+    "1984"
+   ],
+   "perfumers": [
+    "Dominique Ropion"
+   ]
+  },
+  {
+   "qid": "Q17635444",
+   "label": "Musc Ravageur",
+   "brands": [
+    "Editions de Parfums Frédéric Malle"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q1767644",
+   "label": "True Star",
+   "brands": [
+    "Tommy Hilfiger"
+   ],
+   "years": [
+    "2004"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q1814362",
+   "label": "Curious",
+   "brands": [
+    "Elizabeth Arden"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q18153102",
+   "label": "Eau de Gaga",
+   "brands": [
+    "Haus Laboratories",
+    "Lady Gaga"
+   ],
+   "years": [
+    "2014"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q18386707",
+   "label": "Parisienne",
+   "brands": [
+    "YSL Beauty"
+   ],
+   "years": [
+    "2009"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q1872406",
+   "label": "LP No. 9",
+   "brands": [
+    "Penhaligon's"
+   ],
+   "years": [
+    "1998"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q1989087",
+   "label": "Coco",
+   "brands": [
+    "Chanel"
+   ],
+   "years": [],
+   "perfumers": [
+    "Jacques Polge"
+   ]
+  },
+  {
+   "qid": "Q21233661",
+   "label": "Terre d'Hermès",
+   "brands": [
+    "Hermès"
+   ],
+   "years": [],
+   "perfumers": [
+    "Jean-Claude Ellena"
+   ]
+  },
+  {
+   "qid": "Q2310153",
+   "label": "Allure",
+   "brands": [
+    "Chanel"
+   ],
+   "years": [
+    "1996"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q2391564",
+   "label": "Eden",
+   "brands": [
+    "Cacharel"
+   ],
+   "years": [
+    "1994"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q24886336",
+   "label": "Aventus",
+   "brands": [
+    "Creed"
+   ],
+   "years": [
+    "2010"
+   ],
+   "perfumers": [
+    "Erwin Creed",
+    "Jean-Christophe Hérault"
+   ]
+  },
+  {
+   "qid": "Q25101723",
+   "label": "Mad Potion",
+   "brands": [
+    "Katy Perry"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q2577352",
+   "label": "Forbidden Rose",
+   "brands": [
+    "Avril Lavigne"
+   ],
+   "years": [
+    "2010"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q2579755",
+   "label": "Black Star",
+   "brands": [
+    "Avril Lavigne"
+   ],
+   "years": [
+    "2009"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q2635262",
+   "label": "Heat",
+   "brands": [
+    "Givaudan S.A."
+   ],
+   "years": [],
+   "perfumers": [
+    "Q36153"
+   ]
+  },
+  {
+   "qid": "Q2894143",
+   "label": "Bel Respiro",
+   "brands": [
+    "Chanel"
+   ],
+   "years": [
+    "2007"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q3046678",
+   "label": "Eau d'Orange Verte",
+   "brands": [
+    "Hermès"
+   ],
+   "years": [
+    "1979"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q3046730",
+   "label": "Eau Sauvage",
+   "brands": [
+    "Christian Dior"
+   ],
+   "years": [
+    "1966"
+   ],
+   "perfumers": [
+    "Edmond Roudnitska"
+   ]
+  },
+  {
+   "qid": "Q3072056",
+   "label": "Purr",
+   "brands": [
+    "Katy Perry"
+   ],
+   "years": [
+    "2010"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q30737508",
+   "label": "24, Faubourg",
+   "brands": [
+    "Hermès"
+   ],
+   "years": [
+    "1995"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q3074437",
+   "label": "Flower by Kenzo",
+   "brands": [
+    "Kenzo"
+   ],
+   "years": [],
+   "perfumers": [
+    "Serge Mansau"
+   ]
+  },
+  {
+   "qid": "Q3211555",
+   "label": "La Petite Robe Noire",
+   "brands": [
+    "Guerlain"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q3285940",
+   "label": "Manifesto",
+   "brands": [
+    "YSL Beauty"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q3346750",
+   "label": "Chanel No. 18",
+   "brands": [
+    "Chanel"
+   ],
+   "years": [],
+   "perfumers": [
+    "Jacques Polge"
+   ]
+  },
+  {
+   "qid": "Q3365245",
+   "label": "Paris",
+   "brands": [
+    "Yves Saint Laurent"
+   ],
+   "years": [
+    "1983"
+   ],
+   "perfumers": [
+    "Sophia Grojsman"
+   ]
+  },
+  {
+   "qid": "Q3393810",
+   "label": "Poison",
+   "brands": [
+    "Christian Dior"
+   ],
+   "years": [
+    "1985"
+   ],
+   "perfumers": [
+    "Maurice Roger"
+   ]
+  },
+  {
+   "qid": "Q3613652",
+   "label": "Amarige",
+   "brands": [
+    "Givenchy"
+   ],
+   "years": [
+    "1991"
+   ],
+   "perfumers": [
+    "Dominique Ropion"
+   ]
+  },
+  {
+   "qid": "Q3615145",
+   "label": "Anaïs Anaïs",
+   "brands": [
+    "Cacharel"
+   ],
+   "years": [],
+   "perfumers": [
+    "Firmenich"
+   ]
+  },
+  {
+   "qid": "Q3648777",
+   "label": "CK One",
+   "brands": [
+    "Calvin Klein"
+   ],
+   "years": [
+    "1994"
+   ],
+   "perfumers": [
+    "Alberto Morillas"
+   ]
+  },
+  {
+   "qid": "Q3689944",
+   "label": "Cool Water",
+   "brands": [
+    "Davidoff",
+    "Zino Davidoff Group"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q3733683",
+   "label": "Eternity",
+   "brands": [
+    "Calvin Klein"
+   ],
+   "years": [
+    "1988"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q3880627",
+   "label": "Obsession",
+   "brands": [
+    "Calvin Klein"
+   ],
+   "years": [
+    "1985"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q3909598",
+   "label": "Pour Monsieur",
+   "brands": [
+    "Chanel"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q4016724",
+   "label": "Vetiver",
+   "brands": [
+    "Guerlain"
+   ],
+   "years": [
+    "1959"
+   ],
+   "perfumers": [
+    "Jean-Paul Guerlain"
+   ]
+  },
+  {
+   "qid": "Q4808314",
+   "label": "Reb'l Fleur",
+   "brands": [
+    "Rihanna"
+   ],
+   "years": [
+    "2010",
+    "2011"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q4878499",
+   "label": "Because of You...",
+   "brands": [
+    "Jordin Sparks"
+   ],
+   "years": [
+    "2010"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q48840008",
+   "label": "Azurée",
+   "brands": [
+    "Estée Lauder",
+    "Estée Lauder Companies"
+   ],
+   "years": [
+    "1969"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q5357547",
+   "label": "Electric Youth by Debbie Gibson",
+   "brands": [
+    "Revlon"
+   ],
+   "years": [
+    "1989"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q5447268",
+   "label": "Fierce",
+   "brands": [
+    "Abercrombie & Fitch"
+   ],
+   "years": [
+    "2002"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q55621366",
+   "label": "Lovely",
+   "brands": [
+    "Sarah Jessica Parker"
+   ],
+   "years": [
+    "2005"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q636422",
+   "label": "Forever",
+   "brands": [
+    "Elizabeth Arden"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q6500107",
+   "label": "Lauren",
+   "brands": [
+    "L'Oréal"
+   ],
+   "years": [],
+   "perfumers": [
+    "Ralph Lauren"
+   ]
+  },
+  {
+   "qid": "Q65151692",
+   "label": "La Vie est Belle",
+   "brands": [
+    "Lancôme"
+   ],
+   "years": [
+    "2012"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q6713926",
+   "label": "M7",
+   "brands": [
+    "Yves Saint Laurent"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q7196099",
+   "label": "Pink Sparkle",
+   "brands": [
+    "Coty"
+   ],
+   "years": [],
+   "perfumers": []
+  },
+  {
+   "qid": "Q7617067",
+   "label": "Still",
+   "brands": [
+    "Jennifer Lopez"
+   ],
+   "years": [
+    "2003"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q7885256",
+   "label": "Uninhibited",
+   "brands": [
+    "Cher"
+   ],
+   "years": [
+    "1987"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q8031930",
+   "label": "Wonderstruck",
+   "brands": [
+    "Taylor Swift"
+   ],
+   "years": [
+    "2011"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q820507",
+   "label": "Chanel No. 5",
+   "brands": [
+    "Chanel"
+   ],
+   "years": [
+    "1921"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q96387097",
+   "label": "Le Mâle",
+   "brands": [
+    "Jean-Paul Gaultier"
+   ],
+   "years": [
+    "1995"
+   ],
+   "perfumers": []
+  },
+  {
+   "qid": "Q96400010",
+   "label": "Prerogative",
+   "brands": [
+    "Britney Spears"
+   ],
+   "years": [
+    "2018"
+   ],
+   "perfumers": []
+  }
+ ]
+}

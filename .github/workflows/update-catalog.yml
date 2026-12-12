@@ -1,0 +1,44 @@
+name: Atualizar catálogo (fontes abertas)
+
+# Atualização SOB DEMANDA (Actions > Atualizar catálogo > Run workflow). Abre um Pull Request
+# para revisão humana: nada é publicado automaticamente no site.
+# Nenhuma rotina agendada está ativa. Para ativar uma atualização mensal (gratuita em repositório
+# público, dentro da cota do GitHub Actions), o proprietário pode acrescentar:
+#   schedule:
+#     - cron: '17 6 3 * *'
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Baixar as fontes abertas e reconstruir o catálogo
+        run: |
+          node tools/fetch-scento-dataset.mjs
+          node tools/fetch-fragrance-hunter.mjs
+          node tools/fetch-wikidata.mjs
+          node tools/build-catalog.mjs
+          node tools/coverage-report.mjs
+          node tools/coverage-audit.mjs
+      - name: Testes
+        run: node --test tests/*.test.mjs
+      - name: Abrir Pull Request com as alterações
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automacao/atualizar-catalogo
+          commit-message: 'Atualiza catálogo a partir das fontes abertas'
+          title: 'Atualização do catálogo (Scento, Fragrance Hunter, Wikidata)'
+          body: |
+            Atualização das fontes abertas: Scento Perfume Database (CC BY 4.0), Fragrance Hunter (CC BY 4.0) e Wikidata (CC0).
+            Novos perfumes, casas e duplicidades aparecem em `data/catalog/build-report.json`; a taxa de busca em `docs/COVERAGE-AUDIT.md`.
+            Consulte `data/catalog/build-report.json` para perfumes adicionados/removidos, avisos e notas sem correspondência.
+            Revise antes de mesclar.

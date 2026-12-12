@@ -1,0 +1,1666 @@
+{
+  "schemaVersion": 1,
+  "brand": "Maison Viegas",
+  "slug": "maison-viegas",
+  "country": "Brazil",
+  "category": "nacional",
+  "tier": "prioritaria",
+  "officialSite": null,
+  "sourcePolicy": {
+    "classification": "Uso restrito",
+    "checkedAt": "2026-12-09",
+    "restrictions": [
+      "imagens",
+      "textos",
+      "reproducao-de-material"
+    ],
+    "termsUrl": "https://maisonviegas.com.br/termos-e-condicoes-de-uso/",
+    "note": "Termos lidos em 2026-12-09: \"Todo o conteúdo da Loja — incluindo marca, logotipo, textos, imagens, layout e demais elementos — ... É vedada a reprodução, cópia ou utilização sem autorização prévia e por escrito.\" Caso juridicamente incerto para listas de notas e família: ficam \"direitos-pendentes\" até autorização. Nome, marca e concentração (identificação nominativa) publicados. Política de curadoria v1.4.3 (docs/CURATION-POLICY.md): fatos (nome, marca, concentração, notas, família declarada, perfumista, público declarado) são catalogados em estrutura própria; textos de venda, descrições e fotos não são usados.",
+    "collectedAt": "2026-12-09"
+  },
+  "records": [
+    {
+      "name": "Private Island",
+      "origin": "Brazil",
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://maisonviegas.com.br/produtos/private-island-13yrr/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Maison Viegas"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "leitura-manual-fonte-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Lote de curadoria externa: registro factual individual. Dados factuais lidos na página oficial do produto."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "notes": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "family": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "subfamily": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "leitura-manual-fonte-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Absoluta - Inspirado em Chloe",
+      "concentration": "eau-de-parfum",
+      "concentrationLabel": "Eau de Parfum",
+      "origin": "Brazil",
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://maisonviegas.com.br/produtos/absoluta-inspirado-em-chloe-eau-de-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Maison Viegas"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "notes": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "family": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "subfamily": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Le Diamant - Inspirado em Le - Elie Saab",
+      "concentration": "parfum",
+      "concentrationLabel": "Parfum",
+      "origin": "Brazil",
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://maisonviegas.com.br/produtos/le-diamant-inspirado-em-le-parfum-elie-saab/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Maison Viegas"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "notes": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "family": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "subfamily": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Mademoiselle - Inspirado em Coco Mademoiselle",
+      "concentration": "eau-de-parfum",
+      "concentrationLabel": "Eau de Parfum",
+      "origin": "Brazil",
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://maisonviegas.com.br/produtos/mademoiselle-inspirado-em-coco-mademoiselle-edp/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Maison Viegas"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "notes": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "subfamily": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Valentine - Inspirado em Delina - Parfums de Marly",
+      "origin": "Brazil",
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://maisonviegas.com.br/produtos/valentine-inspirado-em-delina-parfums-de-marly/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Maison Viegas"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "notes": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "family": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Legacy - Inspirado em Elysium Pour Homme Cologne",
+      "concentration": "parfum",
+      "concentrationLabel": "Parfum",
+      "origin": "Brazil",
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://maisonviegas.com.br/produtos/legacy-inspirado-em-elysium-pour-homme-parfum-cologne/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Maison Viegas"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "notes": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "family": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Royal for Glory - Inspirado Kalan Parfums de Marly",
+      "origin": "Brazil",
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://maisonviegas.com.br/produtos/royal-for-glory-inspirado-kalan-parfums-de-marly/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Maison Viegas"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "notes": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "family": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "subfamily": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Acqua Mare - Inspirado em Acqua di Gioia",
+      "concentration": "eau-de-parfum",
+      "concentrationLabel": "Eau de Parfum",
+      "origin": "Brazil",
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://maisonviegas.com.br/produtos/acqua-mare-inspirado-em-acqua-di-gioia-eau-de-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Maison Viegas"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "notes": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "family": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "subfamily": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Glorious - Inspirado Haltane Parfums de Marly",
+      "origin": "Brazil",
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://maisonviegas.com.br/produtos/glorious-inspirado-haltane-parfums-de-marly/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Maison Viegas"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "notes": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "family": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "subfamily": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Spartan Elixir - Inspirado em Invictus Victory Elixir",
+      "concentration": "elixir",
+      "concentrationLabel": "Elixir",
+      "origin": "Brazil",
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://maisonviegas.com.br/produtos/spartan-elixir-inspirado-em-invictus-victory-elixir/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Maison Viegas"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "notes": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "family": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Le Patron Intense - Inspirado em Boss Bottled Intense",
+      "concentration": "eau-de-parfum",
+      "concentrationLabel": "Eau de Parfum",
+      "origin": "Brazil",
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://maisonviegas.com.br/produtos/le-patron-intense-inspirado-em-boss-bottled-intense-edp/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Maison Viegas"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "notes": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "family": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "subfamily": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Midnight - Inspirado em Althair Parfums de Marly",
+      "origin": "Brazil",
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://maisonviegas.com.br/produtos/midnight-inspirado-em-althair-parfums-de-marly/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Maison Viegas"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "notes": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "family": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Elite Pour Homme - Inspirado em Bvlgari Pour Homme (versão 2024)",
+      "concentration": "eau-de-parfum",
+      "concentrationLabel": "Eau De Parfum",
+      "origin": "Brazil",
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://maisonviegas.com.br/produtos/elite-pour-homme-inspirado-em-bvlgari-pour-homme-eau-de-parfum-versao-2024/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Maison Viegas"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "notes": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "family": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "subfamily": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        }
+      }
+    },
+    {
+      "name": "The Sexy Elixir - Inspirado em Boss The Scent Elixir For Him",
+      "concentration": "elixir",
+      "concentrationLabel": "Elixir",
+      "origin": "Brazil",
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://maisonviegas.com.br/produtos/the-sexy-elixir-inspirado-em-boss-the-scent-elixir-for-him/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Maison Viegas"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "notes": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "family": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "subfamily": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Summer Citrus - Inspirado em Perseus Parfums de Marly",
+      "origin": "Brazil",
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://maisonviegas.com.br/produtos/summer-citrus-inspirado-em-perseus-parfums-de-marly/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Maison Viegas"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "notes": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "family": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "subfamily": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Great Lover - Inspirado em The One Pour Homme",
+      "concentration": "parfum",
+      "concentrationLabel": "Parfum",
+      "origin": "Brazil",
+      "sources": [
+        {
+          "type": "site-oficial",
+          "url": "https://maisonviegas.com.br/produtos/great-lover-inspirado-em-the-one-pour-homme-parfum/",
+          "checkedAt": "2026-12-09",
+          "title": "Página do produto — Maison Viegas"
+        }
+      ],
+      "verification": {
+        "status": "verificado",
+        "method": "extracao-automatica-pagina-oficial",
+        "checkedAt": "2026-12-09",
+        "note": "Fatos extraídos automaticamente da página oficial do produto (nome, concentração, notas, família e público declarados); textos descritivos, avaliações e fotos não foram copiados nem publicados."
+      },
+      "dataLevel": "identificacao",
+      "fieldReview": {
+        "name": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "brand": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "concentration": {
+          "status": "fato-verificado",
+          "basis": "identificação nominativa do produto (nome, marca, concentração)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "origin": {
+          "status": "fato-verificado",
+          "basis": "informação factual reexpressa em estrutura própria (Lei 9.610/1998, art. 8º; sem cópia de texto, imagem ou da organização da fonte)",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "notes": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "familySourceLabel": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "family": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        },
+        "subfamily": {
+          "status": "direitos-pendentes",
+          "basis": "restrição de uso registrada na política da fonte: campo fora da publicação até autorização",
+          "source": 0,
+          "method": "extracao-automatica-pagina-oficial",
+          "restrictions": [
+            "imagens",
+            "textos",
+            "reproducao-de-material"
+          ]
+        }
+      }
+    }
+  ]
+}

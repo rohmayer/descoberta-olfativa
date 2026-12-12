@@ -16,6 +16,13 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { consolidate } from './lib/performance-consolidation.mjs';
 
+// Desativado na v1.5.0: fixação e projeção foram retiradas da aplicação. Os dados existentes ficam preservados
+// nos arquivos internos; nenhuma nova coleta ou atualização é feita sem reativação explícita (--reativar).
+if (!process.argv.includes('--reativar')) {
+  console.error('Funcionalidade de fixação e projeção desativada (v1.5.0). Nada foi coletado nem gravado.');
+  process.exit(2);
+}
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_ARG = process.argv.find((a) => a.startsWith('--out='));
 const OUT = OUT_ARG ? OUT_ARG.slice(6) : join(ROOT, 'data/source/performance/relatos.json');

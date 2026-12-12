@@ -1,29 +1,69 @@
 /**
- * v1.4.6 — desempenho estimado (fixação, projeção e duração da projeção) nos cards.
- * Campo informativo: marca → relatos consolidados → 10ML (só projeção); nunca deduzido da concentração;
- * não altera afinidade, ranking, DNA nem seleção. Nenhuma rede é usada aqui (a 10ML é simulada).
+ * v1.5.0 — a funcionalidade de fixação e projeção foi REMOVIDA da interface e do funcionamento.
+ * Os dados já coletados ficam preservados em arquivos internos (data/source/performance/relatos.json e
+ * campos dos registros de marca) e os módulos de consolidação continuam testados, mas nada disso chega
+ * ao catálogo publicado, aos cards, ao serviço nem à 10ML. Nenhuma rede é usada aqui.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { model, find, allRecords } from './helpers.mjs';
+import { allRecords } from './helpers.mjs';
 import {
   normalizePerformance, performanceTexts, projectionLevelFromLabel, projectionLevelFromScale, longevityBucket,
-  mergePerformance, durationText, LONGEVITY_BUCKETS, NO_DATA, PERFORMANCE_NOTICE,
+  mergePerformance, durationText, LONGEVITY_BUCKETS, NO_DATA,
 } from '../js/services/performance.js';
 import { consolidate, MIN_REPORTS } from '../tools/lib/performance-consolidation.mjs';
 import { parseDeclaredPerformance } from '../tools/lib/store-facts.mjs';
-import { TenMlProvider, tenmlPerformance, baseName } from '../js/providers/tenml-provider.js';
+import * as tenml from '../js/providers/tenml-provider.js';
 import { CatalogService } from '../js/services/catalog-service.js';
-import { computeProfile } from '../js/engine/olfactory-profile.js';
-import { rankRecommendations } from '../js/engine/recommendation.js';
 
 const RELATOS = JSON.parse(readFileSync(new URL('../data/source/performance/relatos.json', import.meta.url), 'utf8'));
+const ROOT = new URL('../', import.meta.url);
+const read = (rel) => readFileSync(new URL(rel, ROOT), 'utf8');
 
-test('faixas de fixação: as seis categorias de apresentação, limite inferior incluído', () => {
+test('remoção: catálogo publicado sem o campo performance (dados internos preservados)', () => {
+  assert.equal(allRecords().filter((r) => 'performance' in r).length, 0);
+  for (const f of readdirSync(new URL('data/catalog/', ROOT)).filter((n) => /^(shard-.*|index)\.json$/.test(n))) {
+    assert.ok(!read(`data/catalog/${f}`).includes('"performance"'), `data/catalog/${f}`);
+  }
+  assert.ok(!read('data/perfumes.json').includes('"performance"'));
+  assert.ok(RELATOS.entries.length >= 150, 'base interna de relatos preservada');
+});
+
+test('remoção: nenhum módulo da aplicação usa desempenho; 10ML e serviço sem consulta de desempenho', () => {
+  const files = ['js/app.js', ...['ui', 'services', 'providers', 'engine'].flatMap((d) =>
+    readdirSync(new URL(`js/${d}/`, ROOT)).filter((n) => n.endsWith('.js')).map((n) => `js/${d}/${n}`))];
+  for (const f of files) {
+    if (f === 'js/services/performance.js') continue;
+    const src = read(f);
+    assert.ok(!/performance\.js|performanceFor|performanceTexts|PERFORMANCE_NOTICE|perf-notice|rec__fact--perf/.test(src), f);
+    assert.ok(!/Fixação|Projeção|Sem dados suficientes/.test(src), `${f}: texto da funcionalidade removida`);
+  }
+  assert.ok(!('tenmlPerformance' in tenml) && !('baseName' in tenml));
+  assert.equal(typeof tenml.TenMlProvider.prototype.performanceFor, 'undefined');
+  assert.equal(typeof CatalogService.prototype.performanceFor, 'undefined');
+  assert.ok(!read('sw.js').includes('performance.js'), 'service worker não guarda o módulo');
+  assert.ok(!/Fixação|Projeção|fixação|projeção/.test(read('index.html')));
+});
+
+test('remoção: coleta e importação de desempenho desativadas (só com --reativar)', () => {
+  for (const tool of ['tools/performance-import.mjs', 'tools/collect-performance.mjs']) {
+    const r = spawnSync('node', [tool], { encoding: 'utf8' });
+    assert.equal(r.status, 2, tool);
+    assert.match(r.stderr + r.stdout, /desativada/);
+  }
+});
+
+test('Presença preferida continua no questionário (não faz parte da funcionalidade removida)', () => {
+  const src = read('js/ui/labels.js');
+  assert.ok(src.includes('Como você prefere que seu perfume seja percebido?'));
+  for (const o of ['Discreta', 'Equilibrada', 'Marcante', 'Muito marcante', 'Depende da ocasião']) assert.ok(src.includes(o), o);
+});
+
+test('módulo interno — faixas de fixação: as seis categorias de apresentação, limite inferior incluído', () => {
   assert.deepEqual(LONGEVITY_BUCKETS.map((b) => b.label), ['Até 4 horas', '4 a 6 horas', '6 a 8 horas', '8 a 10 horas', '10 a 12 horas', '12 horas ou mais']);
   assert.equal(longevityBucket(3.5).label, 'Até 4 horas');
   assert.equal(longevityBucket(4).label, '4 a 6 horas');
@@ -31,10 +71,9 @@ test('faixas de fixação: as seis categorias de apresentação, limite inferior
   assert.equal(longevityBucket(12).label, '12 horas ou mais');
   assert.equal(longevityBucket(0), null);
   assert.equal(longevityBucket(NaN), null);
-  assert.equal(PERFORMANCE_NOTICE, 'As estimativas de fixação e projeção são baseadas em informações disponíveis e relatos de utilização, podendo variar conforme a pele, o clima e a aplicação.');
 });
 
-test('sem dado: os três campos mostram "Sem dados suficientes"; concentração sozinha não gera estimativa', () => {
+test('módulo interno — sem dado: os três campos mostram "Sem dados suficientes"; concentração sozinha não gera estimativa', () => {
   assert.deepEqual(performanceTexts(null), { longevity: NO_DATA, projection: NO_DATA, projectionDuration: NO_DATA });
   assert.equal(normalizePerformance({ concentration: 'extrait' }), null);
   assert.equal(normalizePerformance({}), null);
@@ -100,7 +139,7 @@ test('base de relatos: estrutura, fontes permitidas, sem textos autorais, ligada
   }
 });
 
-test('importador: recusa Fragrantica/Parfumo e id inexistente; grava só números e níveis', () => {
+test('importador interno (só com --reativar): recusa Fragrantica/Parfumo e id inexistente; grava só números e níveis', () => {
   const dir = mkdtempSync(join(tmpdir(), 'perf-'));
   const log = join(dir, 'lote-2026-01-02.txt');
   const out = join(dir, 'relatos.json');
@@ -112,7 +151,7 @@ test('importador: recusa Fragrantica/Parfumo e id inexistente; grava só número
     'sc-dior-jadore|L:6-8,8-10|S:https://www.parfumo.com/x',
   ].join('\n'));
   let failed = false;
-  try { execFileSync('node', ['tools/performance-import.mjs', log, `--out=${out}`], { stdio: 'pipe' }); } catch { failed = true; }
+  try { execFileSync('node', ['tools/performance-import.mjs', log, `--out=${out}`, '--reativar'], { stdio: 'pipe' }); } catch { failed = true; }
   assert.ok(failed, 'problemas fazem o importador sair com erro');
   const base = JSON.parse(readFileSync(out, 'utf8'));
   assert.deepEqual(base.entries.map((e) => e.id), ['sc-dior-sauvage-eau-de-toilette']);
@@ -121,28 +160,6 @@ test('importador: recusa Fragrantica/Parfumo e id inexistente; grava só número
   assert.deepEqual(e.consolidated.longevity, { min: 6, max: 8 });
   assert.equal(e.consolidated.projection, 'forte');
   assert.ok(existsSync(out));
-});
-
-test('catálogo: marca (Adel) e relatos consolidados aplicados, com origem por campo', () => {
-  const withPerf = allRecords().filter((r) => r.performance);
-  assert.ok(withPerf.length >= 250, `esperado ≥ 250 registros com desempenho, veio ${withPerf.length}`);
-  const valid = new Set(['marca', 'relatos']);
-  for (const r of withPerf) {
-    const p = normalizePerformance(r.performance);
-    assert.ok(p, r.id);
-    for (const [k, src] of Object.entries(r.performance.sources)) {
-      assert.ok(valid.has(src), `${r.id}: origem ${src}`);
-      assert.ok(r.performance[k], `${r.id}: ${k}`);
-      if (src === 'marca') assert.equal(r.provenance.fieldReview.performance.status, 'fato-verificado', r.id);
-    }
-  }
-  // A marca tem prioridade: nenhum registro Adel recebe relatos por cima do declarado.
-  assert.ok(withPerf.filter((r) => r.brand === 'Adel Perfumes').every((r) => r.performance.sources.longevity === 'marca'));
-  // Contratipo não herda o desempenho do original: só entra o que foi pesquisado para o próprio id.
-  const researched = new Set(RELATOS.entries.map((e) => e.id));
-  for (const r of withPerf) if (Object.values(r.performance.sources).includes('relatos')) assert.ok(researched.has(r.id), r.id);
-  const sauvage = withPerf.find((r) => r.id === 'sc-dior-sauvage-eau-de-toilette');
-  assert.ok(sauvage?.performance.longevity && sauvage.performance.sources.longevity === 'relatos');
 });
 
 test('mergePerformance: primeira fonte com o campo vence, origem por campo preservada', () => {
@@ -160,98 +177,4 @@ test('desempenho declarado pela marca: leitura do bloco "Desempenho" da página 
     '◀', 'Moderada', '· até 6h', 'Leve', '· até 4h', 'Fixação na medida certa: presente sem ser invasivo.', 'Projeção', 'Suave', 'Estimativa média na pele.'];
   assert.deepEqual(parseDeclaredPerformance(lines), { longevity: { label: 'Moderada', hoursUpTo: 6 }, projection: { label: 'Suave' } });
   assert.equal(parseDeclaredPerformance(['Termômetro de fixação', 'Extrema', '· até 12h', 'Alta', '· até 8h']), null);
-});
-
-test('desempenho não altera afinidade, ranking nem seleção das recomendações', () => {
-  const base = [
-    { record: find('Sauvage', 'Dior'), rating: 'amo', relation: null },
-    { record: allRecords().find((r) => r.brand === 'Adel Perfumes' && r.performance && !r.searchOnly), rating: 'gosto', relation: null },
-  ];
-  const strip = (r) => { const { performance, ...rest } = r; return rest; };
-  const records = allRecords();
-  const withPerf = rankRecommendations(computeProfile(base, {}, model), records, {}, model, base.map((e) => e.record));
-  const without = rankRecommendations(computeProfile(base.map((e) => ({ ...e, record: strip(e.record) })), {}, model), records.map(strip), {}, model, base.map((e) => strip(e.record)));
-  const view = (res) => res.items.map((i) => `${i.record.id}:${i.affinity}`);
-  assert.ok(withPerf.items.length > 0);
-  assert.deepEqual(view(withPerf), view(without));
-});
-
-/** 10ML simulada: respostas por caminho (sem rede). */
-function fakeTenml(routes) {
-  const p = new TenMlProvider({ enabled: true });
-  p.calls = [];
-  p.request = async (path, params = {}) => {
-    p.calls.push(`${path}${params.house ? `?house=${params.house}` : ''}`);
-    return routes[decodeURIComponent(path)] || { found: false };
-  };
-  return p;
-}
-const SAUVAGE_EDP = { id: 'dior-sauvage-edp', name: 'Sauvage Eau de Parfum', house: 'Dior', concentration: 'EDP', longevity: 4, projection: 4, other_versions: ['dior-sauvage-edt', 'dior-sauvage-elixir'] };
-const SAUVAGE_EDT = { id: 'dior-sauvage-edt', name: 'Sauvage Eau de Toilette', house: 'Dior', concentration: 'EDT', longevity: 4, projection: 5, other_versions: ['dior-sauvage-edp'] };
-const SAUVAGE_ELIXIR = { id: 'dior-sauvage-elixir', name: 'Sauvage Elixir', house: 'Dior', concentration: 'Elixir', longevity: 5, projection: 5 };
-const routes = {
-  '/perfumes/Sauvage': { found: true, exact: true, perfume: SAUVAGE_EDP },
-  '/perfumes/dior-sauvage-edt': { found: true, perfume: SAUVAGE_EDT },
-  '/perfumes/dior-sauvage-edp': { found: true, perfume: SAUVAGE_EDP },
-  '/perfumes/dior-sauvage-elixir': { found: true, perfume: SAUVAGE_ELIXIR },
-};
-
-test('10ML: escolhe a versão com a MESMA concentração do registro (Sauvage EDT ≠ EDP)', async () => {
-  assert.equal(baseName('Sauvage Eau de Toilette'), 'sauvage');
-  assert.equal(baseName('Shalimar EDP'), 'shalimar');
-  const p = fakeTenml(routes);
-  const edt = await p.performanceFor({ id: 'x', name: 'Sauvage', brand: 'Dior', concentration: 'eau-de-toilette' });
-  assert.deepEqual(edt.projection, { level: 'muito-forte' });
-  const edp = await p.performanceFor({ id: 'y', name: 'Sauvage', brand: 'Dior', concentration: 'eau-de-parfum' });
-  assert.deepEqual(edp.projection, { level: 'forte' });
-  // Concentração sem versão correspondente na 10ML → sem dado (não usa a de outra concentração).
-  assert.equal(await p.performanceFor({ id: 'z', name: 'Sauvage', brand: 'Dior', concentration: 'parfum' }), null);
-  // Sem concentração no registro → sem dado (e sem consulta).
-  const before = p.calls.length;
-  assert.equal(await p.performanceFor({ id: 'w', name: 'Sauvage', brand: 'Dior', concentration: null }), null);
-  assert.equal(p.calls.length, before);
-});
-
-test('10ML: outra casa, outro nome ou perfume fora do índice → sem dado', async () => {
-  const p = fakeTenml(routes);
-  assert.equal(await p.performanceFor({ id: 'a', name: 'Sauvage', brand: 'Natura', concentration: 'eau-de-toilette' }), null);
-  assert.equal(await p.performanceFor({ id: 'b', name: 'Malbec', brand: 'O Boticário', concentration: 'deo-colonia' }), null);
-  // O registro que já veio da 10ML usa o próprio perfil (sem nova consulta).
-  const own = { id: '10ml:x', name: 'X', brand: 'Y', source: { provider: '10ml' }, performance: tenmlPerformance({ projection: 2 }) };
-  const before = p.calls.length;
-  assert.equal((await p.performanceFor(own)).projection.level, 'discreta');
-  assert.equal(p.calls.length, before);
-});
-
-test('10ML: perfil detalhado leva o desempenho ao registro normalizado', () => {
-  const p = new TenMlProvider({ enabled: true });
-  p.setContext({ taxonomy: { character: {} }, model });
-  const r = p.normalizeRecord({ ...SAUVAGE_EDT, gender: 'men', family: 'Aromatic fougere', pyramid: { top: ['bergamot'], heart: ['lavender'], base: ['ambroxan'] } }, null);
-  // Só a projeção: a escala de longevidade 1–5 da 10ML não define horas e não vira faixa.
-  assert.deepEqual(r.performance, { longevity: null, projection: { level: 'muito-forte' }, projectionDuration: null, source: '10ml', sources: { projection: '10ml' } });
-  const semPerfil = p.normalizeRecord({ id: 'a-b', name: 'A', house: 'B', gender: 'men', family: 'Woody' }, null);
-  assert.equal(semPerfil.performance, undefined);
-});
-
-test('serviço: catálogo primeiro; 10ML só completa a PROJEÇÃO ausente; 10ML fora do ar → dado do catálogo', async () => {
-  const p = fakeTenml(routes);
-  const svc = new CatalogService({ providers: { local: null, remote: [p], links: [] }, config: {} });
-  const adel = allRecords().find((r) => r.brand === 'Adel Perfumes' && r.performance?.projection);
-  const known = await svc.performanceFor(adel);
-  assert.equal(known.sources.projection, 'marca');
-  assert.equal(p.calls.length, 0, 'registro com projeção conhecida não consulta a 10ML');
-  assert.equal(svc.needsPerformanceLookup(adel), false);
-  // Sem nada no catálogo: a 10ML traz só a projeção; fixação continua sem dado (escala 1–5 não vira horas).
-  const viaTenml = await svc.performanceFor({ id: 'q', name: 'Sauvage', brand: 'Dior', concentration: 'eau-de-toilette' });
-  assert.deepEqual(viaTenml.projection, { level: 'muito-forte' });
-  assert.equal(viaTenml.sources.projection, '10ml');
-  assert.equal(viaTenml.longevity, null);
-  // Fixação dos relatos + projeção da 10ML.
-  const mixed = await svc.performanceFor({ id: 'm', name: 'Sauvage', brand: 'Dior', concentration: 'eau-de-toilette', performance: { longevity: { min: 8, max: 10 }, sources: { longevity: 'relatos' } } });
-  assert.deepEqual(mixed.sources, { longevity: 'relatos', projection: '10ml' });
-  assert.deepEqual(performanceTexts(mixed), { longevity: '8 a 10 horas', projection: 'Muito forte', projectionDuration: NO_DATA });
-  p.enabled = false;
-  const off = new CatalogService({ providers: { local: null, remote: [p], links: [] }, config: {} });
-  assert.equal(off.canLookupPerformance(), false);
-  assert.equal(await off.performanceFor({ id: 'r', name: 'Sauvage', brand: 'Dior', concentration: 'eau-de-toilette' }), null);
 });

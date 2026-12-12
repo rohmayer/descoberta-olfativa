@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Descoberta Olfativa · Roger Mayer</title>
   <meta name="description" content="Descubra seu perfil olfativo a partir dos perfumes que você ama e encontre sua próxima fragrância favorita. Gratuito, personalizado e sem cadastro.">
-  <meta name="theme-color" content="#101210">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#141414">
+  <meta name="color-scheme" content="light">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://www.scento.com https://mcp.10ml.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://www.scento.com https://mcp.10ml.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Descoberta Olfativa · Roger Mayer">
   <meta property="og:description" content="Existe uma identidade por trás dos perfumes que você ama. Descubra seu perfil olfativo.">
@@ -16,12 +16,11 @@
   <meta property="og:url" content="https://rohmayer.github.io/descoberta-olfativa/">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap">
+  <link rel="preload" href="assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-italic-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="modulepreload" href="js/app.js">
   <script type="module" src="script.js"></script>
@@ -46,14 +45,6 @@
     <!-- ============ INÍCIO ============ -->
     <section class="view view--home" id="view-inicio" data-view="inicio" aria-labelledby="home-title">
       <div class="home">
-        <div class="home__halo" aria-hidden="true">
-          <svg viewBox="0 0 400 400" class="halo-svg">
-            <circle cx="200" cy="200" r="190" />
-            <circle cx="200" cy="200" r="150" />
-            <circle cx="200" cy="200" r="110" />
-            <path d="M200 10 V390 M10 200 H390" />
-          </svg>
-        </div>
         <p class="signature">Roger Mayer</p>
         <h1 class="home__title" id="home-title">Descoberta <em>Olfativa</em></h1>
         <span class="rule" aria-hidden="true"></span>
@@ -66,9 +57,9 @@
         </p>
       </div>
       <ol class="how" aria-label="Como funciona">
-        <li><span class="how__n">I</span><strong>Escolha</strong> os perfumes que você ama, gosta ou não gosta.</li>
-        <li><span class="how__n">II</span><strong>Refine</strong> com preferências de presença, clima e ocasião.</li>
-        <li><span class="how__n">III</span><strong>Receba</strong> seu DNA olfativo e recomendações fundamentadas.</li>
+        <li><span class="how__n">01.</span><strong>Escolha</strong> os perfumes que você ama, gosta ou não gosta.</li>
+        <li><span class="how__n">02.</span><strong>Refine</strong> com preferências de presença, clima e ocasião.</li>
+        <li><span class="how__n">03.</span><strong>Receba</strong> seu DNA olfativo e recomendações fundamentadas.</li>
       </ol>
     </section>
 
@@ -76,7 +67,7 @@
     <section class="view" id="view-perfumes" data-view="perfumes" aria-labelledby="sel-title" hidden>
       <div class="container">
         <p class="eyebrow">Etapa 1 de 2</p>
-        <h2 class="view__title" id="sel-title">Quais perfumes fazem parte da sua história?</h2>
+        <h2 class="view__title" id="sel-title">Quais perfumes fazem parte da sua <em>história?</em></h2>
         <p class="view__lead">Pesquise pelo nome ou pela marca e avalie quantos quiser. Três avaliações positivas ou mais tornam a análise mais consistente.</p>
 
         <div class="search" role="search">
@@ -113,7 +104,7 @@
     <section class="view" id="view-preferencias" data-view="preferencias" aria-labelledby="pref-title" hidden>
       <div class="container">
         <p class="eyebrow">Etapa 2 de 2 · Opcional</p>
-        <h2 class="view__title" id="pref-title">Refine suas preferências</h2>
+        <h2 class="view__title" id="pref-title">Refine suas <em>preferências</em></h2>
         <p class="view__lead">Todas as perguntas são opcionais. Responda apenas o que fizer sentido para você.</p>
         <form id="prefs-form" class="prefs" novalidate></form>
       </div>

@@ -122,8 +122,8 @@ Cobertura extra da API em relação ao dataset: o OpenAPI informa "1,600+" perfu
 | Termos | Gratuita, sem chave; uso comercial permitido; cache permitido; crédito visível "Data: 10ML Fragrance Index" com link obrigatório; ritmo educado; avisar contact@10ml.com antes de volume alto. Conteúdo editorial, sem imagens. Redistribuição integral num repositório público não é tratada nos termos. |
 | Classificação | **Consulta autorizada** |
 | Cobertura | 6.018 perfumes, 249 casas, 285 notas (designer, nicho, árabe, indie, celebridade). Sem Chanel, ZARA e marcas brasileiras. |
-| Desempenho (v1.4.6) | Só `projection` (1 "skin scent" a 5 "fills a room") dos perfis editoriais completos (`format=detailed`), consultada ao vivo só para os cards exibidos sem projeção conhecida e só para o mesmo perfume na mesma concentração; a escala `longevity` não define horas e não é usada; 404 ("não está no índice") é ausência legítima, não falha. Crédito no card. Nada gravado no repositório. |
-| Status | **Ativa** como fonte ao vivo (busca, candidatos e desempenho estimado), com crédito em cada perfume. Nenhum registro importado para o GitHub. Para alto volume ou cópia no repositório: modelo de pedido em `docs/PROVIDERS.md`. |
+| Desempenho (v1.4.6) | **Desativado na v1.5.0** (nenhuma consulta de desempenho). Histórico: só `projection` (1 "skin scent" a 5 "fills a room") dos perfis editoriais completos (`format=detailed`), consultada ao vivo só para os cards exibidos sem projeção conhecida e só para o mesmo perfume na mesma concentração; a escala `longevity` não define horas e não é usada; 404 ("não está no índice") é ausência legítima, não falha. Crédito no card. Nada gravado no repositório. |
+| Status | **Ativa** como fonte ao vivo (busca e candidatos; desempenho desativado na v1.5.0), com crédito em cada perfume. Nenhum registro importado para o GitHub. Para alto volume ou cópia no repositório: modelo de pedido em `docs/PROVIDERS.md`. |
 
 ### Fragrance Hunter — Fragrance Notes Dataset
 
@@ -155,7 +155,7 @@ Cobertura extra da API em relação ao dataset: o OpenAPI informa "1,600+" perfu
 | Cobertura | 464 produtos de perfume consultados. Os dados trazem ingredientes INCI, **não notas olfativas**: não foram usados como notas |
 | Integração | Imagens: comparação exata de marca, nome e concentração e conferência visual do rótulo. 13 aceitas, 13 recusadas (rótulo ilegível ou foto ruim). Ver `docs/IMAGES.md` |
 
-### Relatos públicos de desempenho (v1.4.6)
+### Relatos públicos de desempenho (v1.4.6 — inativa desde a v1.5.0)
 
 | Item | Detalhe |
 |---|---|
@@ -163,7 +163,7 @@ Cobertura extra da API em relação ao dataset: o OpenAPI informa "1,600+" perfu
 | Uso | Fatos numéricos consolidados (mediana, faixa recorrente); nenhum texto das avaliações é reproduzido. Endereços guardados em `data/source/performance/relatos.json` |
 | Verificação | `relatos-de-busca`: números lidos nos resultados de busca, sem abrir cada página individualmente; nenhuma página foi declarada como conferida |
 | Exclusões | Fragrantica e Parfumo (e páginas que consolidam dados deles), sites com estimativas modeladas, marketing da marca, anúncios, outras concentrações/versões/flankers, original de contratipos |
-| Status | **Ativa** como base complementar (somente informativa) |
+| Status | **Inativa** desde a v1.5.0: dados preservados no arquivo interno, sem uso na interface nem no catálogo; nenhuma pesquisa nova |
 
 ### Fragrantica
 

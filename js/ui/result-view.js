@@ -9,10 +9,15 @@ import { renderRadar, renderBars, radarValues } from './charts.js';
 import { drawShareCard, canvasToBlob } from './share-card.js';
 import { CATEGORY_LABELS, CONCENTRATION_LABELS, PROVENANCE_LABELS } from './labels.js';
 import { bottle, bottleCredit } from './bottle.js';
-import { performanceTexts, PERFORMANCE_NOTICE, NO_DATA } from '../services/performance.js';
-import { TENML_CREDIT } from '../providers/tenml-provider.js';
 
 // Selo exibido só para os níveis superiores (curadoria editorial; ver Metodologia).
+/** Ênfase editorial (Newsreader Italic) na última palavra, como nas headlines do manual. O texto não muda. */
+function emphasizeLast(text) {
+  const t = String(text || '').trim();
+  const i = t.lastIndexOf(' ');
+  return i > 0 ? [t.slice(0, i + 1), h('em', {}, t.slice(i + 1))] : [h('em', {}, t)];
+}
+
 const POPULARITY_TAGS = { 'muito-popular': 'Muito popular no Brasil', popular: 'Popular no Brasil', entusiastas: 'Reconhecido por entusiastas' };
 
 /** Endereço do grupo de ofertas: somente https válido; caso contrário a seção fica oculta. */
@@ -46,7 +51,6 @@ export function createResultView(app) {
     const fact = (label, values, estimate) => (values.length
       ? h('div', { class: 'rec__fact' }, h('dt', {}, label, estimate ? h('span', { class: 'rec__est' }, 'estimativa') : null), h('dd', {}, values.join(' · ')))
       : null);
-    const perf = performanceBlock(r);
     return h('article', { class: 'rec' },
       h('div', { class: 'rec__head' },
         bottle(r.image, { size: 'lg', alt: `Frasco de ${r.name}` }),
@@ -65,57 +69,15 @@ export function createResultView(app) {
         fact('Acordes', accords, r.provenance?.type !== 'base-aberta'),
         fact('Notas', noteIds.map((n) => L.note(n)), false),
         fact('Clima', climates, true),
-        fact('Ocasiões', occasions, true),
-        perf.rows),
-      perf.note,
+        fact('Ocasiões', occasions, true)),
       // Crédito visível quando a fonte exige (10ML: "Data: 10ML Fragrance Index", com link).
       r.credit ? h('p', { class: 'rec__credit' }, h('a', { href: r.credit.url, target: '_blank', rel: 'noopener noreferrer' }, r.credit.text)) : null,
       h('details', { class: 'rec__more' },
         h('summary', {}, 'Fonte dos dados'),
         sourceLine(r),
-        perf.source,
         bottleCredit(r.image),
         links.length ? h('div', { class: 'rec__links' }, links.map((l) => h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.label))) : null),
     );
-  }
-
-  /**
-   * Desempenho estimado (v1.4.6): "Fixação estimada", "Projeção estimada" e "Duração da projeção", sempre visíveis.
-   * Informativo: não participa da afinidade, do ranking, do DNA nem da seleção. Ordem por campo: a própria marca →
-   * base de relatos consolidados → 10ML (consulta ao vivo, só a projeção). Sem dado seguro → "Sem dados suficientes".
-   * O aviso sobre a variação fica uma única vez na seção de recomendações (PERFORMANCE_NOTICE), não em cada card.
-   */
-  function performanceBlock(r) {
-    const known = app.catalog.knownPerformance?.(r) || null;
-    const pending = Boolean(app.catalog.needsPerformanceLookup?.(r));
-    const cell = () => h('dd', { class: 'rec__perf-value' });
-    const cells = { longevity: cell(), projection: cell(), projectionDuration: cell() };
-    const row = (label, el) => h('div', { class: 'rec__fact rec__fact--perf' }, h('dt', {}, label), el);
-    const rows = [row('Fixação estimada', cells.longevity), row('Projeção estimada', cells.projection), row('Duração da projeção', cells.projectionDuration)];
-    const credit = h('p', { class: 'rec__perf-note', hidden: true });
-    const source = h('p', { class: 'rec__source', hidden: true });
-    const fill = (p, waiting = false) => {
-      const t = performanceTexts(p);
-      for (const k of Object.keys(cells)) {
-        const empty = t[k] === NO_DATA;
-        // Enquanto a 10ML responde, só a projeção ausente fica "Consultando…".
-        cells[k].textContent = waiting && empty && k === 'projection' ? 'Consultando…' : t[k];
-        cells[k].classList.toggle('rec__perf-value--empty', empty);
-      }
-      const origins = new Set(Object.values(p?.sources || {}));
-      // Crédito exigido pelos termos da 10ML onde os dados dela aparecem.
-      if (origins.has('10ml')) {
-        replace(credit, 'Projeção: ', h('a', { href: TENML_CREDIT.url, target: '_blank', rel: 'noopener noreferrer' }, TENML_CREDIT.text), '.');
-        credit.hidden = false;
-      } else credit.hidden = true;
-      const parts = [];
-      if (origins.has('marca')) parts.push('informado pela própria marca no site oficial');
-      if (origins.has('relatos')) parts.push('consolidado de relatos públicos de uso de fontes independentes');
-      if (parts.length) { replace(source, `Fixação e projeção: ${parts.join('; ')}.`); source.hidden = false; } else source.hidden = true;
-    };
-    fill(known, pending);
-    if (pending) app.catalog.performanceFor(r).then((p) => fill(p)).catch(() => fill(known));
-    return { rows, note: credit, source };
   }
 
   // "no site oficial da marca" ou "pela varejista Nordstrom" (sem o rótulo interno da base).
@@ -255,7 +217,7 @@ export function createResultView(app) {
       replace(root,
         h('div', { class: 'result-hero' },
           h('p', { class: 'result-hero__kicker' }, 'Seu resultado'),
-          h('h2', { class: 'result-hero__name', id: 'result-title' }, 'Ainda faltam pistas'),
+          h('h2', { class: 'result-hero__name', id: 'result-title' }, 'Ainda faltam ', h('em', {}, 'pistas')),
           h('p', { class: 'result-hero__tagline' }, 'Precisamos de ao menos uma avaliação positiva ou de características que você aprecia.')),
         h('div', { class: 'result-body' },
           h('div', { class: 'panel prose' }, describeProfile(profile, L).map((t) => h('p', {}, t))),
@@ -292,7 +254,7 @@ export function createResultView(app) {
     replace(root,
       h('header', { class: 'result-hero' },
         h('p', { class: 'result-hero__kicker' }, 'Seu perfil olfativo predominante'),
-        h('h2', { class: 'result-hero__name', id: 'result-title' }, a.primary.name),
+        h('h2', { class: 'result-hero__name', id: 'result-title' }, emphasizeLast(a.primary.name)),
         h('p', { class: 'result-hero__tagline' }, a.primary.tagline),
         a.secondary ? h('p', { class: 'result-hero__secondary' }, 'Perfil secundário: ', h('strong', {}, a.secondary.name)) : null),
 
@@ -300,7 +262,7 @@ export function createResultView(app) {
       h('div', { class: 'result-body' },
         h('section', { class: 'panel prose', 'aria-label': 'Descrição personalizada' }, describeProfile(profile, L).map((t) => h('p', {}, t))),
 
-        h('h3', { class: 'section-title' }, 'Seu DNA olfativo'),
+        h('h3', { class: 'section-title' }, 'Seu DNA ', h('em', {}, 'olfativo')),
         h('p', { class: 'section-lead' }, 'Calculado a partir das famílias, acordes e notas dos perfumes que você avaliou.'),
         h('div', { class: 'grid-2' },
           h('section', { class: 'panel' }, h('p', { class: 'panel__kicker' }, 'Radar'), h('h4', { class: 'panel__title' }, 'Equilíbrio olfativo'), renderRadar(radar)),
@@ -322,20 +284,18 @@ export function createResultView(app) {
         // Sem pontuação de confiança: quando há pouca informação, só uma orientação simples.
         conf.level === 'baixa' ? h('p', { class: 'notice' }, 'Para um resultado mais preciso, avalie mais perfumes que você conhece, incluindo alguns de que não gosta.') : null,
 
-        h('h3', { class: 'section-title' }, 'Recomendações para você'),
+        h('h3', { class: 'section-title' }, 'Recomendações ', h('em', {}, 'para você')),
         h('p', { class: 'section-lead' }, `Selecionadas entre ${app.catalog.local.recordCount.toLocaleString('pt-BR')} fragrâncias do catálogo, excluindo os perfumes que você já avaliou.`),
         recs.insufficient
           ? h('p', { class: 'notice' }, 'Não encontramos no catálogo disponível fragrâncias com afinidade suficiente para recomendar com segurança. Em vez de sugestões artificiais, preferimos indicar a limitação: avalie mais perfumes ou ajuste as preferências para ampliar as possibilidades.')
           : null,
         !recs.insufficient && recs.byCategory.length ? tabs : null,
         recsContainer,
-        // Aviso único sobre fixação e projeção (redação do proprietário), discreto, para toda a seção.
-        !recs.insufficient ? h('p', { class: 'perf-notice' }, PERFORMANCE_NOTICE) : null,
         h('p', { class: 'affinity-note' }, AFFINITY_NOTICE),
 
         ctaInline(),
 
-        h('h3', { class: 'section-title' }, 'Compartilhe seu perfil'),
+        h('h3', { class: 'section-title' }, 'Compartilhe seu ', h('em', {}, 'perfil')),
         h('section', { class: 'panel' },
           h('p', { class: 'section-lead', style: { margin: 0 } }, 'Uma imagem vertical para Stories, gerada no seu aparelho.'),
           preview,
@@ -370,12 +330,12 @@ export function createResultView(app) {
     return [
       group ? h('section', { class: 'cta-card cta-card--offers', 'aria-labelledby': `offers-title-${where}` },
         icon('whatsapp'),
-        h('h3', { class: 'cta-card__title', id: `offers-title-${where}` }, 'Seu próximo perfume pode estar aqui.'),
+        h('h3', { class: 'cta-card__title', id: `offers-title-${where}` }, 'Seu próximo perfume pode estar ', h('em', {}, 'aqui.')),
         h('p', { class: 'cta-card__text' }, 'Agora que você conhece seu DNA olfativo, encontre oportunidades e descubra novas fragrâncias no meu grupo gratuito de ofertas.'),
         h('a', { class: 'btn btn--primary cta-card__btn', 'data-cta': 'offers', href: group, target: '_blank', rel: 'noopener noreferrer' }, 'Entrar no grupo de ofertas')) : null,
       insta ? h('section', { class: 'cta-card cta-card--insta', 'aria-labelledby': `insta-title-${where}` },
         icon('instagram'),
-        h('h3', { class: 'cta-card__title', id: `insta-title-${where}` }, 'Explore a perfumaria comigo.'),
+        h('h3', { class: 'cta-card__title', id: `insta-title-${where}` }, 'Explore a perfumaria ', h('em', {}, 'comigo.')),
         h('p', { class: 'cta-card__text' }, 'Descubra novas fragrâncias, recomendações e conteúdos sobre o universo olfativo.'),
         h('a', { class: 'btn btn--ghost cta-card__btn', 'data-cta': 'instagram', href: insta, target: '_blank', rel: 'noopener noreferrer' }, 'Seguir Roger Mayer')) : null,
     ];

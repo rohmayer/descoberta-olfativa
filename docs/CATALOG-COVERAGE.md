@@ -1,6 +1,6 @@
 # Cobertura do catálogo
 
-> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-11 (catálogo 2026-10-29+3846+75c539fcd6). Não edite à mão.
+> Gerado automaticamente por `tools/coverage-report.mjs` em 2026-12-12 (catálogo 2026-10-29+3846+5610fe305c). Não edite à mão.
 
 ## Totais (base local em produção)
 

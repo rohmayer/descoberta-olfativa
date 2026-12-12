@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T19:53:33.217Z",
+ "generatedAt": "2026-12-12T13:12:10.360Z",
  "recordCount": 3846,
  "errors": [],
  "warnings": [],
@@ -813,12 +813,9 @@
   "skippedLicensee": 3
  },
  "performance": {
-  "entries": 226,
-  "applied": 226,
-  "longevity": 324,
-  "projection": 287,
-  "projectionDuration": 64,
-  "fromBrand": 103
+  "disabled": true,
+  "preservedReportEntries": 226,
+  "strippedFromCatalog": 103
  },
  "lowCompleteness": [
   "br-adel-perfumes-acqua-di-adel",

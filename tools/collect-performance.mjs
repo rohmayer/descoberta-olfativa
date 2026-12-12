@@ -18,6 +18,13 @@ import { createHash } from 'node:crypto';
 import { htmlToLines, parseDeclaredPerformance } from './lib/store-facts.mjs';
 import { normalizePerformance } from '../js/services/performance.js';
 
+// Desativado na v1.5.0: fixação e projeção foram retiradas da aplicação. Os dados existentes ficam preservados
+// nos arquivos internos; nenhuma nova coleta ou atualização é feita sem reativação explícita (--reativar).
+if (!process.argv.includes('--reativar')) {
+  console.error('Funcionalidade de fixação e projeção desativada (v1.5.0). Nada foi coletado nem gravado.');
+  process.exit(2);
+}
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const APPLY = process.argv.includes('--aplicar');
 const TODAY = new Date().toISOString().slice(0, 10);

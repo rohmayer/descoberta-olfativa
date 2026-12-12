@@ -11,7 +11,7 @@ const path = require('node:path');
 const { chromium, devices } = require('playwright');
 
 const ROOT = path.join(__dirname, '..', '..');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webmanifest': 'application/manifest+json' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
 const IG_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 330.0.0.0 (iPhone14,3; iOS 17_5; pt_BR)';
 
 function serve() {
@@ -130,30 +130,9 @@ async function journey(browser, base, contextOptions, label) {
   check(cards.filter((c) => c.tags.length >= 3).length >= 3, `${label}: categoria, família e concentração exibidas quando existem`);
   check(cards.some((c) => c.facts.includes('Clima')) && cards.some((c) => c.facts.includes('Ocasiões')), `${label}: clima e ocasiões exibidos`);
   check(cards.every((c) => c.longest < 140), `${label}: sem textos longos nos cards (${Math.max(...cards.map((c) => c.longest))} caracteres)`);
-  // v1.4.6: desempenho estimado — três campos no padrão dos demais; faixas e níveis padronizados; aviso único na seção.
-  await page.waitForFunction(() => ![...document.querySelectorAll('.rec__perf-value')].some((e) => e.textContent === 'Consultando…'), null, { timeout: 15000 });
-  const perf = await page.$$eval('.rec', (els) => els.map((e) => {
-    const rows = [...e.querySelectorAll('.rec__fact--perf')];
-    const dts = [...e.querySelectorAll('.rec__fact dt')].map((t) => t.firstChild.textContent);
-    const src = [...e.querySelectorAll('.rec__source')].find((x) => x.textContent.startsWith('Fixação e projeção:'));
-    return {
-      labels: rows.map((r) => r.querySelector('dt').textContent),
-      values: rows.map((r) => r.querySelector('dd').textContent),
-      afterNotes: dts.indexOf('Fixação estimada') > dts.indexOf('Notas'),
-      cardNote: [...e.querySelectorAll('.rec__perf-note')].some((n) => !n.hidden),
-      hasSource: Boolean(src && !src.hidden),
-      numeric: /\d+\s*%|confian/i.test(rows.map((r) => r.textContent).join(' ')),
-    };
-  }));
-  const LON = ['Até 4 horas', '4 a 6 horas', '6 a 8 horas', '8 a 10 horas', '10 a 12 horas', '12 horas ou mais', 'Sem dados suficientes'];
-  const PRJ = ['Discreta', 'Moderada', 'Forte', 'Muito forte', 'Sem dados suficientes'];
-  check(perf.every((c) => JSON.stringify(c.labels) === JSON.stringify(['Fixação estimada', 'Projeção estimada', 'Duração da projeção']) && c.afterNotes), `${label}: "Fixação estimada", "Projeção estimada" e "Duração da projeção" em todos os cards`);
-  check(perf.every((c) => LON.includes(c.values[0]) && PRJ.includes(c.values[1]) && !c.numeric), `${label}: faixas e níveis padronizados, sem indicador numérico de confiança`);
-  check(perf.filter((c) => !c.hasSource).every((c) => c.values.every((v) => v === 'Sem dados suficientes')), `${label}: sem fonte (10ML fora do ar) → "Sem dados suficientes", nada estimado pela concentração`);
-  check(perf.some((c) => c.hasSource && c.values[0] !== 'Sem dados suficientes'), `${label}: ao menos um card com fixação da base (${perf.filter((c) => c.hasSource).length} de ${perf.length})`);
-  check(perf.every((c) => !c.cardNote), `${label}: sem aviso repetido em cada card`);
-  const notices = await page.$$eval('.perf-notice', (els) => els.filter((x) => x.offsetParent !== null).map((x) => x.textContent));
-  check(notices.length === 1 && notices[0] === 'As estimativas de fixação e projeção são baseadas em informações disponíveis e relatos de utilização, podendo variar conforme a pele, o clima e a aplicação.', `${label}: aviso único e discreto na seção de recomendações, com a redação exata`);
+  // v1.5.0: fixação e projeção removidas — nenhuma linha, valor, aviso ou mensagem de indisponibilidade nos cards.
+  check(await page.locator('.rec__fact--perf, .rec__perf-value, .rec__perf-note, .perf-notice').count() === 0, `${label}: cards sem linhas de fixação/projeção`);
+  check(!/Fixação|Projeção|Duração da projeção|Sem dados suficientes|Sem informação/.test(resultText), `${label}: nenhuma menção a fixação, projeção ou falta de dados no resultado`);
   check(resultText.includes('O índice de afinidade mede semelhança olfativa com seu perfil e não é garantia de satisfação. Antes de comprar um frasco completo, experimente um decant/amostra fracionada para entender o comportamento na sua pele.'), `${label}: aviso de afinidade com a redação exata`);
   const groupLinks = await page.$$eval('a[data-cta="offers"]', (a) => a.filter((x) => x.offsetParent !== null).map((x) => x.href));
   const instaLinks = await page.$$eval('a[data-cta="instagram"]', (a) => a.filter((x) => x.offsetParent !== null).map((x) => x.href));
@@ -316,7 +295,9 @@ async function imagesAndCta(browser, base, { offersUrl, breakImages = false, lab
   await search('sauvage', 'Sauvage');
   check(await noBottle('.result') === 0, `${label}: perfume sem imagem também sem placeholder`);
   const nameStyle = await page.locator('.result__name').first().evaluate((e) => getComputedStyle(e).fontFamily);
-  check(/serif/i.test(nameStyle), `${label}: nome do perfume em tipografia serifada no resultado da busca`);
+  check(/^"?Manrope/i.test(nameStyle), `${label}: nome do perfume em Manrope (identidade V04) no resultado da busca`);
+  const fontsOk = await page.evaluate(async () => { await document.fonts.ready; await Promise.all([document.fonts.load('800 16px Manrope'), document.fonts.load('italic 500 16px Newsreader')]); return document.fonts.check('800 16px Manrope') && document.fonts.check('italic 500 16px Newsreader'); });
+  check(fontsOk, `${label}: Manrope e Newsreader Italic carregadas dos arquivos locais`);
 
   await rate('chanel no 5', 'Nº 5', 'Amo');
   await rate('coco mademoiselle', 'Coco Mademoiselle', 'Gosto');
@@ -440,14 +421,11 @@ async function externalSource(browser, base) {
   await ctx.close();
 }
 
-/** v1.4.6: projeção via 10ML simulada (todo perfume consultado "existe" como Eau de Parfum, longevidade 4 e projeção 3). */
-async function performanceCards(browser, base) {
-  const label = 'Desempenho estimado (10ML simulada)';
-  // Registros sem concentração não recebem o dado de nenhuma versão (ver TenMlProvider.performanceFor).
+/** v1.5.0: mesmo com a 10ML respondendo com longevidade/projeção, nada de desempenho é consultado nem exibido. */
+async function performanceRemoved(browser, base) {
+  const label = 'Fixação e projeção removidas (10ML simulada)';
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
   await ctx.route('https://www.scento.com/**', (route) => route.abort('failed'));
-  await ctx.route('https://fonts.googleapis.com/**', (route) => route.abort('failed'));
-  await ctx.route('https://fonts.gstatic.com/**', (route) => route.abort('failed'));
   const asked = [];
   await ctx.route('https://mcp.10ml.com/**', (route) => {
     const u = new URL(route.request().url());
@@ -475,19 +453,11 @@ async function performanceCards(browser, base) {
   await page.click('#to-prefs');
   await page.click('#to-result');
   await page.waitForSelector('#view-resultado:not([hidden]) .rec', { timeout: 15000 });
-  await page.waitForFunction(() => ![...document.querySelectorAll('.rec__perf-value')].some((e) => e.textContent === 'Consultando…'), null, { timeout: 15000 });
-  const cards = await page.$$eval('.rec', (els) => els.map((e) => ({
-    edp: [...e.querySelectorAll('.rec__tags .tag')].some((t) => t.textContent === 'Eau de Parfum'),
-    values: [...e.querySelectorAll('.rec__perf-value')].map((d) => d.textContent),
-    credit: Boolean(e.querySelector('.rec__perf-note:not([hidden]) a[href="https://10ml.com/perfume-api"]')),
-    catalog: [...e.querySelectorAll('.rec__source')].some((x) => !x.hidden && x.textContent.startsWith('Fixação e projeção:')),
-  })));
-  const viaTenml = cards.filter((c) => c.credit);
-  check(viaTenml.length >= 1, `${label}: card com projeção da 10ML (${viaTenml.length} de ${cards.length})`);
-  check(viaTenml.every((c) => c.values[1] === 'Moderada' && c.edp), `${label}: só a mesma concentração (Eau de Parfum) recebe a projeção, com crédito "Data: 10ML Fragrance Index"`);
-  check(viaTenml.filter((c) => !c.catalog).every((c) => c.values[0] === 'Sem dados suficientes' && c.values[2] === 'Sem dados suficientes'), `${label}: escala de longevidade da 10ML não vira horas; duração sem dados`);
-  check(cards.filter((c) => !c.edp && !c.catalog).every((c) => c.values.every((v) => v === 'Sem dados suficientes')), `${label}: outra concentração ou concentração não informada → "Sem dados suficientes"`);
-  check(asked.length > 0 && asked.length <= 24, `${label}: consulta só os cards exibidos (${asked.length} consultas)`);
+  await page.waitForTimeout(800);
+  const text = await page.textContent('#view-resultado');
+  check(await page.locator('.rec__fact--perf, .rec__perf-value, .rec__perf-note, .perf-notice').count() === 0, `${label}: nenhum elemento de desempenho nos cards`);
+  check(!/Fixação|Projeção|Sem dados suficientes|Consultando…/.test(text), `${label}: nenhum texto de fixação, projeção ou indisponibilidade`);
+  check(asked.length === 0, `${label}: nenhuma consulta de desempenho à 10ML (${asked.length})`);
   check(errors.length === 0, `${label}: sem erros de JavaScript ${errors.join(' | ')}`);
   await ctx.close();
 }
@@ -505,7 +475,7 @@ async function performanceCards(browser, base) {
     await imagesAndCta(browser, base, { label: 'CTA com o link real' });
     await stickySidebar(browser, base);
     await externalSource(browser, base);
-    await performanceCards(browser, base);
+    await performanceRemoved(browser, base);
     await imagesAndCta(browser, base, { label: 'Arquivos de frascos indisponíveis', breakImages: true });
   } finally {
     await browser.close();

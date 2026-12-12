@@ -155,37 +155,13 @@ Origem geográfica (`origin`), posicionamento de mercado e categoria de recomend
 
 ### Cartão de recomendação (v1.4)
 
-Objetivo, sem parágrafos longos: imagem (ou placeholder), nome, marca e afinidade; etiquetas de categoria, família e concentração (só quando o dado existe — nada é inventado); e as características **acordes, notas, clima e ocasiões** (e, desde a v1.4.5, **fixação estimada, projeção estimada e duração da projeção**), com as estimativas identificadas. A origem dos dados fica num detalhe expansível ("Fonte dos dados"). Abaixo das recomendações, o aviso fixo: "O índice de afinidade mede semelhança olfativa com seu perfil e não é garantia de satisfação. Antes de comprar um frasco completo, experimente um decant/amostra fracionada para entender o comportamento na sua pele."
+Objetivo, sem parágrafos longos (fotos desligadas desde a v1.4.4): nome, marca e afinidade; etiquetas de categoria, família e concentração (só quando o dado existe — nada é inventado); e as características **acordes, notas, clima e ocasiões** (e, desde a v1.4.5, **fixação estimada, projeção estimada e duração da projeção**), com as estimativas identificadas. A origem dos dados fica num detalhe expansível ("Fonte dos dados"). Abaixo das recomendações, o aviso fixo: "O índice de afinidade mede semelhança olfativa com seu perfil e não é garantia de satisfação. Antes de comprar um frasco completo, experimente um decant/amostra fracionada para entender o comportamento na sua pele."
 
-### Desempenho estimado (v1.4.6, somente informativo)
+### Fixação e projeção (removidas na v1.5.0)
 
-Cada card mostra **Fixação estimada**, **Projeção estimada** e **Duração da projeção**. Um aviso único, abaixo das recomendações: "As estimativas de fixação e projeção são baseadas em informações disponíveis e relatos de utilização, podendo variar conforme a pele, o clima e a aplicação." A origem de cada campo fica em "Fonte dos dados". Não há indicador numérico de confiança.
+A exibição de fixação, projeção e duração da projeção (v1.4.5–v1.4.6) foi **retirada** por decisão do proprietário: nenhum card, aviso ou mensagem de indisponibilidade é exibido, o catálogo publicado não carrega o campo `performance`, a 10ML não é consultada para isso e as ferramentas de coleta e importação (`tools/collect-performance.mjs`, `tools/performance-import.mjs`) recusam rodar sem `--reativar`. Os dados já coletados ficam preservados apenas nos arquivos internos de origem (`data/source/performance/relatos.json` e o campo `performance` das fichas de marca), sem uso na interface nem no funcionamento. Nunca participaram da afinidade, do DNA, da popularidade nem da seleção.
 
-**Categorias de apresentação** (não são valores atribuídos arbitrariamente: cada uma resulta de dados da fonte):
-
-- Fixação: "Até 4 horas", "4 a 6 horas", "6 a 8 horas", "8 a 10 horas", "10 a 12 horas", "12 horas ou mais".
-- Projeção: Discreta, Moderada, Forte, Muito forte.
-- Duração da projeção: horas, só quando há relatos suficientes.
-
-| Fonte (ordem por campo) | O que fornece | Como entra |
-|---|---|---|
-| 1. Própria marca, página oficial (hoje: Adel, 103 perfumes) | nível de fixação "até N h" e rótulo de projeção | "até 6h" → "4 a 6 horas" (a escala da Adel é de 2 em 2 horas); Suave → Discreta, Moderada → Moderada, Alta → Forte, Muito alta/Extrema → Muito forte |
-| 2. Base de relatos (`data/source/performance/relatos.json`, 226 perfumes) | relatos públicos independentes, um número ou faixa por relato | consolidação abaixo |
-| 3. 10ML Fragrance Index, ao vivo | projeção de 1 a 5 (mesmo perfume, mesma concentração) | só quando falta a projeção: 1–2 Discreta, 3 Moderada, 4 Forte, 5 Muito forte; crédito "Data: 10ML Fragrance Index". A escala de fixação da 10ML não define horas e não é usada |
-
-**Consolidação dos relatos** (`tools/lib/performance-consolidation.mjs`, determinística):
-
-- cada relato é um número ou faixa de horas ("8–10 h", "12 h ou mais") ou um nível de projeção; relatos de fixação e de projeção/rastro são registrados separadamente (projeção não é confundida com fixação);
-- **mínimo de 2 relatos** por campo; com menos, o campo fica "Sem dados suficientes";
-- fixação: **mediana** dos pontos médios dos relatos → faixa que a contém (limite inferior incluído: 8 h → "8 a 10 horas"). A mediana não é puxada por um relato isolado (1 h ou 24 h entre vários de 8–10 h);
-- projeção: mediana ordinal (com número par, o nível mais baixo dos dois centrais);
-- duração da projeção: mediana dos inícios e mediana dos fins, em meias horas;
-- consistência interna (alta, média, baixa: parcela de relatos compatíveis com a faixa) e número de relatos ficam na base, **não** na interface.
-
-**Critérios da pesquisa**: português, inglês, espanhol e outros idiomas; lojas e revendedores com avaliações de clientes, blogs e revistas, fóruns (Basenotes e outros), avaliações de consumidores. Excluídos: Fragrantica e Parfumo (e páginas que dizem consolidar dados deles); sites que "projetam" ou "estimam" a fixação a partir das notas (não são relatos); descrições de marketing da própria marca; anúncios; relatos de outra concentração, versão, flanker ou lote anterior a reformulação citada; o perfume original quando o registro é um contratipo (e vice-versa). Registro sem concentração no catálogo só recebe relatos quando o perfume existe numa única concentração; com concentração diferente da dos relatos ou público ambíguo, o perfume é descartado. Nenhuma ferramenta de IA externa foi usada como fonte.
-
-- Nada é deduzido da concentração, da família ou das notas.
-- O campo `performance` não entra no vetor, na afinidade, no DNA, na popularidade nem na seleção (`js/services/performance.js`; teste `tests/performance.test.mjs`).
+A **Presença preferida** (pergunta "Como você prefere que seu perfume seja percebido?") não faz parte dessa funcionalidade e continua igual.
 
 ## 4. Estimativas do algoritmo
 
